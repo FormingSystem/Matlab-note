@@ -26,7 +26,9 @@
 
 [2.1 赋值与更新](Part01/02_statements/01_赋值与更新.md) · [变量名与排错](Part01/02_statements/02_变量名与排错.md) · [2.2 写出标量算式](Part01/02_statements/03_标量算式.md) · [分组与验算](Part01/02_statements/04_分组与验算.md) · [2.3 调用函数和接收返回值](Part01/02_statements/05_调用函数和接收返回值.md) · [输入和输出的个数](Part01/02_statements/06_输入和输出的个数.md) · [查找最大距离和原始读数](Part01/02_statements/07_查找最大距离和原始读数.md)
 
-[2.4 类型与精度](Part01/02_statements/08_类型与精度.md) · [整数舍入和饱和](Part01/02_statements/09_整数舍入和饱和.md) · [显示位数和浮点精度](Part01/02_statements/10_显示位数和浮点精度.md) · [类型选择与复算练习](Part01/02_statements/11_类型选择与复算练习.md) · [2.5 比较和文本](Part01/02_statements/12_比较和文本.md) · [2.6 保存和恢复](Part01/02_statements/13_保存和恢复.md)
+[2.4 类型与精度](Part01/02_statements/08_类型与精度.md) · [整数舍入和饱和](Part01/02_statements/09_整数舍入和饱和.md) · [显示位数和浮点精度](Part01/02_statements/10_显示位数和浮点精度.md) · [类型选择与复算练习](Part01/02_statements/11_类型选择与复算练习.md)
+
+[2.5 比较和文本](Part01/02_statements/12_比较和文本.md) · [与、或、非和括号](Part01/02_statements/13_与或非和括号.md) · [逐项判断与整组判断](Part01/02_statements/14_逐项判断与整组判断.md) · [短路求值](Part01/02_statements/15_短路求值.md) · [文本与读数](Part01/02_statements/16_文本与读数.md) · [判断与读数练习](Part01/02_statements/17_判断与读数练习.md) · [2.6 保存和恢复](Part01/02_statements/18_保存和恢复.md)
 
 **[第 3 章　公式与函数](Part01/03_formulas/README.md)**
 
@@ -84,10 +86,14 @@
 | 怎样保留位移的正负号，再单独求距离？ | [`abs` 的实参和返回值](Part01/02_statements/05_调用函数和接收返回值.md) · [`size` 和 `class`](Part01/02_statements/05_调用函数和接收返回值.md#232-用两个问题读工作区) | 对照方向相反、距离相同的两次读数 |
 | 一次 `size` 能分别给出行数和列数吗？ | [请求两个输出](Part01/02_statements/06_输入和输出的个数.md) · [`rem` 分包与同名排错](Part01/02_statements/06_输入和输出的个数.md#234-两个输入怎样排调用怎样嵌套) | 数清收到的帧，再用余数检查分包 |
 | 怎样找出首次偏得最远的那一次？ | [`max` 的值和位置](Part01/02_statements/07_查找最大距离和原始读数.md) · [横排记录练习](Part01/02_statements/07_查找最大距离和原始读数.md#236-读程序和写程序) | 按距离找序号，按序号查有向位移 |
-| 怎么把采集码换成位移？ | [`double` 与 `int16`](Part01/02_statements/08_类型与精度.md) · [`str2double`](Part01/02_statements/12_比较和文本.md#253-串口发来的两个字符) | 检查发生取整的那一步 |
+| 怎么把采集码换成位移？ | [`double` 与 `int16`](Part01/02_statements/08_类型与精度.md) · [`str2double`](Part01/02_statements/16_文本与读数.md#259-串口发来的两个字符) | 检查发生取整的那一步 |
 | `uint8` 结果为 255，如何查是舍入还是饱和？ | [`intmin`、`intmax` 和 `fix`](Part01/02_statements/09_整数舍入和饱和.md) · [乘法越界与混算排错](Part01/02_statements/09_整数舍入和饱和.md#244-算到一半就越界了) | 查原码与第一次改变数值的运算 |
 | 两个 0.1000 相等吗？ | [`single` 与 `format long`](Part01/02_statements/10_显示位数和浮点精度.md) | 保存参考值，计算绝对误差再与容差比较 |
 | 为什么时间戳相减少了 1 ms？ | [`eps`、`flintmax` 和时间刻度图](Part01/02_statements/10_显示位数和浮点精度.md#246-计时器少走了一毫秒吗) · [三毫秒存储练习](Part01/02_statements/11_类型选择与复算练习.md) | 分别尝试存时刻和存间隔 |
+| 怎样把温度和电流两路报警合起来？ | [六种比较](Part01/02_statements/12_比较和文本.md) · [与、或、非和 `xor`](Part01/02_statements/13_与或非和括号.md) | 让两路同时达标，再移动括号 |
+| 为什么没有一帧合格却显示有？ | [上下界、`fix`、`any` 和 `all`](Part01/02_statements/14_逐项判断与整组判断.md) | 检查满足条件的是不是同一帧 |
+| 怎样避免空包取首项？ | [`isempty` 与短路求值](Part01/02_statements/15_短路求值.md) | 分开测试空包、首项达标和只有第二项达标 |
+| 通道号和读数都要转成数吗？ | [`strlength`、`str2double` 与 `isnan`](Part01/02_statements/16_文本与读数.md) · [保存前的三帧练习](Part01/02_statements/17_判断与读数练习.md) | 保留前导零，分清故障与有效的零 |
 | 根号和分数线在键盘上怎么写？ | [分组和调用](Part01/03_formulas/01_表达式与分组.md#32-纸上看得见的分组) · [点运算](Part01/03_formulas/02_内置函数与向量化.md#34-同一条公式计算多个值) | 一个数和一组数分别代入 |
 | 怎样把充电公式变成函数？ | [`exp` 和时间常数](Part01/03_formulas/04_电容充电与仪器读数.md#37-综合算例电容充电) | 合闸瞬间和一个时间常数后分别求值 |
 | 取出的下标对应第几秒？ | [`find` 和筛选](Part01/04_arrays/02_修改与筛选.md) · [`max` 的第二个输出](Part01/04_arrays/04_按维统计.md) | 用原行号在时间列取值 |

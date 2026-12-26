@@ -104,6 +104,26 @@ gap = abs(double(wrong)-(t1-t0))
 assert(isa(stored,'single') && stored == 3 && isa(wrong,'single') && wrong == 4)
 assert(isa(gap,'double') && gap == 1 && t1-t0 == 3)
 
+disp('【2.5.11　读程序，两项条件是否落在同一帧】')
+x = [-1 1.5 256];
+r = (x >= 0) & (x <= 255);
+w = x == fix(x);
+a = any(r) & any(w)
+b = any(r & w)
+c = ~any(r & w)
+assert(isequal(r,[0 1 0]) && isequal(w,[1 0 1]))
+assert(a && ~b && c)
+
+disp('【2.5.12　写程序，保留原码、有效标志和通道标签】')
+channel = "03";
+raw = [str2double("-1") str2double("0") str2double("3")]
+valid = (raw >= 0) & (raw <= 255) & (raw == fix(raw))
+firstOK = ~isempty(raw) && valid(1)
+channel
+assert(isa(raw,'double') && isequal(raw,[-1 0 3]))
+assert(islogical(valid) && isequal(valid,[0 1 1]) && ~firstOK)
+assert(isstring(channel) && channel == "03")
+
 disp('【2.4　补充实验】同一个 2 改以有符号整数保存')
 raw = int16(2);
 late = double((3*raw-3)/2)

@@ -89,6 +89,27 @@ wrong =
      4
 gap =
      1
+【2.5.11　读程序，两项条件是否落在同一帧】
+a =
+  logical
+   1
+b =
+  logical
+   0
+c =
+  logical
+   1
+【2.5.12　写程序，保留原码、有效标志和通道标签】
+raw =
+    -1     0     3
+valid =
+  1×3 logical 数组
+   0   1   1
+firstOK =
+  logical
+   0
+channel =
+    "03"
 【2.4　补充实验】同一个 2 改以有符号整数保存
 late =
      2

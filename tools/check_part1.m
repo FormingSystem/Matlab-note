@@ -1299,11 +1299,399 @@ function precision_check(root)
     assert(isequal(int16(2)+double(single(0.5)),int16(3)))
 end
 
+function logic_check
+    format short
+    disp('【2.5.1　零和故障码】')
+    disp('>> code = 0;')
+    code = 0;
+    disp('>> atZero = code == 0')
+    atZero = code == 0
+    disp('>> failed = code == -1')
+    failed = code == -1
+    disp('>> class(atZero)')
+    class(atZero)
+    disp('>> size(atZero)')
+    size(atZero)
+    assert(islogical(atZero) && isscalar(atZero) && atZero && ~failed && code == 0)
+
+    disp('【2.5.1　改掉原码，再算一次】')
+    disp('>> code = 0;')
+    code = 0;
+    disp('>> atZero = code == 0;')
+    atZero = code == 0;
+    disp('>> code = -1;')
+    code = -1;
+    disp('>> atZero')
+    atZero
+    assert(atZero && code == -1)
+    disp('>> atZero = code == 0')
+    atZero = code == 0
+    disp('>> notFault = code ~= -1')
+    notFault = code ~= -1
+    assert(~atZero && ~notFault && code == -1)
+
+    disp('【2.5.2　上限和越过上限的第一个数】')
+    disp('>> code = 255;')
+    code = 255;
+    disp('>> [code < 255, code <= 255, code > 255, code >= 255]')
+    [code < 255, code <= 255, code > 255, code >= 255]
+    assert(islogical(ans) && isequal(ans,[0 1 0 1]))
+    disp('>> code = 256;')
+    code = 256;
+    disp('>> [code < 255, code <= 255, code > 255, code >= 255]')
+    [code < 255, code <= 255, code > 255, code >= 255]
+    assert(islogical(ans) && isequal(ans,[0 0 1 1]))
+
+    disp('【2.5.3　只有温度达到阈值】')
+    disp('>> temp = 80;')
+    temp = 80;
+    disp('>> amps = 2;')
+    amps = 2;
+    disp('>> hot = temp >= 80;')
+    hot = temp >= 80;
+    disp('>> high = amps >= 3;')
+    high = amps >= 3;
+    disp('>> alarm = hot | high')
+    alarm = hot | high
+    disp('>> both = hot & high')
+    both = hot & high
+    disp('>> quiet = ~alarm')
+    quiet = ~alarm
+    assert(hot && ~high && alarm && ~both && ~quiet)
+
+    disp('【2.5.3　两项同时达到阈值】')
+    disp('>> temp = 80;')
+    temp = 80;
+    disp('>> amps = 3;')
+    amps = 3;
+    disp('>> hot = temp >= 80;')
+    hot = temp >= 80;
+    disp('>> high = amps >= 3;')
+    high = amps >= 3;
+    disp('>> alarm = hot | high')
+    alarm = hot | high
+    disp('>> both = hot & high')
+    both = hot & high
+    disp('>> one = xor(hot,high)')
+    one = xor(hot,high)
+    assert(hot && high && alarm && both && ~one)
+
+    disp('【2.5.4　只否定第一项，或否定整个条件】')
+    disp('>> A = true;')
+    A = true;
+    disp('>> B = false;')
+    B = false;
+    disp('>> left = ~A & B')
+    left = ~A & B
+    disp('>> group = ~(A & B)')
+    group = ~(A & B)
+    disp('>> outside = ~A | ~B')
+    outside = ~A | ~B
+    assert(~left && group && outside == group)
+
+    disp('【2.5.4　先做与，还是先做或】')
+    disp('>> A = true;')
+    A = true;
+    disp('>> B = false;')
+    B = false;
+    disp('>> C = false;')
+    C = false;
+    disp('>> plain = A | B & C')
+    plain = A | B & C
+    disp('>> first = A | (B & C)')
+    first = A | (B & C)
+    disp('>> other = (A | B) & C')
+    other = (A | B) & C
+    assert(plain && plain == first && ~other)
+
+    disp('【2.5.5　把连写不等式的第一步单列出来】')
+    disp('>> x = [-1 0 255 300];')
+    x = [-1 0 255 300];
+    disp('>> lowerOK = 0 <= x')
+    lowerOK = 0 <= x
+    disp('>> chained = 0 <= x <= 255')
+    chained = 0 <= x <= 255
+    disp('>> inRange = (0 <= x) & (x <= 255)')
+    inRange = (0 <= x) & (x <= 255)
+    assert(isequal(lowerOK,[0 1 1 1]) && isequal(chained,lowerOK <= 255))
+    assert(all(chained) && isequal(inRange,[0 1 1 0]))
+
+    disp('【2.5.5　逐项核对范围和整数条件】')
+    disp('>> x = [-1 0 2.5 255 256];')
+    x = [-1 0 2.5 255 256];
+    disp('>> inRange = (x >= 0) & (x <= 255)')
+    inRange = (x >= 0) & (x <= 255)
+    disp('>> whole = x == fix(x)')
+    whole = x == fix(x)
+    disp('>> valid = inRange & whole')
+    valid = inRange & whole
+    assert(isequal(inRange,[0 1 1 1 0]) && isequal(whole,[1 1 0 1 1]))
+    assert(islogical(valid) && isequal(valid,[0 1 0 1 0]))
+
+    disp('【2.5.6　至少一项符合和每项都符合】')
+    disp('>> x = [-1 0 2.5 255 256];')
+    x = [-1 0 2.5 255 256];
+    disp('>> valid = (x >= 0) & (x <= 255) & (x == fix(x));')
+    valid = (x >= 0) & (x <= 255) & (x == fix(x));
+    disp('>> some = any(valid)')
+    some = any(valid)
+    disp('>> every = all(valid)')
+    every = all(valid)
+    disp('>> reject = any(~valid)')
+    reject = any(~valid)
+    assert(isscalar(some) && some && ~every && reject == ~every)
+
+    disp('【2.5.6　不同帧分别满足上下界】')
+    disp('>> x = [-1 256];')
+    x = [-1 256];
+    disp('>> lo = x >= 0;')
+    lo = x >= 0;
+    disp('>> hi = x <= 255;')
+    hi = x <= 255;
+    disp('>> separate = any(lo) & any(hi)')
+    separate = any(lo) & any(hi)
+    disp('>> together = any(lo & hi)')
+    together = any(lo & hi)
+    assert(isequal(lo,[0 1]) && isequal(hi,[1 0]) && separate && ~together)
+
+    disp('【2.5.7　空包中用单个与号读取首项】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> hit = true;')
+    hit = true;
+    disp('>> hit = ~isempty(v) & (v(1) >= 3)')
+    try
+        hit = ~isempty(v) & (v(1) >= 3)
+        error('logic:ExpectedIndexError','本例应在读取空包首项时报错')
+    catch ME
+        assert(strcmp(ME.identifier,'MATLAB:badsubscript'))
+        disp(ME.message)
+    end
+    assert(isempty(v) && hit)
+
+    disp('【2.5.7　核对旧结果，再用单个或号读取首项】')
+    disp('>> hit')
+    hit
+    disp('>> retry = isempty(v) | (v(1) < 3)')
+    try
+        retry = isempty(v) | (v(1) < 3)
+        error('logic:ExpectedIndexError','本例应在读取空包首项时报错')
+    catch ME
+        assert(strcmp(ME.identifier,'MATLAB:badsubscript'))
+        disp(ME.message)
+    end
+    assert(isempty(v) && hit)
+
+    disp('【2.5.7　空包时跳过右边的比较】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> isempty(v)')
+    isempty(v)
+    disp('>> hit = ~isempty(v) && (v(1) >= 3)')
+    hit = ~isempty(v) && (v(1) >= 3)
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(~hit && retry)
+
+    disp('【2.5.7　收到数据时执行右边的比较】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> isempty(v)')
+    isempty(v)
+    disp('>> hit = ~isempty(v) && (v(1) >= 3)')
+    hit = ~isempty(v) && (v(1) >= 3)
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(hit && ~retry)
+
+    disp('【2.5.8　把一排判断交给短路与】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> ok = (v >= 0) && (v <= 255)')
+    try
+        ok = (v >= 0) && (v <= 255)
+        error('logic:ExpectedScalarError','本例应拒绝向量操作数')
+    catch ME
+        assert(contains(ME.message,'&&') && contains(ME.message,'||'))
+        disp(ME.message)
+    end
+    assert(~isscalar(v >= 0))
+
+    disp('【2.5.8　先逐项判断，再检查整包】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> ok = (v >= 0) & (v <= 255)')
+    ok = (v >= 0) & (v <= 255)
+    disp('>> allOK = all(ok)')
+    allOK = all(ok)
+    assert(islogical(ok) && isequal(ok,[1 1]) && allOK)
+
+    disp('【2.5.9　两种引号，分别查类型、大小和文本长度】')
+    disp('>> chars = ''12'';')
+    chars = '12';
+    disp('>> s = "12";')
+    s = "12";
+    disp('>> class(chars)')
+    class(chars)
+    disp('>> class(s)')
+    class(s)
+    disp('>> size(chars)')
+    size(chars)
+    disp('>> size(s)')
+    size(s)
+    disp('>> [strlength(chars), strlength(s)]')
+    [strlength(chars), strlength(s)]
+    assert(ischar(chars) && isequal(size(chars),[1 2]) && isstring(s) && isscalar(s))
+    assert(isequal(ans,[2 2]))
+
+    disp('【2.5.9　字符编码和读数，交换字符顺序再核对】')
+    disp('>> chars = ''12'';')
+    chars = '12';
+    disp('>> codes = double(chars)')
+    codes = double(chars)
+    disp('>> reading = str2double(chars)')
+    reading = str2double(chars)
+    disp('>> next = reading + 1')
+    next = reading + 1
+    disp('>> double(''21'')')
+    double('21')
+    disp('>> str2double(''21'')')
+    str2double('21')
+    assert(isequal(codes,[49 50]) && reading == 12 && next == 13)
+    assert(isequal(double('21'),[50 49]) && ans == 21)
+
+    disp('【2.5.9　只留一个数字，比较转换结果】')
+    disp('>> s = "3";')
+    s = "3";
+    disp('>> double(''3'')')
+    double('3')
+    disp('>> double(s)')
+    double(s)
+    disp('>> double("0")')
+    double("0")
+    disp('>> str2double(''3'')')
+    str2double('3')
+    disp('>> str2double(s)')
+    str2double(s)
+    assert(double('3') == 51 && double(s) == 3 && double("0") == 0)
+    assert(str2double('3') == 3 && ans == 3)
+
+    disp('【2.5.10　扣去半格后再转为字节】')
+    disp('>> s = "3";')
+    s = "3";
+    disp('>> corrected = str2double(s) - 0.5')
+    corrected = str2double(s) - 0.5
+    disp('>> stored = uint8(corrected)')
+    stored = uint8(corrected)
+    assert(corrected == 2.5 && isa(stored,'uint8') && stored == 3)
+    disp('>> s = "0";')
+    s = "0";
+    disp('>> corrected = str2double(s) - 0.5')
+    corrected = str2double(s) - 0.5
+    disp('>> stored = uint8(corrected)')
+    stored = uint8(corrected)
+    assert(corrected == -0.5 && isa(stored,'uint8') && stored == 0)
+
+    disp('【2.5.10　通道标签的前导零】')
+    disp('>> tag = "03";')
+    tag = "03";
+    disp('>> sameText = tag == "3"')
+    sameText = tag == "3"
+    disp('>> sameValue = str2double(tag) == str2double("3")')
+    sameValue = str2double(tag) == str2double("3")
+    disp('>> tag')
+    tag
+    assert(~sameText && sameValue && tag == "03")
+
+    disp('【2.5.10　读数解析失败】')
+    disp('>> field = "ERR";')
+    field = "ERR";
+    disp('>> reading = str2double(field)')
+    reading = str2double(field)
+    disp('>> bad = isnan(reading)')
+    bad = isnan(reading)
+    disp('>> equal = reading == NaN')
+    equal = reading == NaN
+    assert(isnan(reading) && bad && ~equal && field == "ERR")
+
+    disp('【2.5.11　读程序，两项条件是否落在同一帧】')
+    disp('>> x = [-1 1.5 256];')
+    x = [-1 1.5 256];
+    disp('>> r = (x >= 0) & (x <= 255);')
+    r = (x >= 0) & (x <= 255);
+    disp('>> w = x == fix(x);')
+    w = x == fix(x);
+    disp('>> a = any(r) & any(w)')
+    a = any(r) & any(w)
+    disp('>> b = any(r & w)')
+    b = any(r & w)
+    disp('>> c = ~any(r & w)')
+    c = ~any(r & w)
+    assert(isequal(r,[0 1 0]) && isequal(w,[1 0 1]))
+    assert(a && ~b && c)
+
+    disp('【2.5.12　写程序，保留原码、有效标志和通道标签】')
+    disp('>> channel = "03";')
+    channel = "03";
+    disp('>> raw = [str2double("-1") str2double("0") str2double("3")]')
+    raw = [str2double("-1") str2double("0") str2double("3")]
+    disp('>> valid = (raw >= 0) & (raw <= 255) & (raw == fix(raw))')
+    valid = (raw >= 0) & (raw <= 255) & (raw == fix(raw))
+    disp('>> firstOK = ~isempty(raw) && valid(1)')
+    firstOK = ~isempty(raw) && valid(1)
+    disp('>> channel')
+    channel
+    assert(isa(raw,'double') && isequal(raw,[-1 0 3]))
+    assert(islogical(valid) && isequal(valid,[0 1 1]) && ~firstOK)
+    assert(isstring(channel) && channel == "03")
+
+    % 四组输入依次为假假、假真、真假、真真。
+    A = logical([0 0 1 1]);
+    B = logical([0 1 0 1]);
+    assert(isequal(A | B,[0 1 1 1]) && isequal(A & B,[0 0 0 1]))
+    assert(isequal(xor(A,B),[0 1 1 0]) && isequal(~A,[1 1 0 0]))
+    assert(isequal(~(A & B),~A | ~B) && isequal(~(A | B),~A & ~B))
+    x = 2;
+    assert((~x == 1) == false && ~(x == 1))
+
+    % 只调换首尾两个数，核对短路条件读取的位置。
+    v = [1 3];
+    hit = ~isempty(v) && (v(1) >= 3);
+    retry = isempty(v) || (v(1) < 3);
+    assert(~hit && retry)
+
+    % 若先转成字节，故障与有效的零将无法区分。
+    bytes = uint8(raw);
+    assert(isequal(bytes,uint8([0 0 3])) && valid(1) ~= valid(2))
+
+    % 没有一项需要比较时，逐项运算仍能完成，不能取首项。
+    raw = [];
+    valid = (raw >= 0) & (raw <= 255) & (raw == fix(raw));
+    firstOK = ~isempty(raw) && valid(1);
+    assert(isequal(size(fix(raw)),[0 0]) && isequal(size(valid),[0 0]))
+    assert(islogical(valid) && ~firstOK && all(valid) && ~any(valid))
+
+    % 做完空包变式，重跑练习原清单，确认三帧已恢复。
+    channel = "03";
+    raw = [str2double("-1") str2double("0") str2double("3")];
+    valid = (raw >= 0) & (raw <= 255) & (raw == fix(raw));
+    firstOK = ~isempty(raw) && valid(1);
+    assert(isequal(raw,[-1 0 3]) && isequal(valid,[0 1 1]))
+    assert(~firstOK && channel == "03")
+
+    % 变式只改中间的数。两种判断碰巧给出相同结果。
+    x = [-1 0 256];
+    r = (x >= 0) & (x <= 255);
+    w = x == fix(x);
+    assert((any(r) & any(w)) && any(r & w))
+end
+
 function type_check(root)
     assignment_check(root)
     scalar_check
     calls_check(root)
     precision_check(root)
+    logic_check
     % 旧讲义仍链接本章日志，原例按原变量名另行复算。
     disp('【复习　直线的一个点，修改 x 前后比较 y】')
     disp('>> x = 2; y = 2*x + 1, size(y), class(y)')
