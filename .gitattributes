@@ -1,0 +1,19 @@
+* text=auto
+*.md text eol=lf
+*.m text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+.githooks/* text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.editorconfig text eol=lf
+LICENSE text eol=lf
+LICENSES/*.txt -text whitespace=-blank-at-eof
+*.mat binary
+*.mlx binary
+*.slx binary
+*.fig binary
+*.mlapp binary

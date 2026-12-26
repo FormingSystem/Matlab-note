@@ -1,0 +1,24 @@
+#!/bin/sh
+# 校验标题、空行和修改明细。非 ASCII 仅用于初筛，提交人还须检查中文语义。
+set -eu
+export LC_ALL=C
+awk '
+function fail(reason) {
+    print reason > "/dev/stderr"
+    failed = 1
+    exit 1
+}
+{ sub(/\r$/, "") }
+NR == 1 {
+    if ($0 !~ /^(feat|fix|refactor|perf|security|content|docs|test|build|ci|release|revert|chore)(\([^/()[:space:]:]+(\/[^/()[:space:]:]+)?\))?!?: [^[:space:]]/)
+        fail("提交格式应为 类型(范围): 中文结果")
+    sub(/^[^:]+: /, "")
+    if ($0 !~ /[^ -~]/) fail("结果说明须包含中文")
+    next
+}
+NR == 2 && NF { fail("标题后需要空行") }
+/^[[:space:]]*(#|$)/ { next }
+! /^- [^[:space:]]/ { fail("每条明细须以减号和空格开头") }
+{ details++ }
+END { if (!failed && !details) fail("至少写一条具体修改明细") }
+' "$1"

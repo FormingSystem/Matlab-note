@@ -1,0 +1,8 @@
+# 类型(可选范围): 中文结果
+#
+# - 问题、关键改动、行为变化或实际验证，每条占一行
+#
+# feat 新功能 | fix 修复 | refactor 重构 | perf 性能 | security 安全
+# content 知识正文 | docs 文档与治理 | test 测试 | build 构建 | ci 持续集成
+# release 发布 | revert 撤销 | chore 日常维护
+# 范围至多两层，破坏性变化在冒号前加 !。提交前删除无意义或重复的说明。

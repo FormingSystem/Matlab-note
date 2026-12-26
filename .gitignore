@@ -1,0 +1,23 @@
+# 本机配置与可重建的验收资料
+/.cache/
+/.local/
+/.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# MATLAB 自动保存、崩溃记录和构建产物
+*.asv
+*.m~
+*.autosave
+matlab_crash_dump.*
+slprj/
+codegen/
+*.slxc
+*.mex*
+*.slx.r*
+
+# 编辑器会话含本机路径，项目共享设置按需单独维护
+.obsidian/workspace*.json
+.vscode/*.log
