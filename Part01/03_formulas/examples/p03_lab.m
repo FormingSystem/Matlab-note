@@ -101,22 +101,4 @@ restored = voltage(0.010)
 assert(abs(oldCurve-v) < 1e-12 && abs(newCurve-v2) < 1e-12)
 assert(abs(restored-v) < 1e-12)
 
-disp('【章末练习】逐层检查开方与换单位')
-x = [-2 0 1];
-ratio = (x+2)./(x.^2+1)
-answer = sqrt(ratio)
-assert(isequal(ratio,[0 2 1.5]))
-at_ms = @(m) voltage(m.*1e-3);
-[at_ms(10) voltage(10)]
-assert(abs(at_ms(10)-v) < 1e-12 && abs(voltage(10)-V) < 1e-12)
-disp('【章末练习】末项超出上限和未超出上限时的两种距离')
-u = [-2 -1 0 3 6];
-shown = min(max(u,-1),3)
-distance = @(p) sqrt(p.^2+4^2);
-[distance(u(5)) distance(shown(5))]
-assert(distance(u(5)) > distance(shown(5)) && distance(shown(5)) == 5)
-u = [-2 -1 0 3 2];
-shown = min(max(u,-1),3)
-[distance(u(5)) distance(shown(5))]
-assert(distance(u(5)) == sqrt(20) && distance(shown(5)) == sqrt(20))
 disp('P03_LAB_OK')

@@ -4501,6 +4501,124 @@ function level_formula_check
     assert(max(abs(dBV-[-20;-10;0]))<1e-10 && all(within))
 end
 
+function chapter_three_end_check
+    % 复习题逐行核对，失败的赋值不能覆盖先前的值。
+    disp('【章末 R1　先加还是先平方】')
+    disp('>> x = [2 4];')
+    x = [2 4];
+    disp('>> inside = x+1')
+    inside = x+1
+    disp('>> a = inside.^2')
+    a = inside.^2
+    disp('>> squares = x.^2')
+    squares = x.^2
+    disp('>> b = squares+1')
+    b = squares+1
+    disp('>> [(0+1)^2 0^2+1]')
+    [(0+1)^2 0^2+1]
+    assert(isequal(inside,[3 5]) && isequal(a,[9 25]) && isequal(squares,[4 16]) && isequal(b,[5 17]) && isequal(ans,[1 1]))
+
+    disp('【章末 R2　取值位置与平方根】')
+    disp('>> x = [2 4 8];')
+    x = [2 4 8];
+    disp('>> k = 2;')
+    k = 2;
+    disp('>> r = sqrt(x(k));')
+    r = sqrt(x(k));
+    disp('>> [k x(k) r]')
+    [k x(k) r]
+    assert(isequal(ans,[2 4 2]))
+    disp('>> k = 3;')
+    k = 3;
+    disp('>> [k x(k) r]')
+    [k x(k) r]
+    assert(isequal(ans,[3 8 2]))
+    disp('>> r = sqrt(x(k));')
+    r = sqrt(x(k));
+    disp('>> [k x(k) r]')
+    [k x(k) r]
+    assert(isequal(ans,[3 8 sqrt(8)]))
+    assert(k==3 && x(k)==8 && r==sqrt(8))
+
+    disp('【章末 R3　单独执行会报错的一行】')
+    disp('>> y = [9 9];')
+    y = [9 9];
+    disp('>> x = [0 2];')
+    x = [0 2];
+    disp('>> y = x^2')
+    try
+        y = x^2
+        error('非方行向量不应能做矩阵平方')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:mpower:notScalarAndSquareMatrix'))
+        disp(err.message)
+    end
+    assert(isequal(y,[9 9]))
+
+    disp('【章末 R3　旧值、非有限值和新值】')
+    disp('>> y')
+    y
+    assert(isequal(y,[9 9]))
+    disp('>> y = 1./x')
+    y = 1./x
+    disp('>> isfinite(y)')
+    isfinite(y)
+    assert(isequal(y,[Inf 0.5]) && isequal(ans,logical([0 1])))
+    disp('>> y = x.^2')
+    y = x.^2
+    assert(isequal(y,[0 4]))
+
+    disp('【章末 R4　两段连杆的高度】')
+    disp('>> L = [2;4];')
+    L = [2;4];
+    disp('>> theta = [30 90];')
+    theta = [30 90];
+    disp('>> s = sind(theta)')
+    s = sind(theta)
+    disp('>> h = L.*s')
+    h = L.*s
+    disp('>> size(h)')
+    size(h)
+    assert(isequal(size(h),[2 2]) && max(max(abs(h-[1 2;2 4])))<1e-12)
+
+    disp('【章末 R4　让两条记录逐项配对】')
+    disp('>> L = [2 4];')
+    L = [2 4];
+    disp('>> h = L.*sind(theta)')
+    h = L.*sind(theta)
+    disp('>> size(h)')
+    size(h)
+    disp('>> other = L.*sin(theta)')
+    other = L.*sin(theta)
+    assert(isequal(size(h),[1 2]) && max(abs(h-[1 4]))<1e-12 && other(1)<0)
+
+    disp('【章末 R5　同一电阻下的两个时刻】')
+    disp('>> C = [10 20]*1e-6;')
+    C = [10 20]*1e-6;
+    disp('>> R = 1000;')
+    R = 1000;
+    disp('>> tau = R.*C')
+    tau = R.*C
+    disp('>> v = @(t) 3.3*(1-exp(-t./tau));')
+    v = @(t) 3.3*(1-exp(-t./tau));
+    disp('>> v(0)')
+    v(0)
+    disp('>> v(0.010)')
+    v(0.010)
+    assert(max(abs(tau-[0.01 0.02]))<1e-12 && isequal(v(0),[0 0]) && max(abs(v(0.010)-[2.0860 1.2984]))<5e-5)
+
+    disp('【章末 R5　时间常数相同的两组参数】')
+    disp('>> R = [1000 500];')
+    R = [1000 500];
+    disp('>> tau = R.*C')
+    tau = R.*C
+    disp('>> v = @(t) 3.3*(1-exp(-t./tau));')
+    v = @(t) 3.3*(1-exp(-t./tau));
+    disp('>> v(0.010)')
+    v(0.010)
+    assert(abs(tau(1)-tau(2))<1e-12 && max(abs(v(0.010)-2.0860))<5e-5)
+end
+
 function expression_check(root)
     cd(fullfile(root,'03_formulas','examples'))
     pin_distance_check
@@ -4558,6 +4676,19 @@ function expression_check(root)
     disp('【分贝练习　从头复算】')
     disp('>> level_checks')
     disp(practice)
+
+    chapter_three_end_check
+    % 主线与选读分开复算。两份脚本各自建立输入，原样保留分题回显。
+    practice = run_lab(fullfile(root,'03_formulas','examples','p03_practice.m'));
+    assert(contains(practice,'P03_PRACTICE_OK'))
+    disp('【第 3 章主线练习　从头复算】')
+    disp('>> p03_practice')
+    disp(practice)
+    extra = run_lab(fullfile(root,'03_formulas','examples','p03_extra.m'));
+    assert(contains(extra,'P03_EXTRA_OK'))
+    disp('【第 3 章选读练习　从头复算】')
+    disp('>> p03_extra')
+    disp(extra)
 
     disp('【补充实验　以下按复习用例独立编号，请按标题查找】')
     disp('【例 3.1，读出乘法、加法和分组】')
