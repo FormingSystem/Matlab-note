@@ -2630,6 +2630,334 @@ function pin_distance_check
     assert(u == 4.5 && dx == 3 && d == 5 && direct == d)
 end
 
+function builtin_function_check
+    format short
+    format compact
+    % 只核对这些固定输入，用完整精度的结果做绝对误差检查。
+    tol = 1e-10;
+
+    disp('【3.3.1　先分步求值，再把两次调用写在一起】')
+    disp('>> x = 1;')
+    x = 1;
+    disp('>> difference = x-5')
+    difference = x-5
+    disp('>> magnitude = abs(difference)')
+    magnitude = abs(difference)
+    disp('>> answer = sqrt(magnitude)')
+    answer = sqrt(magnitude)
+    disp('>> together = sqrt(abs(x-5))')
+    together = sqrt(abs(x-5))
+    assert(difference == -4 && magnitude == 4 && answer == 2 && together == answer)
+
+    disp('【3.3.1　先开平方再求绝对值，检查中间结果】')
+    disp('>> x = 1;')
+    x = 1;
+    disp('>> inner = sqrt(x-5)')
+    inner = sqrt(x-5)
+    disp('>> reversed = abs(inner)')
+    reversed = abs(inner)
+    disp('>> together = sqrt(abs(x-5))')
+    together = sqrt(abs(x-5))
+    assert(inner == 2i && reversed == 2 && together == reversed)
+
+    disp('【3.3.1　先减去零点和先取绝对值】')
+    disp('>> x = -4;')
+    x = -4;
+    disp('>> late = abs(x-5)')
+    late = abs(x-5)
+    disp('>> early = abs(x)-5')
+    early = abs(x)-5
+    disp('>> score = sqrt(late)')
+    score = sqrt(late)
+    assert(late == 9 && early == -1 && score == 3)
+
+    disp('【3.3.1　取绝对值过早，开平方得到复数】')
+    disp('>> x = -4;')
+    x = -4;
+    disp('>> early = abs(x)-5')
+    early = abs(x)-5
+    disp('>> badScore = sqrt(early)')
+    badScore = sqrt(early)
+    assert(early == -1 && badScore == 1i)
+
+    disp('【3.3.2　水平放置时，两种角度单位都给出零】')
+    disp('>> L = 6;')
+    L = 6;
+    disp('>> a = 0;')
+    a = 0;
+    disp('>> byRad = L*sin(a)')
+    byRad = L*sin(a)
+    disp('>> byDeg = L*sind(a)')
+    byDeg = L*sind(a)
+    assert(byRad == 0 && byDeg == 0)
+
+    disp('【3.3.2　连杆抬起 30 度，比较两种正弦】')
+    disp('>> L = 6;')
+    L = 6;
+    disp('>> a = 30;')
+    a = 30;
+    disp('>> byRad = L*sin(a)')
+    byRad = L*sin(a)
+    disp('>> byDeg = L*sind(a)')
+    byDeg = L*sind(a)
+    assert(abs(byRad+5.928189744557) < tol && abs(byDeg-3) < tol)
+
+    disp('【3.3.2　先换算成弧度，再求端点高度】')
+    disp('>> L = 6;')
+    L = 6;
+    disp('>> a = 30;')
+    a = 30;
+    disp('>> theta = deg2rad(a)')
+    theta = deg2rad(a)
+    disp('>> height = L*sin(theta)')
+    height = L*sin(theta)
+    disp('>> nested = L*sin(deg2rad(a))')
+    nested = L*sin(deg2rad(a))
+    disp('>> degrees = rad2deg(theta)')
+    degrees = rad2deg(theta)
+    assert(abs(theta-pi/6) < tol && abs(height-3) < tol)
+    assert(abs(nested-height) < tol && abs(degrees-30) < tol)
+
+    disp('【3.3.3　向左 3、向上 4，斜率能确定方向吗】')
+    disp('>> dx = -3;')
+    dx = -3;
+    disp('>> dy = 4;')
+    dy = 4;
+    disp('>> slope = dy/dx')
+    slope = dy/dx
+    disp('>> shortWay = atand(slope)')
+    shortWay = atand(slope)
+    disp('>> bearing = atan2d(dy,dx)')
+    bearing = atan2d(dy,dx)
+    assert(abs(slope+4/3) < tol && abs(shortWay+53.130102354156) < tol)
+    assert(abs(bearing-126.869897645844) < tol)
+
+    disp('【3.3.3　两个分量同时反向，斜率不变】')
+    disp('>> dx = 3;')
+    dx = 3;
+    disp('>> dy = -4;')
+    dy = -4;
+    disp('>> slope = dy/dx')
+    slope = dy/dx
+    disp('>> shortWay = atand(slope)')
+    shortWay = atand(slope)
+    disp('>> bearing = atan2d(dy,dx)')
+    bearing = atan2d(dy,dx)
+    assert(abs(slope+4/3) < tol && abs(shortWay+53.130102354156) < tol)
+    assert(abs(bearing-shortWay) < tol)
+
+    disp('【3.3.3　竖直向上，交换两个实参会怎样】')
+    disp('>> dx = 0;')
+    dx = 0;
+    disp('>> dy = 4;')
+    dy = 4;
+    disp('>> bearing = atan2d(dy,dx)')
+    bearing = atan2d(dy,dx)
+    disp('>> swapped = atan2d(dx,dy)')
+    swapped = atan2d(dx,dy)
+    disp('>> hasDirection = (dx ~= 0) || (dy ~= 0)')
+    hasDirection = (dx ~= 0) || (dy ~= 0)
+    assert(bearing == 90 && swapped == 0 && hasDirection)
+
+    disp('【3.3.3　两个分量都为零时有方向吗】')
+    disp('>> dx = 0;')
+    dx = 0;
+    disp('>> dy = 0;')
+    dy = 0;
+    disp('>> hasDirection = (dx ~= 0) || (dy ~= 0)')
+    hasDirection = (dx ~= 0) || (dy ~= 0)
+    disp('>> rawAngle = atan2d(dy,dx)')
+    rawAngle = atan2d(dy,dx)
+    assert(~hasDirection && rawAngle == 0)
+
+    disp('【3.3.3　水平向左，核对负横轴上的方向角】')
+    disp('>> dx = -1;')
+    dx = -1;
+    disp('>> dy = 0;')
+    dy = 0;
+    disp('>> degrees = atan2d(dy,dx)')
+    degrees = atan2d(dy,dx)
+    disp('>> turn = atan2d(dx,dy)')
+    turn = atan2d(dx,dy)
+    assert(degrees == 180 && turn == -90)
+
+    disp('【3.3.4　从复阻抗读出实部、虚部、模和相角】')
+    disp('>> Z = complex(3,-4)')
+    Z = complex(3,-4)
+    disp('>> R = real(Z)')
+    R = real(Z)
+    disp('>> X = imag(Z)')
+    X = imag(Z)
+    disp('>> m = abs(Z)')
+    m = abs(Z)
+    disp('>> phi = angle(Z)')
+    phi = angle(Z)
+    assert(Z == 3-4i && R == 3 && X == -4 && m == 5)
+    assert(abs(phi+0.927295218002) < tol)
+
+    disp('【3.3.4　把相角换成度，再用两个分量核对】')
+    disp('>> Z = complex(3,-4);')
+    Z = complex(3,-4);
+    disp('>> deg = rad2deg(angle(Z))')
+    deg = rad2deg(angle(Z))
+    disp('>> byParts = atan2d(imag(Z),real(Z))')
+    byParts = atan2d(imag(Z),real(Z))
+    disp('>> [real(Z) imag(Z) abs(Z) deg]')
+    [real(Z) imag(Z) abs(Z) deg]
+    assert(isequal(ans(1:3),[3 -4 5]) && abs(ans(4)+53.130102354156) < tol)
+    assert(abs(deg-byParts) < tol)
+
+    disp('【3.3.4　只改变虚部的符号】')
+    disp('>> Z = complex(3,4);')
+    Z = complex(3,4);
+    disp('>> m = abs(Z)')
+    m = abs(Z)
+    disp('>> deg = rad2deg(angle(Z))')
+    deg = rad2deg(angle(Z))
+    disp('>> other = 3-4*1i')
+    other = 3-4*1i
+    assert(Z == 3+4i && m == 5 && abs(deg-53.130102354156) < tol)
+    assert(other == complex(3,-4))
+
+    disp('【3.3.5　十进制科学记数、自然指数和两种对数】')
+    disp('>> one = 1e3')
+    one = 1e3
+    disp('>> two = exp(3)')
+    two = exp(3)
+    disp('>> saved = exp(-1)')
+    saved = exp(-1)
+    disp('>> back = log(saved)')
+    back = log(saved)
+    disp('>> power10 = log10(100)')
+    power10 = log10(100)
+    assert(one == 1000 && abs(two-20.085536923188) < tol)
+    assert(abs(saved-0.367879441171) < tol && abs(back+1) < tol)
+    assert(abs(power10-2) < tol)
+
+    disp('【3.3.5　从 100 mV 降到 10 mV 需要多久】')
+    disp('>> start_mV = 100;')
+    start_mV = 100;
+    disp('>> target_mV = 10;')
+    target_mV = 10;
+    disp('>> tau_ms = 2;')
+    tau_ms = 2;
+    disp('>> ratio = target_mV/start_mV')
+    ratio = target_mV/start_mV
+    disp('>> exponent = log(ratio)')
+    exponent = log(ratio)
+    disp('>> wait_ms = -tau_ms*exponent')
+    wait_ms = -tau_ms*exponent
+    disp('>> back_mV = start_mV*exp(-wait_ms/tau_ms)')
+    back_mV = start_mV*exp(-wait_ms/tau_ms)
+    assert(abs(ratio-0.1) < tol && abs(exponent+2.302585092994) < tol)
+    assert(abs(wait_ms-4.605170185988) < tol && abs(back_mV-target_mV) < tol)
+
+    disp('【3.3.5　改用常用对数，把时间代回原式】')
+    disp('>> start_mV = 100;')
+    start_mV = 100;
+    disp('>> target_mV = 10;')
+    target_mV = 10;
+    disp('>> tau_ms = 2;')
+    tau_ms = 2;
+    disp('>> bad_ms = -tau_ms*log10(target_mV/start_mV)')
+    bad_ms = -tau_ms*log10(target_mV/start_mV)
+    disp('>> back_mV = start_mV*exp(-bad_ms/tau_ms)')
+    back_mV = start_mV*exp(-bad_ms/tau_ms)
+    assert(abs(bad_ms-2) < tol && abs(back_mV-36.787944117144) < tol)
+    assert(abs(back_mV-target_mV) > 1)
+
+    disp('【3.3.5　目标与初始值之比为 0 和 1 时能否求解】')
+    disp('>> ratio = 0;')
+    ratio = 0;
+    disp('>> allowed = (ratio > 0) && (ratio <= 1)')
+    allowed = (ratio > 0) && (ratio <= 1)
+    assert(~allowed)
+    disp('>> ratio = 1;')
+    ratio = 1;
+    disp('>> allowed = (ratio > 0) && (ratio <= 1)')
+    allowed = (ratio > 0) && (ratio <= 1)
+    assert(allowed)
+    disp('>> wait_ms = -2*log(ratio)')
+    wait_ms = -2*log(ratio)
+    assert(wait_ms == 0)
+
+    disp('【3.3.5　目标高于初始值，算出的时刻在起点之前】')
+    disp('>> ratio = 2;')
+    ratio = 2;
+    disp('>> exponent = log(ratio)')
+    exponent = log(ratio)
+    disp('>> candidate_ms = -2*exponent')
+    candidate_ms = -2*exponent
+    disp('>> allowed = (ratio > 0) && (ratio <= 1)')
+    allowed = (ratio > 0) && (ratio <= 1)
+    assert(abs(exponent-0.693147180560) < tol && abs(candidate_ms+1.386294361120) < tol)
+    assert(candidate_ms < 0 && ~allowed)
+
+    disp('【3.3.6　练习 1，复数信号的相位在哪个象限】')
+    disp('>> z = complex(-4,3);')
+    z = complex(-4,3);
+    disp('>> amp = abs(z)')
+    amp = abs(z)
+    disp('>> a = atand(imag(z)/real(z))')
+    a = atand(imag(z)/real(z))
+    disp('>> b = rad2deg(angle(z))')
+    b = rad2deg(angle(z))
+    disp('>> c = atan2d(imag(z),real(z))')
+    c = atan2d(imag(z),real(z))
+    assert(amp == 5 && abs(a+36.869897645844) < tol)
+    assert(abs(b-143.130102354156) < tol && abs(c-b) < tol)
+
+    disp('【3.3.6　练习 1，实部和虚部一起变号】')
+    disp('>> z = complex(4,-3);')
+    z = complex(4,-3);
+    disp('>> amp = abs(z)')
+    amp = abs(z)
+    disp('>> a = atand(imag(z)/real(z))')
+    a = atand(imag(z)/real(z))
+    disp('>> b = rad2deg(angle(z))')
+    b = rad2deg(angle(z))
+    disp('>> c = atan2d(imag(z),real(z))')
+    c = atan2d(imag(z),real(z))
+    assert(amp == 5 && abs(a+36.869897645844) < tol)
+    assert(abs(b-a) < tol && abs(c-b) < tol)
+
+    disp('【3.3.6　练习 2，连杆端点降到 2 mm】')
+    disp('>> L = 8;')
+    L = 8;
+    disp('>> a = 30;')
+    a = 30;
+    disp('>> tau_ms = 5;')
+    tau_ms = 5;
+    disp('>> target_mm = 2;')
+    target_mm = 2;
+    disp('>> initial_mm = L*sind(a)')
+    initial_mm = L*sind(a)
+    disp('>> t_ms = -tau_ms*log(target_mm/initial_mm)')
+    t_ms = -tau_ms*log(target_mm/initial_mm)
+    disp('>> back_mm = initial_mm*exp(-t_ms/tau_ms)')
+    back_mm = initial_mm*exp(-t_ms/tau_ms)
+    assert(abs(initial_mm-4) < tol && abs(t_ms-3.465735902800) < tol)
+    assert(abs(back_mm-target_mm) < tol)
+
+    disp('【3.3.6　练习 2，改为降到 1 mm】')
+    disp('>> L = 8;')
+    L = 8;
+    disp('>> a = 30;')
+    a = 30;
+    disp('>> tau_ms = 5;')
+    tau_ms = 5;
+    disp('>> target_mm = 1;')
+    target_mm = 1;
+    disp('>> initial_mm = L*sind(a)')
+    initial_mm = L*sind(a)
+    disp('>> t_ms = -tau_ms*log(target_mm/initial_mm)')
+    t_ms = -tau_ms*log(target_mm/initial_mm)
+    disp('>> back_mm = initial_mm*exp(-t_ms/tau_ms)')
+    back_mm = initial_mm*exp(-t_ms/tau_ms)
+    assert(abs(initial_mm-4) < tol && abs(t_ms-6.931471805599) < tol)
+    assert(abs(back_mm-target_mm) < tol)
+end
+
 function expression_check(root)
     cd(fullfile(root,'03_formulas','examples'))
     pin_distance_check
@@ -2637,6 +2965,13 @@ function expression_check(root)
     assert(contains(practice,'PIN_DISTANCE_OK'))
     disp('【定位销练习　从头复算】')
     disp('>> pin_distance')
+    disp(practice)
+
+    builtin_function_check
+    practice = run_lab(fullfile(root,'03_formulas','examples','function_checks.m'));
+    assert(contains(practice,'FUNCTION_CHECKS_OK'))
+    disp('【内置函数练习　从头复算】')
+    disp('>> function_checks')
     disp(practice)
 
     disp('【补充实验　以下按复习用例独立编号，请按标题查找】')

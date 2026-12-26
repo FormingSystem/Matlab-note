@@ -237,6 +237,361 @@ direct =
      5
 PIN_DISTANCE_OK
 
+【3.3.1　先分步求值，再把两次调用写在一起】
+>> x = 1;
+>> difference = x-5
+difference =
+    -4
+>> magnitude = abs(difference)
+magnitude =
+     4
+>> answer = sqrt(magnitude)
+answer =
+     2
+>> together = sqrt(abs(x-5))
+together =
+     2
+
+【3.3.1　先开平方再求绝对值，检查中间结果】
+>> x = 1;
+>> inner = sqrt(x-5)
+inner =
+   0.0000 + 2.0000i
+>> reversed = abs(inner)
+reversed =
+     2
+>> together = sqrt(abs(x-5))
+together =
+     2
+
+【3.3.1　先减去零点和先取绝对值】
+>> x = -4;
+>> late = abs(x-5)
+late =
+     9
+>> early = abs(x)-5
+early =
+    -1
+>> score = sqrt(late)
+score =
+     3
+
+【3.3.1　取绝对值过早，开平方得到复数】
+>> x = -4;
+>> early = abs(x)-5
+early =
+    -1
+>> badScore = sqrt(early)
+badScore =
+   0.0000 + 1.0000i
+
+【3.3.2　水平放置时，两种角度单位都给出零】
+>> L = 6;
+>> a = 0;
+>> byRad = L*sin(a)
+byRad =
+     0
+>> byDeg = L*sind(a)
+byDeg =
+     0
+
+【3.3.2　连杆抬起 30 度，比较两种正弦】
+>> L = 6;
+>> a = 30;
+>> byRad = L*sin(a)
+byRad =
+   -5.9282
+>> byDeg = L*sind(a)
+byDeg =
+     3
+
+【3.3.2　先换算成弧度，再求端点高度】
+>> L = 6;
+>> a = 30;
+>> theta = deg2rad(a)
+theta =
+    0.5236
+>> height = L*sin(theta)
+height =
+    3.0000
+>> nested = L*sin(deg2rad(a))
+nested =
+    3.0000
+>> degrees = rad2deg(theta)
+degrees =
+   30.0000
+
+【3.3.3　向左 3、向上 4，斜率能确定方向吗】
+>> dx = -3;
+>> dy = 4;
+>> slope = dy/dx
+slope =
+   -1.3333
+>> shortWay = atand(slope)
+shortWay =
+  -53.1301
+>> bearing = atan2d(dy,dx)
+bearing =
+  126.8699
+
+【3.3.3　两个分量同时反向，斜率不变】
+>> dx = 3;
+>> dy = -4;
+>> slope = dy/dx
+slope =
+   -1.3333
+>> shortWay = atand(slope)
+shortWay =
+  -53.1301
+>> bearing = atan2d(dy,dx)
+bearing =
+  -53.1301
+
+【3.3.3　竖直向上，交换两个实参会怎样】
+>> dx = 0;
+>> dy = 4;
+>> bearing = atan2d(dy,dx)
+bearing =
+    90
+>> swapped = atan2d(dx,dy)
+swapped =
+     0
+>> hasDirection = (dx ~= 0) || (dy ~= 0)
+hasDirection =
+  logical
+   1
+
+【3.3.3　两个分量都为零时有方向吗】
+>> dx = 0;
+>> dy = 0;
+>> hasDirection = (dx ~= 0) || (dy ~= 0)
+hasDirection =
+  logical
+   0
+>> rawAngle = atan2d(dy,dx)
+rawAngle =
+     0
+
+【3.3.3　水平向左，核对负横轴上的方向角】
+>> dx = -1;
+>> dy = 0;
+>> degrees = atan2d(dy,dx)
+degrees =
+   180
+>> turn = atan2d(dx,dy)
+turn =
+   -90
+
+【3.3.4　从复阻抗读出实部、虚部、模和相角】
+>> Z = complex(3,-4)
+Z =
+   3.0000 - 4.0000i
+>> R = real(Z)
+R =
+     3
+>> X = imag(Z)
+X =
+    -4
+>> m = abs(Z)
+m =
+     5
+>> phi = angle(Z)
+phi =
+   -0.9273
+
+【3.3.4　把相角换成度，再用两个分量核对】
+>> Z = complex(3,-4);
+>> deg = rad2deg(angle(Z))
+deg =
+  -53.1301
+>> byParts = atan2d(imag(Z),real(Z))
+byParts =
+  -53.1301
+>> [real(Z) imag(Z) abs(Z) deg]
+ans =
+    3.0000   -4.0000    5.0000  -53.1301
+
+【3.3.4　只改变虚部的符号】
+>> Z = complex(3,4);
+>> m = abs(Z)
+m =
+     5
+>> deg = rad2deg(angle(Z))
+deg =
+   53.1301
+>> other = 3-4*1i
+other =
+   3.0000 - 4.0000i
+
+【3.3.5　十进制科学记数、自然指数和两种对数】
+>> one = 1e3
+one =
+        1000
+>> two = exp(3)
+two =
+   20.0855
+>> saved = exp(-1)
+saved =
+    0.3679
+>> back = log(saved)
+back =
+    -1
+>> power10 = log10(100)
+power10 =
+     2
+
+【3.3.5　从 100 mV 降到 10 mV 需要多久】
+>> start_mV = 100;
+>> target_mV = 10;
+>> tau_ms = 2;
+>> ratio = target_mV/start_mV
+ratio =
+    0.1000
+>> exponent = log(ratio)
+exponent =
+   -2.3026
+>> wait_ms = -tau_ms*exponent
+wait_ms =
+    4.6052
+>> back_mV = start_mV*exp(-wait_ms/tau_ms)
+back_mV =
+   10.0000
+
+【3.3.5　改用常用对数，把时间代回原式】
+>> start_mV = 100;
+>> target_mV = 10;
+>> tau_ms = 2;
+>> bad_ms = -tau_ms*log10(target_mV/start_mV)
+bad_ms =
+     2
+>> back_mV = start_mV*exp(-bad_ms/tau_ms)
+back_mV =
+   36.7879
+
+【3.3.5　目标与初始值之比为 0 和 1 时能否求解】
+>> ratio = 0;
+>> allowed = (ratio > 0) && (ratio <= 1)
+allowed =
+  logical
+   0
+>> ratio = 1;
+>> allowed = (ratio > 0) && (ratio <= 1)
+allowed =
+  logical
+   1
+>> wait_ms = -2*log(ratio)
+wait_ms =
+     0
+
+【3.3.5　目标高于初始值，算出的时刻在起点之前】
+>> ratio = 2;
+>> exponent = log(ratio)
+exponent =
+    0.6931
+>> candidate_ms = -2*exponent
+candidate_ms =
+   -1.3863
+>> allowed = (ratio > 0) && (ratio <= 1)
+allowed =
+  logical
+   0
+
+【3.3.6　练习 1，复数信号的相位在哪个象限】
+>> z = complex(-4,3);
+>> amp = abs(z)
+amp =
+     5
+>> a = atand(imag(z)/real(z))
+a =
+  -36.8699
+>> b = rad2deg(angle(z))
+b =
+  143.1301
+>> c = atan2d(imag(z),real(z))
+c =
+  143.1301
+
+【3.3.6　练习 1，实部和虚部一起变号】
+>> z = complex(4,-3);
+>> amp = abs(z)
+amp =
+     5
+>> a = atand(imag(z)/real(z))
+a =
+  -36.8699
+>> b = rad2deg(angle(z))
+b =
+  -36.8699
+>> c = atan2d(imag(z),real(z))
+c =
+  -36.8699
+
+【3.3.6　练习 2，连杆端点降到 2 mm】
+>> L = 8;
+>> a = 30;
+>> tau_ms = 5;
+>> target_mm = 2;
+>> initial_mm = L*sind(a)
+initial_mm =
+     4
+>> t_ms = -tau_ms*log(target_mm/initial_mm)
+t_ms =
+    3.4657
+>> back_mm = initial_mm*exp(-t_ms/tau_ms)
+back_mm =
+     2
+
+【3.3.6　练习 2，改为降到 1 mm】
+>> L = 8;
+>> a = 30;
+>> tau_ms = 5;
+>> target_mm = 1;
+>> initial_mm = L*sind(a)
+initial_mm =
+     4
+>> t_ms = -tau_ms*log(target_mm/initial_mm)
+t_ms =
+    6.9315
+>> back_mm = initial_mm*exp(-t_ms/tau_ms)
+back_mm =
+     1
+
+【内置函数练习　从头复算】
+>> function_checks
+
+【练习 1　复数信号的相位在哪个象限】
+amp =
+     5
+a =
+  -36.8699
+b =
+  143.1301
+c =
+  143.1301
+amp =
+     5
+a =
+  -36.8699
+b =
+  -36.8699
+c =
+  -36.8699
+
+【练习 2　连杆释放后多久降到指定高度】
+initial_mm =
+     4
+t_ms =
+    3.4657
+back_mm =
+     2
+initial_mm =
+     4
+t_ms =
+    6.9315
+back_mm =
+     1
+FUNCTION_CHECKS_OK
+
 【补充实验　以下按复习用例独立编号，请按标题查找】
 
 【例 3.1，读出乘法、加法和分组】
