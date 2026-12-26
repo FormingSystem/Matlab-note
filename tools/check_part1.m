@@ -5017,32 +5017,240 @@ function construction_check
     assert(isequal(size(B),[4 3]) && received==2 && t(2)==6 && u(2)==7)
 end
 
+function [A,predicted,residual] = indexing_check
+    % 保留例 4.1 的输入和计算结果，供 4.3.1 对照修改前后的残差。
+    format compact
+    format short
+    disp('【4.2　程序清单 4.1　按两个方向读同一份记录】')
+    disp('>> example04')
+    example04
+    assert(isequal(A,[1 3;2 6;3 7]) && isequal(A(2,:),[2 6]) && isequal(A(:,2),[3;6;7]))
+    disp('【4.2　位置和码值】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> [A(2,1) A(1,2)]')
+    [A(2,1) A(1,2)]
+    disp('>> B = [8 3; 4 6; 9 7];')
+    B = [8 3; 4 6; 9 7];
+    disp('>> B(2,:)')
+    B(2,:)
+    disp('>> B(2,1)')
+    B(2,1)
+    assert(A(2,1)==2 && A(1,2)==3 && isequal(B(2,:),[4 6]) && B(2,1)==4)
+    disp('【4.2　不存在的第零行】')
+    disp('>> A(0,1)')
+    try
+        A(0,1)
+        error('arrays:ExpectedIndexError','无效下标不应读取成功')
+    catch problem
+        assert(strcmp(problem.identifier,'MATLAB:badsubscript'))
+        disp(problem.identifier)
+        disp(problem.message)
+    end
+    disp('【4.2　读第一笔、末笔和第二笔电压】')
+    disp('>> A(1,2)')
+    A(1,2)
+    disp('>> A(3,2)')
+    A(3,2)
+    disp('>> A(2,2)')
+    A(2,2)
+    assert(isequal([A(1,2) A(3,2) A(2,2)],[3 7 6]))
+    disp('【4.2　按名单重读】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> A([3 1],:)')
+    A([3 1],:)
+    disp('>> A([end 1 end],2)')
+    A([end 1 end],2)
+    assert(isequal(A([3 1],:),[3 7;1 3]) && isequal(A([end 1 end],2),[7;3;7]))
+    disp('【4.2　全组合与指定两格】')
+    disp('>> A([3 1],[2 1])')
+    A([3 1],[2 1])
+    disp('>> B = [8 3; 4 6; 9 7];')
+    B = [8 3; 4 6; 9 7];
+    disp('>> B([3 2],[2 1])')
+    B([3 2],[2 1])
+    disp('>> [B(3,2) B(2,1)]')
+    [B(3,2) B(2,1)]
+    assert(isequal(A([3 1],[2 1]),[7 3;3 1]) && ...
+        isequal(B([3 2],[2 1]),[7 9;6 4]) && ...
+        isequal([B(3,2) B(2,1)],[7 4]))
+    disp('【4.2　两个方向上的末项】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> A(2:end,2)')
+    A(2:end,2)
+    disp('>> A(2,end)')
+    A(2,end)
+    disp('>> A(2:end,2:end)')
+    A(2:end,2:end)
+    disp('>> A(end:-1:1,1)')
+    A(end:-1:1,1)
+    assert(isequal(A(2:end,2),[6;7],A(2:end,2:end)) && A(2,end)==6 && isequal(A(end:-1:1,1),[3;2;1]))
+    disp('【4.2　按列编号】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> A(:)')
+    A(:)
+    disp('>> [A(5) A(2,2)]')
+    [A(5) A(2,2)]
+    disp('>> A([5 2 4])')
+    A([5 2 4])
+    assert(isequal(A(:),[1;2;3;3;6;7]) && A(5)==A(2,2) && isequal(A([5 2 4]),[6 2 3]))
+    disp('【4.2　把第五项误当第五行】')
+    disp('>> A(5,1)')
+    try
+        A(5,1)
+        error('arrays:ExpectedIndexError','无效下标不应读取成功')
+    catch problem
+        assert(strcmp(problem.identifier,'MATLAB:badsubscript'))
+        disp(problem.identifier)
+        disp(problem.message)
+    end
+    disp('【4.2　末元素、末行与末列】')
+    disp('>> A(end)')
+    A(end)
+    disp('>> A(end,:)')
+    A(end,:)
+    disp('>> A(:,end)')
+    A(:,end)
+    assert(A(end)==7 && isequal(A(end,:),[3 7]) && isequal(A(:,end),[3;6;7]))
+    disp('【4.2　数值下标与结果方向】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> col = [3;6;7];')
+    col = [3;6;7];
+    disp('>> row = [3 6 7];')
+    row = [3 6 7];
+    disp('>> A([3 1])')
+    A([3 1])
+    disp('>> col([3 1])')
+    col([3 1])
+    disp('>> row([3 1])')
+    row([3 1])
+    disp('>> row([3;1])')
+    row([3;1])
+    disp('>> row(:)')
+    row(:)
+    assert(isequal(A([3 1]),[3 1]) && ...
+        isequal(col([3 1]),[7;3]) && ...
+        isequal(row([3 1]),row([3;1]),[7 3]) && ...
+        isequal(row(:),col))
+    disp('【4.2　逐行预测与残差】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> x = A(:,1);')
+    x = A(:,1);
+    disp('>> observed = A(:,2);')
+    observed = A(:,2);
+    disp('>> f = @(x) 2.*x + 1;')
+    f = @(x) 2.*x + 1;
+    disp('>> predicted = f(x)')
+    predicted = f(x)
+    disp('>> [size(observed) size(predicted)]')
+    [size(observed) size(predicted)]
+    disp('>> residual = observed - predicted')
+    residual = observed - predicted
+    assert(isequal(size(observed),size(predicted),[3 1]) && ...
+        isequal(predicted,[3;5;7]) && ...
+        isequal(residual,[0;1;0]))
+    disp('【4.2　用逻辑列选整笔】')
+    disp('>> offLine = residual ~= 0')
+    offLine = residual ~= 0
+    disp('>> suspect = A(offLine,:)')
+    suspect = A(offLine,:)
+    disp('>> A(offLine)')
+    A(offLine)
+    disp('>> A(offLine,2)')
+    A(offLine,2)
+    assert(islogical(offLine) && ...
+        isequal(offLine,[false;true;false]) && ...
+        isequal(suspect,[2 6]) && ...
+        A(offLine)==2 && ...
+        A(offLine,2)==6)
+    disp('【4.2　把逻辑列换成数字】')
+    disp('>> A(double(offLine),:)')
+    try
+        A(double(offLine),:)
+        error('arrays:ExpectedIndexError','无效下标不应读取成功')
+    catch problem
+        assert(strcmp(problem.identifier,'MATLAB:badsubscript'))
+        disp(problem.identifier)
+        disp(problem.message)
+    end
+    disp('【4.2　重复读取第一行】')
+    disp('>> A(2,:)')
+    A(2,:)
+    disp('>> A(offLine,:)')
+    A(offLine,:)
+    disp('>> A([1;1;1],:)')
+    A([1;1;1],:)
+    assert(isequal(A(2,:),A(offLine,:),[2 6]) && isequal(A([1;1;1],:),[1 3;1 3;1 3]))
+    disp('【4.2　两侧容差和端点】')
+    disp('>> r = [4.5 4.75 5.25 5.5] - 5')
+    r = [4.5 4.75 5.25 5.5] - 5
+    disp('>> outside = abs(r) > 0.25')
+    outside = abs(r) > 0.25
+    disp('>> r > 0.25')
+    r > 0.25
+    assert(isequal(r,[-0.5 -0.25 0.25 0.5]) && ...
+        isequal(outside,[true false false true]) && ...
+        isequal(r>0.25,[false false false true]))
+    disp('【4.2　显示的差与实际比较】')
+    disp('>> gap = 5.2 - 5')
+    gap = 5.2 - 5
+    disp('>> gap > 0.2')
+    gap > 0.2
+    disp('>> gap - 0.2')
+    gap - 0.2
+    assert(gap>0.2 && gap-0.2<eps(1))
+    disp('【4.2　按原始刻度比较】')
+    disp('>> d = [52 47 50 53] - 50')
+    d = [52 47 50 53] - 50
+    disp('>> abs(d) > 2')
+    abs(d) > 2
+    disp('>> d > 2')
+    d > 2
+    disp('>> d.*0.1')
+    d.*0.1
+    assert(isequal(d,[2 -3 0 3]) && ...
+        isequal(abs(d)>2,[false true false true]) && ...
+        isequal(d>2,[false false false true]))
+    disp('【4.2　练习一　从下标找到原位置】')
+    disp('>> B = [8 3; 4 6; 9 7];')
+    B = [8 3; 4 6; 9 7];
+    disp('>> B([2 1],[2 1])')
+    B([2 1],[2 1])
+    disp('>> B(end-1,end)')
+    B(end-1,end)
+    disp('>> B([5 1])')
+    B([5 1])
+    disp('>> B(2:end,1)')
+    B(2:end,1)
+    assert(isequal(B([2 1],[2 1]),[6 4;3 8]) && ...
+        B(end-1,end)==6 && ...
+        isequal(B([5 1]),[6 8]) && ...
+        isequal(B(2:end,1),[4;9]))
+    disp('【4.2　练习二　找回整笔记录】')
+    disp('>> B = [8 3; 4 6; 9 7];')
+    B = [8 3; 4 6; 9 7];
+    disp('>> take = B(:,2) > 5;')
+    take = B(:,2) > 5;
+    disp('>> B(take)')
+    B(take)
+    disp('>> B(take,:)')
+    B(take,:)
+    assert(isequal(B(take),[4;9]) && isequal(B(take,:),[4 6;9 7]))
+    disp('【4.2　练习三　复测报告】')
+    disp('>> read_rows')
+    read_rows
+    assert(isequal(outside,[true;false;false;true]) && isequal(D,[4 8.5;1 3.25;3 7;2 5.5]))
+end
+
 function array_check(root)
     cd(fullfile(root,'04_arrays','examples'))
     construction_check
-    disp('【按行读取坐标，残差取观测值减预测值】')
-    disp('>> A = [1 3; 2 6; 3 7]; size(A), A(2,1), A(2,:), A(:,2)')
-    A = [1 3; 2 6; 3 7];
-    size(A)
-    A(2,1)
-    A(2,:)
-    A(:,2)
-    assert(isequal(A(2,:),[2 6]) && isequal(A(:,2),[3;6;7]))
-    disp('>> A([3 1],:), A([3 1],[2 1]), A([5 2 4]), A(:)')
-    A([3 1],:)
-    A([3 1],[2 1])
-    A([5 2 4])
-    A(:)
-    assert(isequal(A([3 1],:),[3 7;1 3]) && isequal(A([3 1],[2 1]),[7 3;3 1]))
-    assert(isequal(A([5 2 4]),[6 2 3]) && isequal(A(:),[1;2;3;3;6;7]))
-    disp('>> x = A(:,1); observed = A(:,2); f = @(x) 2.*x + 1;')
-    disp('>> predicted = f(x), residual = observed - predicted')
-    x = A(:,1);
-    observed = A(:,2);
-    f = @(x) 2.*x + 1;
-    predicted = f(x)
-    residual = observed - predicted
-    assert(isequal(predicted,[3;5;7]) && isequal(residual,[0;1;0]))
+    [A,predicted,residual] = indexing_check;
     disp('【改动第二点，分别查看旧残差和重新计算的残差】')
     disp('>> A(2,2) = 5; residual')
     A(2,2) = 5;
