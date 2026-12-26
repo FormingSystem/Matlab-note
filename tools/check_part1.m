@@ -4234,6 +4234,273 @@ function display_formula_check
     assert(isequal(modified,logical([1;0;0;0;1])) && ~any(wrongAlarm) && isequal(alarm,logical([0;0;0;0;1])))
 end
 
+function level_formula_check
+    % 逐组复算电压与分贝，包含零输入和故意写错的公式。
+
+    disp('【电压与分贝 B1　程序清单 3.5　比较两次电压和功率】')
+    disp('>> % 两个电压都是有效值。电阻用欧姆，功率用瓦。')
+    % 两个电压都是有效值。电阻用欧姆，功率用瓦。
+    disp('>> V1_mV = 200;')
+    V1_mV = 200;
+    disp('>> V1 = V1_mV*1e-3;')
+    V1 = V1_mV*1e-3;
+    disp('>> V2 = 0.4;')
+    V2 = 0.4;
+    disp('>> R = 100;')
+    R = 100;
+    disp('>> P1 = V1^2/R;')
+    P1 = V1^2/R;
+    disp('>> P2 = V2^2/R;')
+    P2 = V2^2/R;
+    disp('>> ratio = V2/V1')
+    ratio = V2/V1
+    disp('>> powerRatio = P2/P1')
+    powerRatio = P2/P1
+    disp('>> fromVoltage_dB = 20*log10(ratio)')
+    fromVoltage_dB = 20*log10(ratio)
+    disp('>> fromPower_dB = 10*log10(powerRatio)')
+    fromPower_dB = 10*log10(powerRatio)
+    assert(ratio==2 && powerRatio==4 && abs(fromVoltage_dB-6.02059991328)<1e-10 && abs(fromPower_dB-fromVoltage_dB)<1e-12)
+
+    disp('【电压与分贝 B1　两个实参各自经过常用对数】')
+    disp('>> power_mW = [P1 P2]*1e3')
+    power_mW = [P1 P2]*1e3
+    disp('>> voltageLog = log10(ratio)')
+    voltageLog = log10(ratio)
+    disp('>> powerLog = log10(powerRatio)')
+    powerLog = log10(powerRatio)
+    disp('>> [20*voltageLog 10*powerLog]')
+    [20*voltageLog 10*powerLog]
+    assert(max(abs(power_mW-[0.4 1.6]))<1e-12 && abs(powerLog-2*voltageLog)<1e-12)
+
+    disp('【电压与分贝 B1　未统一毫伏和伏特】')
+    disp('>> mixed = V2/V1_mV')
+    mixed = V2/V1_mV
+    disp('>> wrong_dB = 20*log10(mixed)')
+    wrong_dB = 20*log10(mixed)
+    disp('>> correct_dB = 20*log10(V2/V1)')
+    correct_dB = 20*log10(V2/V1)
+    disp('>> gap_dB = correct_dB-wrong_dB')
+    gap_dB = correct_dB-wrong_dB
+    assert(abs(gap_dB-60)<1e-10 && wrong_dB<0)
+
+    disp('【电压与分贝 B1　换底和系数的两个错误】')
+    disp('>> r = 2;')
+    r = 2;
+    disp('>> usingLog = 20*log(r)')
+    usingLog = 20*log(r)
+    disp('>> usingTen = 10*log10(r)')
+    usingTen = 10*log10(r)
+    disp('>> usingTwenty = 20*log10(r)')
+    usingTwenty = 20*log10(r)
+    disp('>> [log10(10) log(10)]')
+    [log10(10) log(10)]
+    assert(abs(usingLog-13.8629436112)<1e-9 && abs(2*usingTen-usingTwenty)<1e-12)
+
+    disp('【电压与分贝 B2　先把第二只电阻换成四百欧姆】')
+    disp('>> V1 = 0.2;')
+    V1 = 0.2;
+    disp('>> V2 = 0.4;')
+    V2 = 0.4;
+    disp('>> R1 = 100;')
+    R1 = 100;
+    disp('>> R2 = 400;')
+    R2 = 400;
+    disp('>> P1 = V1^2/R1;')
+    P1 = V1^2/R1;
+    disp('>> P2 = V2^2/R2;')
+    P2 = V2^2/R2;
+    disp('>> [P1 P2]*1e3')
+    [P1 P2]*1e3
+    disp('>> vDiff_dB = 20*log10(V2/V1)')
+    vDiff_dB = 20*log10(V2/V1)
+    disp('>> pDiff_dB = 10*log10(P2/P1)')
+    pDiff_dB = 10*log10(P2/P1)
+    assert(P1==P2 && pDiff_dB==0 && abs(vDiff_dB-6.0206)<1e-5)
+
+    disp('【电压与分贝 B2　一个电压对应四个负载】')
+    disp('>> R2 = [100 200 400 800];')
+    R2 = [100 200 400 800];
+    disp('>> P2 = (V2^2)./R2;')
+    P2 = (V2^2)./R2;
+    disp('>> power_mW = P2*1e3')
+    power_mW = P2*1e3
+    disp('>> powerRatio = P2./P1')
+    powerRatio = P2./P1
+    disp('>> pDiff_dB = 10*log10(powerRatio)')
+    pDiff_dB = 10*log10(powerRatio)
+    disp('>> size(pDiff_dB)')
+    size(pDiff_dB)
+    assert(isequal(powerRatio,[4 2 1 0.5]) && isequal(size(pDiff_dB),[1 4]) && abs(pDiff_dB(4)+3.01029995664)<1e-10)
+
+    disp('【电压与分贝 B2　核对电阻比的方向】')
+    disp('>> correction = 10*log10(R1./R2)')
+    correction = 10*log10(R1./R2)
+    disp('>> check = vDiff_dB+correction')
+    check = vDiff_dB+correction
+    disp('>> wrongWay = vDiff_dB+10*log10(R2./R1)')
+    wrongWay = vDiff_dB+10*log10(R2./R1)
+    assert(max(abs(check-pDiff_dB))<1e-12 && wrongWay(4)>15)
+
+    disp('【电压与分贝 B3　用两种系数反算】')
+    disp('>> V1 = 0.2;')
+    V1 = 0.2;
+    disp('>> gain_dB = 20*log10(0.4/V1);')
+    gain_dB = 20*log10(0.4/V1);
+    disp('>> ratioAgain = 10^(gain_dB/20)')
+    ratioAgain = 10^(gain_dB/20)
+    disp('>> V2 = V1*ratioAgain')
+    V2 = V1*ratioAgain
+    disp('>> change_V = V2-V1')
+    change_V = V2-V1
+    disp('>> powerRatio = 10^(gain_dB/10)')
+    powerRatio = 10^(gain_dB/10)
+    assert(abs(V2-0.4)<1e-12 && abs(powerRatio-4)<1e-12)
+
+    disp('【电压与分贝 B3　指数的右括号放在哪里】')
+    disp('>> level = 20;')
+    level = 20;
+    disp('>> exponent = level/20')
+    exponent = level/20
+    disp('>> right = 10^(level/20)')
+    right = 10^(level/20)
+    disp('>> wrong = 10^level/20')
+    wrong = 10^level/20
+    assert(exponent==1 && right==10 && wrong==5e18)
+
+    disp('【电压与分贝 B3　只拿到两位小数时】')
+    disp('>> fullV = V1*10^(gain_dB/20)')
+    fullV = V1*10^(gain_dB/20)
+    disp('>> fromDisplay = V1*10^(6.02/20)')
+    fromDisplay = V1*10^(6.02/20)
+    disp('>> error_uV = (fromDisplay-fullV)*1e6')
+    error_uV = (fromDisplay-fullV)*1e6
+    assert(error_uV< -27 && error_uV> -28)
+
+    disp('【电压与分贝 B3　反向比较与零输入】')
+    disp('>> ratio = [2 1 0.5 0];')
+    ratio = [2 1 0.5 0];
+    disp('>> level_dB = 20*log10(ratio)')
+    level_dB = 20*log10(ratio)
+    disp('>> finite = isfinite(level_dB)')
+    finite = isfinite(level_dB)
+    disp('>> back = 10.^(level_dB./20)')
+    back = 10.^(level_dB./20)
+    assert(isequal(finite,[true true true false]) && level_dB(4)==-Inf && max(abs(back-ratio))<1e-12)
+
+    disp('【电压与分贝 B3　四种含零和等值的比较】')
+    disp('>> first = [1 1 0 0];')
+    first = [1 1 0 0];
+    disp('>> second = [1 0 1 0];')
+    second = [1 0 1 0];
+    disp('>> r = second./first')
+    r = second./first
+    disp('>> D = 20*log10(r)')
+    D = 20*log10(r)
+    disp('>> finite = isfinite(D)')
+    finite = isfinite(D)
+    assert(D(1)==0 && D(2)==-Inf && D(3)==Inf && isnan(D(4)) && isequal(finite,[true false false false]))
+
+    disp('【电压与分贝 B3　以一伏和一毫瓦为参考】')
+    disp('>> V = 0.4;')
+    V = 0.4;
+    disp('>> R = 100;')
+    R = 100;
+    disp('>> P = V^2/R;')
+    P = V^2/R;
+    disp('>> level_dBV = 20*log10(V/1)')
+    level_dBV = 20*log10(V/1)
+    disp('>> level_dBm = 10*log10(P/1e-3)')
+    level_dBm = 10*log10(P/1e-3)
+    disp('>> back_V = 10^(level_dBV/20)')
+    back_V = 10^(level_dBV/20)
+    disp('>> back_mW = 10^(level_dBm/10)')
+    back_mW = 10^(level_dBm/10)
+    assert(abs(back_V-V)<1e-12 && abs(back_mW-1.6)<1e-12)
+
+    disp('【电压与分贝 B3　已知电压电平和负载时】')
+    disp('>> V = 10^(level_dBV/20);')
+    V = 10^(level_dBV/20);
+    disp('>> R = [100 400];')
+    R = [100 400];
+    disp('>> P_mW = (V^2)./R*1e3')
+    P_mW = (V^2)./R*1e3
+    disp('>> read_dBm = 10*log10(P_mW)')
+    read_dBm = 10*log10(P_mW)
+    disp('>> V_again = sqrt(R.*10.^(read_dBm./10)*1e-3)')
+    V_again = sqrt(R.*10.^(read_dBm./10)*1e-3)
+    assert(max(abs(P_mW-[1.6 0.4]))<1e-12 && max(abs(V_again-0.4))<1e-12)
+
+    disp('【电压与分贝 B3　同一个参考下相减】')
+    disp('>> V = [0.2 0.4];')
+    V = [0.2 0.4];
+    disp('>> R = [100 400];')
+    R = [100 400];
+    disp('>> P = (V.^2)./R;')
+    P = (V.^2)./R;
+    disp('>> volts_dBV = 20*log10(V./1)')
+    volts_dBV = 20*log10(V./1)
+    disp('>> watts_dBm = 10*log10(P./1e-3)')
+    watts_dBm = 10*log10(P./1e-3)
+    assert(abs(volts_dBV(2)-volts_dBV(1)-6.0206)<1e-5 && watts_dBm(1)==watts_dBm(2))
+
+    disp('【电压与分贝 B4　先用相等电阻检验程序】')
+    disp('>> V1 = 0.1;')
+    V1 = 0.1;
+    disp('>> V2 = 0.2;')
+    V2 = 0.2;
+    disp('>> R1 = 50;')
+    R1 = 50;
+    disp('>> R2 = 50;')
+    R2 = 50;
+    disp('>> reported = 20*log10(V2/V1)')
+    reported = 20*log10(V2/V1)
+    disp('>> P1 = V1^2/R1;')
+    P1 = V1^2/R1;
+    disp('>> P2 = V2^2/R2;')
+    P2 = V2^2/R2;
+    disp('>> actual = 10*log10(P2/P1)')
+    actual = 10*log10(P2/P1)
+    assert(abs(reported-actual)<1e-12)
+
+    disp('【电压与分贝 B4　改一个电阻后重新求功率】')
+    disp('>> R2 = 100;')
+    R2 = 100;
+    disp('>> P2 = V2^2/R2;')
+    P2 = V2^2/R2;
+    disp('>> [P1 P2]*1e3')
+    [P1 P2]*1e3
+    disp('>> actual = 10*log10(P2/P1)')
+    actual = 10*log10(P2/P1)
+    disp('>> over_dB = reported-actual')
+    over_dB = reported-actual
+    assert(abs(actual-3.0103)<1e-5 && abs(actual-over_dB)<1e-12)
+
+    disp('【电压与分贝 B4　从功率表的列记录还原电压】')
+    disp('>> level_dBm = [-10;0;10];')
+    level_dBm = [-10;0;10];
+    disp('>> R = 100;')
+    R = 100;
+    disp('>> to_mW = @(d) 10.^(d./10);')
+    to_mW = @(d) 10.^(d./10);
+    disp('>> mW = to_mW(level_dBm)')
+    mW = to_mW(level_dBm)
+    disp('>> V = sqrt((mW*1e-3).*R)')
+    V = sqrt((mW*1e-3).*R)
+    disp('>> size(V)')
+    size(V)
+    assert(max(abs(mW-[0.1;1;10]))<1e-12 && isequal(size(V),[3 1]) && abs(V(3)-1)<1e-12)
+
+    disp('【电压与分贝 B4　独立检查电压电平和功率电平】')
+    disp('>> dBV = 20*log10(V./1)')
+    dBV = 20*log10(V./1)
+    disp('>> back_dBm = 10*log10(((V.^2)./R)./1e-3)')
+    back_dBm = 10*log10(((V.^2)./R)./1e-3)
+    disp('>> within = abs(back_dBm-level_dBm) < 1e-10')
+    within = abs(back_dBm-level_dBm) < 1e-10
+    assert(max(abs(dBV-[-20;-10;0]))<1e-10 && all(within))
+end
+
 function expression_check(root)
     cd(fullfile(root,'03_formulas','examples'))
     pin_distance_check
@@ -4283,6 +4550,13 @@ function expression_check(root)
     assert(contains(practice,'DISPLAY_CHECKS_OK'))
     disp('【限幅练习　从头复算】')
     disp('>> display_checks')
+    disp(practice)
+
+    level_formula_check
+    practice = run_lab(fullfile(root,'03_formulas','examples','level_checks.m'));
+    assert(contains(practice,'LEVEL_CHECKS_OK'))
+    disp('【分贝练习　从头复算】')
+    disp('>> level_checks')
     disp(practice)
 
     disp('【补充实验　以下按复习用例独立编号，请按标题查找】')
