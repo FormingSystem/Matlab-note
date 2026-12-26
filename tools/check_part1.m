@@ -1027,10 +1027,284 @@ function shadowed_size_check
     assert(isequal(ans,[1 3]))
 end
 
+function precision_check(root)
+    format short
+    disp('【2.4.1　数值同为 2，查看三个标量的类型和字节数】')
+    disp('>> plain = 2')
+    plain = 2
+    disp('>> raw = int16(plain)')
+    raw = int16(plain)
+    disp('>> x = double(raw)')
+    x = double(raw)
+    disp('>> whos plain raw x')
+    whos plain raw x
+    assert(isa(plain,'double') && isa(raw,'int16') && isa(x,'double'))
+    assert(plain == 2 && raw == 2 && x == plain)
+
+    disp('【2.4.1　运行 inspect_code，比较两条换算路线，单位 mm】')
+    disp('>> inspect_code')
+    run(fullfile(root,'02_statements','examples','inspect_code.m'))
+    assert(isa(raw,'int16') && raw == 2 && isa(x,'double') && x == 2)
+    assert(isa(late,'double') && late == 2 && isa(travel,'double') && travel == 1.5)
+
+    disp('【2.4.2　拆开乘法、减法和除法，检查商与返回值】')
+    disp('>> raw = int16(2);')
+    raw = int16(2);
+    disp('>> product = 3*raw')
+    product = 3*raw
+    disp('>> top = product-3')
+    top = product-3
+    disp('>> q = top/2')
+    q = top/2
+    disp('>> late = double(q)')
+    late = double(q)
+    disp('>> fraction = double(top)/2')
+    fraction = double(top)/2
+    disp('>> class(late)')
+    class(late)
+    assert(isa(product,'int16') && product == 6 && isa(top,'int16') && top == 3)
+    assert(isa(q,'int16') && q == 2 && isa(late,'double') && late == 2)
+    assert(isa(fraction,'double') && fraction == 1.5)
+
+    disp('【2.4.2　从码 3 换到码 0，复算有向位移，单位 mm】')
+    disp('>> raw = int16(3);')
+    raw = int16(3);
+    disp('>> late = double((3*raw-3)/2)')
+    late = double((3*raw-3)/2)
+    disp('>> travel = (3*double(raw)-3)/2')
+    travel = (3*double(raw)-3)/2
+    assert(late == 3 && travel == 3)
+    disp('>> raw = int16(0);')
+    raw = int16(0);
+    disp('>> late = double((3*raw-3)/2)')
+    late = double((3*raw-3)/2)
+    disp('>> travel = (3*double(raw)-3)/2')
+    travel = (3*double(raw)-3)/2
+    assert(late == -2 && travel == -1.5)
+
+    disp('【2.4.2　拼成一行后，再读原变量】')
+    disp('>> product = int16(6);')
+    product = int16(6);
+    disp('>> top = int16(3);')
+    top = int16(3);
+    disp('>> fraction = double(top)/2;')
+    fraction = double(top)/2;
+    disp('>> row = [product top fraction]')
+    row = [product top fraction]
+    disp('>> class(row)')
+    class(row)
+    disp('>> fraction')
+    fraction
+    disp('>> safe = [double(product) double(top) fraction]')
+    safe = [double(product) double(top) fraction]
+    assert(isa(row,'int16') && isequal(double(row),[6 3 2]))
+    assert(isa(fraction,'double') && fraction == 1.5)
+    assert(isa(safe,'double') && isequal(safe,[6 3 1.5]))
+
+    disp('【2.4.3　查两种整数能表示的最小值与最大值】')
+    disp('>> lo = intmin(''int16'')')
+    lo = intmin('int16')
+    disp('>> hi = intmax(''int16'')')
+    hi = intmax('int16')
+    disp('>> first = intmin(''uint8'')')
+    first = intmin('uint8')
+    disp('>> last = intmax(''uint8'')')
+    last = intmax('uint8')
+    assert(isa(lo,'int16') && isa(hi,'int16') && lo == -32768 && hi == 32767)
+    assert(isa(first,'uint8') && isa(last,'uint8') && first == 0 && last == 255)
+
+    disp('【2.4.3　比较 int16 舍入和 fix 向零截断】')
+    disp('>> a = [-2.5 -2.4 2.4 2.5];')
+    a = [-2.5 -2.4 2.4 2.5];
+    disp('>> r = int16(a)')
+    r = int16(a)
+    disp('>> z = fix(a)')
+    z = fix(a)
+    disp('>> class(z)')
+    class(z)
+    disp('>> a')
+    a
+    assert(isa(r,'int16') && isequal(double(r),[-3 -2 2 3]))
+    assert(isa(z,'double') && isequal(z,[-2 -2 2 2]))
+    assert(isequal(a,[-2.5 -2.4 2.4 2.5]))
+
+    disp('【2.4.3　越过字节范围，再转回双精度】')
+    disp('>> decoded = [-1 -0.5 0 0.4 0.5 2.5 255 255.5 300];')
+    decoded = [-1 -0.5 0 0.4 0.5 2.5 255 255.5 300];
+    disp('>> packed = uint8(decoded)')
+    packed = uint8(decoded)
+    disp('>> again = double(packed)')
+    again = double(packed)
+    disp('>> decoded')
+    decoded
+    assert(isa(packed,'uint8') && isa(again,'double'))
+    assert(isequal(again,[0 0 0 0 1 3 255 255 255]))
+    assert(isequal(decoded,[-1 -0.5 0 0.4 0.5 2.5 255 255.5 300]))
+
+    disp('【2.4.4　乘法先达到上限，检查原码是否还在】')
+    disp('>> raw = int16(20000);')
+    raw = int16(20000);
+    disp('>> product = 3*raw')
+    product = 3*raw
+    disp('>> late = double(product)')
+    late = double(product)
+    disp('>> early = 3*double(raw)')
+    early = 3*double(raw)
+    disp('>> raw')
+    raw
+    assert(isa(raw,'int16') && raw == 20000 && isa(product,'int16') && product == 32767)
+    assert(isa(late,'double') && late == 32767 && isa(early,'double') && early == 60000)
+
+    disp('【2.4.4　从 254 和 255 出发各加一】')
+    disp('>> byte = uint8(254);')
+    byte = uint8(254);
+    disp('>> [double(byte+1) double(byte)+1]')
+    [double(byte+1) double(byte)+1]
+    assert(isa(byte+1,'uint8') && isa(ans,'double') && isequal(ans,[255 255]))
+    disp('>> byte = uint8(255);')
+    byte = uint8(255);
+    disp('>> [double(byte+1) double(byte)+1]')
+    [double(byte+1) double(byte)+1]
+    assert(isa(byte+1,'uint8') && isa(ans,'double') && isequal(ans,[255 256]))
+
+    disp('【2.4.4　整数与单精度数直接相加】')
+    disp('>> raw = int16(2);')
+    raw = int16(2);
+    disp('>> bias = single(0.5);')
+    bias = single(0.5);
+    disp('>> raw+bias')
+    try
+        raw+bias
+        error('precision:ExpectedMixedClasses','本例应检出整型与单精度混算错误')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:mixedClasses'))
+        disp(err.message)
+    end
+    disp('【2.4.4　查两个操作数的类型，先转换再相加】')
+    disp('>> whos raw bias')
+    whos raw bias
+    disp('>> adjusted = double(raw)+double(bias)')
+    adjusted = double(raw)+double(bias)
+    disp('>> class(adjusted)')
+    class(adjusted)
+    assert(isa(raw,'int16') && raw == 2 && isa(bias,'single') && bias == 0.5)
+    assert(isa(adjusted,'double') && adjusted == 2.5)
+
+    disp('【2.4.5　短显示下计算单精度保存前后的差】')
+    disp('>> format short')
+    format short
+    disp('>> ref = 0.1')
+    ref = 0.1
+    disp('>> device = single(ref)')
+    device = single(ref)
+    disp('>> whos ref device')
+    whos ref device
+    disp('>> gap = abs(double(device)-ref)')
+    gap = abs(double(device)-ref)
+    assert(isa(ref,'double') && ref == 0.1 && isa(device,'single'))
+    assert(isa(gap,'double') && gap > 1e-9 && gap < 2e-9)
+
+    disp('【2.4.5　显示更多位数，再恢复短显示】')
+    disp('>> format long')
+    format long
+    disp('>> ref')
+    ref
+    disp('>> double(device)')
+    double(device)
+    disp('>> gap')
+    gap
+    disp('>> format short')
+    format short
+    disp('>> gap')
+    gap
+    assert(ref == 0.1 && isequal(device,single(0.1)))
+    assert(gap == abs(double(device)-ref) && gap > 1e-9 && gap < 2e-9)
+
+    disp('【2.4.6　比较先转时刻与先求间隔，单位 ms】')
+    disp('>> tick = 2^24;')
+    tick = 2^24;
+    disp('>> last = tick+1;')
+    last = tick+1;
+    disp('>> last-tick')
+    last-tick
+    disp('>> after = single(last)-single(tick)')
+    after = single(last)-single(tick)
+    disp('>> before = single(last-tick)')
+    before = single(last-tick)
+    assert(last-tick == 1 && double(single(last)) == tick)
+    assert(isa(after,'single') && after == 0 && isa(before,'single') && before == 1)
+
+    disp('【2.4.6　查单精度间距与五个时刻的相对位置，单位 ms】')
+    disp('>> tick = 2^24;')
+    tick = 2^24;
+    disp('>> flintmax(''single'')')
+    flintmax('single')
+    assert(isa(ans,'single') && ans == tick)
+    disp('>> eps(single(tick))')
+    eps(single(tick))
+    assert(ans == 2)
+    disp('>> eps(single(2^25))')
+    eps(single(2^25))
+    assert(ans == 4)
+    disp('>> offset = [0 1 2 3 4];')
+    offset = [0 1 2 3 4];
+    disp('>> delta = double(single(tick+offset))-tick')
+    delta = double(single(tick+offset))-tick
+    assert(isa(delta,'double') && isequal(delta,[0 0 2 4 4]))
+    % 单独保存偏移量能保住各个毫秒，加回起点时也要用双精度。
+    assert(isequal(double(single(offset)),offset))
+    assert(isa(tick+single(1),'single') && double(tick+single(1))-tick == 0)
+    assert(tick+double(single(1))-tick == 1)
+
+    disp('【2.4.7　读程序，定位乘法与拼接两处信息损失】')
+    disp('>> raw = uint8(201);')
+    raw = uint8(201);
+    disp('>> a = double(2*raw)/4')
+    a = double(2*raw)/4
+    disp('>> b = 2*double(raw)/4')
+    b = 2*double(raw)/4
+    disp('>> c = [raw b]')
+    c = [raw b]
+    disp('>> b')
+    b
+    assert(isa(raw,'uint8') && raw == 201 && double(2*raw) == 255)
+    assert(isa(a,'double') && a == 63.75 && isa(b,'double') && b == 100.5)
+    assert(isa(c,'uint8') && isequal(double(c),[201 101]))
+
+    disp('【2.4.8　写程序，保存三毫秒间隔】')
+    disp('>> t0 = 2^25;')
+    t0 = 2^25;
+    disp('>> t1 = t0+3;')
+    t1 = t0+3;
+    disp('>> stored = single(t1-t0)')
+    stored = single(t1-t0)
+    disp('>> wrong = single(t1)-single(t0)')
+    wrong = single(t1)-single(t0)
+    disp('>> gap = abs(double(wrong)-(t1-t0))')
+    gap = abs(double(wrong)-(t1-t0))
+    assert(isa(stored,'single') && stored == 3 && isa(wrong,'single') && wrong == 4)
+    assert(isa(gap,'double') && gap == 1 && t1-t0 == 3)
+
+    % 同一条错误路线下，不同的原码或间隔可以留下相同记录。
+    assert(double(2*uint8(200))/4 == a && 2*double(c(1))/4 == b)
+    assert(abs(double(stored)-(t1-t0)) == 0)
+    % 两组存档相同，原间隔各自允许的估计范围却不相交。
+    secondEnd = t0+5;
+    tolerance = 0.5;
+    assert(single(secondEnd) == single(t1) && double(single(t1))-double(single(t0)) == 4)
+    assert(t1-t0+tolerance < secondEnd-t0-tolerance)
+    assert(eps(single(t0+4)) == 4 && eps(single(2^26)) == 8)
+    assert(flintmax('double') == 2^53)
+    assert(isequal([uint8(7) 1.5],uint8([7 2])))
+    assert(isequal(int16(2)+double(single(0.5)),int16(3)))
+end
+
 function type_check(root)
     assignment_check(root)
     scalar_check
     calls_check(root)
+    precision_check(root)
+    % 旧讲义仍链接本章日志，原例按原变量名另行复算。
     disp('【复习　直线的一个点，修改 x 前后比较 y】')
     disp('>> x = 2; y = 2*x + 1, size(y), class(y)')
     x = 2;

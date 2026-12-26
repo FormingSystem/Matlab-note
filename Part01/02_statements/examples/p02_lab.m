@@ -85,7 +85,26 @@ dims = size(D)
 [rows,cols] = size(D)
 assert(isequal(dims,[1 3]) && rows == 1 && cols == 3)
 
-disp('【2.4】同一个 2 改以有符号整数保存')
+disp('【2.4.7　读程序，定位乘法与拼接两处信息损失】')
+raw = uint8(201);
+a = double(2*raw)/4
+b = 2*double(raw)/4
+c = [raw b]
+b
+assert(isa(raw,'uint8') && raw == 201 && double(2*raw) == 255)
+assert(isa(a,'double') && a == 63.75 && isa(b,'double') && b == 100.5)
+assert(isa(c,'uint8') && isequal(double(c),[201 101]))
+
+disp('【2.4.8　写程序，保存三毫秒间隔】')
+t0 = 2^25;
+t1 = t0+3;
+stored = single(t1-t0)
+wrong = single(t1)-single(t0)
+gap = abs(double(wrong)-(t1-t0))
+assert(isa(stored,'single') && stored == 3 && isa(wrong,'single') && wrong == 4)
+assert(isa(gap,'double') && gap == 1 && t1-t0 == 3)
+
+disp('【2.4　补充实验】同一个 2 改以有符号整数保存')
 raw = int16(2);
 late = double((3*raw-3)/2)
 x = double(raw);
