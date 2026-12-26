@@ -2406,8 +2406,240 @@ function type_check(root)
     assert(isequal(double(uint8(raw)),[0 0 255 255]))
 end
 
+function pin_distance_check
+    format short
+    format compact
+    disp('【3.1.1　用码值求定位销到基准点的距离】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> h = 4;')
+    h = 4;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> d = sqrt(u^2+h^2)')
+    d = sqrt(u^2+h^2)
+    assert(u == 3 && d == 5)
+
+    disp('【3.1.2　码值为 3，两种写法都得到 5】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> h = 4;')
+    h = 4;
+    disp('>> u = (3*x-3)/2;')
+    u = (3*x-3)/2;
+    disp('>> d = sqrt(u^2+h^2)')
+    d = sqrt(u^2+h^2)
+    disp('>> guess = sqrt(x^2+h^2)')
+    guess = sqrt(x^2+h^2)
+    assert(u == x && d == 5 && guess == 5)
+
+    disp('【3.1.2　码值为 1，销尖在基准点正上方】')
+    disp('>> x = 1;')
+    x = 1;
+    disp('>> h = 4;')
+    h = 4;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> d = sqrt(u^2+h^2)')
+    d = sqrt(u^2+h^2)
+    disp('>> guess = sqrt(x^2+h^2)')
+    guess = sqrt(x^2+h^2)
+    assert(u == 0 && d == 4 && guess == sqrt(17))
+
+    disp('【3.1.3　把分子和根号内的和分别存下来】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> h = 4;')
+    h = 4;
+    disp('>> top = 3*x-3')
+    top = 3*x-3
+    disp('>> u = top/2')
+    u = top/2
+    disp('>> inside = u^2+h^2')
+    inside = u^2+h^2
+    disp('>> d = sqrt(inside)')
+    d = sqrt(inside)
+    assert(isequal([top u inside d],[6 3 25 5]))
+
+    disp('【3.1.3　只把高度改为零】')
+    disp('>> h = 0;')
+    h = 0;
+    disp('>> inside = u^2+h^2')
+    inside = u^2+h^2
+    disp('>> d = sqrt(inside)')
+    d = sqrt(inside)
+    assert(u == 3 && inside == 9 && d == 3)
+
+    disp('【3.1.4　输入改变，位移仍是旧值】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> h = 4;')
+    h = 4;
+    disp('>> u = (3*x-3)/2;')
+    u = (3*x-3)/2;
+    disp('>> x = 1;')
+    x = 1;
+    disp('>> u')
+    u
+    disp('>> d = sqrt(u^2+h^2)')
+    d = sqrt(u^2+h^2)
+    assert(x == 1 && u == 3 && d == 5)
+
+    disp('【3.1.4　先重算位移，再重算距离】')
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> d = sqrt(u^2+h^2)')
+    d = sqrt(u^2+h^2)
+    assert(u == 0 && d == 4)
+
+    disp('【3.2.1　分数线和根号各管到哪里】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> wrong = 3*x-3/2')
+    wrong = 3*x-3/2
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> d = sqrt(u^2+16)')
+    d = sqrt(u^2+16)
+    disp('>> outside = sqrt(u^2)+16')
+    outside = sqrt(u^2)+16
+    assert(isequal([wrong u d outside],[7.5 3 5 19]))
+
+    disp('【3.2.1　合成一行，检查平方的范围】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> h = 4;')
+    h = 4;
+    disp('>> u = (3*x-3)/2;')
+    u = (3*x-3)/2;
+    disp('>> d = sqrt(u^2+h^2)')
+    d = sqrt(u^2+h^2)
+    disp('>> direct = sqrt(((3*x-3)/2)^2+h^2)')
+    direct = sqrt(((3*x-3)/2)^2+h^2)
+    disp('>> part = sqrt((3*x-3)/2^2+h^2)')
+    part = sqrt((3*x-3)/2^2+h^2)
+    assert(u == 3 && d == 5 && direct == d && part == sqrt(17.5))
+
+    disp('【3.2.2　负数的平方和平方后的负号】')
+    disp('>> x = 0;')
+    x = 0;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    assert(u == -1.5)
+    disp('>> u^2')
+    u^2
+    assert(ans == 2.25)
+    disp('>> -1.5^2')
+    -1.5^2
+    assert(ans == -2.25)
+    disp('>> (-1.5)^2')
+    (-1.5)^2
+    assert(ans == 2.25)
+    disp('>> sqrt(u^2)')
+    sqrt(u^2)
+    assert(ans == 1.5)
+
+    disp('【3.2.3　下标、分组和函数调用】')
+    disp('>> v = [2 4 8];')
+    v = [2 4 8];
+    disp('>> k = 2;')
+    k = 2;
+    disp('>> v(k+1)')
+    v(k+1)
+    assert(ans == 8)
+    disp('>> v*(k+1)')
+    v*(k+1)
+    assert(isequal(ans,[6 12 24]))
+    disp('>> sqrt(k+2)')
+    sqrt(k+2)
+    assert(ans == 2)
+
+    disp('【3.2.3　把标量当作数组取第 3 项】')
+    disp('>> a = 3;')
+    a = 3;
+    disp('>> k = 2;')
+    k = 2;
+    disp('>> p = a(k+1)')
+    try
+        p = a(k+1)
+        error('pin_distance:MissingError','标量 a 不应有第 3 项')
+    catch ME
+        assert(strcmp(ME.identifier,'MATLAB:badsubscript'))
+        disp(ME.message)
+    end
+
+    disp('【3.2.3　补上乘号再算一次】')
+    disp('>> p = a*(k+1)')
+    p = a*(k+1)
+    assert(p == 9)
+
+    disp('【3.2.4　练习 1，第一项为零】')
+    disp('>> a = 0;')
+    a = 0;
+    disp('>> b = 6;')
+    b = 6;
+    disp('>> r = sqrt((a^2+b^2)/2)')
+    r = sqrt((a^2+b^2)/2)
+    disp('>> s = sqrt(a^2+b^2/2)')
+    s = sqrt(a^2+b^2/2)
+    assert(r == sqrt(18) && s == r)
+
+    disp('【3.2.4　练习 1，对调两个输入】')
+    disp('>> a = 6;')
+    a = 6;
+    disp('>> b = 0;')
+    b = 0;
+    disp('>> r = sqrt((a^2+b^2)/2)')
+    r = sqrt((a^2+b^2)/2)
+    disp('>> s = sqrt(a^2+b^2/2)')
+    s = sqrt(a^2+b^2/2)
+    assert(r == sqrt(18) && s == 6)
+
+    disp('【3.2.4　练习 2，基准点右移后量距离】')
+    disp('>> x = 0;')
+    x = 0;
+    disp('>> h = 4;')
+    h = 4;
+    disp('>> a = 1.5;')
+    a = 1.5;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> dx = u-a')
+    dx = u-a
+    disp('>> d = sqrt(dx^2+h^2)')
+    d = sqrt(dx^2+h^2)
+    disp('>> direct = sqrt(((3*x-3)/2-a)^2+h^2)')
+    direct = sqrt(((3*x-3)/2-a)^2+h^2)
+    assert(u == -1.5 && dx == -3 && d == 5 && direct == d)
+
+    disp('【3.2.4　练习 2，定位销移到另一侧】')
+    disp('>> x = 4;')
+    x = 4;
+    disp('>> h = 4;')
+    h = 4;
+    disp('>> a = 1.5;')
+    a = 1.5;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> dx = u-a')
+    dx = u-a
+    disp('>> d = sqrt(dx^2+h^2)')
+    d = sqrt(dx^2+h^2)
+    disp('>> direct = sqrt(((3*x-3)/2-a)^2+h^2)')
+    direct = sqrt(((3*x-3)/2-a)^2+h^2)
+    assert(u == 4.5 && dx == 3 && d == 5 && direct == d)
+end
+
 function expression_check(root)
     cd(fullfile(root,'03_formulas','examples'))
+    pin_distance_check
+    practice = run_lab(fullfile(root,'03_formulas','examples','pin_distance.m'));
+    assert(contains(practice,'PIN_DISTANCE_OK'))
+    disp('【定位销练习　从头复算】')
+    disp('>> pin_distance')
+    disp(practice)
+
+    disp('【补充实验　以下按复习用例独立编号，请按标题查找】')
     disp('【例 3.1，读出乘法、加法和分组】')
     disp('>> x = 3; y = 2*x + 1, z = 2*(x + 1)')
     x = 3;
