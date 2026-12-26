@@ -52,7 +52,9 @@
 
 [2.5 比较和文本](02_statements/12_比较和文本.md) · [与、或、非和括号](02_statements/13_与或非和括号.md) · [逐项判断与整组判断](02_statements/14_逐项判断与整组判断.md) · [短路求值](02_statements/15_短路求值.md) · [文本与读数](02_statements/16_文本与读数.md) · [判断与读数练习](02_statements/17_判断与读数练习.md)
 
-[2.6 保存和恢复](02_statements/18_保存和恢复.md) · [重开与选择读取](02_statements/19_重开与选择读取.md) · [更新文件与核对记录](02_statements/20_更新文件与核对记录.md) · [存取练习与整章复算](02_statements/21_存取练习与整章复算.md) · [复习题与解答](02_statements/22_小结与练习.md#章末练习)
+[2.6 保存和恢复](02_statements/18_保存和恢复.md) · [重开与选择读取](02_statements/19_重开与选择读取.md) · [更新文件与核对记录](02_statements/20_更新文件与核对记录.md) · [存取练习与整章复算](02_statements/21_存取练习与整章复算.md)
+
+[章末小结与练习](02_statements/22_小结与练习.md) · [读程序复习题解答](02_statements/23_读程序复习题解答.md) · [编程练习解答](02_statements/24_编程练习解答.md) · [三题复算脚本](02_statements/examples/p02_practice.m)
 
 ### 第 3 章　公式与函数
 

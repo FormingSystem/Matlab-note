@@ -2008,6 +2008,228 @@ function close_archive(original,savedDir,otherDir)
     rmdir(savedDir)
 end
 
+function chapter_end_check
+    format short
+    disp('【章末 R1　更新输入与重算结果】')
+    disp('>> n = 3;')
+    n = 3;
+    disp('>> y = 2*n;')
+    y = 2*n;
+    disp('>> n = n+1;')
+    n = n+1;
+    disp('>> n')
+    n
+    disp('>> y')
+    y
+    assert(n == 4 && y == 6)
+    disp('>> y = 2*n')
+    y = 2*n
+    assert(isa(y,'double') && n == 4 && y == 8)
+
+    disp('【章末 R2　尺寸向量和它自己的尺寸】')
+    disp('>> x = [7 8 9];')
+    x = [7 8 9];
+    disp('>> s = size(x)')
+    s = size(x)
+    disp('>> size(s)')
+    size(s)
+    disp('>> [rows,cols] = size(x)')
+    [rows,cols] = size(x)
+    assert(isequal(s,[1 3]) && isequal(size(s),[1 2]))
+    assert(isscalar(rows) && isscalar(cols) && rows == 1 && cols == 3)
+
+    disp('【章末 R3　负半整数的转换和截断】')
+    disp('>> x = -2.5;')
+    x = -2.5;
+    disp('>> a = double(int16(x))')
+    a = double(int16(x))
+    disp('>> b = fix(x)')
+    b = fix(x)
+    disp('>> x == fix(x)')
+    x == fix(x)
+    disp('>> a == fix(a)')
+    a == fix(a)
+    assert(isa(a,'double') && a == -3 && b == -2)
+    assert(x ~= fix(x) && a == fix(a))
+
+    disp('【章末 R4　保留通道名，分别读取编码和数值】')
+    disp('>> tag = ''09'';')
+    tag = '09';
+    disp('>> codes = double(tag)')
+    codes = double(tag)
+    disp('>> reading = str2double(tag)')
+    reading = str2double(tag)
+    disp('>> tag')
+    tag
+    disp('>> size(codes)')
+    size(codes)
+    disp('>> size(reading)')
+    size(reading)
+    assert(ischar(tag) && isequal(tag,'09'))
+    assert(isa(codes,'double') && isequal(codes,[48 57]))
+    assert(isa(reading,'double') && isscalar(reading) && reading == 9)
+
+    disp('【章末 R5　首帧无效，第二帧有效】')
+    disp('>> raw = [-1 0];')
+    raw = [-1 0];
+    disp('>> ok = (raw >= 0) & (raw <= 255)')
+    ok = (raw >= 0) & (raw <= 255)
+    disp('>> firstOK = ~isempty(raw) && ok(1)')
+    firstOK = ~isempty(raw) && ok(1)
+    disp('>> someOK = ~isempty(raw) && any(ok)')
+    someOK = ~isempty(raw) && any(ok)
+    assert(islogical(ok) && isequal(ok,[0 1]) && ~firstOK && someOK)
+
+    disp('【章末 R5　空包时两处判断都短路】')
+    disp('>> raw = [];')
+    raw = [];
+    disp('>> ok = (raw >= 0) & (raw <= 255);')
+    ok = (raw >= 0) & (raw <= 255);
+    disp('>> firstOK = ~isempty(raw) && ok(1)')
+    firstOK = ~isempty(raw) && ok(1)
+    disp('>> someOK = ~isempty(raw) && any(ok)')
+    someOK = ~isempty(raw) && any(ok)
+    assert(islogical(ok) && isempty(ok) && ~firstOK && ~someOK)
+
+    disp('【章末 R5　换成单个与号后访问空数组】')
+    disp('>> raw = [];')
+    raw = [];
+    disp('>> ok = (raw >= 0) & (raw <= 255);')
+    ok = (raw >= 0) & (raw <= 255);
+    disp('>> firstOK = true;')
+    firstOK = true;
+    disp('>> firstOK = ~isempty(raw) & ok(1)')
+    try
+        firstOK = ~isempty(raw) & ok(1)
+        error('chapterEnd:ExpectedIndexError','本例应在读取空包首项时报错')
+    catch ME
+        assert(strcmp(ME.identifier,'MATLAB:badsubscript'))
+        disp(ME.message)
+    end
+    assert(isempty(ok) && firstOK)
+
+    disp('【章末 R5　核对旧值，恢复短路判断】')
+    disp('>> firstOK')
+    firstOK
+    disp('>> firstOK = ~isempty(raw) && ok(1)')
+    firstOK = ~isempty(raw) && ok(1)
+    assert(islogical(firstOK) && ~firstOK)
+
+    disp('【章末 P1　码值 2 能看出半毫米差异】')
+    disp('>> raw = int16(2);')
+    raw = int16(2);
+    disp('>> num = 5*raw-1')
+    num = 5*raw-1
+    disp('>> q = num/2')
+    q = num/2
+    disp('>> late = double(q)')
+    late = double(q)
+    disp('>> early = (5*double(raw)-1)/2')
+    early = (5*double(raw)-1)/2
+    assert(isa(num,'int16') && num == 9 && isa(q,'int16') && q == 5)
+    assert(isa(late,'double') && late == 5 && isa(early,'double') && early == 4.5)
+
+    disp('【章末 P1　码值 3 掩盖了取整】')
+    disp('>> raw = int16(3);')
+    raw = int16(3);
+    disp('>> num = 5*raw-1')
+    num = 5*raw-1
+    disp('>> q = num/2')
+    q = num/2
+    disp('>> late = double(q)')
+    late = double(q)
+    disp('>> early = (5*double(raw)-1)/2')
+    early = (5*double(raw)-1)/2
+    assert(isa(num,'int16') && num == 14 && isa(q,'int16') && q == 7)
+    assert(late == 7 && early == 7)
+
+    disp('【章末 P2　并列最远，只有第三帧越界】')
+    disp('>> u = [1 -4 4 -2];')
+    u = [1 -4 4 -2];
+    disp('>> [peak,k] = max(abs(u))')
+    [peak,k] = max(abs(u))
+    disp('>> atPeak = u(k)')
+    atPeak = u(k)
+    disp('>> outside = (u < -4) | (u > 3)')
+    outside = (u < -4) | (u > 3)
+    disp('>> alarm = any(outside)')
+    alarm = any(outside)
+    assert(peak == 4 && k == 2 && atPeak == -4)
+    assert(islogical(outside) && isequal(outside,[0 0 1 0]) && alarm)
+
+    disp('【章末 P2　只把第三帧改到右边界】')
+    disp('>> u = [1 -4 3 -2];')
+    u = [1 -4 3 -2];
+    disp('>> [peak,k] = max(abs(u))')
+    [peak,k] = max(abs(u))
+    disp('>> atPeak = u(k)')
+    atPeak = u(k)
+    disp('>> outside = (u < -4) | (u > 3)')
+    outside = (u < -4) | (u > 3)
+    disp('>> alarm = any(outside)')
+    alarm = any(outside)
+    assert(peak == 4 && k == 2 && atPeak == -4)
+    assert(isequal(outside,[0 0 0 0]) && ~alarm)
+
+    disp('【章末 P3　按原值判定，保存通道和五帧记录】')
+    disp('>> port = "07";')
+    port = "07";
+    disp('>> raw = [-1 0 2.5 255 256];')
+    raw = [-1 0 2.5 255 256];
+    disp('>> ok = (raw >= 0) & (raw <= 255) & (raw == fix(raw))')
+    ok = (raw >= 0) & (raw <= 255) & (raw == fix(raw))
+    disp('>> file = [tempname ''.mat''];')
+    file = [tempname '.mat'];
+    disp('>> save(file,''port'',''raw'',''ok'')')
+    save(file,'port','raw','ok')
+    cleanFile = onCleanup(@() delete(file)); %#ok<NASGU>
+    disp('>> whos(''-file'',file)')
+    whos('-file',file)
+    assert(isequal(sort(who('-file',file)),{'ok';'port';'raw'}))
+
+    disp('【章末 P3　读回记录，保留工作区的新值】')
+    disp('>> raw = 99;')
+    raw = 99;
+    disp('>> r = load(file);')
+    r = load(file);
+    disp('>> raw')
+    raw
+    disp('>> r.port')
+    r.port
+    disp('>> r.raw')
+    r.raw
+    disp('>> r.ok')
+    r.ok
+    assert(isa(raw,'double') && raw == 99 && isa(r.raw,'double'))
+    assert(isstring(r.port) && isscalar(r.port) && r.port == "07")
+    assert(isequal(r.raw,[-1 0 2.5 255 256]))
+    assert(islogical(r.ok) && isequal(r.ok,[0 1 0 1 0]))
+
+    disp('【章末 P3　核对原值、标志和通道】')
+    disp('>> again = (r.raw >= 0) & (r.raw <= 255) & (r.raw == fix(r.raw));')
+    again = (r.raw >= 0) & (r.raw <= 255) & (r.raw == fix(r.raw));
+    disp('>> all(r.raw == [-1 0 2.5 255 256])')
+    all(r.raw == [-1 0 2.5 255 256])
+    disp('>> all(r.ok == again)')
+    all(r.ok == again)
+    disp('>> r.port == "07"')
+    r.port == "07"
+    assert(isequal(again,r.ok))
+
+    disp('【章末 P3　先转成字节会错判哪几帧】')
+    disp('>> byte = uint8(r.raw)')
+    byte = uint8(r.raw)
+    disp('>> x = double(byte);')
+    x = double(byte);
+    disp('>> after = (x >= 0) & (x <= 255) & (x == fix(x))')
+    after = (x >= 0) & (x <= 255) & (x == fix(x))
+    disp('>> lost = after ~= r.ok')
+    lost = after ~= r.ok
+    assert(isa(byte,'uint8') && isequal(byte,[0 0 3 255 255]))
+    assert(islogical(after) && isequal(after,[1 1 1 1 1]))
+    assert(islogical(lost) && isequal(lost,[1 0 1 0 1]))
+end
+
 function type_check(root)
     assignment_check(root)
     scalar_check
@@ -2015,6 +2237,13 @@ function type_check(root)
     precision_check(root)
     logic_check
     archive_check
+    chapter_end_check
+    % 独立运行章末解答，前六节的复算脚本不会提前显示练习结果。
+    practice = run_lab(fullfile(root,'02_statements','examples','p02_practice.m'));
+    assert(contains(practice,'P02_PRACTICE_OK'))
+    disp('【章末编程练习　从头运行三题】')
+    disp('>> p02_practice')
+    disp(practice)
     % 旧讲义仍链接本章日志，原例按原变量名另行复算。
     disp('【复习　直线的一个点，修改 x 前后比较 y】')
     disp('>> x = 2; y = 2*x + 1, size(y), class(y)')

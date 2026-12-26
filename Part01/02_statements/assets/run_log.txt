@@ -1384,6 +1384,345 @@ ans =
   logical
    1
 
+【章末 R1　更新输入与重算结果】
+>> n = 3;
+>> y = 2*n;
+>> n = n+1;
+>> n
+n =
+     4
+>> y
+y =
+     6
+>> y = 2*n
+y =
+     8
+
+【章末 R2　尺寸向量和它自己的尺寸】
+>> x = [7 8 9];
+>> s = size(x)
+s =
+     1     3
+>> size(s)
+ans =
+     1     2
+>> [rows,cols] = size(x)
+rows =
+     1
+cols =
+     3
+
+【章末 R3　负半整数的转换和截断】
+>> x = -2.5;
+>> a = double(int16(x))
+a =
+    -3
+>> b = fix(x)
+b =
+    -2
+>> x == fix(x)
+ans =
+  logical
+   0
+>> a == fix(a)
+ans =
+  logical
+   1
+
+【章末 R4　保留通道名，分别读取编码和数值】
+>> tag = '09';
+>> codes = double(tag)
+codes =
+    48    57
+>> reading = str2double(tag)
+reading =
+     9
+>> tag
+tag =
+    '09'
+>> size(codes)
+ans =
+     1     2
+>> size(reading)
+ans =
+     1     1
+
+【章末 R5　首帧无效，第二帧有效】
+>> raw = [-1 0];
+>> ok = (raw >= 0) & (raw <= 255)
+ok =
+  1×2 logical 数组
+   0   1
+>> firstOK = ~isempty(raw) && ok(1)
+firstOK =
+  logical
+   0
+>> someOK = ~isempty(raw) && any(ok)
+someOK =
+  logical
+   1
+
+【章末 R5　空包时两处判断都短路】
+>> raw = [];
+>> ok = (raw >= 0) & (raw <= 255);
+>> firstOK = ~isempty(raw) && ok(1)
+firstOK =
+  logical
+   0
+>> someOK = ~isempty(raw) && any(ok)
+someOK =
+  logical
+   0
+
+【章末 R5　换成单个与号后访问空数组】
+>> raw = [];
+>> ok = (raw >= 0) & (raw <= 255);
+>> firstOK = true;
+>> firstOK = ~isempty(raw) & ok(1)
+索引超出数组范围。
+
+【章末 R5　核对旧值，恢复短路判断】
+>> firstOK
+firstOK =
+  logical
+   1
+>> firstOK = ~isempty(raw) && ok(1)
+firstOK =
+  logical
+   0
+
+【章末 P1　码值 2 能看出半毫米差异】
+>> raw = int16(2);
+>> num = 5*raw-1
+num =
+  int16
+   9
+>> q = num/2
+q =
+  int16
+   5
+>> late = double(q)
+late =
+     5
+>> early = (5*double(raw)-1)/2
+early =
+    4.5000
+
+【章末 P1　码值 3 掩盖了取整】
+>> raw = int16(3);
+>> num = 5*raw-1
+num =
+  int16
+   14
+>> q = num/2
+q =
+  int16
+   7
+>> late = double(q)
+late =
+     7
+>> early = (5*double(raw)-1)/2
+early =
+     7
+
+【章末 P2　并列最远，只有第三帧越界】
+>> u = [1 -4 4 -2];
+>> [peak,k] = max(abs(u))
+peak =
+     4
+k =
+     2
+>> atPeak = u(k)
+atPeak =
+    -4
+>> outside = (u < -4) | (u > 3)
+outside =
+  1×4 logical 数组
+   0   0   1   0
+>> alarm = any(outside)
+alarm =
+  logical
+   1
+
+【章末 P2　只把第三帧改到右边界】
+>> u = [1 -4 3 -2];
+>> [peak,k] = max(abs(u))
+peak =
+     4
+k =
+     2
+>> atPeak = u(k)
+atPeak =
+    -4
+>> outside = (u < -4) | (u > 3)
+outside =
+  1×4 logical 数组
+   0   0   0   0
+>> alarm = any(outside)
+alarm =
+  logical
+   0
+
+【章末 P3　按原值判定，保存通道和五帧记录】
+>> port = "07";
+>> raw = [-1 0 2.5 255 256];
+>> ok = (raw >= 0) & (raw <= 255) & (raw == fix(raw))
+ok =
+  1×5 logical 数组
+   0   1   0   1   0
+>> file = [tempname '.mat'];
+>> save(file,'port','raw','ok')
+>> whos('-file',file)
+  Name      Size            Bytes  Class      Attributes
+  ok        1x5                 5  logical
+  port      1x1               166  string
+  raw       1x5                40  double
+
+【章末 P3　读回记录，保留工作区的新值】
+>> raw = 99;
+>> r = load(file);
+>> raw
+raw =
+    99
+>> r.port
+ans =
+    "07"
+>> r.raw
+ans =
+   -1.0000         0    2.5000  255.0000  256.0000
+>> r.ok
+ans =
+  1×5 logical 数组
+   0   1   0   1   0
+
+【章末 P3　核对原值、标志和通道】
+>> again = (r.raw >= 0) & (r.raw <= 255) & (r.raw == fix(r.raw));
+>> all(r.raw == [-1 0 2.5 255 256])
+ans =
+  logical
+   1
+>> all(r.ok == again)
+ans =
+  logical
+   1
+>> r.port == "07"
+ans =
+  logical
+   1
+
+【章末 P3　先转成字节会错判哪几帧】
+>> byte = uint8(r.raw)
+byte =
+  1×5 uint8 行向量
+     0     0     3   255   255
+>> x = double(byte);
+>> after = (x >= 0) & (x <= 255) & (x == fix(x))
+after =
+  1×5 logical 数组
+   1   1   1   1   1
+>> lost = after ~= r.ok
+lost =
+  1×5 logical 数组
+   1   0   1   0   1
+
+【章末编程练习　从头运行三题】
+>> p02_practice
+
+【章末 P1　码值 2 能看出半毫米差异】
+num =
+  int16
+   9
+q =
+  int16
+   5
+late =
+     5
+early =
+    4.5000
+
+【章末 P1　码值 3 掩盖了取整】
+num =
+  int16
+   14
+q =
+  int16
+   7
+late =
+     7
+early =
+     7
+
+【章末 P2　并列最远，只有第三帧越界】
+peak =
+     4
+k =
+     2
+atPeak =
+    -4
+outside =
+  1×4 logical 数组
+   0   0   1   0
+alarm =
+  logical
+   1
+
+【章末 P2　只把第三帧改到右边界】
+peak =
+     4
+k =
+     2
+atPeak =
+    -4
+outside =
+  1×4 logical 数组
+   0   0   0   0
+alarm =
+  logical
+   0
+
+【章末 P3　按原值判定，保存通道和五帧记录】
+ok =
+  1×5 logical 数组
+   0   1   0   1   0
+  Name      Size            Bytes  Class      Attributes
+  ok        1x5                 5  logical
+  port      1x1               166  string
+  raw       1x5                40  double
+
+【章末 P3　读回记录，保留工作区的新值】
+raw =
+    99
+ans =
+    "07"
+ans =
+   -1.0000         0    2.5000  255.0000  256.0000
+ans =
+  1×5 logical 数组
+   0   1   0   1   0
+
+【章末 P3　核对原值、标志和通道】
+ans =
+  logical
+   1
+ans =
+  logical
+   1
+ans =
+  logical
+   1
+
+【章末 P3　先转成字节会错判哪几帧】
+byte =
+  1×5 uint8 行向量
+     0     0     3   255   255
+after =
+  1×5 logical 数组
+   1   1   1   1   1
+lost =
+  1×5 logical 数组
+   1   0   1   0   1
+P02_PRACTICE_OK
+
 【复习　直线的一个点，修改 x 前后比较 y】
 >> x = 2; y = 2*x + 1, size(y), class(y)
 y =
