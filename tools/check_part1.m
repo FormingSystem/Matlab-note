@@ -3773,6 +3773,269 @@ function handle_formula_check
     assert(isequal(pHalf_uW,[5 0 20]))
 end
 
+function charge_formula_check
+    % 逐组复算 3.7 的输入，时间用秒，电容用法拉，电压用伏特。
+    tol = 1e-10;
+
+    disp('【3.7.2　从四个输入求出电容电压】')
+    disp('>> V = 3.3;')
+    V = 3.3;
+    disp('>> R = 1e3;')
+    R = 1e3;
+    disp('>> C = 10e-6;')
+    C = 10e-6;
+    disp('>> t = 10e-3;')
+    t = 10e-3;
+    disp('>> tau = R*C')
+    tau = R*C
+    disp('>> z = -t/tau')
+    z = -t/tau
+    disp('>> left = exp(z)')
+    left = exp(z)
+    disp('>> v = V*(1-left)')
+    v = V*(1-left)
+    assert(tau == 0.01 && z == -1 && abs(left-0.367879441171442)<tol && abs(v-2.08599784413424)<tol)
+
+    disp('【3.7.2　剩余比例与剩余电压】')
+    disp('>> gap = V*left')
+    gap = V*left
+    disp('>> total = v+gap')
+    total = v+gap
+    disp('>> vRounded = V*(1-0.3679)')
+    vRounded = V*(1-0.3679)
+    disp('>> difference = v-vRounded')
+    difference = v-vRounded
+    assert(abs(gap-1.21400215586576)<tol && abs(total-V)<tol && difference>6e-5 && difference<7e-5)
+
+    disp('【3.7.3　两种分组都通过起点】')
+    disp('>> V = 3.3;')
+    V = 3.3;
+    disp('>> R = 1e3;')
+    R = 1e3;
+    disp('>> C = 10e-6;')
+    C = 10e-6;
+    disp('>> t = 0;')
+    t = 0;
+    disp('>> vCheck = V*(1-exp(-t/(R*C)))')
+    vCheck = V*(1-exp(-t/(R*C)))
+    disp('>> vBad = V*(1-exp(-t/R*C))')
+    vBad = V*(1-exp(-t/R*C))
+    assert(vCheck == 0 && vBad == 0)
+
+    disp('【3.7.3　在一个时间常数处拆开指数】')
+    disp('>> t = 10e-3;')
+    t = 10e-3;
+    disp('>> z = -t/(R*C)')
+    z = -t/(R*C)
+    disp('>> zBad = -t/R*C')
+    zBad = -t/R*C
+    disp('>> vCheck = V*(1-exp(z))')
+    vCheck = V*(1-exp(z))
+    disp('>> vBad = V*(1-exp(zBad))')
+    vBad = V*(1-exp(zBad))
+    assert(z==-1 && abs(zBad+1e-10)<1e-20 && abs(vCheck-v)<tol && vBad>3.29e-10 && vBad<3.31e-10)
+
+    disp('【3.7.3　横坐标数值相同而单位不同】')
+    disp('>> tau = R*C;')
+    tau = R*C;
+    disp('>> t_ms = 10;')
+    t_ms = 10;
+    disp('>> zWrong = -t_ms/tau')
+    zWrong = -t_ms/tau
+    disp('>> asSeconds = V*(1-exp(zWrong))')
+    asSeconds = V*(1-exp(zWrong))
+    disp('>> t = t_ms*1e-3;')
+    t = t_ms*1e-3;
+    disp('>> zRight = -t/tau')
+    zRight = -t/tau
+    disp('>> asMillis = V*(1-exp(zRight))')
+    asMillis = V*(1-exp(zRight))
+    assert(zWrong==-1000 && asSeconds==V && zRight==-1 && asMillis==v)
+
+    disp('【3.7.3　显示到四位与实际算到零】')
+    disp('>> remainder = exp(zWrong)')
+    remainder = exp(zWrong)
+    disp('>> remainder == 0')
+    remainder == 0
+    disp('>> near = V*(1-exp(-12))')
+    near = V*(1-exp(-12))
+    disp('>> near == V')
+    near == V
+    disp('>> V-near')
+    V-near
+    assert(remainder==0 && near<V && V-near>2e-5 && V-near<2.1e-5)
+
+    disp('【3.7.4　按顺序计算三个时刻】')
+    disp('>> V = 3.3;')
+    V = 3.3;
+    disp('>> tau = 10e-3;')
+    tau = 10e-3;
+    disp('>> voltage = @(s) V.*(1-exp(-s./tau));')
+    voltage = @(s) V.*(1-exp(-s./tau));
+    disp('>> times = [0 10 20]*1e-3;')
+    times = [0 10 20]*1e-3;
+    disp('>> ratios = times./tau')
+    ratios = times./tau
+    disp('>> values = voltage(times)')
+    values = voltage(times)
+    disp('>> shape = size(values)')
+    shape = size(values)
+    assert(isequal(ratios,[0 1 2]) && isequal(shape,[1 3]) && max(abs(values-[0 v 2.85339356531918]))<tol)
+
+    disp('【3.7.4　把同一组时刻排成一列】')
+    disp('>> column = [0;10;20]*1e-3;')
+    column = [0;10;20]*1e-3;
+    disp('>> columnV = voltage(column)')
+    columnV = voltage(column)
+    disp('>> size(columnV)')
+    size(columnV)
+    assert(isequal(columnV,values.') && isequal(size(columnV),[3 1]))
+
+    disp('【3.7.4　每隔十毫秒还剩多少压差】')
+    disp('>> gaps = V-values')
+    gaps = V-values
+    disp('>> factor = exp(-1)')
+    factor = exp(-1)
+    disp('>> predicted = gaps.*factor')
+    predicted = gaps.*factor
+    disp('>> next = V-voltage(times+tau)')
+    next = V-voltage(times+tau)
+    assert(max(abs(next-predicted))<tol && all(next>0))
+
+    disp('【3.7.4　五个时间常数以后还差多少】')
+    disp('>> tLate = 5*tau')
+    tLate = 5*tau
+    disp('>> vLate = voltage(tLate)')
+    vLate = voltage(tLate)
+    disp('>> gap_mV = (V-vLate)*1e3')
+    gap_mV = (V-vLate)*1e3
+    disp('>> reached = 100*vLate/V')
+    reached = 100*vLate/V
+    assert(abs(vLate-3.27776477490302)<tol && abs(gap_mV-22.23522509698)<tol && abs(reached-99.3262053000915)<tol)
+
+    disp('【3.7.5　换电容后保持读数时刻】')
+    disp('>> V = 3.3;')
+    V = 3.3;
+    disp('>> R = 1e3;')
+    R = 1e3;
+    disp('>> C = 10e-6;')
+    C = 10e-6;
+    disp('>> t = 10e-3;')
+    t = 10e-3;
+    disp('>> tau = R*C;')
+    tau = R*C;
+    disp('>> voltage = @(s) V.*(1-exp(-s./tau));')
+    voltage = @(s) V.*(1-exp(-s./tau));
+    disp('>> before = voltage(t)')
+    before = voltage(t)
+    disp('>> C = 20e-6;')
+    C = 20e-6;
+    disp('>> [tau R*C]')
+    [tau R*C]
+    disp('>> after = voltage(t)')
+    after = voltage(t)
+    assert(tau==0.01 && R*C==0.02 && before==after && before==v)
+
+    disp('【3.7.5　更新工作区再重建函数】')
+    disp('>> tau = R*C')
+    tau = R*C
+    disp('>> oldCurve = voltage(t)')
+    oldCurve = voltage(t)
+    disp('>> voltage = @(s) V.*(1-exp(-s./tau));')
+    voltage = @(s) V.*(1-exp(-s./tau));
+    disp('>> newCurve = voltage(t)')
+    newCurve = voltage(t)
+    disp('>> vLater = voltage(2*t)')
+    vLater = voltage(2*t)
+    assert(tau==0.02 && oldCurve==v && abs(newCurve-1.29844882294831)<tol && vLater==v)
+
+    disp('【3.7.5　把时间常数也作为实参】')
+    disp('>> model = @(s,T) V.*(1-exp(-s./T));')
+    model = @(s,T) V.*(1-exp(-s./T));
+    disp('>> times = [0 10 20]*1e-3;')
+    times = [0 10 20]*1e-3;
+    disp('>> tau1 = R*10e-6;')
+    tau1 = R*10e-6;
+    disp('>> tau2 = R*20e-6;')
+    tau2 = R*20e-6;
+    disp('>> v1 = model(times,tau1)')
+    v1 = model(times,tau1)
+    disp('>> v2 = model(times,tau2)')
+    v2 = model(times,tau2)
+    assert(isequal(v1,values) && isequal(v2,[0 newCurve v]))
+
+    disp('【3.7.6　求连续电压达到门限的时刻】')
+    disp('>> V = 3.3;')
+    V = 3.3;
+    disp('>> tau = 10e-3;')
+    tau = 10e-3;
+    disp('>> limit = 2;')
+    limit = 2;
+    disp('>> fraction = 1-limit/V')
+    fraction = 1-limit/V
+    disp('>> tStar = -tau*log(fraction);')
+    tStar = -tau*log(fraction);
+    disp('>> tStar_ms = tStar*1e3')
+    tStar_ms = tStar*1e3
+    disp('>> voltage = @(s) V.*(1-exp(-s./tau));')
+    voltage = @(s) V.*(1-exp(-s./tau));
+    disp('>> check = voltage(tStar)')
+    check = voltage(tStar)
+    assert(tStar_ms>9 && tStar_ms<10 && abs(check-limit)<tol)
+
+    disp('【3.7.6　核对门限两侧的相邻采样】')
+    disp('>> ticks_ms = [9 10];')
+    ticks_ms = [9 10];
+    disp('>> samples = voltage(ticks_ms*1e-3)')
+    samples = voltage(ticks_ms*1e-3)
+    disp('>> pass = samples >= limit')
+    pass = samples >= limit
+    assert(isequal(pass,[false true]) && samples(2)==v)
+
+    disp('【3.7.6　换电容后复验采样时刻】')
+    disp('>> tau = 20e-3;')
+    tau = 20e-3;
+    disp('>> voltage = @(s) V.*(1-exp(-s./tau));')
+    voltage = @(s) V.*(1-exp(-s./tau));
+    disp('>> tStar_ms = -tau*log(1-limit/V)*1e3')
+    tStar_ms = -tau*log(1-limit/V)*1e3
+    disp('>> ticks_ms = [18 19];')
+    ticks_ms = [18 19];
+    disp('>> samples = voltage(ticks_ms*1e-3)')
+    samples = voltage(ticks_ms*1e-3)
+    disp('>> pass = samples >= limit')
+    pass = samples >= limit
+    assert(tStar_ms>18 && tStar_ms<19 && isequal(pass,[false true]))
+
+    disp('【3.7.6　两种元件组合的电压】')
+    disp('>> V = 3.3;')
+    V = 3.3;
+    disp('>> model = @(s,T) V.*(1-exp(-s./T));')
+    model = @(s,T) V.*(1-exp(-s./T));
+    disp('>> times = [10 20]*1e-3;')
+    times = [10 20]*1e-3;
+    disp('>> tauA = 1e3*20e-6;')
+    tauA = 1e3*20e-6;
+    disp('>> tauB = 2e3*10e-6;')
+    tauB = 2e3*10e-6;
+    disp('>> [tauA tauB]')
+    [tauA tauB]
+    disp('>> a = model(times,tauA)')
+    a = model(times,tauA)
+    disp('>> b = model(times,tauB)')
+    b = model(times,tauB)
+    assert(isequal(a,b) && tauA==0.02 && isequal(a,[newCurve v]))
+
+    disp('【3.7.6　增加电阻信息再求电容量】')
+    disp('>> R_known = 2e3;')
+    R_known = 2e3;
+    disp('>> C_F = tauB/R_known')
+    C_F = tauB/R_known
+    disp('>> C_uF = C_F*1e6')
+    C_uF = C_F*1e6
+    assert(abs(C_uF-10)<tol)
+end
+
 function expression_check(root)
     cd(fullfile(root,'03_formulas','examples'))
     pin_distance_check
@@ -3808,6 +4071,13 @@ function expression_check(root)
     assert(contains(practice,'HANDLE_CHECKS_OK'))
     disp('【函数句柄练习　从头复算】')
     disp('>> handle_checks')
+    disp(practice)
+
+    charge_formula_check
+    practice = run_lab(fullfile(root,'03_formulas','examples','charge_checks.m'));
+    assert(contains(practice,'CHARGE_CHECKS_OK'))
+    disp('【充电练习　从头复算】')
+    disp('>> charge_checks')
     disp(practice)
 
     disp('【补充实验　以下按复习用例独立编号，请按标题查找】')

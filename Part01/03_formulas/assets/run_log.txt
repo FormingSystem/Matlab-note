@@ -1458,6 +1458,315 @@ pHalf_uW =
      5     0    20
 HANDLE_CHECKS_OK
 
+【3.7.2　从四个输入求出电容电压】
+>> V = 3.3;
+>> R = 1e3;
+>> C = 10e-6;
+>> t = 10e-3;
+>> tau = R*C
+tau =
+    0.0100
+>> z = -t/tau
+z =
+    -1
+>> left = exp(z)
+left =
+    0.3679
+>> v = V*(1-left)
+v =
+    2.0860
+
+【3.7.2　剩余比例与剩余电压】
+>> gap = V*left
+gap =
+    1.2140
+>> total = v+gap
+total =
+    3.3000
+>> vRounded = V*(1-0.3679)
+vRounded =
+    2.0859
+>> difference = v-vRounded
+difference =
+   6.7844e-05
+
+【3.7.3　两种分组都通过起点】
+>> V = 3.3;
+>> R = 1e3;
+>> C = 10e-6;
+>> t = 0;
+>> vCheck = V*(1-exp(-t/(R*C)))
+vCheck =
+     0
+>> vBad = V*(1-exp(-t/R*C))
+vBad =
+     0
+
+【3.7.3　在一个时间常数处拆开指数】
+>> t = 10e-3;
+>> z = -t/(R*C)
+z =
+    -1
+>> zBad = -t/R*C
+zBad =
+  -1.0000e-10
+>> vCheck = V*(1-exp(z))
+vCheck =
+    2.0860
+>> vBad = V*(1-exp(zBad))
+vBad =
+   3.3000e-10
+
+【3.7.3　横坐标数值相同而单位不同】
+>> tau = R*C;
+>> t_ms = 10;
+>> zWrong = -t_ms/tau
+zWrong =
+       -1000
+>> asSeconds = V*(1-exp(zWrong))
+asSeconds =
+    3.3000
+>> t = t_ms*1e-3;
+>> zRight = -t/tau
+zRight =
+    -1
+>> asMillis = V*(1-exp(zRight))
+asMillis =
+    2.0860
+
+【3.7.3　显示到四位与实际算到零】
+>> remainder = exp(zWrong)
+remainder =
+     0
+>> remainder == 0
+ans =
+  logical
+   1
+>> near = V*(1-exp(-12))
+near =
+    3.3000
+>> near == V
+ans =
+  logical
+   0
+>> V-near
+ans =
+   2.0276e-05
+
+【3.7.4　按顺序计算三个时刻】
+>> V = 3.3;
+>> tau = 10e-3;
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> times = [0 10 20]*1e-3;
+>> ratios = times./tau
+ratios =
+     0     1     2
+>> values = voltage(times)
+values =
+         0    2.0860    2.8534
+>> shape = size(values)
+shape =
+     1     3
+
+【3.7.4　把同一组时刻排成一列】
+>> column = [0;10;20]*1e-3;
+>> columnV = voltage(column)
+columnV =
+         0
+    2.0860
+    2.8534
+>> size(columnV)
+ans =
+     3     1
+
+【3.7.4　每隔十毫秒还剩多少压差】
+>> gaps = V-values
+gaps =
+    3.3000    1.2140    0.4466
+>> factor = exp(-1)
+factor =
+    0.3679
+>> predicted = gaps.*factor
+predicted =
+    1.2140    0.4466    0.1643
+>> next = V-voltage(times+tau)
+next =
+    1.2140    0.4466    0.1643
+
+【3.7.4　五个时间常数以后还差多少】
+>> tLate = 5*tau
+tLate =
+    0.0500
+>> vLate = voltage(tLate)
+vLate =
+    3.2778
+>> gap_mV = (V-vLate)*1e3
+gap_mV =
+   22.2352
+>> reached = 100*vLate/V
+reached =
+   99.3262
+
+【3.7.5　换电容后保持读数时刻】
+>> V = 3.3;
+>> R = 1e3;
+>> C = 10e-6;
+>> t = 10e-3;
+>> tau = R*C;
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> before = voltage(t)
+before =
+    2.0860
+>> C = 20e-6;
+>> [tau R*C]
+ans =
+    0.0100    0.0200
+>> after = voltage(t)
+after =
+    2.0860
+
+【3.7.5　更新工作区再重建函数】
+>> tau = R*C
+tau =
+    0.0200
+>> oldCurve = voltage(t)
+oldCurve =
+    2.0860
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> newCurve = voltage(t)
+newCurve =
+    1.2984
+>> vLater = voltage(2*t)
+vLater =
+    2.0860
+
+【3.7.5　把时间常数也作为实参】
+>> model = @(s,T) V.*(1-exp(-s./T));
+>> times = [0 10 20]*1e-3;
+>> tau1 = R*10e-6;
+>> tau2 = R*20e-6;
+>> v1 = model(times,tau1)
+v1 =
+         0    2.0860    2.8534
+>> v2 = model(times,tau2)
+v2 =
+         0    1.2984    2.0860
+
+【3.7.6　求连续电压达到门限的时刻】
+>> V = 3.3;
+>> tau = 10e-3;
+>> limit = 2;
+>> fraction = 1-limit/V
+fraction =
+    0.3939
+>> tStar = -tau*log(fraction);
+>> tStar_ms = tStar*1e3
+tStar_ms =
+    9.3156
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> check = voltage(tStar)
+check =
+     2
+
+【3.7.6　核对门限两侧的相邻采样】
+>> ticks_ms = [9 10];
+>> samples = voltage(ticks_ms*1e-3)
+samples =
+    1.9583    2.0860
+>> pass = samples >= limit
+pass =
+  1×2 logical 数组
+   0   1
+
+【3.7.6　换电容后复验采样时刻】
+>> tau = 20e-3;
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> tStar_ms = -tau*log(1-limit/V)*1e3
+tStar_ms =
+   18.6312
+>> ticks_ms = [18 19];
+>> samples = voltage(ticks_ms*1e-3)
+samples =
+    1.9583    2.0238
+>> pass = samples >= limit
+pass =
+  1×2 logical 数组
+   0   1
+
+【3.7.6　两种元件组合的电压】
+>> V = 3.3;
+>> model = @(s,T) V.*(1-exp(-s./T));
+>> times = [10 20]*1e-3;
+>> tauA = 1e3*20e-6;
+>> tauB = 2e3*10e-6;
+>> [tauA tauB]
+ans =
+    0.0200    0.0200
+>> a = model(times,tauA)
+a =
+    1.2984    2.0860
+>> b = model(times,tauB)
+b =
+    1.2984    2.0860
+
+【3.7.6　增加电阻信息再求电容量】
+>> R_known = 2e3;
+>> C_F = tauB/R_known
+C_F =
+   1.0000e-05
+>> C_uF = C_F*1e6
+C_uF =
+    10
+
+【充电练习　从头复算】
+>> charge_checks
+
+【求连续电压达到门限的时刻】
+fraction =
+    0.3939
+tStar_ms =
+    9.3156
+check =
+     2
+
+【核对门限两侧的相邻采样】
+samples =
+    1.9583    2.0860
+pass =
+  1×2 logical 数组
+   0   1
+
+【换电容后复验采样时刻】
+tStar_ms =
+   18.6312
+samples =
+    1.9583    2.0238
+pass =
+  1×2 logical 数组
+   0   1
+
+【两种元件组合的电压】
+ans =
+    0.0200    0.0200
+a =
+    1.2984    2.0860
+b =
+    1.2984    2.0860
+
+【增加电阻信息再求电容量】
+C_F =
+   1.0000e-05
+C_uF =
+    10
+
+【复验　把采样间隔改成 2 ms】
+samples =
+    1.9583    2.0860
+pass =
+  1×2 logical 数组
+   0   1
+CHARGE_CHECKS_OK
+
 【补充实验　以下按复习用例独立编号，请按标题查找】
 
 【例 3.1，读出乘法、加法和分组】
