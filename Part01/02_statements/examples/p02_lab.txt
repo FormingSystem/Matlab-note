@@ -198,7 +198,46 @@ stored =
 ans =
   uint8
    0
-【2.6】只读回指定变量，保留工作区里的新值
+【2.6.7　读程序，旧字段和更新后的文件】
+ans =
+  1×3 int16 行向量
+    0    6   -1
+ans =
+    12
+ans =
+    "05"
+  Name      Size            Bytes  Class     Attributes
+
+  raw       1x1                 8  double
+
+【2.6.8　写程序，保留新值并读回三项】
+raw =
+    99
+ans =
+  1×3 int16 行向量
+    8    0   -1
+ans =
+  1×3 logical 数组
+   1   1   0
+ans =
+    "08"
+【2.6.8　核对盘上类型、尺寸和三个值】
+  Name       Size            Bytes  Class      Attributes
+
+  port       1x1               166  string
+  raw        1x3                 6  int16
+  valid      1x3                 3  logical
+
+ans =
+  logical
+   1
+ans =
+  logical
+   1
+ans =
+  logical
+   1
+【2.6】读回文件中的三项，保留工作区里的新值
 raw =
     99
 ans =

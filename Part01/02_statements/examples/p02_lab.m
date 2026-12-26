@@ -196,7 +196,49 @@ s = "0";
 uint8(str2double(s)-0.5)
 assert(uint8(str2double(s)-0.5) == 0)
 
-disp('【2.6】只读回指定变量，保留工作区里的新值')
+disp('【2.6.7　读程序，旧字段和更新后的文件】')
+f = [tempname '.mat'];
+raw = int16([0 6 -1]);
+port = "05";
+save(f,'raw','port')
+raw = 12;
+old = load(f,'raw');
+save(f,'raw','-append')
+latest = load(f);
+old.raw
+latest.raw
+latest.port
+whos raw
+assert(isequal(fieldnames(old),{'raw'}) && isa(old.raw,'int16'))
+assert(isequal(old.raw,[0 6 -1]) && isa(latest.raw,'double') && latest.raw == 12)
+assert(latest.port == "05" && raw == 12)
+delete(f)
+
+disp('【2.6.8　写程序，保留新值并读回三项】')
+dst = [tempname '.mat'];
+raw = int16([8 0 -1]);
+valid = (raw >= 0) & (raw <= 255);
+port = "08";
+save(dst,'raw','valid','port')
+raw = 99;
+r = load(dst);
+raw
+r.raw
+r.valid
+r.port
+assert(isa(raw,'double') && raw == 99 && isa(r.raw,'int16'))
+assert(isequal(r.raw,[8 0 -1]) && islogical(r.valid) && isequal(r.valid,[1 1 0]))
+assert(isstring(r.port) && isscalar(r.port) && r.port == "08")
+disp('【2.6.8　核对盘上类型、尺寸和三个值】')
+whos('-file',dst)
+flags = (r.raw >= 0) & (r.raw <= 255);
+all(flags == r.valid)
+all(r.raw == int16([8 0 -1]))
+r.port == "08"
+assert(isequal(flags,r.valid) && all(r.raw == int16([8 0 -1])) && r.port == "08")
+delete(dst)
+
+disp('【2.6】读回文件中的三项，保留工作区里的新值')
 raw = int16([-1 0 3]);
 valid = (raw >= 0) & (raw <= 255);
 port = "03";

@@ -1686,12 +1686,335 @@ function logic_check
     assert((any(r) & any(w)) && any(r & w))
 end
 
+function archive_check
+    % 两个空目录模拟重开前后的不同位置。回到原目录后只清理本次的文件。
+    original = pwd;
+    savedDir = tempname;
+    otherDir = fullfile(savedDir,'other');
+    assert(mkdir(otherDir))
+    cleanup = onCleanup(@() close_archive(original,savedDir,otherDir)); %#ok<NASGU>
+    cd(savedDir)
+    format short
+    disp('【2.6.1　封存前核对类型、尺寸和名称】')
+    disp('>> raw = [-1 0 3];')
+    raw = [-1 0 3];
+    disp('>> valid = (raw >= 0) & (raw <= 255) & (raw == fix(raw));')
+    valid = (raw >= 0) & (raw <= 255) & (raw == fix(raw));
+    disp('>> channel = "03";')
+    channel = "03";
+    disp('>> raw = int16(raw);')
+    raw = int16(raw);
+    disp('>> port = channel;')
+    port = channel;
+    disp('>> whos raw valid channel port')
+    whos raw valid channel port
+    assert(isa(raw,'int16') && isequal(raw,[-1 0 3]))
+    assert(islogical(valid) && isequal(valid,[0 1 1]))
+    assert(isstring(port) && isscalar(port) && port == "03" && port == channel)
+
+    disp('【2.6.2　确认目标文件尚不存在】')
+    disp('>> file = fullfile(pwd,''ruler03.mat'');')
+    file = fullfile(pwd,'ruler03.mat');
+    disp('>> isfile(file)')
+    isfile(file)
+    assert(~isfile(file) && strcmp(file,fullfile(savedDir,'ruler03.mat')))
+
+    disp('【2.6.2　只保存原码、有效标志和通道】')
+    disp('>> save(file,''raw'',''valid'',''port'')')
+    save(file,'raw','valid','port')
+    disp('>> isfile(file)')
+    isfile(file)
+    disp('>> whos(''-file'',file)')
+    whos('-file',file)
+    assert(isequal(sort(who('-file',file)),{'port';'raw';'valid'}))
+
+    disp('【2.6.2　修改工作区原码，再查盘上的记录】')
+    disp('>> raw = 99;')
+    raw = 99;
+    disp('>> whos raw')
+    whos raw
+    disp('>> whos(''-file'',file)')
+    whos('-file',file)
+    assert(isa(raw,'double') && raw == 99)
+
+    % 实际重开由桌面实验验证，批处理在此移除上一组的输入。
+    clear file raw valid port channel
+    cd(otherDir)
+    disp('【2.6.3　模拟重开，当前文件夹里还找不到记录】')
+    disp('>> exist(''file'',''var'')')
+    exist('file','var')
+    disp('>> exist(''raw'',''var'')')
+    exist('raw','var')
+    disp('>> isfile(''ruler03.mat'')')
+    isfile('ruler03.mat')
+    assert(~exist('file','var') && ~exist('raw','var') && ~isfile('ruler03.mat'))
+
+    cd(savedDir)
+    disp('【2.6.3　回到保存目录，重新确定路径】')
+    disp('>> file = fullfile(pwd,''ruler03.mat'');')
+    file = fullfile(pwd,'ruler03.mat');
+    disp('>> isfile(file)')
+    isfile(file)
+    assert(isfile(file) && strcmp(file,fullfile(savedDir,'ruler03.mat')))
+
+    disp('【2.6.3　只读原码，保留工作区里的 99】')
+    disp('>> whos(''-file'',file)')
+    whos('-file',file)
+    disp('>> raw = 99;')
+    raw = 99;
+    disp('>> rec = load(file,''raw'');')
+    rec = load(file,'raw');
+    disp('>> raw')
+    raw
+    disp('>> rec.raw')
+    rec.raw
+    assert(isequal(fieldnames(rec),{'raw'}) && isequal(rec.raw,[-1 0 3]))
+    assert(isa(rec.raw,'int16') && isa(raw,'double') && raw == 99)
+
+    disp('【2.6.3　查找没有读入的通道字段】')
+    disp('>> rec.port')
+    try
+        rec.port
+        error('archive:ExpectedMissingField','未读入这个字段，取值应失败')
+    catch ME
+        assert(strcmp(ME.identifier,'MATLAB:nonExistentField'))
+        disp(ME.message)
+    end
+    assert(~isfield(rec,'port'))
+
+    disp('【2.6.3　再次赋值后只剩通道字段】')
+    disp('>> rec = load(file,''port'');')
+    rec = load(file,'port');
+    disp('>> rec.port')
+    rec.port
+    disp('>> rec.raw')
+    try
+        rec.raw
+        error('archive:ExpectedMissingField','未读入这个字段，取值应失败')
+    catch ME
+        assert(strcmp(ME.identifier,'MATLAB:nonExistentField'))
+        disp(ME.message)
+    end
+    assert(isequal(fieldnames(rec),{'port'}) && rec.port == "03")
+
+    disp('【2.6.3　读回全部字段，核对原码和有效标志】')
+    disp('>> rec = load(file);')
+    rec = load(file);
+    disp('>> rec.raw')
+    rec.raw
+    disp('>> rec.valid')
+    rec.valid
+    disp('>> rec.port')
+    rec.port
+    disp('>> raw')
+    raw
+    assert(isequal(rec.raw,[-1 0 3]) && raw == 99)
+    assert(islogical(rec.valid) && isequal(rec.valid,[0 1 1]) && rec.port == "03")
+
+    disp('【2.6.4　不接输出时覆盖同名原码】')
+    disp('>> raw = 99;')
+    raw = 99;
+    disp('>> port = "09";')
+    port = "09";
+    disp('>> load(file,''raw'')')
+    load(file,'raw')
+    disp('>> raw')
+    raw
+    disp('>> port')
+    port
+    disp('>> whos raw')
+    whos raw
+    assert(isa(raw,'int16') && isequal(raw,rec.raw) && port == "09")
+
+    disp('【2.6.4　清除指定变量后从文件恢复三项】')
+    disp('>> clear raw valid port')
+    clear raw valid port
+    disp('>> isfile(file)')
+    isfile(file)
+    disp('>> load(file,''raw'',''valid'',''port'')')
+    load(file,'raw','valid','port')
+    disp('>> whos raw valid port')
+    whos raw valid port
+    disp('>> port')
+    port
+    assert(isa(raw,'int16') && isequal(raw,rec.raw))
+    assert(islogical(valid) && isequal(valid,rec.valid))
+    assert(isstring(port) && isscalar(port) && port == "03")
+
+    disp('【2.6.5　从完全相同的两份临时记录开始】')
+    disp('>> raw = int16([-1 0 3]);')
+    raw = int16([-1 0 3]);
+    disp('>> valid = (raw >= 0) & (raw <= 255);')
+    valid = (raw >= 0) & (raw <= 255);
+    disp('>> a = [tempname ''.mat''];')
+    a = [tempname '.mat'];
+    disp('>> b = [tempname ''.mat''];')
+    b = [tempname '.mat'];
+    disp('>> save(a,''raw'',''valid'')')
+    save(a,'raw','valid')
+    clean_a = onCleanup(@() delete(a)); %#ok<NASGU>
+    disp('>> save(b,''raw'',''valid'')')
+    save(b,'raw','valid')
+    clean_b = onCleanup(@() delete(b)); %#ok<NASGU>
+    disp('>> whos(''-file'',a)')
+    whos('-file',a)
+    disp('>> whos(''-file'',b)')
+    whos('-file',b)
+    assert(~strcmp(a,b) && isequal(load(a),load(b)))
+
+    disp('【2.6.5　重写第一份，给第二份追加通道】')
+    disp('>> port = "03";')
+    port = "03";
+    disp('>> save(a,''port'')')
+    save(a,'port')
+    disp('>> save(b,''port'',''-append'')')
+    save(b,'port','-append')
+    disp('>> whos(''-file'',a)')
+    whos('-file',a)
+    disp('>> whos(''-file'',b)')
+    whos('-file',b)
+    onlyPort = load(a);
+    assert(isequal(fieldnames(onlyPort),{'port'}) && onlyPort.port == "03")
+    assert(isequal(load(b),rec))
+
+    disp('【2.6.6　只更新原码，检查留下的两个变量】')
+    disp('>> raw = int16([4 -1 0]);')
+    raw = int16([4 -1 0]);
+    disp('>> save(b,''raw'',''-append'')')
+    save(b,'raw','-append')
+    disp('>> snap = load(b);')
+    snap = load(b);
+    disp('>> snap.raw')
+    snap.raw
+    disp('>> snap.valid')
+    snap.valid
+    disp('>> snap.port')
+    snap.port
+    assert(isa(snap.raw,'int16') && isequal(snap.raw,[4 -1 0]))
+    assert(isequal(snap.valid,[0 1 1]) && snap.port == "03")
+
+    disp('【2.6.6　有效项总数相同，位置不同】')
+    disp('>> again = (snap.raw >= 0) & (snap.raw <= 255)')
+    again = (snap.raw >= 0) & (snap.raw <= 255)
+    disp('>> differs = snap.valid ~= again')
+    differs = snap.valid ~= again
+    disp('>> consistent = all(snap.valid == again)')
+    consistent = all(snap.valid == again)
+    assert(isequal(again,[1 0 1]) && sum(again) == sum(snap.valid))
+    assert(isequal(differs,[1 1 0]) && ~consistent)
+
+    disp('【2.6.6　把一致的三项另存为新文件】')
+    disp('>> raw = snap.raw;')
+    raw = snap.raw;
+    disp('>> valid = again;')
+    valid = again;
+    disp('>> port = snap.port;')
+    port = snap.port;
+    disp('>> c = [tempname ''.mat''];')
+    c = [tempname '.mat'];
+    disp('>> save(c,''raw'',''valid'',''port'')')
+    save(c,'raw','valid','port')
+    clean_c = onCleanup(@() delete(c)); %#ok<NASGU>
+    disp('>> fixed = load(c);')
+    fixed = load(c);
+    disp('>> fixed.raw')
+    fixed.raw
+    disp('>> fixed.valid')
+    fixed.valid
+    disp('>> fixed.port')
+    fixed.port
+    assert(isequal(fixed.raw,[4 -1 0]) && isequal(fixed.valid,[1 0 1]))
+    assert(fixed.port == "03" && isequal(load(b),snap))
+
+    disp('【2.6.7　读程序，旧字段和更新后的文件】')
+    disp('>> f = [tempname ''.mat''];')
+    f = [tempname '.mat'];
+    disp('>> raw = int16([0 6 -1]);')
+    raw = int16([0 6 -1]);
+    disp('>> port = "05";')
+    port = "05";
+    disp('>> save(f,''raw'',''port'')')
+    save(f,'raw','port')
+    clean_f = onCleanup(@() delete(f)); %#ok<NASGU>
+    disp('>> raw = 12;')
+    raw = 12;
+    disp('>> old = load(f,''raw'');')
+    old = load(f,'raw');
+    disp('>> save(f,''raw'',''-append'')')
+    save(f,'raw','-append')
+    disp('>> latest = load(f);')
+    latest = load(f);
+    disp('>> old.raw')
+    old.raw
+    disp('>> latest.raw')
+    latest.raw
+    disp('>> latest.port')
+    latest.port
+    disp('>> whos raw')
+    whos raw
+    assert(isequal(fieldnames(old),{'raw'}) && isa(old.raw,'int16'))
+    assert(isequal(old.raw,[0 6 -1]) && isa(latest.raw,'double') && latest.raw == 12)
+    assert(latest.port == "05" && raw == 12)
+
+    disp('【2.6.8　写程序，保留新值并读回三项】')
+    disp('>> dst = [tempname ''.mat''];')
+    dst = [tempname '.mat'];
+    disp('>> raw = int16([8 0 -1]);')
+    raw = int16([8 0 -1]);
+    disp('>> valid = (raw >= 0) & (raw <= 255);')
+    valid = (raw >= 0) & (raw <= 255);
+    disp('>> port = "08";')
+    port = "08";
+    disp('>> save(dst,''raw'',''valid'',''port'')')
+    save(dst,'raw','valid','port')
+    clean_dst = onCleanup(@() delete(dst)); %#ok<NASGU>
+    disp('>> raw = 99;')
+    raw = 99;
+    disp('>> r = load(dst);')
+    r = load(dst);
+    disp('>> raw')
+    raw
+    disp('>> r.raw')
+    r.raw
+    disp('>> r.valid')
+    r.valid
+    disp('>> r.port')
+    r.port
+    assert(isa(raw,'double') && raw == 99 && isa(r.raw,'int16'))
+    assert(isequal(r.raw,[8 0 -1]) && islogical(r.valid) && isequal(r.valid,[1 1 0]))
+    assert(isstring(r.port) && isscalar(r.port) && r.port == "08")
+
+    disp('【2.6.8　核对盘上类型、尺寸和三个值】')
+    disp('>> whos(''-file'',dst)')
+    whos('-file',dst)
+    disp('>> flags = (r.raw >= 0) & (r.raw <= 255);')
+    flags = (r.raw >= 0) & (r.raw <= 255);
+    disp('>> all(flags == r.valid)')
+    all(flags == r.valid)
+    disp('>> all(r.raw == int16([8 0 -1]))')
+    all(r.raw == int16([8 0 -1]))
+    disp('>> r.port == "08"')
+    r.port == "08"
+    assert(isequal(flags,r.valid) && all(r.raw == int16([8 0 -1])) && r.port == "08")
+end
+
+function close_archive(original,savedDir,otherDir)
+    cd(original)
+    file = fullfile(savedDir,'ruler03.mat');
+    if isfile(file)
+        delete(file)
+    end
+    rmdir(otherDir)
+    rmdir(savedDir)
+end
+
 function type_check(root)
     assignment_check(root)
     scalar_check
     calls_check(root)
     precision_check(root)
     logic_check
+    archive_check
     % 旧讲义仍链接本章日志，原例按原变量名另行复算。
     disp('【复习　直线的一个点，修改 x 前后比较 y】')
     disp('>> x = 2; y = 2*x + 1, size(y), class(y)')
