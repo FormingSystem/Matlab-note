@@ -1767,6 +1767,346 @@ pass =
    0   1
 CHARGE_CHECKS_OK
 
+【显示限幅 A1　一个数先后与两个界限比较】
+>> lo = -2;
+>> hi = 4;
+>> u = 6;
+>> low = max(u,lo)
+low =
+     6
+>> shown = min(low,hi)
+shown =
+     4
+
+【显示限幅 A1　换成下限外的数】
+>> u = -3;
+>> low = max(u,lo)
+low =
+    -2
+>> shown = min(low,hi)
+shown =
+    -2
+
+【显示限幅 A1　整行找极值或逐项比较】
+>> u = [-3 -2 0 4 6];
+>> peak = max(u)
+peak =
+     6
+>> bottom = min(u)
+bottom =
+    -3
+>> lowLimited = max(u,lo)
+lowLimited =
+    -2    -2     0     4     6
+>> size(lowLimited)
+ans =
+     1     5
+
+【显示限幅 A1　用一次调用合并两次比较】
+>> shown = min(lowLimited,hi)
+shown =
+    -2    -2     0     4     4
+>> displayPos = @(p) min(max(p,lo),hi);
+>> again = displayPos(u)
+again =
+    -2    -2     0     4     4
+>> size(again)
+ans =
+     1     5
+
+【显示限幅 A2　程序清单 3.4　按列核对定位销读数】
+>> % 码值已经通过协议检查。位移、距离和高度的单位均为 mm。
+>> codes = [1 3 5];
+>> height_mm = 4;
+>> offset = @(x) (3.*x-3)./2;
+>> distanceAt = @(x,h) sqrt(offset(x).^2 + h.^2);
+>> displayPos = @(u) min(max(u,-2),4);
+>> offset_mm = offset(codes);
+>> distance_mm = distanceAt(codes,height_mm);
+>> shown_mm = displayPos(offset_mm);
+>> disp('从上到下依次是码值、水平位移、距离、显示位移。长度单位为 mm。')
+从上到下依次是码值、水平位移、距离、显示位移。长度单位为 mm。
+>> result = [codes; offset_mm; distance_mm; shown_mm]
+result =
+    1.0000    3.0000    5.0000
+         0    3.0000    6.0000
+    4.0000    5.0000    7.2111
+         0    3.0000    4.0000
+
+【显示限幅 A2　显示值参与几何公式】
+>> fromScreen = sqrt(shown_mm.^2 + height_mm.^2)
+fromScreen =
+    4.0000    5.0000    5.6569
+>> fromOffset = distance_mm
+fromOffset =
+    4.0000    5.0000    7.2111
+>> lost_mm = fromOffset-fromScreen
+lost_mm =
+         0         0    1.5542
+
+【显示限幅 A2　屏幕同为四毫米的两次输入】
+>> u = [4 6];
+>> onScreen = displayPos(u)
+onScreen =
+     4     4
+>> above = u > 4
+above =
+  1×2 logical 数组
+   0   1
+>> distance = sqrt(u.^2 + height_mm.^2)
+distance =
+    5.6569    7.2111
+
+【显示限幅 A2　换一块量程更大的显示器】
+>> wide = @(p) min(max(p,-2),8);
+>> fromRaw = wide(offset_mm)
+fromRaw =
+     0     3     6
+>> fromSavedScreen = wide(shown_mm)
+fromSavedScreen =
+     0     3     4
+>> distance_mm
+distance_mm =
+    4.0000    5.0000    7.2111
+
+【显示限幅 A2　端点和越界的判据】
+>> lo = -2;
+>> hi = 4;
+>> u = [-3 -2 0 4 6];
+>> shown = displayPos(u);
+>> touch = (u == lo) | (u == hi)
+touch =
+  1×5 logical 数组
+   0   1   0   1   0
+>> outside = (u < lo) | (u > hi)
+outside =
+  1×5 logical 数组
+   1   0   0   0   1
+>> changed = shown ~= u
+changed =
+  1×5 logical 数组
+   1   0   0   0   1
+>> atEdge = (shown == lo) | (shown == hi)
+atEdge =
+  1×5 logical 数组
+   1   1   0   1   1
+
+【显示限幅 A2　换次序与换界限】
+>> upperFirst = max(min(u,hi),lo)
+upperFirst =
+    -2    -2     0     4     4
+>> wrong = min(max(u,hi),lo)
+wrong =
+    -2    -2    -2    -2    -2
+>> ordered = lo <= hi
+ordered =
+  logical
+   1
+>> reversed = hi <= lo
+reversed =
+  logical
+   0
+
+【显示限幅 A2　两个界限相同】
+>> fixed = min(max(u,1),1)
+fixed =
+     1     1     1     1     1
+>> fixedAgain = max(min(u,1),1)
+fixedAgain =
+     1     1     1     1     1
+
+【显示限幅 A3　越界标志为何漏报】
+>> p = [-1 2 5];
+>> show = @(x) min(max(x,-1),3);
+>> y = show(p)
+y =
+    -1     2     3
+>> late = (y < -1) | (y > 3)
+late =
+  1×3 logical 数组
+   0   0   0
+>> rawFlag = (p < -1) | (p > 3)
+rawFlag =
+  1×3 logical 数组
+   0   0   1
+
+【显示限幅 A3　用端点区分误报和越界】
+>> p = [-1 2 3];
+>> y = show(p)
+y =
+    -1     2     3
+>> byEdge = (y <= -1) | (y >= 3)
+byEdge =
+  1×3 logical 数组
+   1   0   1
+>> rawFlag = (p < -1) | (p > 3)
+rawFlag =
+  1×3 logical 数组
+   0   0   0
+
+【显示限幅 A3　原码换算与独立判断】
+>> code = [0;2;6;8;12];
+>> temp = 5.*code-10
+temp =
+   -10
+     0
+    20
+    30
+    50
+>> alarm = temp > 35
+alarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   1
+>> size(temp)
+ans =
+     5     1
+
+【显示限幅 A3　同一列温度在两档的显示】
+>> showTemp = @(x,L,H) min(max(x,L),H);
+>> narrow = showTemp(temp,0,30)
+narrow =
+     0
+     0
+    20
+    30
+    30
+>> wide = showTemp(temp,-20,60)
+wide =
+   -10
+     0
+    20
+    30
+    50
+>> fromNarrow = showTemp(narrow,-20,60)
+fromNarrow =
+     0
+     0
+    20
+    30
+    30
+
+【显示限幅 A3　显示改写和告警逐项比较】
+>> modified = narrow ~= temp
+modified =
+  5×1 logical 数组
+   1
+   0
+   0
+   0
+   1
+>> wrongAlarm = narrow > 35
+wrongAlarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   0
+>> alarm
+alarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   1
+
+【限幅练习　从头复算】
+>> display_checks
+
+【越界标志为何漏报】
+y =
+    -1     2     3
+late =
+  1×3 logical 数组
+   0   0   0
+rawFlag =
+  1×3 logical 数组
+   0   0   1
+
+【用端点区分误报和越界】
+y =
+    -1     2     3
+byEdge =
+  1×3 logical 数组
+   1   0   1
+rawFlag =
+  1×3 logical 数组
+   0   0   0
+
+【原码换算与独立判断】
+temp =
+   -10
+     0
+    20
+    30
+    50
+alarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   1
+ans =
+     5     1
+
+【同一列温度在两档的显示】
+narrow =
+     0
+     0
+    20
+    30
+    30
+wide =
+   -10
+     0
+    20
+    30
+    50
+fromNarrow =
+     0
+     0
+    20
+    30
+    30
+
+【显示改写和告警逐项比较】
+modified =
+  5×1 logical 数组
+   1
+   0
+   0
+   0
+   1
+wrongAlarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   0
+alarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   1
+
+【复验　把最后一个码值从 12 换成 9】
+ans =
+   -10     0   -10     0
+     0     0     0     0
+    20    20    20     0
+    30    30    30     0
+    35    30    35     0
+DISPLAY_CHECKS_OK
+
 【补充实验　以下按复习用例独立编号，请按标题查找】
 
 【例 3.1，读出乘法、加法和分组】

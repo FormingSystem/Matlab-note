@@ -4036,6 +4036,204 @@ function charge_formula_check
     assert(abs(C_uF-10)<tol)
 end
 
+function display_formula_check
+    % 按三页复算显示限幅。输入为有限实数，长度用 mm，温度用摄氏度。
+
+    disp('【显示限幅 A1　一个数先后与两个界限比较】')
+    disp('>> lo = -2;')
+    lo = -2;
+    disp('>> hi = 4;')
+    hi = 4;
+    disp('>> u = 6;')
+    u = 6;
+    disp('>> low = max(u,lo)')
+    low = max(u,lo)
+    disp('>> shown = min(low,hi)')
+    shown = min(low,hi)
+    assert(low==6 && shown==4)
+
+    disp('【显示限幅 A1　换成下限外的数】')
+    disp('>> u = -3;')
+    u = -3;
+    disp('>> low = max(u,lo)')
+    low = max(u,lo)
+    disp('>> shown = min(low,hi)')
+    shown = min(low,hi)
+    assert(low==-2 && shown==-2)
+
+    disp('【显示限幅 A1　整行找极值或逐项比较】')
+    disp('>> u = [-3 -2 0 4 6];')
+    u = [-3 -2 0 4 6];
+    disp('>> peak = max(u)')
+    peak = max(u)
+    disp('>> bottom = min(u)')
+    bottom = min(u)
+    disp('>> lowLimited = max(u,lo)')
+    lowLimited = max(u,lo)
+    disp('>> size(lowLimited)')
+    size(lowLimited)
+    assert(peak==6 && bottom==-3 && isequal(lowLimited,[-2 -2 0 4 6]))
+
+    disp('【显示限幅 A1　用一次调用合并两次比较】')
+    disp('>> shown = min(lowLimited,hi)')
+    shown = min(lowLimited,hi)
+    disp('>> displayPos = @(p) min(max(p,lo),hi);')
+    displayPos = @(p) min(max(p,lo),hi);
+    disp('>> again = displayPos(u)')
+    again = displayPos(u)
+    disp('>> size(again)')
+    size(again)
+    assert(isequal(shown,[-2 -2 0 4 4]) && isequal(again,shown))
+
+    disp('【显示限幅 A2　程序清单 3.4　按列核对定位销读数】')
+    disp('>> % 码值已经通过协议检查。位移、距离和高度的单位均为 mm。')
+    % 码值已经通过协议检查。位移、距离和高度的单位均为 mm。
+    disp('>> codes = [1 3 5];')
+    codes = [1 3 5];
+    disp('>> height_mm = 4;')
+    height_mm = 4;
+    disp('>> offset = @(x) (3.*x-3)./2;')
+    offset = @(x) (3.*x-3)./2;
+    disp('>> distanceAt = @(x,h) sqrt(offset(x).^2 + h.^2);')
+    distanceAt = @(x,h) sqrt(offset(x).^2 + h.^2);
+    disp('>> displayPos = @(u) min(max(u,-2),4);')
+    displayPos = @(u) min(max(u,-2),4);
+    disp('>> offset_mm = offset(codes);')
+    offset_mm = offset(codes);
+    disp('>> distance_mm = distanceAt(codes,height_mm);')
+    distance_mm = distanceAt(codes,height_mm);
+    disp('>> shown_mm = displayPos(offset_mm);')
+    shown_mm = displayPos(offset_mm);
+    disp('>> disp(''从上到下依次是码值、水平位移、距离、显示位移。长度单位为 mm。'')')
+    disp('从上到下依次是码值、水平位移、距离、显示位移。长度单位为 mm。')
+    disp('>> result = [codes; offset_mm; distance_mm; shown_mm]')
+    result = [codes; offset_mm; distance_mm; shown_mm]
+    assert(isequal(result,[1 3 5;0 3 6;4 5 sqrt(52);0 3 4]))
+
+    disp('【显示限幅 A2　显示值参与几何公式】')
+    disp('>> fromScreen = sqrt(shown_mm.^2 + height_mm.^2)')
+    fromScreen = sqrt(shown_mm.^2 + height_mm.^2)
+    disp('>> fromOffset = distance_mm')
+    fromOffset = distance_mm
+    disp('>> lost_mm = fromOffset-fromScreen')
+    lost_mm = fromOffset-fromScreen
+    assert(isequal(fromScreen,[4 5 sqrt(32)]) && isequal(fromOffset,[4 5 sqrt(52)]) && abs(lost_mm(3)-1.5542483014)<1e-9)
+
+    disp('【显示限幅 A2　屏幕同为四毫米的两次输入】')
+    disp('>> u = [4 6];')
+    u = [4 6];
+    disp('>> onScreen = displayPos(u)')
+    onScreen = displayPos(u)
+    disp('>> above = u > 4')
+    above = u > 4
+    disp('>> distance = sqrt(u.^2 + height_mm.^2)')
+    distance = sqrt(u.^2 + height_mm.^2)
+    assert(isequal(onScreen,[4 4]) && isequal(above,[false true]) && isequal(distance,[sqrt(32) sqrt(52)]))
+
+    disp('【显示限幅 A2　换一块量程更大的显示器】')
+    disp('>> wide = @(p) min(max(p,-2),8);')
+    wide = @(p) min(max(p,-2),8);
+    disp('>> fromRaw = wide(offset_mm)')
+    fromRaw = wide(offset_mm)
+    disp('>> fromSavedScreen = wide(shown_mm)')
+    fromSavedScreen = wide(shown_mm)
+    disp('>> distance_mm')
+    distance_mm
+    assert(isequal(fromRaw,[0 3 6]) && isequal(fromSavedScreen,[0 3 4]) && isequal(distance_mm,[4 5 sqrt(52)]))
+
+    disp('【显示限幅 A2　端点和越界的判据】')
+    disp('>> lo = -2;')
+    lo = -2;
+    disp('>> hi = 4;')
+    hi = 4;
+    disp('>> u = [-3 -2 0 4 6];')
+    u = [-3 -2 0 4 6];
+    disp('>> shown = displayPos(u);')
+    shown = displayPos(u);
+    disp('>> touch = (u == lo) | (u == hi)')
+    touch = (u == lo) | (u == hi)
+    disp('>> outside = (u < lo) | (u > hi)')
+    outside = (u < lo) | (u > hi)
+    disp('>> changed = shown ~= u')
+    changed = shown ~= u
+    disp('>> atEdge = (shown == lo) | (shown == hi)')
+    atEdge = (shown == lo) | (shown == hi)
+    assert(isequal(touch,logical([0 1 0 1 0])) && isequal(atEdge,logical([1 1 0 1 1])) && isequal(outside,logical([1 0 0 0 1])) && isequal(outside,changed))
+
+    disp('【显示限幅 A2　换次序与换界限】')
+    disp('>> upperFirst = max(min(u,hi),lo)')
+    upperFirst = max(min(u,hi),lo)
+    disp('>> wrong = min(max(u,hi),lo)')
+    wrong = min(max(u,hi),lo)
+    disp('>> ordered = lo <= hi')
+    ordered = lo <= hi
+    disp('>> reversed = hi <= lo')
+    reversed = hi <= lo
+    assert(isequal(upperFirst,shown) && isequal(wrong,[-2 -2 -2 -2 -2]) && ordered && ~reversed)
+
+    disp('【显示限幅 A2　两个界限相同】')
+    disp('>> fixed = min(max(u,1),1)')
+    fixed = min(max(u,1),1)
+    disp('>> fixedAgain = max(min(u,1),1)')
+    fixedAgain = max(min(u,1),1)
+    assert(isequal(fixed,[1 1 1 1 1]) && isequal(fixed,fixedAgain))
+
+    disp('【显示限幅 A3　越界标志为何漏报】')
+    disp('>> p = [-1 2 5];')
+    p = [-1 2 5];
+    disp('>> show = @(x) min(max(x,-1),3);')
+    show = @(x) min(max(x,-1),3);
+    disp('>> y = show(p)')
+    y = show(p)
+    disp('>> late = (y < -1) | (y > 3)')
+    late = (y < -1) | (y > 3)
+    disp('>> rawFlag = (p < -1) | (p > 3)')
+    rawFlag = (p < -1) | (p > 3)
+    assert(isequal(y,[-1 2 3]) && ~any(late) && isequal(rawFlag,[false false true]))
+
+    disp('【显示限幅 A3　用端点区分误报和越界】')
+    disp('>> p = [-1 2 3];')
+    p = [-1 2 3];
+    disp('>> y = show(p)')
+    y = show(p)
+    disp('>> byEdge = (y <= -1) | (y >= 3)')
+    byEdge = (y <= -1) | (y >= 3)
+    disp('>> rawFlag = (p < -1) | (p > 3)')
+    rawFlag = (p < -1) | (p > 3)
+    assert(isequal(y,p) && isequal(byEdge,[true false true]) && ~any(rawFlag))
+
+    disp('【显示限幅 A3　原码换算与独立判断】')
+    disp('>> code = [0;2;6;8;12];')
+    code = [0;2;6;8;12];
+    disp('>> temp = 5.*code-10')
+    temp = 5.*code-10
+    disp('>> alarm = temp > 35')
+    alarm = temp > 35
+    disp('>> size(temp)')
+    size(temp)
+    assert(isequal(temp,[-10;0;20;30;50]) && isequal(alarm,logical([0;0;0;0;1])))
+
+    disp('【显示限幅 A3　同一列温度在两档的显示】')
+    disp('>> showTemp = @(x,L,H) min(max(x,L),H);')
+    showTemp = @(x,L,H) min(max(x,L),H);
+    disp('>> narrow = showTemp(temp,0,30)')
+    narrow = showTemp(temp,0,30)
+    disp('>> wide = showTemp(temp,-20,60)')
+    wide = showTemp(temp,-20,60)
+    disp('>> fromNarrow = showTemp(narrow,-20,60)')
+    fromNarrow = showTemp(narrow,-20,60)
+    assert(isequal(wide,temp) && isequal(narrow,[0;0;20;30;30]) && isequal(fromNarrow,narrow))
+
+    disp('【显示限幅 A3　显示改写和告警逐项比较】')
+    disp('>> modified = narrow ~= temp')
+    modified = narrow ~= temp
+    disp('>> wrongAlarm = narrow > 35')
+    wrongAlarm = narrow > 35
+    disp('>> alarm')
+    alarm
+    assert(isequal(modified,logical([1;0;0;0;1])) && ~any(wrongAlarm) && isequal(alarm,logical([0;0;0;0;1])))
+end
+
 function expression_check(root)
     cd(fullfile(root,'03_formulas','examples'))
     pin_distance_check
@@ -4078,6 +4276,13 @@ function expression_check(root)
     assert(contains(practice,'CHARGE_CHECKS_OK'))
     disp('【充电练习　从头复算】')
     disp('>> charge_checks')
+    disp(practice)
+
+    display_formula_check
+    practice = run_lab(fullfile(root,'03_formulas','examples','display_checks.m'));
+    assert(contains(practice,'DISPLAY_CHECKS_OK'))
+    disp('【限幅练习　从头复算】')
+    disp('>> display_checks')
     disp(practice)
 
     disp('【补充实验　以下按复习用例独立编号，请按标题查找】')
