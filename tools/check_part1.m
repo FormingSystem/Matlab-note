@@ -4876,8 +4876,150 @@ function expression_check(root)
     assert(isequal(A^2,[7 10; 15 22]) && isequal(A.^2,[1 4; 9 16]))
 end
 
+function construction_check
+    format short
+    format compact
+    disp('【4.1　标定表与一行六个数】')
+    disp('>> one = [1 3]')
+    one = [1 3]
+    disp('>> A = [1 3; 2 6; 3 7]')
+    A = [1 3; 2 6; 3 7]
+    disp('>> flat = [1 3 2 6 3 7]')
+    flat = [1 3 2 6 3 7]
+    assert(isequal(one,[1 3]) && isequal(A,[1 3;2 6;3 7]) && isequal(flat,[1 3 2 6 3 7]))
+    disp('【4.1　两种分号】')
+    disp('>> row = [1,3];')
+    row = [1,3];
+    disp('>> col = [1;3];')
+    col = [1;3];
+    disp('>> row')
+    row
+    disp('>> col')
+    col
+    assert(isequal(row,[1 3]) && isequal(col,[1;3]))
+    disp('【4.1　少写末项，单独执行】')
+    disp('>> A = [1 3; 2 6; 3]')
+    try
+        A = [1 3; 2 6; 3]
+        error('arrays:RowWidth','末行缺项应构造失败')
+    catch problem
+        assert(strcmp(problem.identifier,'MATLAB:catenate:dimensionMismatch'))
+        disp(problem.identifier)
+        disp(problem.message)
+    end
+    assert(isequal(A,[1 3;2 6;3 7]))
+    disp('【4.1　查旧值并按底稿重写】')
+    disp('>> A')
+    A
+    disp('>> A = [1 3; 2 6; 3 7]')
+    A = [1 3; 2 6; 3 7]
+    assert(isequal(A,[1 3;2 6;3 7]))
+    disp('【4.1　一个输出和两个输出】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> shape = size(A)')
+    shape = size(A)
+    disp('>> [nr,nc] = size(A)')
+    [nr,nc] = size(A)
+    disp('>> items = numel(A)')
+    items = numel(A)
+    assert(isequal(shape,[3 2]) && nr==3 && nc==2 && items==6)
+    disp('【4.1　换成一笔再数】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> [size(A,1) size(A,2) numel(A) length(A)]')
+    [size(A,1) size(A,2) numel(A) length(A)]
+    disp('>> B = [1 3];')
+    B = [1 3];
+    disp('>> [size(B,1) size(B,2) numel(B) length(B)]')
+    [size(B,1) size(B,2) numel(B) length(B)]
+    assert(length(A)==3 && size(A,1)==3 && size(B,1)==1 && length(B)==2 && numel(B)==2)
+    disp('【4.1　保存的尺寸】')
+    disp('>> B = [1 3];')
+    B = [1 3];
+    disp('>> s = size(B);')
+    s = size(B);
+    disp('>> B = [1 3; 2 6; 3 7];')
+    B = [1 3; 2 6; 3 7];
+    disp('>> s')
+    s
+    disp('>> size(B)')
+    size(B)
+    assert(isequal(s,[1 2]) && isequal(size(B),[3 2]))
+    disp('【4.1　指定步长】')
+    disp('>> t = 0:3:10')
+    t = 0:3:10
+    disp('>> hit = 0:2:4')
+    hit = 0:2:4
+    disp('>> ids = 1:3')
+    ids = 1:3
+    assert(isequal(t,[0 3 6 9]) && isequal(hit,[0 2 4]) && isequal(ids,[1 2 3]))
+    disp('【4.1　指定点数】')
+    disp('>> u = linspace(0,10,4)')
+    u = linspace(0,10,4)
+    disp('>> v = linspace(0,10,5)')
+    v = linspace(0,10,5)
+    disp('>> last = linspace(0,10,1)')
+    last = linspace(0,10,1)
+    assert(all(abs(u-[0 10/3 20/3 10])<1e-12) && isequal(v,[0 2.5 5 7.5 10]) && last==10)
+    disp('【4.1　倒序与空向量】')
+    disp('>> up = 3:1;')
+    up = 3:1;
+    disp('>> size(up)')
+    size(up)
+    disp('>> numel(up)')
+    numel(up)
+    disp('>> down = 3:-1:1')
+    down = 3:-1:1
+    disp('>> grid_ms = linspace(3,1,3)')
+    grid_ms = linspace(3,1,3)
+    assert(isequal(size(up),[1 0]) && isempty(up) && isequal(down,[3 2 1]) && isequal(down,grid_ms))
+    disp('【4.1　预留三行两列】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> B = zeros(3,2)')
+    B = zeros(3,2)
+    disp('>> C = zeros(size(A))')
+    C = zeros(size(A))
+    disp('>> S = zeros(3)')
+    S = zeros(3)
+    assert(isequal(B,C,zeros(3,2)) && isequal(S,zeros(3,3)))
+    disp('【4.1　两次计数】')
+    disp('>> M = zeros(3,2);')
+    M = zeros(3,2);
+    disp('>> received = 0;')
+    received = 0;
+    assert(received==0 && isequal(M,zeros(3,2)))
+    disp('>> M')
+    M
+    disp('>> received')
+    received
+    disp('>> received = received + 1;')
+    received = received + 1;
+    disp('>> M')
+    M
+    disp('>> received')
+    received
+    assert(received==1 && isequal(M,zeros(3,2)))
+    disp('【4.1　小测与倒排】')
+    disp('>> H = [0 2 4; 5 1 3];')
+    H = [0 2 4; 5 1 3];
+    disp('>> [length(H) size(H,1) numel(H)]')
+    [length(H) size(H,1) numel(H)]
+    disp('>> size(zeros(size(H)))')
+    size(zeros(size(H)))
+    disp('>> back = 11:-3:1')
+    back = 11:-3:1
+    assert(length(H)==3 && size(H,1)==2 && numel(H)==6 && isequal(back,[11 8 5 2]))
+    disp('【4.1　定时器计划与双通道记录】')
+    disp('>> build_array')
+    build_array
+    assert(isequal(size(B),[4 3]) && received==2 && t(2)==6 && u(2)==7)
+end
+
 function array_check(root)
     cd(fullfile(root,'04_arrays','examples'))
+    construction_check
     disp('【按行读取坐标，残差取观测值减预测值】')
     disp('>> A = [1 3; 2 6; 3 7]; size(A), A(2,1), A(2,:), A(:,2)')
     A = [1 3; 2 6; 3 7];

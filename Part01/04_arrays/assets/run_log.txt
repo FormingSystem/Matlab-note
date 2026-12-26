@@ -1,6 +1,185 @@
 P04　数组、矩阵与索引
 MATLAB R2026b（win64）实测摘录，命令与关键输出按实验分组。
 
+【4.1　标定表与一行六个数】
+>> one = [1 3]
+one =
+     1     3
+>> A = [1 3; 2 6; 3 7]
+A =
+     1     3
+     2     6
+     3     7
+>> flat = [1 3 2 6 3 7]
+flat =
+     1     3     2     6     3     7
+
+【4.1　两种分号】
+>> row = [1,3];
+>> col = [1;3];
+>> row
+row =
+     1     3
+>> col
+col =
+     1
+     3
+
+【4.1　少写末项，单独执行】
+>> A = [1 3; 2 6; 3]
+MATLAB:catenate:dimensionMismatch
+要串联的数组的维度不一致。
+
+【4.1　查旧值并按底稿重写】
+>> A
+A =
+     1     3
+     2     6
+     3     7
+>> A = [1 3; 2 6; 3 7]
+A =
+     1     3
+     2     6
+     3     7
+
+【4.1　一个输出和两个输出】
+>> A = [1 3; 2 6; 3 7];
+>> shape = size(A)
+shape =
+     3     2
+>> [nr,nc] = size(A)
+nr =
+     3
+nc =
+     2
+>> items = numel(A)
+items =
+     6
+
+【4.1　换成一笔再数】
+>> A = [1 3; 2 6; 3 7];
+>> [size(A,1) size(A,2) numel(A) length(A)]
+ans =
+     3     2     6     3
+>> B = [1 3];
+>> [size(B,1) size(B,2) numel(B) length(B)]
+ans =
+     1     2     2     2
+
+【4.1　保存的尺寸】
+>> B = [1 3];
+>> s = size(B);
+>> B = [1 3; 2 6; 3 7];
+>> s
+s =
+     1     2
+>> size(B)
+ans =
+     3     2
+
+【4.1　指定步长】
+>> t = 0:3:10
+t =
+     0     3     6     9
+>> hit = 0:2:4
+hit =
+     0     2     4
+>> ids = 1:3
+ids =
+     1     2     3
+
+【4.1　指定点数】
+>> u = linspace(0,10,4)
+u =
+         0    3.3333    6.6667   10.0000
+>> v = linspace(0,10,5)
+v =
+         0    2.5000    5.0000    7.5000   10.0000
+>> last = linspace(0,10,1)
+last =
+    10
+
+【4.1　倒序与空向量】
+>> up = 3:1;
+>> size(up)
+ans =
+     1     0
+>> numel(up)
+ans =
+     0
+>> down = 3:-1:1
+down =
+     3     2     1
+>> grid_ms = linspace(3,1,3)
+grid_ms =
+     3     2     1
+
+【4.1　预留三行两列】
+>> A = [1 3; 2 6; 3 7];
+>> B = zeros(3,2)
+B =
+     0     0
+     0     0
+     0     0
+>> C = zeros(size(A))
+C =
+     0     0
+     0     0
+     0     0
+>> S = zeros(3)
+S =
+     0     0     0
+     0     0     0
+     0     0     0
+
+【4.1　两次计数】
+>> M = zeros(3,2);
+>> received = 0;
+>> M
+M =
+     0     0
+     0     0
+     0     0
+>> received
+received =
+     0
+>> received = received + 1;
+>> M
+M =
+     0     0
+     0     0
+     0     0
+>> received
+received =
+     1
+
+【4.1　小测与倒排】
+>> H = [0 2 4; 5 1 3];
+>> [length(H) size(H,1) numel(H)]
+ans =
+     3     2     6
+>> size(zeros(size(H)))
+ans =
+     2     3
+>> back = 11:-3:1
+back =
+    11     8     5     2
+
+【4.1　定时器计划与双通道记录】
+>> build_array
+t =
+     2     6    10    14
+u =
+     2     7    12    17
+received =
+     2
+B =
+     0     0     0
+     0     0     0
+     0     0     0
+     0     0     0
+BUILD_ARRAY_OK
+
 【按行读取坐标，残差取观测值减预测值】
 >> A = [1 3; 2 6; 3 7]; size(A), A(2,1), A(2,:), A(:,2)
 ans =
