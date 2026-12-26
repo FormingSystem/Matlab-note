@@ -838,10 +838,200 @@ function scalar_check
     assert(ans == 0.125)
 end
 
+function calls_check(root)
+    disp('【2.3.1　左移一格，分别查距离和有向位移，单位 mm】')
+    disp('>> x = 0;')
+    x = 0;
+    disp('>> u = (3*x-3)/2;')
+    u = (3*x-3)/2;
+    disp('>> distance = abs(u)')
+    distance = abs(u)
+    disp('>> u')
+    u
+    assert(distance == 1.5 && u == -1.5)
+
+    disp('【2.3.1　先改码值，再重算位移和距离】')
+    disp('>> x = 2;')
+    x = 2;
+    disp('>> u')
+    u
+    assert(u == -1.5)
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> distance = abs(u)')
+    distance = abs(u)
+    assert(u == 1.5 && distance == 1.5)
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> distance')
+    distance
+    assert(u == 3 && distance == 1.5)
+    disp('>> distance = abs(u)')
+    distance = abs(u)
+    assert(distance == 3)
+
+    disp('【2.3.1　改变 abs 的实参，比较距离和往返路程】')
+    disp('>> x = 0;')
+    x = 0;
+    disp('>> whole = abs((3*x-3)/2)')
+    whole = abs((3*x-3)/2)
+    disp('>> part = (abs(3*x)-3)/2')
+    part = (abs(3*x)-3)/2
+    disp('>> roundTrip = 2*abs((3*x-3)/2)')
+    roundTrip = 2*abs((3*x-3)/2)
+    assert(whole == 1.5 && part == -1.5 && roundTrip == 3)
+
+    disp('【2.3.2　运行电子尺脚本，检查距离的尺寸和类型】')
+    disp('>> ruler_call')
+    run(fullfile(root,'02_statements','examples','ruler_call.m'))
+    assert(x == 0 && u == -1.5 && distance == 1.5)
+    assert(isequal(dims,[1 1]) && strcmp(kind,'double'))
+    disp('【2.3.2　把距离另存，再观察 ans】')
+    disp('>> u = -1.5;')
+    u = -1.5;
+    disp('>> abs(u)')
+    abs(u)
+    disp('>> saved = ans;')
+    saved = ans;
+    disp('>> size(saved)')
+    size(saved)
+    assert(isequal(ans,[1 1]))
+    disp('>> class(saved)')
+    class(saved)
+    disp('>> saved')
+    saved
+    assert(strcmp(ans,'double') && saved == 1.5)
+
+    disp('【2.3.3　记录表的尺寸与尺寸向量的大小】')
+    disp('>> t = [0;1;2;3;5];')
+    t = [0;1;2;3;5];
+    disp('>> c = [1;3;-1;5;7];')
+    c = [1;3;-1;5;7];
+    disp('>> D = [t c];')
+    D = [t c];
+    disp('>> dims = size(D)')
+    dims = size(D)
+    disp('>> [rows,cols] = size(D)')
+    [rows,cols] = size(D)
+    disp('>> shape = size(dims)')
+    shape = size(dims)
+    assert(isequal(dims,[5 2]) && rows == 5 && cols == 2 && isequal(shape,[1 2]))
+    disp('【2.3.3　指定维度、交换接收变量和跳过第一项】')
+    disp('>> r = size(D,1)')
+    r = size(D,1)
+    disp('>> n = size(D,2)')
+    n = size(D,2)
+    disp('>> [cols,rows] = size(D)')
+    [cols,rows] = size(D)
+    disp('>> [~,nCols] = size(D)')
+    [~,nCols] = size(D)
+    assert(r == 5 && n == 2 && cols == r && rows == n && nCols == n)
+
+    disp('【2.3.4　每包三帧，先交换实参，再比较分步和嵌套写法】')
+    disp('>> a = rem(7,3)')
+    a = rem(7,3)
+    disp('>> b = rem(3,7)')
+    b = rem(3,7)
+    disp('>> frames = size(D,1)')
+    frames = size(D,1)
+    disp('>> left = rem(frames,3)')
+    left = rem(frames,3)
+    disp('>> check = rem(size(D,1),3)')
+    check = rem(size(D,1),3)
+    assert(a == 1 && b == 3 && frames == 5 && left == 2 && check == left)
+    shadowed_size_check
+
+    disp('【2.3.5　负向位移更远，查最大距离、序号和原值】')
+    disp('>> u = [1 -4 3 -2];')
+    u = [1 -4 3 -2];
+    disp('>> mag = abs(u)')
+    mag = abs(u)
+    disp('>> [peak,k] = max(mag)')
+    [peak,k] = max(mag)
+    disp('>> atPeak = u(k)')
+    atPeak = u(k)
+    disp('>> other = abs(max(u))')
+    other = abs(max(u))
+    assert(isequal(mag,[1 4 3 2]) && peak == 4 && k == 2 && atPeak == -4 && other == 3)
+    disp('【2.3.5　正负同距，比较首次达到的位置】')
+    disp('>> u = [1 -4 3 4];')
+    u = [1 -4 3 4];
+    disp('>> [peak,k] = max(abs(u))')
+    [peak,k] = max(abs(u))
+    disp('>> atPeak = u(k)')
+    atPeak = u(k)
+    disp('>> [top,j] = max(u)')
+    [top,j] = max(u)
+    disp('>> other = abs(top)')
+    other = abs(top)
+    assert(peak == 4 && k == 2 && atPeak == -4 && top == 4 && j == 4 && other == peak)
+
+    disp('【2.3.6　读程序】改码后，哪些值变了')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> u = (3*x-3)/2;')
+    u = (3*x-3)/2;
+    disp('>> abs(u)')
+    abs(u)
+    disp('>> d = ans;')
+    d = ans;
+    disp('>> x = 0;')
+    x = 0;
+    disp('>> abs((3*x-3)/2)')
+    abs((3*x-3)/2)
+    disp('>> u')
+    u
+    disp('>> d')
+    d
+    assert(x == 0 && u == 3 && d == 3 && ans == 1.5)
+    disp('【2.3.6　写程序】查最大距离的首次位置和剩余帧数')
+    disp('>> v = [-2 1 -5 4 5 -3 0 2];')
+    v = [-2 1 -5 4 5 -3 0 2];
+    disp('>> [peak,k] = max(abs(v))')
+    [peak,k] = max(abs(v))
+    disp('>> signedValue = v(k)')
+    signedValue = v(k)
+    disp('>> left = rem(size(v,2),3)')
+    left = rem(size(v,2),3)
+    assert(peak == 5 && k == 3 && signedValue == -5 && left == 2)
+end
+
+function shadowed_size_check
+    % 单独解析每次对 size 的引用，避免函数预先把所有引用绑定为局部变量。
+    disp('【2.3.4　同名变量使调用变成取下标】')
+    disp('>> size = 9;')
+    eval('size = 9;')
+    disp('>> size(1)')
+    eval('size(1)')
+    assert(ans == 9)
+    disp('>> size([2 3 4])')
+    try
+        eval('size([2 3 4])')
+        error('calls:ExpectedIndexError','本例应检出下标越界')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:badsubscript'))
+        disp(err.message)
+    end
+    disp('【2.3.4　检查同名变量，定向清除后重试】')
+    disp('>> whos size')
+    whos size
+    disp('>> clear size')
+    clear size
+    disp('>> size(1)')
+    eval('size(1)')
+    assert(isequal(ans,[1 1]))
+    disp('>> size([2 3 4])')
+    eval('size([2 3 4])')
+    assert(isequal(ans,[1 3]))
+end
+
 function type_check(root)
     assignment_check(root)
     scalar_check
-    disp('【直线的一个点，修改 x 前后比较 y】')
+    calls_check(root)
+    disp('【复习　直线的一个点，修改 x 前后比较 y】')
     disp('>> x = 2; y = 2*x + 1, size(y), class(y)')
     x = 2;
     y = 2*x + 1

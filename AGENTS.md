@@ -130,6 +130,8 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 **验证脚本名与变量同名的示例。** 在 Windows R2026b 中，若桌面能运行 `two/count_slots.m`，而检查函数在第一次按名运行时已报“变量 'count_slots' 无法识别”，先核对 `pwd` 和 `which count_slots -all`。若位置和文件都正确，检查函数后面是否直接写了 `count_slots = 99;`。函数解析时会把前面的同名引用也当作局部变量。按 [desktop_names](tools/check_part1.m) 的做法，仅在模拟冲突的步骤动态创建这个临时变量，按原顺序逐条查找和执行。不得以添加全局搜索路径代替排查。重跑 `check_part1` 应看到 `P01_OK` 和 `LAB_OK p01_lab`。对照[实测日志](Part01/01_desktop/assets/run_log.txt)，先得到 8，遇到同名变量时回显 99，移除该变量后又得到 8。另在[桌面实测](Part01/01_desktop/05_定位同名文件.md#133-怎样查出一个名字指向哪里)中核对退到父目录后出现的定位提示，批处理仅记录错误标识。
 
+同一规则也适用于 [2.3.4 的同名变量实验](Part01/02_statements/06_输入和输出的个数.md#234-两个输入怎样排调用怎样嵌套)。Windows R2026b 的命令行逐条执行 `size = 9;`、`size(1)`、`clear size`、`size(1)`，先得 9，最后得 `[1 1]`。如果整段写进同一个检查函数，清除后的字面调用仍可能按已清除的局部变量解析，报 `MATLAB:refClearedVar`。核对 [shadowed_size_check](tools/check_part1.m)，在独立局部工作区逐次解析固定的实验语句，禁止向 `eval` 传入外来文本。重跑 `check_part1('write-logs')` 应见 `P02_OK`，并在[日志](Part01/02_statements/assets/run_log.txt)的 2.3.4 核对 9、越界提示、清除后 `[1 1]` 与 `[1 3]`。
+
 Windows 环境检查用[首页命令](README.md#windows-批量检查)。`matlab.exe -wait` 等待进程退出，`-sd` 指向仓库的 `review/P00_start/`。遇到找不到函数，先核对起始目录和 `which check_environment -all`，无需修改全局搜索路径。输出 `MATLAB_NOTE_OK result=[5; 11]` 且退出码为 0 才通过。通用主机检查只验证基础矩阵运算，其他依赖按专题实测。排错见[运行环境](review/P00_start/README.md#怎样判断检查是否通过)。
 
 修改示例后在对应目录运行受影响的 `.m` 文件，并单独复算正文代码和故意报错的反例。验算专题在 `review/P05_verification/` 运行 [check_formulas](review/P05_verification/实验.md#运行带断言的检查函数)，应看到 `FORMULAS_OK`。单题在各自目录运行同编号函数，应看到对应的 `Qxx_OK`。这些函数只检验固定输入。
