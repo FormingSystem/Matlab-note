@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">同样先算平方，为什么一个结果是 5，另一个是 19？</title>
+  <desc id="desc">两式都从 u 等于 3 开始，平方后为 9。上路先加 16 得 25，再开方得 5。下路先开方得 3，再加 16 得 19。括号决定传给 sqrt 的值。</desc>
+  <defs>
+    <style>
+      text { font-size: 40px; font-family: 'Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill: #183148 }
+      .head { font-size: 54px; font-weight: bold }
+      .code { font-size: 48px; font-family: Consolas,'Courier New',monospace }
+      .number { font-size: 64px; font-weight: bold; font-family: Consolas,'Courier New',monospace }
+      .upper { fill: #006d67 }
+      .lower { fill: #a34119 }
+      .base { stroke: #415873; stroke-width: 5; fill: none }
+      .up { stroke: #00796f; stroke-width: 5; fill: none }
+      .down { stroke: #b55227; stroke-width: 5; fill: none }
+    </style>
+    <marker id="navy" markerUnits="userSpaceOnUse" markerWidth="25" markerHeight="24" refX="23" refY="12" orient="auto"><path fill="#415873" d="M0 0 24 12 0 24Z"/></marker>
+    <marker id="teal" markerUnits="userSpaceOnUse" markerWidth="25" markerHeight="24" refX="23" refY="12" orient="auto"><path fill="#00796f" d="M0 0 24 12 0 24Z"/></marker>
+    <marker id="rust" markerUnits="userSpaceOnUse" markerWidth="25" markerHeight="24" refX="23" refY="12" orient="auto"><path fill="#b55227" d="M0 0 24 12 0 24Z"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="white"/>
+  <text x="84" y="95" class="head">先加 16，还是先开方？</text>
+  <path stroke="#c7d4df" stroke-width="3" d="M84 143H1836M84 921H1836"/>
+  <text x="84" y="248">共同的第一步</text>
+  <text x="822" y="248" class="code">sqrt(<tspan class="upper" font-weight="bold">u^2 + 16</tspan>)</text>
+  <text x="822" y="703" class="code">sqrt(<tspan class="lower" font-weight="bold">u^2</tspan>) + 16</text>
+  <g text-anchor="middle">
+    <rect x="83" y="460" width="220" height="150" rx="20" fill="#eff4f9" stroke="#70869b" stroke-width="3"/>
+    <text x="193" y="552" class="code">u = 3</text>
+    <path class="base" d="M303 535H474" marker-end="url(#navy)"/>
+    <text x="386" y="500">平方</text>
+    <circle cx="562" cy="535" r="78" fill="#eff4f9" stroke="#70869b" stroke-width="3"/>
+    <text x="562" y="555" class="number">9</text>
+    <path class="up" d="M640 535H694Q718 535 718 511V403Q718 379 742 379H1042" marker-end="url(#teal)"/>
+    <path class="down" d="M640 535H694Q718 535 718 559V787Q718 811 742 811H1042" marker-end="url(#rust)"/>
+    <text x="882" y="351" class="upper">加 16</text>
+    <text x="882" y="783" class="lower">开方</text>
+    <circle cx="1130" cy="379" r="80" fill="#e6f6f3" stroke="#00796f" stroke-width="3"/>
+    <circle cx="1130" cy="811" r="80" fill="#fff0e8" stroke="#b55227" stroke-width="3"/>
+    <text x="1130" y="400" class="number upper">25</text>
+    <text x="1130" y="832" class="number lower">3</text>
+    <path class="up" d="M1210 379H1505" marker-end="url(#teal)"/>
+    <path class="down" d="M1210 811H1505" marker-end="url(#rust)"/>
+    <text x="1356" y="351" class="upper">开方</text>
+    <text x="1356" y="783" class="lower">加 16</text>
+    <rect x="1514" y="302" width="305" height="154" rx="20" fill="#006d67"/>
+    <rect x="1514" y="734" width="305" height="154" rx="20" fill="#a34119"/>
+    <text x="1667" y="400" class="number" style="fill:white">5</text>
+    <text x="1667" y="832" class="number" style="fill:white">19</text>
+  </g>
+  <text x="84" y="1012">看右括号落在哪里。上式把 25 交给 sqrt，下式只把 9 交给 sqrt。</text>
+</svg>

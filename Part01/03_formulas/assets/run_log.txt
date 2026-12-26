@@ -1,0 +1,200 @@
+P03　数学表达式
+MATLAB R2026b（win64）实测摘录，命令与关键输出按实验分组。
+
+【例 3.1，读出乘法、加法和分组】
+>> x = 3; y = 2*x + 1, z = 2*(x + 1)
+y =
+     7
+z =
+     8
+>> a = 8; b = 2; [a+b a-b a*b a/b a\b a^b -a]
+ans =
+   10.0000    6.0000   16.0000    4.0000    0.2500   64.0000   -8.0000
+>> [12/2*3, 12/(2*3), 2^3^2, 2^(3^2), -2^2, (-2)^2]
+ans =
+    18     2    64   512    -4     4
+
+【例 3.2，先分步计算，再嵌套调用】
+>> x = 1; difference = x - 5, magnitude = abs(difference), answer = sqrt(magnitude)
+difference =
+    -4
+magnitude =
+     4
+answer =
+     2
+>> answer = sqrt(abs(x - 5))
+answer =
+     2
+
+【例 3.3，先找分子，再看根号的范围】
+>> x = 3; wrong = 3*x-3/2, u = (3*x-3)/2
+wrong =
+    7.5000
+u =
+     3
+>> inside = u^2 + 16, y = sqrt(inside), outside = sqrt(u^2) + 16
+inside =
+    25
+y =
+     5
+outside =
+    19
+>> x = 0; u = (3*x-3)/2; [u^2, -1.5^2, (-1.5)^2, sqrt(u^2)]
+ans =
+    2.2500   -2.2500    2.2500    1.5000
+
+【例 3.4，同一表达式依次处理三列】
+>> x = [1 2 3]; y = 2.*x + 1, squares = x.^2
+y =
+     3     5     7
+squares =
+     1     4     9
+
+【回到导论，同一底数配四个指数，每步 10 分钟，温度单位 °C】
+>> ratio = 0.5; steps = [0 1 2 3]; remaining = ratio.^steps, predicted_C = 20 + 60.*remaining
+remaining =
+    1.0000    0.5000    0.2500    0.1250
+predicted_C =
+   80.0000   50.0000   35.0000   27.5000
+
+【例 3.5，行向量的平方，先尝试矩阵幂，再按元素算距离，单位 mm】
+>> x = [1 3 5]; u = (3*x-3)/2; y = sqrt(u^2 + 16)
+预期报错  MATLAB:mpower:notScalarAndSquareMatrix
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+>> y
+y =
+     3     5     7
+>> y = sqrt(u.^2 + 16), size(y)
+y =
+    4.0000    5.0000    7.2111
+ans =
+     1     3
+
+【例 3.6，逐项相除和矩阵右除的结果尺寸不同】
+>> reading = [2 4]; gain = [3 2]; scale = [2 4];
+>> scaled = reading .* gain, paired = scaled ./ scale, size(paired)
+scaled =
+     6     8
+paired =
+     3     2
+ans =
+     1     2
+>> oneNumber = scaled / scale, oneNumber * scale
+oneNumber =
+    2.2000
+ans =
+    4.4000    8.8000
+
+【例 3.7，30° 时的竖直位移，误用弧度与按度计算，单位 mm】
+>> [6*sin(30) 6*sind(30) 6*sin(deg2rad(30))]
+ans =
+   -5.9282    3.0000    3.0000
+>> dx = -3; dy = 4; [atand(dy/dx) atan2d(dy,dx) atan2d(-dy,-dx)]
+ans =
+  -53.1301  126.8699  -53.1301
+
+【例 3.8，分步求指数和偏差，单位 ms 和 mV】
+>> t_ms = [0 2 4]; tau_ms = 2; E0_mV = 100;
+>> -t_ms ./ tau_ms, exp(-t_ms ./ tau_ms), E_mV = E0_mV .* exp(-t_ms ./ tau_ms)
+ans =
+     0    -1    -2
+ans =
+    1.0000    0.3679    0.1353
+E_mV =
+  100.0000   36.7879   13.5335
+
+【衰减到 10 mV 的等待时间，单位 ms，再代回原式】
+>> wait_ms = -2*log(10/100), back_mV = 100*exp(-wait_ms/2)
+wait_ms =
+    4.6052
+back_mV =
+   10.0000
+
+【例 3.9，同阻值下从电压比和功率比求增益】
+>> ratio = 0.4/0.2; fromVoltage_dB = 20*log10(ratio), fromPower_dB = 10*log10(ratio^2)
+fromVoltage_dB =
+    6.0206
+fromPower_dB =
+    6.0206
+>> ratioAgain = 10^(fromVoltage_dB/20)
+ratioAgain =
+     2
+
+【例 3.10，函数定义、调用和同名变量】
+>> f = @(x) 2.*x + 1; f(3), f([1 2 3])
+ans =
+     7
+ans =
+     3     5     7
+>> x = 10; saved = 2*x + 1; value = f(3); [x saved value]
+ans =
+    10    21     7
+
+【例 3.11，重建匿名函数前后】
+>> k = 2; f = @(x) k*x; k = 3; f(4)
+ans =
+     8
+>> f = @(x) k*x; f(4)
+ans =
+    12
+
+【例 3.12，两次比较得到指示范围内的值】
+>> u_mm = [-3 -2 0 4 6]; displayPos = @(u) min(max(u,-2),4);
+>> lowLimited = max(u_mm,-2), shown_mm = displayPos(u_mm)
+lowLimited =
+    -2    -2     0     4     6
+shown_mm =
+    -2    -2     0     4     4
+
+【三种码值的位移、距离和显示值，单位 mm】
+>> position_demo
+从上到下依次是码值、水平位移、距离、显示位移。长度单位为 mm。
+result =
+    1.0000    3.0000    5.0000
+         0    3.0000    6.0000
+    4.0000    5.0000    7.2111
+         0    3.0000    4.0000
+
+【改变高度，比较已保存的高度与新传入的高度】
+>> h_mm = 4; distance = @(x) sqrt(offset(x).^2 + h_mm.^2);
+>> h_mm = 0; [distance(3) distanceAt(3,h_mm)]
+ans =
+     5     3
+>> h_mm = 4; distance = @(x) sqrt(offset(x).^2 + h_mm.^2); distance(5)
+ans =
+    7.2111
+>> limited_mm = sqrt(displayPos(offset(5)).^2 + h_mm.^2)
+limited_mm =
+    5.6569
+
+【换一张标定单，核对先后次序、输入尺寸和单位】
+>> x = [2 4]; (x+1).^2, x.^2 + 1
+ans =
+     9    25
+ans =
+     5    17
+>> x = [-1 0 1]; f = @(x) 2.*x+1; g = @(x) 2.*(x+1); [f(x); g(x)]
+ans =
+    -1     1     3
+     0     2     4
+>> convert = @(x) (2.*x-4)./(x+1); u = convert([0 2 5]), size(u)
+u =
+    -4     0     1
+ans =
+     1     3
+>> t_ms = -5*log(40/80), check_mV = 80*exp(-t_ms/5), gain_dB = 20*log10(0.5/1)
+t_ms =
+    3.4657
+check_mV =
+    40
+gain_dB =
+   -6.0206
+
+【延伸阅读，左上角的 7 和 1 来自两种算法】
+>> A = [1 2; 3 4]; A^2, A.^2
+ans =
+     7    10
+    15    22
+ans =
+     1     4
+     9    16

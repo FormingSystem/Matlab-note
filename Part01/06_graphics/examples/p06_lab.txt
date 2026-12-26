@@ -1,0 +1,9 @@
+MATLAB R2026b (win64)
+>> p06_lab
+Y = [0 0;1 1;2 4], lines = 2
+second (x,y) = [0 0;1 1;2 4]
+hold matches = 1
+old lines after replacement = 0
+finite = [1 0 1 1], joins = [0 0 1]
+rate = 0.6 mA/s, estimates (mA) = [0.6 1.5 1.2 1.8]
+contour = [2 1 2 4;3 1 2 2.8]

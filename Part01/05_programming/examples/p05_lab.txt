@@ -1,0 +1,25 @@
+MATLAB R2026b (win64)
+>> p05_lab
+boundary: retry=[true false false true], shown=[-2 -2 0 4 4] mm
+empty: short=0, elementwise=MATLAB:badsubscript
+independent: original=[3 1 5], output=[3 0 5]
+column: k=[1;3], s=[1;3]
+column: k=[2;4], s=[3;7]
+three: frame=2, time=1 s, counts=[1;2;3]
+two runs: first=1 s, counts=[1;2;0;1;2]
+charge: captured=2.0860 V, argument=1.2984 V
+types: uint8=[255 3], double=[300 3], counts=[2 2]
+changed: first=1 s, counts=[1;2;0;1;2]
+frame=1, time=0 s, code=1, before=0, after=0
+frame=2, time=1 s, code=3, before=0, after=1
+frame=3, time=2 s, code=-1, before=1, after=0
+frame=4, time=3 s, code=5, before=0, after=1
+frame=5, time=5 s, code=7, before=1, after=2
+replay: original=5 s, filtered=3 s
+tail: both outputs=MATLAB:badsubscript, previous n=1
+tail: ignored first output=MATLAB:badsubscript, previous n=1
+last: empty=[0 2], faults=[0 2], valid=[0 0], n=1
+time: 时刻必须严格递增
+code: 码值必须为 -1 或非负整数
+packets: first=[0 1], carry=1, second=[2 0 1]
+P05_LAB_OK

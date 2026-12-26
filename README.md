@@ -1,31 +1,37 @@
-# MATLAB 入门 · 从公式到验算
+# MATLAB 从基础操作到数学计算与工程建模
 
-[第一次打开 MATLAB](P00_start/README.md) · [从一道题开始](P01_scalar/Q01_两个名字/题目.md) · [反序实验](P05_verification/实验.md) · [运行环境排错](P00_start/README.md#怎样判断检查是否通过)
+[开始阅读](Part01/00_intro/README.md)　·　[第一篇分节目录与进度](Part01/README.md)　·　[全书目录](CONTENTS.md)　·　[按任务和函数查](#按任务和函数查)　·　[复习资料](review/README.md)
 
-在 MATLAB 命令窗口输入 `(3*3-3)/2`，再试 `3*3-3/2`。去掉一对括号，结果就从 3 变成了 7.5。想知道哪一步变了，从[分数线和赋值](P01_scalar/README.md)开始。只需基础 MATLAB，无需额外工具箱。
+MATLAB 是 MathWorks 开发的数学计算与编程环境。本书从一行算式开始，学习怎样把纸面公式写成程序，把仪器记录变成可核对的数据，再用留出的观测检验一个工程模型。
 
-## 按问题找专题
+## 第一篇 MATLAB 基础入门
 
-第一次学可以从上往下读。复习时点问题查具体用法，想练手就点 Q01 到 Q06 的题名。每题都可以单独运行。
+如果已经会用 C 编写采集程序，最值得留意的是 MATLAB 中一条语句可以处理一整组数。若第一次接触编程，可以先看完整窗口中输入和结果的位置。第一篇只用基础 MATLAB，模拟数据随书提供，无需开发板。每章的清单、操作实拍、运行记录和练习解答都可独立阅读。
 
-| 进度 | 专题 | 想解决的问题 | 动手试试 |
-| --- | --- | --- | --- |
-| 🔴 | [P00 起步](P00_start/README.md) | 在哪里输入命令？怎样确认 MATLAB 能运行？ | [环境自检](P00_start/check_environment.m) |
-| 🔴 | [P01 分数线和赋值](P01_scalar/README.md) | [改了 `x`，为什么 `u` 还是原来的数？](P01_scalar/README.md#改了输入旧答案会跟着改吗) | [Q01 两个名字](P01_scalar/Q01_两个名字/题目.md) |
-| 🔴 | [P02 平方、根号与函数](P02_functions/README.md) | [`sqrt` 算到哪里？](P02_functions/README.md#根号下的加法放在哪里) [`sin` 和 `sind` 怎么选？](P02_functions/README.md#同一个-30单位改变了什么) | [Q02 根号的范围](P02_functions/Q02_根号的范围/题目.md) |
-| 🔴 | [P03 一批数逐项计算](P03_vectors/README.md) | [什么时候要写 `.^`、`.*` 和 `./`？](P03_vectors/README.md#点应该写在哪儿) | [Q03 按步长取数](P03_vectors/Q03_按步长取数/题目.md) |
-| 🔴 | [P04 行列与配对](P04_shapes/README.md) | [三个数为什么算出九个差？](P04_shapes/README.md#明明只有三项为什么有九个差) | [Q04 两种减法](P04_shapes/Q04_两种减法/题目.md) |
-| 🔴 | [P05 验算与误差](P05_verification/README.md) | [尺寸、顺序和误差怎么查？](P05_verification/README.md#怎样给这次计算定一个判据) | [Q05 允许多大的偏差](P05_verification/Q05_允许多大的偏差/题目.md) |
-| 🔴 | [实验 · 反序后还能过关吗](P05_verification/实验.md) | 输入顺序反了，为什么距离没变？ | [检查函数](P05_verification/check_formulas.m) |
-| 🔴 | [Q06 只剩一次试算机会](P05_verification/Q06_只剩一次试算机会/题目.md) | 怎样用一次试算区分两种错误？ | [核对题解](P05_verification/Q06_只剩一次试算机会/题解.md) |
+| 学习阶段 | 正文 | 做完能解释什么 |
+| --- | --- | --- |
+| 认识工具 | [导论](Part01/00_intro/README.md) · [1 使用桌面](Part01/01_desktop/README.md) | 改了读数怎样重算，程序和结果分别存在哪里 |
+| 读写公式 | [2 语句与数值](Part01/02_statements/README.md) · [3 公式与函数](Part01/03_formulas/README.md) | 为什么计算顺序、类型和括号都会改变结果 |
+| 写出算法 | [4 数组与矩阵](Part01/04_arrays/README.md) · [5 程序设计四课](Part01/05_programming/README.md) | 怎样按时间追踪样本、写成函数并调试 |
+| 检验数据 | [6 数据可视化](Part01/06_graphics/README.md) · [7 文件与结果](Part01/07_data/README.md) | 图上哪些点来自测量，怎样从原文件发现缺帧 |
+| 综合实验 | [从采样记录判断首次报警](Part01/08_model/README.md) | 改动一个样本或一条规则，报警结论怎样改变 |
 
-🔴 未校正　🟡 人工评审中　🟢 评审完成
+[阅读进度和配套实验](Part01/README.md)　·　[第一版入门讲义](review/first_edition/README.md)　·　[旧版 12 个专题与 19 道题](review/README.md)
 
-## 一道题怎么练
+## 后续两篇　数学计算与工程建模
 
-以 [Q03 按步长取数](P03_vectors/Q03_按步长取数/题目.md) 为例，先写下你预计取到的数，再在命令窗口试算。做完打开[题解](P03_vectors/Q03_按步长取数/题解.md)，对照每一步。要跑[参考程序](P03_vectors/Q03_按步长取数/Q03.m)，把 MATLAB 当前文件夹切到 `P03_vectors/Q03_按步长取数`，输入 `Q03` 并回车。程序验证的是文件里的固定输入，自己的结果要另行核对。
+下表为后续两篇的写作路线。第一篇只用简单公式练语法。第二篇再从数学题的已知条件出发选 MATLAB 方法，第三篇把方法组合成可以独立验证的模型。
 
-学完这组题后，可以把多行命令保存为脚本，练习用下标取数，再画出 `x` 和 `y` 的关系。接着学条件、循环、自定义函数和矩阵运算。
+| 规划范围 | 从哪里查 | 计算任务 |
+| --- | --- | --- |
+| 第二篇 P08–P09 | [符号与数值](CONTENTS.md#p08符号计算与数值计算) · [斯图尔特上册](CONTENTS.md#p09微积分计算--函数到微分方程) · [下册](CONTENTS.md#p09微积分计算--级数到向量场) | 极限、求导、积分、微分方程、级数与向量场 |
+| 第二篇 P10 | [利昂主线](CONTENTS.md#p10线性代数计算--利昂主线) · [雷等章节对照](CONTENTS.md#从雷等的章节反查) | 线性方程组、特征值、矩阵分解与可靠性 |
+| 第二篇 P11–P15 | [数值、统计与变换](CONTENTS.md#第二篇数学计算) | 误差、概率、插值、拟合、优化与频域分析 |
+| 第三篇 P16–P27 | [电路与工程建模](CONTENTS.md#第三篇电路与测量建模) | 从节点电压、RC、ADC 和辨识走到嵌入式 C 对照 |
+
+## 按任务和函数查
+
+[全部问题索引](CONTENTS.md#带着问题查例题)　·　[`size`](Part01/01_desktop/README.md#151-传名字还是传数据)　·　[`double`](Part01/02_statements/README.md#24-类型与精度)　·　[`exp`](Part01/03_formulas/README.md#37-综合算例电容充电)　·　[`max`](Part01/04_arrays/README.md#46-按维统计)　·　[`break`](Part01/05_programming/02_循环.md)　·　[`plot`](Part01/06_graphics/README.md#62-三行两列能画几条线)　·　[`readtable`](Part01/07_data/README.md#72-同一份文件两种读法)
 
 ## Windows 批量检查
 
@@ -35,11 +41,11 @@
 $root = git rev-parse --show-toplevel
 if ($LASTEXITCODE -ne 0) { throw '请先进入 MATLAB 笔记仓库' }
 $matlab = (Get-Command matlab.exe -ErrorAction Stop).Source
-& $matlab -wait -sd "$root/P00_start" -batch "check_environment"
+& $matlab -wait -sd "$root/review/P00_start" -batch "check_environment"
 if ($LASTEXITCODE -ne 0) { throw "MATLAB 检查失败，退出码 $LASTEXITCODE" }
 ```
 
-看到 `MATLAB_NOTE_OK result=[5; 11]` 并正常退出，说明本次基础运算通过。其他终端、故障定位和验证范围见 [MATLAB 运行环境](P00_start/README.md)。
+看到 `MATLAB_NOTE_OK result=[5; 11]` 并正常退出，说明本次基础运算通过。其他终端、故障定位和验证范围见 [MATLAB 运行环境](review/P00_start/README.md)。
 
 ## 笔记和代码怎样复用
 
@@ -50,10 +56,11 @@ if ($LASTEXITCODE -ne 0) { throw "MATLAB 检查失败，退出码 $LASTEXITCODE"
 
 复用笔记时，请保留作者和来源，附上许可链接并标明改动。可以用文章标题、原作者、[本仓库](https://github.com/FormingSystem/Matlab-note) 中对应版本的文件链接和许可名称标注来源。混合文档按上表分别处理文字与代码。
 
+教学操作图取自 Windows 上的 MATLAB R2026b 中文桌面。图中隐去了账号和本机路径，框线与箭头用于定位操作。MATLAB 界面与商标归其权利人所有，原界面不在自绘教学图的许可范围内。
+
 第三方代码、数据、图表和引文保留各自来源与授权。引用资料时注明版本和出处，未确认再分发权限的原件不入库。本仓库是个人学习记录，与 MathWorks 官方文档和产品授权相互独立。
 
 [维护约定与检查命令](AGENTS.md)
 
 <!-- id: repository.readme -->
 <!-- id: atlas.maps.knowledge_review -->
-<!-- id: knowledge.formulas.practice -->

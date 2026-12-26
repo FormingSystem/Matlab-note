@@ -1,0 +1,12 @@
+MATLAB R2026b (win64)
+>> p08_lab
+wrong_s = 1, thresholds (s) = [1 2 NaN], [4 5 6] (s) = 2
+t (s) = [0 2 3 4], i (mA) = [0.5 1.5 2.5 3.5]
+dt (s) = [2 1 1], di (mA) = [1 1 1]
+hit = [0 1 1], first (s) = [3 4]
+lost    (s) = [3 4]
+short   (s) = [3 NaN]
+changed (s) = [4 NaN]
+reset   (s) = [1 NaN]
+exercise hit = [1;1;1;0], counts = [1;2;3;0], first (s) = 2
+first = 1 s, overwritten = 3 s

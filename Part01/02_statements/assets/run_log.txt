@@ -1,0 +1,176 @@
+P02　变量、类型和精度
+MATLAB R2026b（win64）实测摘录，命令与关键输出按实验分组。
+
+【直线的一个点，修改 x 前后比较 y】
+>> x = 2; y = 2*x + 1, size(y), class(y)
+y =
+     5
+ans =
+     1     1
+ans =
+    'double'
+>> x = 3; y, y = 2*x + 1
+y =
+     5
+y =
+     7
+
+【赋值先读旧值，改变输入后重算位移】
+>> x = 2; x = x + 1
+x =
+     3
+>> rawCode = 3; offset_mm = (3*rawCode-3)/2; rawCode = 1; offset_mm
+offset_mm =
+     3
+>> offset_mm = (3*rawCode-3)/2
+offset_mm =
+     0
+
+【故障码和有效零能否区分】
+>> decoded = [-1 0]; asByte = uint8(decoded), asSigned = int16(decoded), recovered = double(asByte)
+asByte =
+  1×2 uint8 行向量
+   0   0
+asSigned =
+  1×2 int16 行向量
+   -1    0
+recovered =
+     0     0
+>> int16([-2.5 2.5])
+ans =
+  1×2 int16 行向量
+   -3    3
+
+【先转换还是先加一】
+>> uint8([-1 0 2.4 2.5 255 256])
+ans =
+  1×6 uint8 行向量
+     0     0     2     3   255   255
+>> x = uint8(254); a = x+1; class(a), [double(a) double(x)+1]
+ans =
+    'uint8'
+ans =
+   255   255
+>> x = uint8(255); a = x+1; class(a), [double(a) double(x)+1]
+ans =
+    'uint8'
+ans =
+   255   256
+
+【两个 uint8 相加，比较转换前后的饱和结果】
+>> a = uint8(254); double(a + uint8(2)), double(a) + 2
+ans =
+   255
+ans =
+   256
+
+【拆开整数算式，找出第一次丢失小数的步骤】
+>> rawCode = int16(2); product = 3*rawCode; top = product-3; q = top/2;
+>> [product top q], [double(q) double(top)/2]
+ans =
+  1×3 int16 行向量
+   6   3   2
+ans =
+    2.0000    1.5000
+
+【同一个码值，两种计算顺序，单位 mm】
+>> rawCode = int16(2); uEarly = double((3*rawCode-3)/2)
+uEarly =
+     2
+>> x = double(rawCode); uRef = (3*x-3)/2
+uRef =
+    1.5000
+
+【范围和整数条件逐项合并】
+>> decoded = [-1 0 2.5 255 256]; inRange = (decoded >= 0) & (decoded <= 255)
+inRange =
+  1×5 logical 数组
+   0   1   1   1   0
+>> fix(decoded), whole = decoded == fix(decoded), valid = inRange & whole, class(valid)
+ans =
+    -1     0     2   255   256
+whole =
+  1×5 logical 数组
+   1   1   0   1   1
+valid =
+  1×5 logical 数组
+   0   1   0   1   0
+ans =
+    'logical'
+
+【标签的元素数、字符数和十进制读数】
+>> portChars = '03'; portName = "03"; size(portChars), size(portName), strlength(portName)
+ans =
+     1     2
+ans =
+     1     1
+ans =
+     2
+>> double(portChars), str2double(portName), str2double("ERR")
+ans =
+    48    51
+ans =
+     3
+ans =
+   NaN
+
+【显示相同不能确定偏差，分别对照两个双精度参考值】
+>> ref = 0.1; device = single(ref); d = abs(double(device)-ref), d <= 1e-9
+d =
+   1.4901e-09
+ans =
+  logical
+   0
+>> ref = double(single(0.1)); abs(double(single(ref))-ref)
+ans =
+     0
+
+【复数阻抗的模与相角，单位 Ω、度】
+>> Z = complex(3,4); [abs(Z) rad2deg(angle(Z))]
+ans =
+    5.0000   53.1301
+>> Z = complex(3,-4); [real(Z) imag(Z) abs(Z) rad2deg(angle(Z))]
+ans =
+    3.0000   -4.0000    5.0000  -53.1301
+
+【毫秒计数器，先转单精度会丢掉相邻的一格】
+>> tick0 = 16777216; tick1 = tick0+1;
+>> before_ms = tick1-tick0, after_ms = single(tick1)-single(tick0)
+before_ms =
+     1
+after_ms =
+  single
+     0
+>> small_ms = single(tick1-tick0)
+small_ms =
+  single
+     1
+
+【逻辑量、通道名与 MAT 文件，mat 指向本次临时文件】
+>> rawCode = int16([-1 0 3]); valid = (rawCode >= 0) & (rawCode <= 255); portName = "03";
+>> mat = [tempname '.mat']; save(mat,'rawCode','valid','portName')
+>> rawCode = 99; rec = load(mat); rawCode, rec.rawCode, rec.valid, rec.portName
+rawCode =
+    99
+ans =
+  1×3 int16 行向量
+   -1    0    3
+ans =
+  1×3 logical 数组
+   0   1   1
+ans =
+    "03"
+
+【练习，仍用临时 MAT 文件，先查通道 07 的原值再转类型】
+>> portName = "07"; raw = [-1 0 255 256]; ok = (raw >= 0) & (raw <= 255) & (raw == fix(raw));
+>> save(mat,'portName','raw','ok'); r = load(mat); r.portName, r.raw, r.ok, uint8(raw)
+ans =
+    "07"
+ans =
+    -1     0   255   256
+ans =
+  1×4 logical 数组
+   0   1   1   0
+ans =
+  1×4 uint8 行向量
+     0     0   255   255

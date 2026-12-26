@@ -1,0 +1,9 @@
+MATLAB R2026b (win64)
+>> p07_lab
+blank.csv rows=5 type=double blank=2 absent=[] fault=[]
+lost.csv rows=4 type=double blank=[] absent=2 fault=[]
+fault.csv rows=5 type=double blank=[] absent=[] fault=2
+same = 1, residual = [0;1;0]
+[normal known] = [0 0;0 1;0 0;1 1]
+mA = [0;1.5;1;0;3], fault = [], absent = 4
+first = 1.00 s

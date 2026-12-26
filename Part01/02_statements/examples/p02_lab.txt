@@ -1,0 +1,125 @@
+MATLAB R2026b (win64)
+>> p02_lab
+【2.1 到 2.3】读旧值、计算、再写回
+y =
+     5
+ans =
+     1     1
+ans =
+    'double'
+y =
+     5
+y =
+     7
+product =
+     6
+top =
+     3
+travel =
+    1.5000
+dims =
+     1     3
+rows =
+     1
+cols =
+     3
+【2.4】同一个 2 改以有符号整数保存
+late =
+     2
+travel =
+    1.5000
+  Name        Size            Bytes  Class     Attributes
+
+  raw         1x1                 2  int16
+  travel      1x1                 8  double
+  x           1x1                 8  double
+
+  Name         Size            Bytes  Class    Attributes
+
+  product      1x1                 2  int16
+  q            1x1                 2  int16
+  top          1x1                 2  int16
+
+q =
+  int16
+   2
+ans =
+  1×3 int16 行向量
+   6   3   2
+fraction =
+    1.5000
+ans =
+     3     3
+ans =
+       32767       60000
+ans =
+  1×4 int16 行向量
+   -3   -2    2    3
+ans =
+  1×7 uint8 行向量
+     0     0     0     1     3   255   255
+ans =
+   255   256
+gap =
+   1.4901e-09
+ans =
+  1×2 single 行向量
+     0     1
+delta =
+     0     0     2     4     4
+【2.5】判断整数范围，区分数字和文字
+chained =
+  1×4 logical 数组
+   1   1   1   1
+inRange =
+  1×4 logical 数组
+   0   1   1   0
+inRange =
+  1×5 logical 数组
+   0   1   1   1   0
+whole =
+  1×5 logical 数组
+   1   1   0   1   1
+valid =
+  1×5 logical 数组
+   0   1   0   1   0
+codes =
+    49    50
+reading =
+    12
+alsoReading =
+    12
+changed =
+    50    49
+value =
+    21
+ans =
+    51
+ans =
+     3
+ans =
+     0
+ans =
+     3
+ans =
+     3
+corrected =
+    2.5000
+stored =
+  uint8
+   3
+ans =
+  uint8
+   0
+【2.6】只读回指定变量，保留工作区里的新值
+raw =
+    99
+ans =
+  1×3 int16 行向量
+   -1    0    3
+ans =
+  1×3 logical 数组
+   0   1   1
+ans =
+    "03"
+P02_LAB_OK

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 752 423" role="img" aria-labelledby="title desc">
+  <title id="title">把两行误差和一次变式放在同一条误差轴上</title>
+  <desc id="desc">预测减参考得到有符号的误差。允许区间为负零点二五安到正零点二五安，两端都包括。码值二的误差是零，码值四的误差正好在右边界。将第二个参考读数改成一点一二五安后，误差变为正零点三七五安，超过右边界。</desc>
+  <rect width="752" height="423" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#1c3348">
+    <text x="20" y="38" font-weight="bold">码值</text>
+    <text x="83" y="38" font-weight="bold">预测 − 参考 (A)</text>
+    <g text-anchor="middle" font-weight="bold">
+      <text x="266" y="38" fill="#963e18">低估过多</text>
+      <text x="458" y="38" fill="#0c654f">允许区间（含两端）</text>
+      <text x="650" y="38" fill="#963e18">高估过多</text>
+    </g>
+    <rect x="330" y="58" width="256" height="260" fill="#e2f5ed"/>
+    <path d="M330 58V318M586 58V318" stroke="#177659" stroke-width="2.5"/>
+    <path d="M458 58V318" stroke="#617887" stroke-dasharray="5 4"/>
+    <path d="M202 102H714M202 182H714M202 274H714" stroke="#b5c6ce" fill="none"/>
+    <path d="M18 227H728" stroke="#99abb8" stroke-dasharray="3 5"/>
+    <text x="31" y="108">2</text>
+    <text x="83" y="108">0.5 − 0.5</text>
+    <text x="31" y="188">4</text>
+    <text x="83" y="188">1.5 − 1.25</text>
+    <text x="20" y="252" fill="#963e18">变式　只改参考读数</text>
+    <text x="31" y="280">4</text>
+    <text x="83" y="280">1.5 − 1.125</text>
+    <g fill="#0c654f" font-weight="bold">
+      <circle cx="458" cy="102" r="7"/>
+      <circle cx="586" cy="182" r="7"/>
+      <text x="471" y="92">0</text>
+      <text x="571" y="171" text-anchor="end">+0.25</text>
+    </g>
+    <path d="M642 266L658 282M658 266L642 282" stroke="#a43d14" stroke-width="4"/>
+    <text x="663" y="263" fill="#963e18" font-weight="bold">+0.375</text>
+    <path d="M202 318H714M202 318v6M330 318v6M458 318v6M586 318v6M714 318v6" fill="none" stroke="#556c7c" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="202" y="348">−0.5</text>
+      <text x="330" y="348">−0.25</text>
+      <text x="458" y="348">0</text>
+      <text x="586" y="348">+0.25</text>
+      <text x="714" y="348">+0.5</text>
+      <text x="458" y="388" font-weight="bold">有符号误差（A）</text>
+    </g>
+    <circle cx="30" cy="344" r="6" fill="#0c654f"/>
+    <text x="47" y="350">本行达标</text>
+    <path d="M24 376l12 12M24 388l12 -12" stroke="#a43d14" stroke-width="3"/>
+    <text x="47" y="388">本行超限</text>
+  </g>
+</svg>

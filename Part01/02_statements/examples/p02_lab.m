@@ -1,0 +1,110 @@
+% 第 2 章　从一次手算追到存盘的值。仅需基础 MATLAB。
+% 原码无单位，标定后的有向位移以 mm 计。故障码保留在原记录中。
+format short
+disp('【2.1 到 2.3】读旧值、计算、再写回')
+x = 2;
+y = 2*x + 1
+size(y)
+class(y)
+x = 3;
+y
+y = 2*x + 1
+assert(x == 3 && y == 7)
+x = 2;
+product = 3*x
+top = product-3
+travel = top/2
+assert(travel == 1.5)
+D = [2 3 4];
+dims = size(D)
+[rows,cols] = size(D)
+assert(isequal(dims,[1 3]) && rows == 1 && cols == 3)
+
+disp('【2.4】同一个 2 改以有符号整数保存')
+raw = int16(2);
+late = double((3*raw-3)/2)
+x = double(raw);
+travel = (3*x-3)/2
+whos raw x travel
+assert(late == 2 && travel == 1.5)
+product = 3*raw;
+top = product-3;
+q = top/2;
+whos product top q
+q
+fraction = double(top)/2;
+[product top fraction]
+fraction
+assert(isa(fraction,'double') && fraction == 1.5)
+assert(isa(q,'int16') && double(q) == 2)
+raw = int16(3);
+[double((3*raw-3)/2) (3*double(raw)-3)/2]
+raw = int16(20000);
+[double(3*raw) 3*double(raw)]
+assert(double(3*raw) == 32767 && 3*double(raw) == 60000)
+int16([-2.5 -2.4 2.4 2.5])
+uint8([-1 -0.5 0.4 0.5 2.5 255.5 300])
+assert(isequal(int16([-2.5 2.5]),int16([-3 3])))
+assert(isequal(uint8([-0.5 0.5 255.5]),uint8([0 1 255])))
+byte = uint8(255);
+[double(byte+1) double(byte)+1]
+ref = 0.1;
+device = single(ref);
+gap = abs(double(device)-ref)
+tick = 2^24;
+[single(tick+1)-single(tick) single((tick+1)-tick)]
+step = [0 1 2 3 4];
+delta = double(single(tick+step))-tick
+assert(isequal(delta,[0 0 2 4 4]))
+assert(eps(single(tick)) == 2 && eps(single(2^25)) == 4)
+assert(gap > 1e-9 && single(tick+1) == single(tick))
+
+disp('【2.5】判断整数范围，区分数字和文字')
+x = [-1 0 255 300];
+chained = 0 <= x <= 255
+inRange = (0 <= x) & (x <= 255)
+assert(all(chained) && isequal(inRange,logical([0 1 1 0])))
+decoded = [-1 0 2.5 255 256];
+inRange = (0 <= decoded) & (decoded <= 255)
+whole = decoded == fix(decoded)
+valid = inRange & whole
+assert(isequal(valid,logical([0 1 0 1 0])))
+chars = '12';
+codes = double(chars)
+reading = str2double(chars)
+alsoReading = str2double("12")
+changed = double('21')
+value = str2double('21')
+assert(isequal(codes,[49 50]) && reading == 12 && alsoReading == 12)
+assert(isequal(changed,[50 49]) && value == 21 && isnan(str2double("ERR")))
+
+s = "3";
+double('3')
+double(s)
+double("0")
+str2double('3')
+str2double(s)
+assert(double('3') == 51 && double(s) == 3 && double("0") == 0 && double('0') == 48)
+corrected = str2double(s)-0.5
+stored = uint8(corrected)
+assert(corrected == 2.5 && stored == 3)
+s = "0";
+uint8(str2double(s)-0.5)
+assert(uint8(str2double(s)-0.5) == 0)
+
+disp('【2.6】只读回指定变量，保留工作区里的新值')
+raw = int16([-1 0 3]);
+valid = (raw >= 0) & (raw <= 255);
+port = "03";
+file = [tempname '.mat'];
+save(file,'raw','valid','port')
+raw = 99;
+rec = load(file);
+raw
+rec.raw
+rec.valid
+rec.port
+assert(raw == 99 && isequal(rec.raw,int16([-1 0 3])))
+assert(isequal(rec.valid,logical([0 1 1])) && rec.port == "03")
+delete(file)    % 仅移除本次创建的临时副本
+disp('P02_LAB_OK')

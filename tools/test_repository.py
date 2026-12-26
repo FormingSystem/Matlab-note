@@ -3,6 +3,7 @@
 
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -30,6 +31,8 @@ class repository_test(unittest.TestCase):
         self.page(f"{QUESTION}/题目.md", "[题解](题解.md)")
         self.page(f"{QUESTION}/题解.md", "[练习](题目.md) · [代码](Q01.m)")
         (self.root / QUESTION / "Q01.m").write_text("1 + 2\n", encoding="utf-8")
+        self.assets = self.root / "P01_arrays/assets"
+        self.assets.mkdir()
 
     def page(self, name, body):
         file = self.root / name
@@ -46,6 +49,37 @@ class repository_test(unittest.TestCase):
             self.assertIn(expected, result.stderr)
 
     def test_chinese_path_anchor_and_code_fence(self):
+        self.check()
+
+    def test_fence_requires_language(self):
+        self.page("AGENTS.md", "```\ny = 3;\n```")
+        self.check("AGENTS.md:3 — 代码块缺少语言标记")
+
+    def test_matlab_language_is_lowercase(self):
+        self.page("AGENTS.md", "```MATLAB\nx = 5\n```")
+        self.check("MATLAB 代码块应标为 matlab")
+
+    def test_matlab_prompt_needs_highlighting(self):
+        for prompt in (">>", "K>>"):
+            with self.subTest(prompt=prompt):
+                self.page("AGENTS.md", f"```text\n{prompt} x\nx =\n     3\n```")
+                self.check("MATLAB 代码块应标为 matlab")
+
+    def test_matlab_syntax_and_source(self):
+        for example in ("if 条件\n    语句\nend", "t = 0:2;\ny = t.^2;"):
+            with self.subTest(example=example):
+                self.page("AGENTS.md", f"```text\n{example}\n```")
+                self.check("MATLAB 代码块应标为 matlab")
+
+    def test_preserve_transcripts_output_and_shell(self):
+        self.page("AGENTS.md", "\n\n".join([
+            "```matlab\n>> x\nx =\n     3\n```",
+            "```text\nans =\n     3\n```",
+            "```text\nMATLAB:badsubscript\n```",
+            "```powershell\n$root = git rev-parse --show-toplevel\n```",
+            "```bash\necho 1 >> file\n```",
+            "1. 程序\n\n   ```matlab\n   x = 3;\n   ```",
+        ]))
         self.check()
 
     def test_duplicate_id(self):
@@ -77,6 +111,32 @@ class repository_test(unittest.TestCase):
         self.page("AGENTS.md", "| 图 |\n| --- |\n| ![图](missing.svg) |")
         self.check("missing.svg")
 
+    def test_png_pixel_dimensions(self):
+        # 只构造读取像素宽高所需的文件头。
+        header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
+        (self.root / "tools/icon.png").write_bytes(header + struct.pack(">II", 16, 16))
+        image = self.assets / "截图.PNG"
+        image.write_bytes(header + struct.pack(">II", 1920, 1080))
+        self.check()
+        image.write_bytes(header + struct.pack(">II", 1080, 1920))
+        self.check("截图.PNG — 图片应为 1920×1080，实际为 1080×1920")
+        image.write_bytes(header)
+        self.check("截图.PNG — PNG 文件头无效")
+
+    def test_svg_canvas_and_viewbox(self):
+        image = self.assets / "图.svg"
+        start = '<svg xmlns="http://www.w3.org/2000/svg" width="1920px" height="1080"'
+        image.write_text(start + ' viewBox="-10 0 960 540"/>', encoding="utf-8")
+        self.check()
+        image.write_text(start + ' viewBox="0 0 960 720"/>', encoding="utf-8")
+        self.check("图.svg — SVG viewBox 应为 16:9")
+        image.write_text(start + ' viewBox="0 960 540"/>', encoding="utf-8")
+        self.check("图.svg — SVG viewBox 须有四个数值")
+        image.write_text('<svg viewBox="0 0 1920 1080"/>', encoding="utf-8")
+        self.check("图.svg — SVG 根元素须明确设置")
+        image.write_text('<svg width="960" height="540"/>', encoding="utf-8")
+        self.check("图.svg — 图片应为 1920×1080，实际为 960×540")
+
     def test_bad_anchor(self):
         self.page("AGENTS.md", "[跳转](#不存在)")
         self.check("找不到标题")
@@ -92,3 +152,40 @@ class repository_test(unittest.TestCase):
         (self.root / "local.mat").write_bytes(b"data")
         self.page("AGENTS.md", "[数据](local.mat)")
         self.check("local.mat")
+
+    def test_review_index_is_independent(self):
+        self.page("README.md", f"🔴 [新版]({NOTE}) · [旧版](review/README.md)")
+        self.page("review/README.md", f"🟢 [原专题]({NOTE})")
+        self.page("review/" + NOTE, "旧题")
+        self.check()
+        self.page("review/README.md", f"[原专题]({NOTE})")
+        self.check("review/" + NOTE + " — 首页缺少带进度")
+
+    def test_review_question_and_screenshots(self):
+        self.page("README.md", f"🔴 [新版]({NOTE}) · [旧版](review/README.md)")
+        self.page("review/README.md", f"🔴 [原专题]({NOTE})")
+        self.page("review/" + NOTE, "[题目](Q01_两个数/题目.md)")
+        self.page("review/" + QUESTION + "/题目.md", "复习")
+        self.check("练习缺少 review/" + QUESTION + "/题解.md")
+        asset = self.root / "review/P01_arrays/assets"
+        asset.mkdir()
+        (asset / "bad.png").write_bytes(b"invalid")
+        self.check("PNG 文件头无效")
+
+    def test_example_input_must_be_reachable(self):
+        self.page("P01_arrays/examples/frames.csv", "t,code")
+        self.check("frames.csv — 从首页无法到达")
+
+    def test_book_navigation_and_log(self):
+        self.page("Part01/README.md", "[桌面](01_desktop/README.md)")
+        self.page("Part01/01_desktop/README.md", "[程序](examples/run.m)")
+        self.page("Part01/01_desktop/examples/run.m", "x = 1")
+        self.page("Part01/01_desktop/examples/run.txt", "1")
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/README.md)")
+        self.check("缺少带进度的专题链接")
+        self.page("Part01/README.md", "🔴 [桌面](01_desktop/README.md)")
+        self.check("run.txt — 从首页无法到达")
+        self.page("Part01/01_desktop/README.md", "[程序](examples/run.m) · [实测](examples/run.txt)")
+        self.check()
+        self.page("Part01/01_desktop/assets/界面.png", "broken")
+        self.check("PNG 文件头无效")

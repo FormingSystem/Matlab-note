@@ -1,0 +1,74 @@
+综合练习　三份记录的首报
+MATLAB R2026b（win64）实测摘录，命令与关键输出按实验分组。
+
+【逐对判断，先对照甲、乙、丙首对读数，再运行文件版】
+>> t = [0;1;2]; c = [5;-1;6]; ok = c ~= -1; tv = t(ok); im = 0.5*c(ok); [tv im]
+ans =
+         0    2.5000
+    2.0000    3.0000
+>> k = 2; [tv(k)-tv(k-1)==1 im(k-1)>=2.5 im(k)>=2.5]
+ans =
+  1×3 logical 数组
+   0   1   1
+运行正文中的循环后查看 first
+first =
+   NaN
+>> t = [0;2]; c = [5;6]; ok = c ~= -1; tv = t(ok); im = 0.5*c(ok); [tv im]
+ans =
+         0    2.5000
+    2.0000    3.0000
+>> k = 2; [tv(k)-tv(k-1)==1 im(k-1)>=2.5 im(k)>=2.5]
+ans =
+  1×3 logical 数组
+   0   1   1
+运行正文中的循环后查看 first
+first =
+   NaN
+>> t = [0;1;2]; c = [5;5;6]; ok = c ~= -1; tv = t(ok); im = 0.5*c(ok); [tv im]
+ans =
+         0    2.5000
+    1.0000    2.5000
+    2.0000    3.0000
+>> k = 2; [tv(k)-tv(k-1)==1 im(k-1)>=2.5 im(k)>=2.5]
+ans =
+  1×3 logical 数组
+   1   1   1
+运行正文中的循环后查看 first
+first =
+     1
+
+【甲为故障帧，乙为缺帧，丙第 1 秒的码为 5，电流为 2.5 mA】
+>> [first_s,out,F] = alarm_handoff();
+甲  故障帧  故障秒 1  缺失秒 无
+乙  缺帧  故障秒 无  缺失秒 1
+丙  有效帧  故障秒 无  缺失秒 无
+（第一次临时目录）
+>> first_s
+first_s =
+   NaN   NaN     1
+>> info = imfinfo(fullfile(out,'alarms.png')); [info.Width info.Height]
+ans =
+        1920        1080
+
+【只改丙第 1 秒的码为 4，电流降为 2 mA】
+>> [changed_s,changedDir,changedFig] = alarm_handoff(4);
+甲  故障帧  故障秒 1  缺失秒 无
+乙  缺帧  故障秒 无  缺失秒 1
+丙  有效帧  故障秒 无  缺失秒 无
+（第二次临时目录）
+>> first_s, changed_s, all(isnan(changed_s))
+first_s =
+   NaN   NaN     1
+changed_s =
+   NaN   NaN   NaN
+ans =
+  logical
+   1
+>> info = imfinfo(fullfile(changedDir,'alarms.png')); [info.Width info.Height]
+ans =
+        1920        1080
+
+【独立脚本另换输入，首对未达标，下一对达标。只剩末点时未报警】
+依次对 [0 4;1 5;2 5] 和 [2 6] 运行正文中的判定循环，首报时刻为
+ans =
+     2   NaN

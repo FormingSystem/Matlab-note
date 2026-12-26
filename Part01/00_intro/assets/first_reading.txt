@@ -1,0 +1,69 @@
+MATLAB R2026b (win64)
+>> first_reading
+ans =
+    60
+temp =
+    80
+room =
+    20
+delta =
+    60
+temp =
+    50
+delta =
+    60
+delta =
+    30
+ans =
+   -30
+
+【辨错　外壳温度改为 56，单位 °C】
+temp =
+    56
+room =
+    20
+ans =
+    36
+ans =
+    24
+【复习题　查询与重算，单位 °C】
+temp =
+    18
+room =
+    23
+delta =
+    -5
+room =
+    21
+delta =
+    -5
+delta =
+    -3
+【练习一　相等的输入与不相等的输入，单位 °C】
+temp =
+    24
+room =
+    24
+ans =
+     0
+ans =
+     0
+temp =
+    27
+ans =
+     3
+ans =
+    -3
+【练习二　实测值减标称值，教学数据，单位 mV】
+measured =
+        3275
+nominal =
+        3300
+offset =
+   -25
+measured =
+        3310
+offset =
+   -25
+offset =
+    10

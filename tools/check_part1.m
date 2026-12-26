@@ -1,0 +1,1202 @@
+function check_part1(mode)
+%CHECK_PART1 在单独的 MATLAB 批处理会话中复核第一篇和综合练习。
+% 默认只做复验。check_part1('write-logs') 在全部通过后更新各章的实测摘录。
+% SPDX-License-Identifier: Apache-2.0
+    arguments
+        mode (1,1) string {mustBeMember(mode,["check","write-logs"])} = "check"
+    end
+    root = fullfile(fileparts(fileparts(mfilename('fullpath'))),'Part01');
+    original = pwd;
+    hidden = get(groot,'defaultFigureVisible');
+    restoreDir = onCleanup(@() cd(original)); %#ok<NASGU>
+    restoreFigures = onCleanup(@() set(groot,'defaultFigureVisible',hidden)); %#ok<NASGU>
+    set(groot,'defaultFigureVisible','off')
+
+    % 每份摘录在自己的函数工作区运行，只收集本次命令的输出。
+    cases = {
+        '00_intro',        'cooling_log.txt',  @cooling_check,    '导论　温差与降温预测',    'COOLING_OK'
+        '01_desktop',      'run_log.txt',      @desktop_check,    'P01　命令窗口与脚本',    'P01_OK'
+        '02_statements',   'run_log.txt',      @type_check,       'P02　变量、类型和精度',  'P02_OK'
+        '03_formulas',     'run_log.txt',      @expression_check, 'P03　数学表达式',        'P03_OK'
+        '04_arrays',       'run_log.txt',      @array_check,      'P04　数组、矩阵与索引',  'P04_OK'
+        '05_programming',  'run_log.txt',      @program_check,    'P05　程序设计与调试',    'P05_OK'
+        '06_graphics',     'run_log.txt',      @graphics_check,   'P06　二维绘图与三维曲面','P06_OK'
+        '07_data',         'run_log.txt',      @data_check,       'P07　数据文件的读写与处理','P07_OK'
+        '08_model',        'handoff_log.txt',  @handoff_check,    '综合练习　三份记录的首报','HANDOFF_OK'
+    };
+    firstLog = first_reading_check(root);
+    disp('FIRST_READING_OK')
+    logs = cell(size(cases,1),1);
+    for k = 1:numel(logs)
+        runCase = cases{k,3};
+        body = evalc('runCase(root)');
+        assert(~contains(body,{root,tempdir},'IgnoreCase',true),'请先移除日志中的本机路径')
+        % 类型名随命令窗口的帮助链接一起返回，纯文本只留可见文字。
+        body = regexprep(body,'<a href="matlab:[^>]*>|</a>','');
+        body = regexprep(body,'[ \t\r]+\n','\n');
+        body = regexprep(body,'\n+','\n');
+        body = strrep(body,'【',[newline '【']);
+        logs{k} = sprintf('%s\nMATLAB R%s（%s）实测摘录，命令与关键输出按实验分组。\n\n%s\n', ...
+            cases{k,4},version('-release'),computer('arch'),strtrim(body));
+        disp(cases{k,5})
+    end
+    % 本篇各章入口再在独立函数工作区执行一次，保留脚本原样回显。
+    labLogs = cell(8,1);
+    for k = 1:8
+        cd(fullfile(root,cases{k+1,1},'examples'))
+        script = sprintf('p%02d_lab',k);
+        body = run_lab(script);
+        assert(~contains(body,{fileparts(root),tempdir},'IgnoreCase',true), ...
+            '实验输出包含本机路径，请核查 %s',script)
+        body = regexprep(body,'<a href="matlab:[^>]*>|</a>','');
+        body = regexprep(body,'[ \t\r]+\n','\n');
+        labLogs{k} = sprintf('MATLAB R%s (%s)\n>> %s\n%s\n', ...
+            version('-release'),computer('arch'),script,strtrim(body));
+        fprintf('LAB_OK %s\n',script)
+    end
+    if mode == "write-logs"
+        for k = 1:numel(logs)
+            folder = fullfile(root,cases{k,1},'assets');
+            if ~isfolder(folder)
+                mkdir(folder)
+            end
+            filename = fullfile(folder,cases{k,2});
+            write_log(filename,logs{k})
+        end
+        for k = 1:8
+            filename = fullfile(root,cases{k+1,1},'examples',sprintf('p%02d_lab.txt',k));
+            write_log(filename,labLogs{k})
+        end
+        write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+1)
+    end
+    disp('MATLAB_PART1_OK chapters=7 handoff=1')
+end
+
+function result = run_lab(script)
+    format short
+    format compact
+    result = evalc('run(script)');
+    if exist('F','var') && isgraphics(F,'figure')
+        close(F)
+    end
+end
+
+function log = first_reading_check(root)
+    cd(fullfile(root,'00_intro','examples'))
+    format compact
+    format short
+    % 同时核对旧值和复算后的值。只查脚本结束时的工作区会漏掉查询步骤。
+    body = evalc('first_reading');
+    trace = regexprep(strtrim(body),'\s+',' ');
+    expected = ['ans = 60 temp = 80 room = 20 delta = 60 temp = 50 ' ...
+                'delta = 60 delta = 30 ans = -30'];
+    assert(strcmp(trace,expected),'请核对温差计算的逐行回显和减法方向')
+    assert(~contains(body,{fileparts(root),tempdir},'IgnoreCase',true))
+    log = sprintf('MATLAB R%s (%s)\n>> first_reading\n%s', ...
+        version('-release'),computer('arch'),body);
+
+    % 检查只改室温、负温差、输入相等和电压偏差这几种变式。
+    answers = evalc('opening_exercises');
+    log = regexprep([log newline answers],'[ \t\r]+\n','\n');
+end
+
+function opening_exercises
+    disp('【辨错　外壳温度改为 56，单位 °C】')
+    temp = 56
+    room = 20
+    temp - room
+    assert(ans==36)
+    80 - temp
+    assert(ans==24)
+    disp('【复习题　查询与重算，单位 °C】')
+    temp = 18
+    room = 23
+    delta = temp - room
+    room = 21
+    delta
+    assert(delta==-5)
+    delta = temp - room
+    assert(delta==-3)
+    disp('【练习一　相等的输入与不相等的输入，单位 °C】')
+    temp = 24
+    room = 24
+    temp - room
+    assert(ans==0)
+    room - temp
+    assert(ans==0)
+    temp = 27
+    temp - room
+    assert(ans==3)
+    room - temp
+    assert(ans==-3)
+    disp('【练习二　实测值减标称值，教学数据，单位 mV】')
+    measured = 3275
+    nominal = 3300
+    offset = measured - nominal
+    assert(offset==-25)
+    measured = 3310
+    offset
+    assert(offset==-25)
+    offset = measured - nominal
+    assert(offset==10)
+end
+
+function cooling_check(root)
+    cd(fullfile(root,'00_intro','examples'))
+    disp('【先算一个温差，再把同一个室温从两次读数中减去】')
+    disp('>> 80 - 20')
+    80 - 20
+    assert(ans==60)
+    disp('>> excess_C = 80 - 20')
+    excess_C = 80 - 20
+    assert(excess_C==60)
+    disp('>> [80 50] - 20')
+    [80 50] - 20
+    assert(isequal(ans,[60 30]))
+    disp('>> 30/60, 20 + (50 - 20)/2, 50/2')
+    30/60
+    20 + (50 - 20)/2
+    50/2
+    assert(30/60==0.5 && 20+(50-20)/2==35 && 50/2==25)
+    disp('【用 0、10 分钟的模拟读数定比例，保留后两次检验】')
+    disp('>> cooling_demo')
+    cooling_demo
+    closeFigure = onCleanup(@() close(F)); %#ok<NASGU>
+    assert(isequal(results{:,:},[0 80 80 0;10 50 50 0;20 35 35 0;30 29 27.5 1.5]))
+    assert(isequal(model.XData,time_min) && isequal(model.YData,predicted_C))
+    assert(isequal(seen.XData,time_min) && isequal(seen.YData,observed_C))
+    assert(ambient.Value==20 && ratio==0.5)
+    assert(~isempty(findobj(ax,'Type','text','String',sprintf('%g °C',observed_C(end)))))
+    disp('【温差比与第 30 分钟的偏差，偏差取读数减预测，单位 °C】')
+    disp('>> ratio, observed_C(4) - predicted_C(4)')
+    ratio
+    observed_C(4) - predicted_C(4)
+    disp('【若每次都降 30 °C，比较两个模型在四个时刻的预测】')
+    disp('>> constant_C = 80 - 30*steps, predicted_C')
+    constant_C = 80 - 30*steps
+    predicted_C
+    assert(isequal(constant_C,[80 50 20 -10]) && constant_C(end)<room_C)
+    disp('【只检验后两点，分别以 2 °C 和 1 °C 为允许的最大绝对偏差】')
+    disp('>> errors = abs(error_C(3:4)); [all(errors <= 2) all(errors <= 1)]')
+    errors = abs(error_C(3:4));
+    [all(errors <= 2) all(errors <= 1)]
+    assert(all(errors<=2) && ~all(errors<=1))
+    disp('【只把第 30 分钟的读数改成 27，比较两个检验点的偏差】')
+    disp('>> [35 27] - predicted_C(3:4)')
+    [35 27] - predicted_C(3:4)
+    assert(isequal(ans,[0 -0.5]) && all(abs(ans)<=1))
+    disp('【留点检验与滚动更新，第 20 分钟读数改为 36】')
+    disp('>> [36 29]-[35 27.5], [36 29]-[35 20+(36-20)/2]')
+    [36 29]-[35 27.5]
+    assert(isequal(ans,[1 1.5]))
+    [36 29]-[35 20+(36-20)/2]
+    assert(isequal(ans,[1 1]))
+    disp('【室温 18，初温 58，十分钟 42，末次读数 30】')
+    disp('>> r=(42-18)/(58-18), next=18+(42-18)*r, delta=30-next')
+    r=(42-18)/(58-18)
+    next=18+(42-18)*r
+    delta=30-next
+    assert(abs(delta+2.4)<1e-12)
+    disp('【初温等于室温时，按已知比例预测与用读数反推比例】')
+    disp('>> 20 + (20-20)*ratio.^steps, (20-20)/(20-20)')
+    20 + (20-20)*ratio.^steps
+    (20-20)/(20-20)
+    assert(isnan(ans))
+end
+
+function desktop_check(root)
+    cd(fullfile(root,'01_desktop','examples'))
+    disp('【逐行计算，重复上次命令】')
+    disp('>> 1 + 2')
+    1 + 2
+    assert(ans==3)
+    disp('>> ans + 1')
+    ans + 1
+    assert(ans==4)
+    disp('>> ans + 1')
+    ans + 1
+    assert(ans==5)
+    disp('>> 20 + (80 - 20)/2')
+    20 + (80 - 20)/2
+    assert(ans==50)
+    disp('>> 80/2')
+    80/2
+    assert(ans==40)
+
+    disp('【改变输入后，比较读取原值、重新赋值与整份重跑】')
+    disp('>> n = 4; y = 2*n; n = 5; y, y = 2*n')
+    n = 4; y = 2*n; n = 5;
+    y
+    assert(y==8)
+    y = 2*n
+    assert(y==10)
+    disp('>> n = 4; y = 2*n, n = 5; y = 2*n')
+    n = 4; y = 2*n
+    assert(y==8)
+    n = 5; y = 2*n
+    assert(y==10)
+    disp('【只执行第二节，再依次完整执行新旧两份文件的语句】')
+    disp('>> n = 4; y = 2*n, n = 5; y = 2*n, n = 4; y = 2*n')
+    n = 4;
+    y = 2*n
+    assert(y==8)
+    n = 5; y = 2*n
+    assert(y==10)
+    n = 4; y = 2*n
+    assert(y==8)
+    disp('【运行整份脚本，读第 3 帧和末帧】')
+    disp('>> replay_sections')
+    replay_sections
+    disp('>> size(D)')
+    size(D)
+    disp('>> D(3,:)')
+    D(3,:)
+    assert(isequal(size(D),[5 2]) && isequal(D(3,:),[2 -1]) && isequal(last,[5 7]))
+    disp('【改 c 后只运行第三节，再依次重算 D 与 last】')
+    disp('>> c(end) = 9; last = D(end,:)')
+    c(end) = 9;
+    assert(isequal(c,[1;3;-1;5;9]))
+    last = D(end,:)
+    assert(isequal(last,[5 7]))
+    disp('>> D = [t c]; D(end,:), last')
+    D = [t c];
+    D(end,:)
+    last
+    assert(isequal(last,[5 7]) && isequal(D(end,:),[5 9]))
+    disp('>> last = D(end,:)')
+    last = D(end,:)
+    assert(isequal(last,[5 9]))
+    disp('【重新运行整份文件，第一节也会执行】')
+    disp('>> replay_sections')
+    replay_sections
+    assert(isequal(last,[5 7]))
+end
+
+function type_check(~)
+    disp('【直线的一个点，修改 x 前后比较 y】')
+    disp('>> x = 2; y = 2*x + 1, size(y), class(y)')
+    x = 2;
+    y = 2*x + 1
+    size(y)
+    class(y)
+    assert(y==5 && isa(y,'double') && isscalar(y))
+    disp('>> x = 3; y, y = 2*x + 1')
+    x = 3;
+    y
+    assert(y==5)
+    y = 2*x + 1
+    assert(y==7)
+    disp('【赋值先读旧值，改变输入后重算位移】')
+    disp('>> x = 2; x = x + 1')
+    x = 2; x = x + 1
+    assert(x==3 && isvarname('offset_mm') && ~isvarname('2nd'))
+    disp('>> rawCode = 3; offset_mm = (3*rawCode-3)/2; rawCode = 1; offset_mm')
+    rawCode = 3; offset_mm = (3*rawCode-3)/2; rawCode = 1;
+    offset_mm
+    assert(offset_mm==3)
+    disp('>> offset_mm = (3*rawCode-3)/2')
+    offset_mm = (3*rawCode-3)/2
+    assert(offset_mm==0)
+
+    disp('【故障码和有效零能否区分】')
+    disp('>> decoded = [-1 0]; asByte = uint8(decoded), asSigned = int16(decoded), recovered = double(asByte)')
+    decoded = [-1 0];
+    asByte = uint8(decoded)
+    asSigned = int16(decoded)
+    recovered = double(asByte)
+    assert(isequal(recovered,[0 0]) && isequal(double(asSigned),decoded))
+    disp('>> int16([-2.5 2.5])')
+    int16([-2.5 2.5])
+    assert(isequal(double(ans),[-3 3]))
+    disp('【先转换还是先加一】')
+    disp('>> uint8([-1 0 2.4 2.5 255 256])')
+    uint8([-1 0 2.4 2.5 255 256])
+    assert(isequal(double(ans),[0 0 2 3 255 255]))
+    for x = uint8([254 255])
+        fprintf('>> x = uint8(%d); a = x+1; class(a), [double(a) double(x)+1]\n',x)
+        a = x+1;
+        class(a)
+        [double(a) double(x)+1]
+        assert(isa(a,'uint8') && double(a)==255)
+    end
+    assert(double(x)+1==256)
+    disp('【两个 uint8 相加，比较转换前后的饱和结果】')
+    disp('>> a = uint8(254); double(a + uint8(2)), double(a) + 2')
+    a = uint8(254);
+    double(a + uint8(2))
+    assert(isa(a+uint8(2),'uint8') && ans==255)
+    double(a) + 2
+    assert(ans==256)
+    disp('【拆开整数算式，找出第一次丢失小数的步骤】')
+    disp('>> rawCode = int16(2); product = 3*rawCode; top = product-3; q = top/2;')
+    rawCode = int16(2); product = 3*rawCode; top = product-3; q = top/2;
+    disp('>> [product top q], [double(q) double(top)/2]')
+    [product top q]
+    [double(q) double(top)/2]
+    assert(isa(product,'int16') && isa(top,'int16') && isa(q,'int16'))
+    assert(isequal(double([product top q]),[6 3 2]) && double(top)/2==1.5)
+    disp('【同一个码值，两种计算顺序，单位 mm】')
+    disp('>> rawCode = int16(2); uEarly = double((3*rawCode-3)/2)')
+    rawCode = int16(2);
+    uEarly = double((3*rawCode-3)/2)
+    disp('>> x = double(rawCode); uRef = (3*x-3)/2')
+    x = double(rawCode);
+    uRef = (3*x-3)/2
+    assert(uEarly==2 && uRef==1.5)
+
+    disp('【范围和整数条件逐项合并】')
+    disp('>> decoded = [-1 0 2.5 255 256]; inRange = (decoded >= 0) & (decoded <= 255)')
+    decoded = [-1 0 2.5 255 256];
+    inRange = (decoded >= 0) & (decoded <= 255)
+    disp('>> fix(decoded), whole = decoded == fix(decoded), valid = inRange & whole, class(valid)')
+    fix(decoded)
+    whole = decoded == fix(decoded)
+    valid = inRange & whole
+    class(valid)
+    assert(islogical(valid) && isequal(valid,logical([0 1 0 1 0])))
+    assert(isequal((decoded<0) | (decoded>255),logical([1 0 0 0 1])))
+    assert(isequal(decoded~=-1,logical([0 1 1 1 1])))
+    disp('【标签的元素数、字符数和十进制读数】')
+    disp('>> portChars = ''03''; portName = "03"; size(portChars), size(portName), strlength(portName)')
+    portChars = '03'; portName = "03";
+    size(portChars)
+    size(portName)
+    strlength(portName)
+    assert(isequal(size(portChars),[1 2]) && isscalar(portName) && strlength(portName)==2)
+    disp('>> double(portChars), str2double(portName), str2double("ERR")')
+    double(portChars)
+    str2double(portName)
+    str2double("ERR")
+    assert(isequal(double(portChars),[48 51]) && str2double(portName)==3 && isnan(ans))
+
+    disp('【显示相同不能确定偏差，分别对照两个双精度参考值】')
+    disp('>> ref = 0.1; device = single(ref); d = abs(double(device)-ref), d <= 1e-9')
+    ref = 0.1; device = single(ref);
+    d = abs(double(device)-ref)
+    d <= 1e-9
+    assert(d>1e-9 && d<2e-9)
+    disp('>> ref = double(single(0.1)); abs(double(single(ref))-ref)')
+    ref = double(single(0.1));
+    abs(double(single(ref))-ref)
+    assert(ans==0)
+    disp('【复数阻抗的模与相角，单位 Ω、度】')
+    disp('>> Z = complex(3,4); [abs(Z) rad2deg(angle(Z))]')
+    Z = complex(3,4);
+    [abs(Z) rad2deg(angle(Z))]
+    assert(abs(Z)==5 && abs(rad2deg(angle(Z))-53.1301)<1e-4)
+    disp('>> Z = complex(3,-4); [real(Z) imag(Z) abs(Z) rad2deg(angle(Z))]')
+    Z = complex(3,-4);
+    [real(Z) imag(Z) abs(Z) rad2deg(angle(Z))]
+    assert(Z==3-4*1i && abs(Z)==5 && abs(rad2deg(angle(Z))+53.1301)<1e-4)
+    disp('【毫秒计数器，先转单精度会丢掉相邻的一格】')
+    disp('>> tick0 = 16777216; tick1 = tick0+1;')
+    disp('>> before_ms = tick1-tick0, after_ms = single(tick1)-single(tick0)')
+    tick0 = 16777216;
+    tick1 = tick0+1;
+    before_ms = tick1-tick0
+    after_ms = single(tick1)-single(tick0)
+    disp('>> small_ms = single(tick1-tick0)')
+    small_ms = single(tick1-tick0)
+    assert(before_ms==1 && after_ms==0 && small_ms==1)
+    assert(double(single(tick1))==tick0)
+
+    disp('【逻辑量、通道名与 MAT 文件，mat 指向本次临时文件】')
+    disp('>> rawCode = int16([-1 0 3]); valid = (rawCode >= 0) & (rawCode <= 255); portName = "03";')
+    rawCode = int16([-1 0 3]);
+    valid = (rawCode >= 0) & (rawCode <= 255);
+    portName = "03";
+    disp(">> mat = [tempname '.mat']; save(mat,'rawCode','valid','portName')")
+    mat = [tempname '.mat'];
+    save(mat,'rawCode','valid','portName')
+    cleanup = onCleanup(@() delete(mat)); %#ok<NASGU>
+    disp('>> rawCode = 99; rec = load(mat); rawCode, rec.rawCode, rec.valid, rec.portName')
+    rawCode = 99;
+    rec = load(mat);
+    rawCode
+    rec.rawCode
+    rec.valid
+    rec.portName
+    assert(rawCode==99 && isequal(rec.rawCode,int16([-1 0 3])) && rec.portName=="03")
+    assert(isequal(rec.valid,logical([0 1 1])))
+
+    disp('【练习，仍用临时 MAT 文件，先查通道 07 的原值再转类型】')
+    disp('>> portName = "07"; raw = [-1 0 255 256]; ok = (raw >= 0) & (raw <= 255) & (raw == fix(raw));')
+    portName = "07"; raw = [-1 0 255 256];
+    ok = (raw >= 0) & (raw <= 255) & (raw == fix(raw));
+    disp(">> save(mat,'portName','raw','ok'); r = load(mat); r.portName, r.raw, r.ok, uint8(raw)")
+    save(mat,'portName','raw','ok')
+    r = load(mat);
+    r.portName
+    r.raw
+    r.ok
+    uint8(raw)
+    assert(r.portName=="07" && isequal(r.raw,raw) && isequal(r.ok,logical([0 1 1 0])))
+    assert(isequal(double(uint8(raw)),[0 0 255 255]))
+end
+
+function expression_check(root)
+    cd(fullfile(root,'03_formulas','examples'))
+    disp('【例 3.1，读出乘法、加法和分组】')
+    disp('>> x = 3; y = 2*x + 1, z = 2*(x + 1)')
+    x = 3;
+    y = 2*x + 1
+    z = 2*(x + 1)
+    assert(y==7 && z==8)
+
+    disp('>> a = 8; b = 2; [a+b a-b a*b a/b a\b a^b -a]')
+    a = 8; b = 2;
+    [a+b a-b a*b a/b a\b a^b -a]
+    assert(isequal(ans,[10 6 16 4 0.25 64 -8]))
+    disp('>> [12/2*3, 12/(2*3), 2^3^2, 2^(3^2), -2^2, (-2)^2]')
+    [12/2*3, 12/(2*3), 2^3^2, 2^(3^2), -2^2, (-2)^2]
+    assert(isequal(ans,[18 2 64 512 -4 4]) && 2^(-3)==1/8)
+    disp('【例 3.2，先分步计算，再嵌套调用】')
+    disp('>> x = 1; difference = x - 5, magnitude = abs(difference), answer = sqrt(magnitude)')
+    x = 1; difference = x - 5
+    magnitude = abs(difference)
+    answer = sqrt(magnitude)
+    disp('>> answer = sqrt(abs(x - 5))')
+    answer = sqrt(abs(x - 5))
+    assert(isequal([difference magnitude answer],[-4 4 2]) && sqrt(magnitude)==answer)
+    disp('【例 3.3，先找分子，再看根号的范围】')
+    disp('>> x = 3; wrong = 3*x-3/2, u = (3*x-3)/2')
+    x = 3; wrong = 3*x-3/2
+    u = (3*x-3)/2
+    disp('>> inside = u^2 + 16, y = sqrt(inside), outside = sqrt(u^2) + 16')
+    inside = u^2 + 16
+    y = sqrt(inside)
+    outside = sqrt(u^2) + 16
+    assert(isequal([wrong u inside y outside],[7.5 3 25 5 19]))
+    disp('>> x = 0; u = (3*x-3)/2; [u^2, -1.5^2, (-1.5)^2, sqrt(u^2)]')
+    x = 0; u = (3*x-3)/2;
+    [u^2, -1.5^2, (-1.5)^2, sqrt(u^2)]
+    assert(isequal(ans,[2.25 -2.25 2.25 1.5]))
+
+    disp('【例 3.4，同一表达式依次处理三列】')
+    disp('>> x = [1 2 3]; y = 2.*x + 1, squares = x.^2')
+    x = [1 2 3];
+    y = 2.*x + 1
+    squares = x.^2
+    assert(isequal(y,[3 5 7]) && isequal(squares,[1 4 9]))
+    disp('【回到导论，同一底数配四个指数，每步 10 分钟，温度单位 °C】')
+    disp('>> ratio = 0.5; steps = [0 1 2 3]; remaining = ratio.^steps, predicted_C = 20 + 60.*remaining')
+    ratio = 0.5;
+    steps = [0 1 2 3];
+    remaining = ratio.^steps
+    predicted_C = 20 + 60.*remaining
+    assert(isequal(remaining,[1 0.5 0.25 0.125]) && isequal(predicted_C,[80 50 35 27.5]))
+    disp('【例 3.5，行向量的平方，先尝试矩阵幂，再按元素算距离，单位 mm】')
+    disp('>> x = [1 3 5]; u = (3*x-3)/2; y = sqrt(u^2 + 16)')
+    x = [1 3 5];
+    u = (3*x-3)/2;
+    try
+        y = sqrt(u^2 + 16);
+        error('行向量的矩阵平方应报错')
+    catch ex
+        assert(strcmp(ex.identifier,'MATLAB:mpower:notScalarAndSquareMatrix'))
+        fprintf('预期报错  %s\n%s\n',ex.identifier,ex.message)
+    end
+    disp('>> y')
+    y
+    assert(isequal(y,[3 5 7]))  % 右边求值失败，仍然是例 3.4 的值。
+    disp('>> y = sqrt(u.^2 + 16), size(y)')
+    y = sqrt(u.^2 + 16)
+    size(y)
+    assert(isequal(y,[4 5 sqrt(52)]))
+
+    disp('【例 3.6，逐项相除和矩阵右除的结果尺寸不同】')
+    disp('>> reading = [2 4]; gain = [3 2]; scale = [2 4];')
+    disp('>> scaled = reading .* gain, paired = scaled ./ scale, size(paired)')
+    reading = [2 4]; gain = [3 2]; scale = [2 4];
+    scaled = reading .* gain
+    paired = scaled ./ scale
+    size(paired)
+    disp('>> oneNumber = scaled / scale, oneNumber * scale')
+    oneNumber = scaled / scale
+    oneNumber * scale
+    assert(isequal(paired,[3 2]) && isscalar(oneNumber) && abs(oneNumber-2.2)<1e-12)
+    disp('【例 3.7，30° 时的竖直位移，误用弧度与按度计算，单位 mm】')
+    disp('>> [6*sin(30) 6*sind(30) 6*sin(deg2rad(30))]')
+    [6*sin(30) 6*sind(30) 6*sin(deg2rad(30))]
+    assert(6*sin(30)<0 && abs(6*sind(30)-3)<1e-12 && abs(6*sin(deg2rad(30))-3)<1e-12)
+    disp('>> dx = -3; dy = 4; [atand(dy/dx) atan2d(dy,dx) atan2d(-dy,-dx)]')
+    dx = -3; dy = 4;
+    [atand(dy/dx) atan2d(dy,dx) atan2d(-dy,-dx)]
+    assert(max(abs(ans-[-53.1301 126.8699 -53.1301]))<1e-4)
+    disp('【例 3.8，分步求指数和偏差，单位 ms 和 mV】')
+    disp('>> t_ms = [0 2 4]; tau_ms = 2; E0_mV = 100;')
+    disp('>> -t_ms ./ tau_ms, exp(-t_ms ./ tau_ms), E_mV = E0_mV .* exp(-t_ms ./ tau_ms)')
+    t_ms = [0 2 4]; tau_ms = 2; E0_mV = 100;
+    -t_ms ./ tau_ms
+    exp(-t_ms ./ tau_ms)
+    E_mV = E0_mV .* exp(-t_ms ./ tau_ms)
+    assert(max(abs(E_mV-[100 36.7879 13.5335]))<1e-4)
+    disp('【衰减到 10 mV 的等待时间，单位 ms，再代回原式】')
+    disp('>> wait_ms = -2*log(10/100), back_mV = 100*exp(-wait_ms/2)')
+    wait_ms = -2*log(10/100)
+    back_mV = 100*exp(-wait_ms/2)
+    assert(abs(wait_ms-4.6052)<1e-4 && abs(back_mV-10)<1e-12)
+    assert(-2*log10(0.1)==2 && log(0)==-Inf)
+    disp('【例 3.9，同阻值下从电压比和功率比求增益】')
+    disp('>> ratio = 0.4/0.2; fromVoltage_dB = 20*log10(ratio), fromPower_dB = 10*log10(ratio^2)')
+    ratio = 0.4/0.2;
+    fromVoltage_dB = 20*log10(ratio)
+    fromPower_dB = 10*log10(ratio^2)
+    disp('>> ratioAgain = 10^(fromVoltage_dB/20)')
+    ratioAgain = 10^(fromVoltage_dB/20)
+    assert(abs(fromVoltage_dB-fromPower_dB)<1e-12 && abs(ratioAgain-2)<1e-12)
+
+    disp('【例 3.10，函数定义、调用和同名变量】')
+    disp('>> f = @(x) 2.*x + 1; f(3), f([1 2 3])')
+    f = @(x) 2.*x + 1;
+    f(3)
+    f([1 2 3])
+    assert(f(3)==7 && isequal(f([1 2 3]),[3 5 7]))
+
+    disp('>> x = 10; saved = 2*x + 1; value = f(3); [x saved value]')
+    x = 10; saved = 2*x + 1; value = f(3);
+    [x saved value]
+    assert(isequal(ans,[10 21 7]))
+    disp('【例 3.11，重建匿名函数前后】')
+    disp('>> k = 2; f = @(x) k*x; k = 3; f(4)')
+    k = 2; f = @(x) k*x; k = 3;
+    f(4)
+    assert(f(4)==8)
+    disp('>> f = @(x) k*x; f(4)')
+    f = @(x) k*x;
+    f(4)
+    assert(f(4)==12)
+    disp('【例 3.12，两次比较得到指示范围内的值】')
+    disp('>> u_mm = [-3 -2 0 4 6]; displayPos = @(u) min(max(u,-2),4);')
+    disp('>> lowLimited = max(u_mm,-2), shown_mm = displayPos(u_mm)')
+    u_mm = [-3 -2 0 4 6]; displayPos = @(u) min(max(u,-2),4);
+    lowLimited = max(u_mm,-2)
+    shown_mm = displayPos(u_mm)
+    assert(isequal(lowLimited,[-2 -2 0 4 6]) && isequal(shown_mm,[-2 -2 0 4 4]))
+    disp('【三种码值的位移、距离和显示值，单位 mm】')
+    disp('>> position_demo')
+    position_demo
+    assert(isequal(result,[1 3 5;0 3 6;4 5 sqrt(52);0 3 4]))
+    disp('【改变高度，比较已保存的高度与新传入的高度】')
+    disp('>> h_mm = 4; distance = @(x) sqrt(offset(x).^2 + h_mm.^2);')
+    disp('>> h_mm = 0; [distance(3) distanceAt(3,h_mm)]')
+    h_mm = 4;
+    distance = @(x) sqrt(offset(x).^2 + h_mm.^2);
+    h_mm = 0;
+    [distance(3) distanceAt(3,h_mm)]
+    assert(distance(3)==5 && distanceAt(3,h_mm)==3)
+    disp('>> h_mm = 4; distance = @(x) sqrt(offset(x).^2 + h_mm.^2); distance(5)')
+    h_mm = 4;
+    distance = @(x) sqrt(offset(x).^2 + h_mm.^2);
+    distance(5)
+    assert(distance(5)==sqrt(52))
+    disp('>> limited_mm = sqrt(displayPos(offset(5)).^2 + h_mm.^2)')
+    limited_mm = sqrt(displayPos(offset(5)).^2 + h_mm.^2)
+    assert(limited_mm==sqrt(32))
+    disp('【换一张标定单，核对先后次序、输入尺寸和单位】')
+    disp('>> x = [2 4]; (x+1).^2, x.^2 + 1')
+    x = [2 4];
+    (x+1).^2
+    x.^2 + 1
+    assert(isequal((x+1).^2,[9 25]) && isequal(x.^2 + 1,[5 17]))
+    disp('>> x = [-1 0 1]; f = @(x) 2.*x+1; g = @(x) 2.*(x+1); [f(x); g(x)]')
+    x = [-1 0 1];
+    f = @(x) 2.*x+1;
+    g = @(x) 2.*(x+1);
+    [f(x); g(x)]
+    assert(isequal([f(x); g(x)],[-1 1 3; 0 2 4]))
+    disp('>> convert = @(x) (2.*x-4)./(x+1); u = convert([0 2 5]), size(u)')
+    convert = @(x) (2.*x-4)./(x+1); u = convert([0 2 5])
+    size(u)
+    assert(isequal(u,[-4 0 1]))
+    disp('>> t_ms = -5*log(40/80), check_mV = 80*exp(-t_ms/5), gain_dB = 20*log10(0.5/1)')
+    t_ms = -5*log(40/80)
+    check_mV = 80*exp(-t_ms/5)
+    gain_dB = 20*log10(0.5/1)
+    assert(abs(t_ms-3.4657)<1e-4 && abs(check_mV-40)<1e-12 && abs(gain_dB+6.0206)<1e-4)
+    disp('【延伸阅读，左上角的 7 和 1 来自两种算法】')
+    disp('>> A = [1 2; 3 4]; A^2, A.^2')
+    A = [1 2; 3 4]; A^2
+    A.^2
+    assert(isequal(A^2,[7 10; 15 22]) && isequal(A.^2,[1 4; 9 16]))
+end
+
+function array_check(root)
+    cd(fullfile(root,'04_arrays','examples'))
+    disp('【按行读取坐标，残差取观测值减预测值】')
+    disp('>> A = [1 3; 2 6; 3 7]; size(A), A(2,1), A(2,:), A(:,2)')
+    A = [1 3; 2 6; 3 7];
+    size(A)
+    A(2,1)
+    A(2,:)
+    A(:,2)
+    assert(isequal(A(2,:),[2 6]) && isequal(A(:,2),[3;6;7]))
+    disp('>> A([3 1],:), A([3 1],[2 1]), A([5 2 4]), A(:)')
+    A([3 1],:)
+    A([3 1],[2 1])
+    A([5 2 4])
+    A(:)
+    assert(isequal(A([3 1],:),[3 7;1 3]) && isequal(A([3 1],[2 1]),[7 3;3 1]))
+    assert(isequal(A([5 2 4]),[6 2 3]) && isequal(A(:),[1;2;3;3;6;7]))
+    disp('>> x = A(:,1); observed = A(:,2); f = @(x) 2.*x + 1;')
+    disp('>> predicted = f(x), residual = observed - predicted')
+    x = A(:,1);
+    observed = A(:,2);
+    f = @(x) 2.*x + 1;
+    predicted = f(x)
+    residual = observed - predicted
+    assert(isequal(predicted,[3;5;7]) && isequal(residual,[0;1;0]))
+    disp('【改动第二点，分别查看旧残差和重新计算的残差】')
+    disp('>> A(2,2) = 5; residual')
+    A(2,2) = 5;
+    residual
+    assert(residual(2)==1)
+    disp('>> observed = A(:,2); residual = observed - predicted')
+    observed = A(:,2);
+    residual = observed - predicted
+    assert(isequal(residual,zeros(3,1)))
+
+    disp('【接例 2.5，逻辑索引保留第 2、4 项，包括合法的零】')
+    disp('>> decoded = [-1 0 2.5 255 256]; inRange = (decoded >= 0) & (decoded <= 255);')
+    disp('>> whole = decoded == fix(decoded); valid = inRange & whole, decoded(valid), decoded([2 4])')
+    decoded = [-1 0 2.5 255 256];
+    inRange = (decoded >= 0) & (decoded <= 255);
+    whole = decoded == fix(decoded);
+    valid = inRange & whole
+    decoded(valid)
+    decoded([2 4])
+    assert(islogical(valid) && isequal(decoded(valid),[0 255]) && isequal(decoded(valid),decoded([2 4])))
+    disp('【把比较结果放在行下标位置，取出偏离直线的点】')
+    disp('>> A = [1 3; 2 6; 3 7]; residual = A(:,2) - (2.*A(:,1) + 1);')
+    disp('>> offLine = residual ~= 0, A(offLine,:)')
+    A = [1 3; 2 6; 3 7]; residual = A(:,2) - (2.*A(:,1) + 1);
+    offLine = residual ~= 0
+    A(offLine,:)
+    assert(islogical(offLine) && isequal(A(offLine,:),[2 6]))
+    disp('【更改时刻，再用旧条件和新条件分别筛选】')
+    disp('>> probe = [0 4;1 5;3 7]; keep = probe(:,1)>=1; probe(2,1) = 0.5;')
+    disp('>> probe(keep,:), probe(probe(:,1)>=1,:)')
+    probe = [0 4;1 5;3 7];
+    keep = probe(:,1)>=1;
+    assert(isequal(probe(keep,:),[1 5;3 7]))
+    probe(2,1) = 0.5;
+    probe(keep,:)
+    probe(probe(:,1)>=1,:)
+    assert(isequal(probe(probe(:,1)>=1,:),[3 7]) && size(probe(keep,:),1)==2)
+    disp('【按列填入相同的十个数，先指定两行与直接指定两列】')
+    disp('>> raw = [0 1 1 3 2 -1 3 5 5 7]; pairs = reshape(raw,2,[])')
+    disp(">> D = pairs.', wrong = reshape(raw,[],2)")
+    raw = [0 1 1 3 2 -1 3 5 5 7];
+    pairs = reshape(raw,2,[])
+    D = pairs.'
+    wrong = reshape(raw,[],2)
+    assert(isequal(D,[0 1;1 3;2 -1;3 5;5 7]))
+    assert(isequal(wrong,[0 -1;1 3;1 5;3 5;2 7]))
+    disp('【三个点相减，方向不一致时检查结果的大小】')
+    disp(">> actual = [5;5;5]; expected = [5 5 5]; size(actual-expected), size(actual-expected.')")
+    actual = [5;5;5]; expected = [5 5 5];
+    size(actual-expected)
+    size(actual-expected.')
+    assert(isequal(size(actual-expected),[3 3]) && isequal(size(actual-expected.'),[3 1]))
+    disp('>> [5;6;7] - [5 6 7]')
+    [5;6;7] - [5 6 7]
+    assert(isequal(ans,[0 -1 -2;1 0 -1;2 1 0]))
+    disp('【沿第 1 维和第 2 维分别取平均值和最大值】')
+    disp('>> U = [10 12;20 22;30 32;40 42]; mean(U,1), mean(U,2), max(U,[],1), max(U,[],2)')
+    U = [10 12;20 22;30 32;40 42];
+    mean(U,1)
+    mean(U,2)
+    max(U,[],1)
+    max(U,[],2)
+    assert(isequal(mean(U,1),[25 27]) && isequal(mean(U,2),[11;21;31;41]))
+    assert(isequal(max(U,[],1),[40 42]) && isequal(max(U,[],2),[12;22;32;42]))
+    disp('【按帧重排，三列分别为原帧号、时刻（秒）和码值】')
+    disp('>> packet_rows')
+    packet_rows
+    assert(isequal(validRows,[1 0 1;2 1 3;4 3 5;5 5 7]))
+    assert(isequal(faultRows,[3 2 -1]))
+end
+
+function program_check(root)
+    cd(fullfile(root,'05_programming','examples'))
+    disp('【循环逐个计算非负部分】')
+    disp('>> x = [-2 0 3]; y = zeros(size(x));')
+    disp('>> for k = 1:numel(x), if x(k) < 0, y(k) = 0; else, y(k) = x(k); end, end')
+    disp('>> y')
+    x = [-2 0 3];
+    y = zeros(size(x));
+    for k = 1:numel(x)
+        if x(k) < 0
+            y(k) = 0;
+        else
+            y(k) = x(k);
+        end
+    end
+    y
+    disp('【每次翻倍，直到第一个不小于 10 的数】')
+    disp('>> n = 1; while n < 10, n = 2*n; end, n')
+    n = 1;
+    while n < 10
+        n = 2*n;
+    end
+    n
+    assert(n==16)
+    disp('【改为调用函数求非负部分，函数定义见 P05】')
+    disp('>> a = [-2 0 3]; b = positive_part(a), positive_part(-5)')
+    a = [-2 0 3];
+    b = positive_part(a)
+    positive_part(-5)
+    assert(isequal(y,[0 0 3]) && isequal(y,b) && positive_part(-5)==0)
+
+    disp('【两个输入、两个输出，比较调用者的 n 和有效帧数】')
+    disp('>> seconds = [0;1;2;3;5]; codes = [1;3;-1;5;7]; n = 99;')
+    disp('>> [lastRow,validCount] = tail_frame(seconds,codes), n')
+    seconds = [0;1;2;3;5]; codes = [1;3;-1;5;7]; n = 99;
+    [lastRow,validCount] = tail_frame(seconds,codes)
+    n
+    assert(isequal(lastRow,[5 7]) && validCount==4 && n==99)
+    cd(fullfile(root,'05_programming','examples'))
+    disp('【按接收顺序计数，先删故障帧会改变首报时刻（秒）】')
+    disp('>> t = [0;1;2;3;5]; c = [1;3;-1;5;7]; [alarmTime,streak] = first_alarm(t,c)')
+    t = [0;1;2;3;5]; c = [1;3;-1;5;7];
+    [alarmTime,streak] = first_alarm(t,c)
+    disp('>> ok = c ~= -1; [early,shortHistory] = first_alarm(t(ok),c(ok))')
+    ok = c ~= -1;
+    [early,shortHistory] = first_alarm(t(ok),c(ok))
+    assert(alarmTime==5 && isequal(streak,[0;1;0;1;2]))
+    assert(early==3 && isequal(shortHistory,[0;1;2;3]))
+    disp('【短路判断跳过空向量索引，再检查首项恰好达到门限的向量】')
+    disp('>> v = []; hasHit = ~isempty(v) && v(1) >= 3')
+    v = [];
+    hasHit = ~isempty(v) && v(1) >= 3
+    assert(~hasHit)
+    disp('>> v = [3;1]; hasHit = ~isempty(v) && v(1) >= 3')
+    v = [3;1];
+    hasHit = ~isempty(v) && v(1) >= 3
+    assert(hasHit)
+    disp('【两次数到 2，只保留第一次报警的时刻（秒）】')
+    disp('>> [alarmTime,streak] = first_alarm([0;1;2;3;4],[3;4;-1;5;6])')
+    [alarmTime,streak] = first_alarm([0;1;2;3;4],[3;4;-1;5;6])
+    assert(alarmTime==1 && isequal(streak,[1;2;0;1;2]))
+
+    cd(fullfile(root,'05_programming','examples'))
+    disp('【全部故障时取末行会怎样，再试能处理空包的函数】')
+    disp('>> [~,n1] = tail_frame([0;1],[-1;-1])')
+    try
+        [~,n1] = tail_frame([0;1],[-1;-1]); %#ok<ASGLU>
+        error('空表取末行应报错')
+    catch ex
+        assert(strcmp(ex.identifier,'MATLAB:badsubscript'))
+        fprintf('预期报错  %s\n%s\n',ex.identifier,ex.message)
+    end
+    disp('>> [row0,n0] = last_valid(zeros(0,2))')
+    [row0,n0] = last_valid(zeros(0,2))
+    assert(isequal(size(row0),[0 2]) && n0==0)
+    disp('>> [row1,n1] = last_valid([0 -1;1 -1])')
+    [row1,n1] = last_valid([0 -1;1 -1])
+    assert(isequal(size(row1),[0 2]) && n1==0)
+    disp('>> [row2,n2] = last_valid([0 0;1 -1])')
+    [row2,n2] = last_valid([0 0;1 -1])
+    assert(isequal(row2,[0 0]) && n2==1)
+    disp('【编程练习 3，只取有效条数，再把第三个码改成小数】')
+    disp('>> D = [0 0;2 -1;4 3]; [~,n] = last_valid(D)')
+    D = [0 0;2 -1;4 3];
+    [~,n] = last_valid(D)
+    assert(n==2)
+    disp('>> D(3,2) = 3.5; [~,n] = last_valid(D)')
+    D(3,2) = 3.5;
+    try
+        [~,n] = last_valid(D);
+        error('未拒绝小数码')
+    catch ex
+        assert(contains(ex.message,'码值必须为 -1 或非负整数'))
+        fprintf('预期报错  %s\n',ex.message)
+    end
+end
+
+% P05 正文中由读者自行保存的两份函数，第二份刻意保留空输入反例。
+function y = positive_part(x)
+    y = max(x,0);
+end
+
+function [row,n] = tail_frame(t,c)
+    ok = c ~= -1;
+    rows = [t(ok) c(ok)];
+    n = size(rows,1);
+    row = rows(end,:);
+end
+
+function graphics_check(root)
+    cd(fullfile(root,'06_graphics','examples'))
+    disp('【抛物线的五个点，对照折线中点与公式值】')
+    disp(">> x = -2:2; y = x.^2; figure; p = plot(x,y,'-o'); [p.XData; p.YData]")
+    x = -2:2; y = x.^2;
+    coarse = figure;
+    closeCoarse = onCleanup(@() close(coarse)); %#ok<NASGU>
+    p = plot(x,y,'-o');
+    [p.XData; p.YData]
+    assert(isequal(p.XData,-2:2) && isequal(p.YData,[4 1 0 1 4]))
+    disp(">> [p.XData(3) p.YData(3)]")
+    [p.XData(3) p.YData(3)]
+    disp(">> p = plot(y,'-o'); [p.XData(3) p.YData(3)]")
+    p = plot(y,'-o');
+    [p.XData(3) p.YData(3)]
+    assert(isequal(p.XData,1:5) && p.YData(3)==0)
+    disp('>> [interp1(x,y,0.5) 0.5^2]')
+    [interp1(x,y,0.5) 0.5^2]
+    assert(interp1(x,y,0.5)==0.5 && 0.5^2==0.25)
+    disp(">> x = -2:0.1:2; y = x.^2; figure; p = plot(x,y,'-'); numel(p.XData)")
+    x = -2:0.1:2; y = x.^2;
+    fine = figure;
+    closeFine = onCleanup(@() close(fine)); %#ok<NASGU>
+    p = plot(x,y,'-');
+    numel(p.XData)
+    disp('>> [x(26) y(26)]')
+    [x(26) y(26)]
+    assert(numel(p.XData)==41 && p.XData(26)==0.5 && p.YData(26)==0.25)
+    disp('>> compare_steps; [line_y true_y]')
+    compare_steps
+    [line_y true_y]
+    assert(isequal([line_y true_y],[0.5 0.25]) && numel(p1.XData)==5 && numel(p2.XData)==41)
+    assert(~any(p1.XData==mid_x) && isequal(p2.YData(p2.XData==mid_x),true_y))
+    assert(isequal(gap.XData,[mid_x mid_x]) && isequal(gap.YData,[line_y true_y]))
+    % 数值正确也可能画错坐标轴。核对原点、两个正向箭头和轴名的位置。
+    assert(strcmp(ax.XAxisLocation,'origin') && strcmp(ax.YAxisLocation,'origin'))
+    assert(strcmp(ax.XDir,'normal') && strcmp(ax.YDir,'normal'))
+    assert(strcmp(xHead.Marker,'>') && xHead.XData==ax.XLim(2) && xHead.YData==0)
+    assert(strcmp(yHead.Marker,'^') && yHead.XData==0 && yHead.YData==ax.YLim(2))
+    assert(strcmp(ax.XLabel.String,'x') && ax.XLabel.Position(1)>xHead.XData)
+    assert(strcmp(ax.YLabel.String,'y') && ax.YLabel.Position(2)==yHead.YData && ax.YLabel.Rotation==0)
+    close(F)
+
+    disp('【只给有效码时横坐标是序号，传入时刻后才是秒】')
+    disp('>> t = [0;1;2;3;5]; c = [1;3;-1;5;7]; ok = c ~= -1; tv = t(ok); cv = c(ok);')
+    t = [0;1;2;3;5]; c = [1;3;-1;5;7]; ok = c ~= -1; tv = t(ok); cv = c(ok);
+    disp(">> figure; p = plot(cv,'o'); [p.XData(:) p.YData(:)]")
+    codes = figure;
+    closeCodes = onCleanup(@() close(codes)); %#ok<NASGU>
+    p = plot(cv,'o');
+    [p.XData(:) p.YData(:)]
+    assert(isequal([p.XData(:) p.YData(:)],[1 1;2 3;3 5;4 7]))
+    disp(">> p = plot(tv,cv,'o','MarkerSize',10); drawn = [p.XData(:) p.YData(:)]")
+    p = plot(tv,cv,'o','MarkerSize',10);
+    drawn = [p.XData(:) p.YData(:)]
+    assert(isequal(drawn,[tv cv]) && isequal(drawn,[0 1;1 3;3 5;5 7]))
+
+    disp('【散点和估计线分别读回，横坐标为秒，纵坐标为 mA】')
+    disp('>> plot_samples')
+    plot_samples
+    closeSamples = onCleanup(@() close(F)); %#ok<NASGU>
+    disp('>> [samples.XData(:) samples.YData(:)]')
+    [samples.XData(:) samples.YData(:)]
+    assert(isequal([samples.XData(:) samples.YData(:)],[0 0;1 1;3 2;5 3]))
+    disp('>> [lineEst.XData(:) lineEst.YData(:)]')
+    [lineEst.XData(:) lineEst.YData(:)]
+    assert(isequal(lineEst.YData(:),[0;1;1.5;2;2.5;3]))
+    assert(isnan(interp1(tv,im,6,'linear')))
+    disp('>> observed = nan(size(step_s)); observed(tv+1) = im; [step_s observed]')
+    observed = nan(size(step_s));
+    observed(tv+1) = im;
+    [step_s observed]
+    assert(isequaln(observed,[0;1;NaN;2;NaN;3]))
+
+    disp('【先读小网格，列对应电阻（kΩ），行对应电压（V）】')
+    disp('>> R = [1 2 4]; U = [0 2 3]; [RR,UU] = meshgrid(R,U); RR, UU')
+    R = [1 2 4]; U = [0 2 3]; [RR,UU] = meshgrid(R,U);
+    RR
+    UU
+    assert(isequal(RR,repmat(R,3,1)) && isequal(UU,repmat(U.',1,3)))
+    disp('>> P = UU.^2 ./ RR')
+    P = UU.^2 ./ RR
+    disp('>> [RR(3,2) UU(3,2) P(3,2)], [RR(2,3) UU(2,3) P(2,3)]')
+    [RR(3,2) UU(3,2) P(3,2)]
+    [RR(2,3) UU(2,3) P(2,3)]
+    assert(P(3,2)==4.5 && P(2,3)==1)
+    disp('【再读加密的功率曲面，在 2 kΩ、3 V 处查功率，单位 mW】')
+    disp('>> load_surface; size(P), [RR(61,21) UU(61,21) P(61,21)]')
+    load_surface
+    closeSurface = onCleanup(@() close(F)); %#ok<NASGU>
+    size(P)
+    [RR(61,21) UU(61,21) P(61,21)]
+    assert(isequal(size(P),[81 61]) && RR(61,21)==2 && UU(61,21)==3 && P(61,21)==4.5)
+    disp('【检查两个坐标轴的刻度字号，从 18 磅放大到 20 磅】')
+    disp('>> [ax3.FontSize ax2.FontSize]')
+    [ax3.FontSize ax2.FontSize]
+    assert(isequal(ans,[18 18]))
+    disp(">> set([ax3 ax2],'FontSize',20); [ax3.FontSize ax2.FontSize]")
+    set([ax3 ax2],'FontSize',20)
+    [ax3.FontSize ax2.FontSize]
+    assert(isequal(ans,[20 20]))
+    disp('【以 120 dpi 导出 16 × 9 英寸图，重读 PNG 宽和高，单位像素】')
+    disp(">> F.PaperUnits = 'inches'; F.PaperPosition = [0 0 16 9]; F.PaperSize = [16 9];")
+    disp(">> out = [tempname '.png']; print(F,out,'-dpng','-r120')")
+    F.PaperUnits = 'inches';
+    F.PaperPosition = [0 0 16 9];
+    F.PaperSize = [16 9];
+    out = [tempname '.png'];
+    print(F,out,'-dpng','-r120')
+    cleanup = onCleanup(@() delete(out)); %#ok<NASGU>
+    disp('>> info = imfinfo(out); [info.Width info.Height]')
+    check_canvas(out)
+
+    disp('【练习，末段时长和线性插值】')
+    disp('>> i = [1 3 2]; diff(i)./diff([0 1 2]), diff(i)./diff([0 1 5])')
+    i = [1 3 2];
+    diff(i)./diff([0 1 2])
+    diff(i)./diff([0 1 5])
+    assert(isequal(diff(i)./diff([0 1 5]),[2 -0.25]))
+    disp('>> t = [0;2;5]; c = [1;-1;7]; ok = c ~= -1; tv = t(ok); cv = c(ok); [tv cv]')
+    t = [0;2;5]; c = [1;-1;7]; ok = c ~= -1; tv = t(ok); cv = c(ok);
+    [tv cv]
+    assert(isequal([tv cv],[0 1;5 7]))
+    disp('>> im = 0.5*(cv-1);')
+    im = 0.5*(cv-1);
+    disp(">> estimate_mA = interp1(tv,im,2,'linear')")
+    estimate_mA = interp1(tv,im,2,'linear')
+    assert(abs(estimate_mA-1.2)<1e-12)
+end
+
+function data_check(root)
+    cd(fullfile(root,'07_data','examples'))
+    disp('【把三行坐标写进 CSV，再从文件读回】')
+    disp(">> A = [0 1;1 3;2 5]; file = [tempname '.csv']; writematrix(A,file); type(file)")
+    A = [0 1;1 3;2 5]; file = [tempname '.csv'];
+    writematrix(A,file)
+    cleanup = onCleanup(@() delete(file)); %#ok<NASGU>
+    type(file)
+    disp('>> B = readmatrix(file); isequal(A,B)')
+    B = readmatrix(file);
+    isequal(A,B)
+    disp('>> x = B(:,1); y = B(:,2); y - (2*x + 1)')
+    x = B(:,1); y = B(:,2);
+    y - (2*x + 1)
+    assert(isequal(A,B) && isequal(y,2*x+1))
+    disp('>> B(2,2) = 4; y(2), y = B(:,2); y - (2*x + 1)')
+    B(2,2) = 4;
+    y(2)
+    assert(y(2)==3)
+    y = B(:,2);
+    y - (2*x + 1)
+    assert(isequal(y-(2*x+1),[0;1;0]) && isequal(readmatrix(file),A))
+
+    disp('【读入同一份 CSV，比较表、数值行和按名称取出的列】')
+    disp(">> M = readmatrix('frames.csv','NumHeaderLines',1), T = readtable('frames.csv')")
+    M = readmatrix('frames.csv','NumHeaderLines',1)
+    T = readtable('frames.csv')
+    disp('>> T(3,:), T{3,:}, T.code')
+    T(3,:)
+    T{3,:}
+    T.code
+    assert(istable(T(3,:)) && isequal(T{3,:},[2 -1]) && isequal(T{:,:},M))
+    disp(">> S = readmatrix('serial.txt','Delimiter',';','NumHeaderLines',0);")
+    S = readmatrix('serial.txt','Delimiter',';','NumHeaderLines',0);
+    disp('>> S(end,:), serial_s = [S(:,1)/1000 S(:,2)]; isequal(serial_s,M)')
+    S(end,:)
+    serial_s = [S(:,1)/1000 S(:,2)];
+    isequal(serial_s,M)
+    assert(isequal(serial_s,M))
+
+    disp('【时间差、缺帧与故障，另检查重复时刻】')
+    disp(">> t = T.time_s; c = T.code; planned = (0:5)'; dt = diff(t)")
+    t = T.time_s; c = T.code; planned = (0:5)';
+    dt = diff(t)
+    disp('>> missing_s = setdiff(planned,t), bad_s = t(c == -1)')
+    missing_s = setdiff(planned,t)
+    bad_s = t(c == -1)
+    assert(isequal(dt,[1;1;1;2]) && missing_s==4 && bad_s==2)
+    disp('>> trial = T; trial.time_s(4) = 2; diff(trial.time_s), setdiff(planned,trial.time_s)')
+    trial = T;
+    trial.time_s(4) = 2;
+    diff(trial.time_s)
+    setdiff(planned,trial.time_s)
+    assert(isequal(diff(trial.time_s),[1;1;0;3]) && isequal(setdiff(planned,trial.time_s),[3;4]))
+    disp('>> clean_frames(trial)')
+    try
+        clean_frames(trial);
+        error('重复时刻应被拒绝')
+    catch ex
+        assert(strcmp(ex.identifier,'frames:Order'))
+        fprintf('预期报错  %s  %s\n',ex.identifier,ex.message)
+    end
+    disp('【时间递增，仍有计划内缺帧和计划外时刻】')
+    disp('>> trial = T; trial.time_s(end) = 5.5; t = trial.time_s;')
+    trial = T; trial.time_s(end) = 5.5; t = trial.time_s;
+    disp('>> all(diff(t)>0), setdiff(planned,t), setdiff(t,planned)')
+    all(diff(t)>0)
+    setdiff(planned,t)
+    setdiff(t,planned)
+    assert(all(diff(t)>0) && isequal(setdiff(planned,t),[4;5]) && isequal(setdiff(t,planned),5.5))
+    disp('>> t = T.time_s;')
+    t = T.time_s;
+    assert(isequal(t,[0;1;2;3;5]))
+    disp('【区分正常码、已知故障码与未知值】')
+    disp('>> trial = T; trial.code(2) = NaN; x = trial.code;')
+    trial = T; trial.code(2) = NaN; x = trial.code;
+    disp('>> normal = isfinite(x) & (x == fix(x)) & (x >= 1) & (x <= 7);')
+    normal = isfinite(x) & (x == fix(x)) & (x >= 1) & (x <= 7);
+    disp('>> known = normal | (x == -1); [normal known ~known], trial(~known,:)')
+    known = normal | (x == -1);
+    [normal known ~known]
+    trial(~known,:)
+    assert(isequal(normal,logical([1;0;0;1;1])) && isequal(known,logical([1;0;1;1;1])))
+    disp('>> clean_frames(trial)')
+    try
+        clean_frames(trial);
+        error('缺失码应被拒绝')
+    catch ex
+        assert(strcmp(ex.identifier,'frames:Code'))
+        fprintf('预期报错  %s  %s\n',ex.identifier,ex.message)
+    end
+
+    disp('【按行筛选并核对故障秒、缺帧秒和有效记录】')
+    disp('>> ok = T.code ~= -1; chosen = T(ok,:); chosen.current_mA = 0.5*(chosen.code-1);')
+    ok = T.code ~= -1; chosen = T(ok,:); chosen.current_mA = 0.5*(chosen.code-1);
+    disp('>> [valid,bad_s,missing_s] = clean_frames(T); isequal(chosen,valid)')
+    [valid,bad_s,missing_s] = clean_frames(T);
+    isequal(chosen,valid)
+    assert(isequal(chosen,valid) && bad_s==2 && missing_s==4)
+    disp('>> import_log')
+    import_log
+    assert(isequal(valid{:,:},[0 1 0;1 3 1;3 5 2;5 7 3]))
+    assert(bad_s==2 && missing_s==4 && isequal(valid,clean_frames(T)))
+    disp('【所有实收帧均报告故障时，空表与零电流不同】')
+    disp('>> trial = T; trial.code(:) = -1; [emptyValid,badAll,missingAll] = clean_frames(trial);')
+    disp('>> [height(emptyValid) numel(badAll) numel(missingAll)]')
+    trial = T;
+    trial.code(:) = -1;
+    [emptyValid,badAll,missingAll] = clean_frames(trial);
+    [height(emptyValid) numel(badAll) numel(missingAll)]
+    assert(isempty(emptyValid) && isequal(badAll,T.time_s) && missingAll==4)
+
+    disp('【核对串口文本、CSV、Excel 与问题清单】')
+    disp('>> [valid,out] = recover_log();')
+    report = evalc('[valid,out] = recover_log();');
+    removeReport = onCleanup(@() remove_outputs(out, ...
+        {'records.xlsx','valid.csv','issues.csv'})); %#ok<NASGU>
+    disp(strrep(report,out,'（本次临时目录）'))
+    assert(isequal(valid{:,:},[0 1 0;1 3 1;3 5 2;5 7 3]))
+    disp(">> back = readtable(fullfile(out,'valid.csv')); sourceCode = T.code(T.time_s==3)")
+    back = readtable(fullfile(out,'valid.csv'));
+    sourceCode = T.code(T.time_s==3)
+    disp('>> saved = back.current_mA(back.time_s==3)')
+    saved = back.current_mA(back.time_s==3)
+    assert(sourceCode==5 && saved==2)
+    disp(">> typeFile = fullfile(out,'issues.csv'); type(typeFile)")
+    typeFile = fullfile(out,'issues.csv');
+    type(typeFile)
+    disp(">> issues = readtable(fullfile(out,'issues.csv'),'TextType','string')")
+    issues = readtable(fullfile(out,'issues.csv'),'TextType','string')
+    assert(isequal(issues.reason,["invalid";"missing"]) && isequal(issues.time_s,[2;4]))
+
+    disp('【练习，末行一致仍有错位，再换一组原始码】')
+    disp('>> trial = serial_s; trial(3,2) = 5; isequal(trial(end,:),M(end,:)), isequal(trial,M)')
+    trial = serial_s; trial(3,2) = 5;
+    isequal(trial(end,:),M(end,:))
+    isequal(trial,M)
+    disp('>> M(trial(:,2)~=M(:,2),1)')
+    M(trial(:,2)~=M(:,2),1)
+    assert(isequal(trial(end,:),M(end,:)) && isequal(M(trial(:,2)~=M(:,2),1),2))
+    disp('>> ms = [0;1000;2000;3000;5000]; raw = [1;4;3;-1;7];')
+    ms = [0;1000;2000;3000;5000]; raw = [1;4;3;-1;7];
+    disp(">> newT = table(ms/1000,raw,'VariableNames',{'time_s','code'});")
+    newT = table(ms/1000,raw,'VariableNames',{'time_s','code'});
+    disp('>> [newValid,newBad,newMissing] = clean_frames(newT)')
+    [newValid,newBad,newMissing] = clean_frames(newT)
+    assert(isequal(newValid.current_mA,[0;1.5;1;3]) && newBad==3 && newMissing==4)
+end
+
+function handoff_check(root)
+    cd(fullfile(root,'08_model','examples'))
+    names = {'raw.csv','missing.xlsx','changed.csv','alarms.png'};
+    disp('【逐对判断，先对照甲、乙、丙首对读数，再运行文件版】')
+    rows = {[0 5;1 -1;2 6],[0 5;2 6],[0 5;1 5;2 6],[0 4;1 5;2 5],[2 6]};
+    expected = [NaN NaN 1 2 NaN];
+    calculated = nan(size(expected));
+    for j = 1:numel(rows)
+        t = rows{j}(:,1);
+        c = rows{j}(:,2);
+        bad = t(c == -1);
+        missing = setdiff((0:2)',t);
+        ok = c ~= -1;
+        tv = t(ok);
+        im = 0.5*c(ok);
+        if j==1
+            assert(bad==1 && isempty(missing))
+        elseif j==2
+            assert(isempty(bad) && missing==1)
+        end
+        if j<=3
+            fprintf('>> t = %s; c = %s; ok = c ~= -1; tv = t(ok); im = 0.5*c(ok); [tv im]\n', ...
+                mat2str(t),mat2str(c))
+            [tv im]
+            disp('>> k = 2; [tv(k)-tv(k-1)==1 im(k-1)>=2.5 im(k)>=2.5]')
+            k = 2;
+            [tv(k)-tv(k-1)==1 im(k-1)>=2.5 im(k)>=2.5]
+        end
+        first = NaN;
+        for k = 2:numel(tv)
+            if tv(k)-tv(k-1)==1 && im(k-1)>=2.5 && im(k)>=2.5
+                first = tv(k);
+                break
+            end
+        end
+        calculated(j) = first;
+        assert(isequaln(first,expected(j)))
+        if j<=3
+            disp('运行正文中的循环后查看 first')
+            first
+        end
+    end
+    disp('【甲为故障帧，乙为缺帧，丙第 1 秒的码为 5，电流为 2.5 mA】')
+    disp('>> [first_s,out,F] = alarm_handoff();')
+    summary = evalc('[first_s,out,F] = alarm_handoff();');
+    removeFirst = onCleanup(@() remove_outputs(out,names)); %#ok<NASGU>
+    closeFirst = onCleanup(@() close(F)); %#ok<NASGU>
+    disp(strrep(summary,out,'（第一次临时目录）'))
+    disp('>> first_s')
+    first_s
+    assert(isequaln(first_s,[NaN NaN 1]))
+    disp(">> info = imfinfo(fullfile(out,'alarms.png')); [info.Width info.Height]")
+    check_canvas(fullfile(out,'alarms.png'))
+
+    disp('【只改丙第 1 秒的码为 4，电流降为 2 mA】')
+    disp('>> [changed_s,changedDir,changedFig] = alarm_handoff(4);')
+    summary = evalc('[changed_s,changedDir,changedFig] = alarm_handoff(4);');
+    removeChanged = onCleanup(@() remove_outputs(changedDir,names)); %#ok<NASGU>
+    closeChanged = onCleanup(@() close(changedFig)); %#ok<NASGU>
+    disp(strrep(summary,changedDir,'（第二次临时目录）'))
+    disp('>> first_s, changed_s, all(isnan(changed_s))')
+    first_s
+    changed_s
+    all(isnan(changed_s))
+    assert(isequaln(changed_s,[NaN NaN NaN]) && isequaln(first_s,[NaN NaN 1]))
+    disp(">> info = imfinfo(fullfile(changedDir,'alarms.png')); [info.Width info.Height]")
+    check_canvas(fullfile(changedDir,'alarms.png'))
+    disp('【独立脚本另换输入，首对未达标，下一对达标。只剩末点时未报警】')
+    disp('依次对 [0 4;1 5;2 5] 和 [2 6] 运行正文中的判定循环，首报时刻为')
+    calculated(4:5)
+end
+
+function check_canvas(file)
+    info = imfinfo(file);
+    [info.Width info.Height]
+    assert(isequal([info.Width info.Height],[1920 1080]))
+end
+
+function remove_outputs(folder,names)
+% 仅清理本次示例生成的已知文件，不遍历或递归移除目录。
+    assert(startsWith(folder,tempdir) && isfolder(folder))
+    for k = 1:numel(names)
+        delete(fullfile(folder,names{k}))
+    end
+    rmdir(folder)
+end
+
+function write_log(filename,body)
+    [file,msg] = fopen(filename,'w','n','UTF-8');
+    assert(file~=-1,'%s',msg)
+    cleanup = onCleanup(@() fclose(file)); %#ok<NASGU>
+    fprintf(file,'%s',body);
+    assert(isempty(ferror(file)),'日志写入失败')
+end
