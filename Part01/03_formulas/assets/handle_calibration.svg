@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">给 offset 换了标定规则，两个距离函数各用哪一个句柄？</title>
+  <desc id="desc">创建 distanceAt 时，函数体内的 offset 保留了当时的标定句柄。随后只给工作区的 offset 赋新句柄。码值同为 3，高度同为 4 毫米，distanceAt 用旧句柄算出位移 3 毫米，距离为 5 毫米。调用 distanceWith 时把当前的 offset 作为第一个实参传给 rule，位移为 4 毫米，距离约为 5.6569 毫米。</desc>
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 39px; fill: #183148 }
+      .heading { font-size: 44px; font-weight: bold }
+      .code { font-family: Consolas, 'Courier New', monospace; font-size: 43px }
+      .definition { font-family: Consolas, 'Courier New', monospace; font-size: 35px }
+      .formula { font-family: 'Segoe UI', Arial, sans-serif; font-size: 44px }
+      .old { fill: #215d97; font-weight: bold }
+      .current { fill: #006a60; font-weight: bold }
+      .number { fill: #fff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 43px; font-weight: bold; text-anchor: middle }
+      .rule { stroke: #b2c2cd; stroke-width: 3; fill: none }
+      .arrow { stroke: #536b82; stroke-width: 5; fill: none; marker-end: url(#tip) }
+    </style>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="26" refX="28" refY="13" orient="auto">
+      <path fill="#536b82" d="M0 0L29 13L0 26Z"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#fff"/>
+
+  <!-- 先后发生两次赋值。第一条规则的句柄已经保存在 distanceAt 中。 -->
+  <g aria-label="第一步，创建距离函数">
+    <circle cx="96" cy="85" r="35" fill="#215d97"/>
+    <text class="number" x="96" y="100">1</text>
+    <text class="heading" x="159" y="100">用旧标定创建 <tspan class="code old">distanceAt</tspan></text>
+    <text class="definition" x="78" y="199">offset = <tspan class="old">@(x) (3.*x-3)./2</tspan>;</text>
+    <text class="definition" x="78" y="276">distanceAt = @(x,h) sqrt(<tspan class="old">offset</tspan>(x).^2+h.^2);</text>
+    <text x="78" y="357"><tspan class="old">distanceAt</tspan> 保留此时 <tspan class="old">offset</tspan> 中的句柄。</text>
+  </g>
+  <path class="arrow" d="M786 85H944"/>
+  <g aria-label="第二步，只替换工作区中的标定句柄">
+    <circle cx="1030" cy="85" r="35" fill="#006a60"/>
+    <text class="number" x="1030" y="100">2</text>
+    <text class="heading" x="1093" y="100">只给工作区的 <tspan class="code current">offset</tspan> 重新赋值</text>
+    <text class="definition" x="1015" y="199">offset = <tspan class="current">@(x) 2.*(x-1)</tspan>;</text>
+    <text x="1013" y="276">工作区的 <tspan class="current">offset</tspan> 现在保存 <tspan class="current">新句柄</tspan>。</text>
+    <text x="1013" y="357">已有的 <tspan class="old">distanceAt</tspan> 仍保留 <tspan class="old">旧句柄</tspan>。</text>
+  </g>
+
+  <path class="rule" d="M65 407H1855"/>
+  <circle cx="96" cy="484" r="35" fill="#183148"/>
+  <text class="number" x="96" y="499">3</text>
+  <text class="heading" x="159" y="500">换过标定后，分别调用</text>
+  <text x="1013" y="500">码值 <tspan class="code">x = 3</tspan>，高度 <tspan class="code">h = 4 mm</tspan></text>
+
+  <!-- 同一组输入，两条路线只在标定句柄的来源上不同。 -->
+  <g text-anchor="middle" font-weight="bold">
+    <text x="398" y="615">调用时怎样选标定</text>
+    <text x="1010" y="615">函数内部算位移</text>
+    <text x="1593" y="615">求直线距离</text>
+  </g>
+  <path class="rule" d="M65 652H1855"/>
+  <g text-anchor="middle" aria-label="按创建时保留的旧标定计算">
+    <text class="code" x="398" y="740"><tspan class="old">distanceAt</tspan>(3,4)</text>
+    <text x="398" y="809">只传入码值和高度</text>
+    <path class="arrow" d="M696 757H795"/>
+    <text class="code old" x="1010" y="740">offset(3)</text>
+    <text class="formula" x="1010" y="809">u = 3 mm</text>
+    <path class="arrow" d="M1225 757H1324"/>
+    <text class="formula" x="1593" y="740">√(3² + 4²) = √25</text>
+    <text class="formula old" x="1593" y="809">d = 5 mm</text>
+  </g>
+  <g text-anchor="middle" aria-label="把当前标定句柄显式传给形参 rule">
+    <text class="code" x="398" y="937">distanceWith(<tspan class="current">offset</tspan>,3,4)</text>
+    <text x="398" y="1006">把 <tspan class="current">新句柄</tspan> 传给形参 <tspan class="code current">rule</tspan></text>
+    <path class="arrow" d="M696 954H795"/>
+    <text class="code current" x="1010" y="937">rule(3)</text>
+    <text class="formula" x="1010" y="1006">u = 4 mm</text>
+    <path class="arrow" d="M1225 954H1324"/>
+    <text class="formula" x="1593" y="937">√(4² + 4²) = √32</text>
+    <text class="formula current" x="1593" y="1006">d ≈ 5.6569 mm</text>
+  </g>
+</svg>

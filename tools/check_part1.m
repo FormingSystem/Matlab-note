@@ -3478,6 +3478,301 @@ function diagnosis_check
     assert(isequal(pass,logical([0 1 1 1])) && ~accepted)
 end
 
+function handle_formula_check
+    % 逐组复算 3.6 的输入，包括下标越界、实参过多和矩阵求幂的三次预期错误。
+    tol = 1e-10;
+
+    disp('【3.6.1　保存一次结果】')
+    disp('>> x = 10')
+    x = 10
+    disp('>> class(x)')
+    class(x)
+    disp('>> saved = 2*x+1')
+    saved = 2*x+1
+    disp('>> class(saved)')
+    class(saved)
+    assert(saved == 21 && isa(saved,'double'))
+
+    disp('【3.6.1　创建规则并调用】')
+    disp('>> f = @(x) 2.*x+1;')
+    f = @(x) 2.*x+1;
+    disp('>> class(f)')
+    class(f)
+    disp('>> [x saved]')
+    [x saved]
+    disp('>> value = f(3)')
+    value = f(3)
+    disp('>> [x saved value]')
+    [x saved value]
+    assert(isa(f,'function_handle') && isequal([x saved value],[10 21 7]))
+
+    disp('【3.6.1　保留句柄和调用结果】')
+    disp('>> g = f;')
+    g = f;
+    disp('>> y = f(1+2);')
+    y = f(1+2);
+    disp('>> class(g)')
+    class(g)
+    disp('>> class(y)')
+    class(y)
+    disp('>> [g(4) y saved]')
+    [g(4) y saved]
+    assert(isequal([g(4) y saved],[9 7 21]))
+
+    disp('【3.6.1　使用已有函数】')
+    disp('>> root = @sqrt;')
+    root = @sqrt;
+    disp('>> a = sqrt(9);')
+    a = sqrt(9);
+    disp('>> class(root)')
+    class(root)
+    disp('>> class(a)')
+    class(a)
+    disp('>> [root(9) root(16) a]')
+    [root(9) root(16) a]
+    assert(isa(root,'function_handle') && a==3 && root(16)==4)
+
+    disp('【3.6.1　同样的圆括号】')
+    disp('>> root(1)')
+    root(1)
+    disp('>> a(1)')
+    a(1)
+    disp('>> root(4)')
+    root(4)
+    assert(root(1)==1 && a(1)==3 && root(4)==2)
+
+    disp('【3.6.1　把数值误当成函数】')
+    disp('>> a(4)')
+    try
+        a(4)
+        error('本组预期出现错误')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:badsubscript'))
+        disp(err.message)
+    end
+
+    disp('【3.6.2　形参改名】')
+    disp('>> x = 10;')
+    x = 10;
+    disp('>> f = @(x) 2.*x+1;')
+    f = @(x) 2.*x+1;
+    disp('>> g = @(p) 2.*p+1;')
+    g = @(p) 2.*p+1;
+    disp('>> [f(3) g(3) f(x) x]')
+    [f(3) g(3) f(x) x]
+    assert(isequal([f(3) g(3) f(x) x],[7 7 21 10]))
+
+    disp('【3.6.2　把三个码排成一个输入】')
+    disp('>> codes = [1 2 3];')
+    codes = [1 2 3];
+    disp('>> y = f(codes)')
+    y = f(codes)
+    disp('>> size(y)')
+    size(y)
+    assert(isequal(y,[3 5 7]))
+
+    disp('【3.6.2　误传三个参数】')
+    disp('>> f(1,2,3)')
+    try
+        f(1,2,3)
+        error('本组预期出现错误')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:TooManyInputs'))
+        disp(err.message)
+    end
+
+    disp('【3.6.2　一行与一列都是单个输入】')
+    disp('>> f([1 2 3])')
+    f([1 2 3])
+    disp('>> col = f([1; 2; 3])')
+    col = f([1; 2; 3])
+    disp('>> size(col)')
+    size(col)
+    assert(isequal(col,[3;5;7]) && isequal(f([1 2 3]),[3 5 7]))
+
+    disp('【3.6.2　单点平方】')
+    disp('>> sq = @(u) u^2;')
+    sq = @(u) u^2;
+    disp('>> sq(3)')
+    sq(3)
+    assert(sq(3) == 9)
+
+    disp('【3.6.2　只换成三个点】')
+    disp('>> sq([0 3 6])')
+    try
+        sq([0 3 6])
+        error('本组预期出现错误')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:mpower:notScalarAndSquareMatrix'))
+        disp(err.message)
+    end
+
+    disp('【3.6.2　改正函数体】')
+    disp('>> sq = @(u) u.^2;')
+    sq = @(u) u.^2;
+    disp('>> sq([0 3 6])')
+    sq([0 3 6])
+    disp('>> sq(3)')
+    sq(3)
+    assert(isequal(sq([0 3 6]),[0 9 36]) && sq(3)==9)
+
+    disp('【3.6.3　验证标定方向】')
+    disp('>> offset = @(x) (3.*x-3)./2;')
+    offset = @(x) (3.*x-3)./2;
+    disp('>> offset(3)')
+    offset(3)
+    disp('>> offset([0 1 2])')
+    offset([0 1 2])
+    assert(offset(3)==3 && isequal(offset([0 1 2]),[-1.5 0 1.5]))
+
+    disp('【3.6.3　把标定结果送进距离公式】')
+    disp('>> distanceAt = @(x,h) sqrt(offset(x).^2+h.^2);')
+    distanceAt = @(x,h) sqrt(offset(x).^2+h.^2);
+    disp('>> u = offset(3)')
+    u = offset(3)
+    disp('>> d = distanceAt(3,4)')
+    d = distanceAt(3,4)
+    disp('>> distanceAt(3,0)')
+    distanceAt(3,0)
+    assert(u==3 && d==5 && distanceAt(3,0)==3)
+
+    disp('【3.6.3　让每个原码沿用同一高度】')
+    disp('>> codes = [1 3 5];')
+    codes = [1 3 5];
+    disp('>> offset(codes)')
+    offset(codes)
+    disp('>> distanceAt(codes,4)')
+    distanceAt(codes,4)
+    disp('>> distanceAt([0 1 2],4)')
+    distanceAt([0 1 2],4)
+    assert(isequal(distanceAt(codes,4),[4 5 sqrt(52)]) && isequal(distanceAt([0 1 2],4),[sqrt(18.25) 4 sqrt(18.25)]))
+
+    disp('【3.6.3　原码和高度交换位置】')
+    disp('>> distanceAt(3,4)')
+    distanceAt(3,4)
+    disp('>> offset(4)')
+    offset(4)
+    disp('>> distanceAt(4,3)')
+    distanceAt(4,3)
+    assert(offset(4)==4.5 && distanceAt(4,3)==sqrt(29.25))
+
+    disp('【3.6.4　创建时固定普通数值】')
+    disp('>> height = 4;')
+    height = 4;
+    disp('>> fixed = @(u) sqrt(u.^2+height.^2);')
+    fixed = @(u) sqrt(u.^2+height.^2);
+    disp('>> fixed(3)')
+    fixed(3)
+    disp('>> height = 0;')
+    height = 0;
+    disp('>> [height fixed(3)]')
+    [height fixed(3)]
+    assert(height==0 && fixed(3)==5)
+
+    disp('【3.6.4　保留旧句柄再创建】')
+    disp('>> prior = fixed;')
+    prior = fixed;
+    disp('>> fixed = @(u) sqrt(u.^2+height.^2);')
+    fixed = @(u) sqrt(u.^2+height.^2);
+    disp('>> [prior(3) fixed(3)]')
+    [prior(3) fixed(3)]
+    assert(prior(3)==5 && fixed(3)==3)
+
+    disp('【3.6.4　调用时给定高度】')
+    disp('>> byHeight = @(u,h) sqrt(u.^2+h.^2);')
+    byHeight = @(u,h) sqrt(u.^2+h.^2);
+    disp('>> [byHeight(3,4) byHeight(3,0)]')
+    [byHeight(3,4) byHeight(3,0)]
+    assert(byHeight(3,4)==5 && byHeight(3,0)==3)
+
+    disp('【3.6.4　换标定前先比较两种接口】')
+    disp('>> offset = @(x) (3.*x-3)./2;')
+    offset = @(x) (3.*x-3)./2;
+    disp('>> distanceAt = @(x,h) sqrt(offset(x).^2+h.^2);')
+    distanceAt = @(x,h) sqrt(offset(x).^2+h.^2);
+    disp('>> distanceWith = @(rule,x,h) sqrt(rule(x).^2+h.^2);')
+    distanceWith = @(rule,x,h) sqrt(rule(x).^2+h.^2);
+    disp('>> offset(3)')
+    offset(3)
+    disp('>> distanceAt(3,4)')
+    distanceAt(3,4)
+    disp('>> distanceWith(offset,3,4)')
+    distanceWith(offset,3,4)
+    assert(offset(3)==3 && distanceAt(3,4)==5 && distanceWith(offset,3,4)==5)
+
+    disp('【3.6.4　只改工作区的标定句柄】')
+    disp('>> offset = @(x) 2.*(x-1);')
+    offset = @(x) 2.*(x-1);
+    disp('>> offset(3)')
+    offset(3)
+    disp('>> distanceAt(3,4)')
+    distanceAt(3,4)
+    disp('>> distanceWith(offset,3,4)')
+    distanceWith(offset,3,4)
+    assert(offset(3)==4 && distanceAt(3,4)==5 && abs(distanceWith(offset,3,4)-sqrt(32)) < tol)
+
+    disp('【3.6.4　用新标定重新创建外层函数】')
+    disp('>> distanceAt = @(x,h) sqrt(offset(x).^2+h.^2);')
+    distanceAt = @(x,h) sqrt(offset(x).^2+h.^2);
+    disp('>> distanceAt(3,4)')
+    distanceAt(3,4)
+    disp('>> distanceWith(offset,3,4)')
+    distanceWith(offset,3,4)
+    assert(distanceAt(3,4)==sqrt(32) && distanceWith(offset,3,4)==sqrt(32))
+
+    disp('【3.6.5　先改增益再重建规则】')
+    disp('>> gain = 2;')
+    gain = 2;
+    disp('>> meter = @(n) gain.*n+1;')
+    meter = @(n) gain.*n+1;
+    disp('>> keep = meter;')
+    keep = meter;
+    disp('>> first = meter(3);')
+    first = meter(3);
+    disp('>> gain = 4;')
+    gain = 4;
+    disp('>> before = meter(3)')
+    before = meter(3)
+    disp('>> meter = @(n) gain.*n+1;')
+    meter = @(n) gain.*n+1;
+    disp('>> after = meter(3)')
+    after = meter(3)
+    disp('>> [first keep(3) after]')
+    [first keep(3) after]
+    assert(isequal([first before keep(3) after],[7 7 7 13]))
+
+    disp('【3.6.5　换一个能辨别增益的码】')
+    disp('>> [keep(0) meter(0)]')
+    [keep(0) meter(0)]
+    disp('>> [keep(1) meter(1)]')
+    [keep(1) meter(1)]
+    assert(isequal([keep(0) meter(0) keep(1) meter(1)],[1 1 3 5]))
+
+    disp('【3.6.5　同一负载换两套标定】')
+    disp('>> codes = [0 2 6];')
+    codes = [0 2 6];
+    disp('>> readA = @(n) 5.*(n-2);')
+    readA = @(n) 5.*(n-2);
+    disp('>> readB = @(n) 10.*(n-2);')
+    readB = @(n) 10.*(n-2);
+    disp('>> powerAt = @(readV,n,R) readV(n).^2./R;')
+    powerAt = @(readV,n,R) readV(n).^2./R;
+    disp('>> v_mV = readA(codes)')
+    v_mV = readA(codes)
+    disp('>> pA_uW = powerAt(readA,codes,10)')
+    pA_uW = powerAt(readA,codes,10)
+    disp('>> pB_uW = powerAt(readB,codes,10)')
+    pB_uW = powerAt(readB,codes,10)
+    assert(isequal(v_mV,[-10 0 20]) && isequal(pA_uW,[10 0 40]) && isequal(pB_uW,[40 0 160]))
+
+    disp('【3.6.5　只把电阻换成原来的两倍】')
+    disp('>> pHalf_uW = powerAt(readA,codes,20)')
+    pHalf_uW = powerAt(readA,codes,20)
+    disp('>> size(pHalf_uW)')
+    size(pHalf_uW)
+    assert(isequal(pHalf_uW,[5 0 20]))
+end
+
 function expression_check(root)
     cd(fullfile(root,'03_formulas','examples'))
     pin_distance_check
@@ -3506,6 +3801,13 @@ function expression_check(root)
     assert(contains(practice,'DIAGNOSIS_CHECKS_OK'))
     disp('【判断结果练习　从头复算】')
     disp('>> diagnosis_checks')
+    disp(practice)
+
+    handle_formula_check
+    practice = run_lab(fullfile(root,'03_formulas','examples','handle_checks.m'));
+    assert(contains(practice,'HANDLE_CHECKS_OK'))
+    disp('【函数句柄练习　从头复算】')
+    disp('>> handle_checks')
     disp(practice)
 
     disp('【补充实验　以下按复习用例独立编号，请按标题查找】')

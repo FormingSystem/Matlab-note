@@ -31,7 +31,7 @@ MATLAB 是 MathWorks 开发的数学计算与编程环境。本书从一行算�
 
 ## 按任务和函数查
 
-[全部问题索引](CONTENTS.md#带着问题查例题)　·　[`size`](Part01/01_desktop/11_查帮助与调用函数.md#151-传名字还是传数据)　·　[`double`](Part01/02_statements/08_类型与精度.md)　·　[`exp`](Part01/03_formulas/21_电容充电与仪器读数.md#37-综合算例电容充电)　·　[`max`](Part01/04_arrays/04_按维统计.md)　·　[`break`](Part01/05_programming/02_循环.md)　·　[`plot`](Part01/06_graphics/01_折线与多列数据.md#62-三行两列能画几条线)　·　[`readtable`](Part01/07_data/01_读写矩阵与表.md#72-同一份文件两种读法)
+[全部问题索引](CONTENTS.md#带着问题查例题)　·　[`size`](Part01/01_desktop/11_查帮助与调用函数.md#151-传名字还是传数据)　·　[`double`](Part01/02_statements/08_类型与精度.md)　·　[`exp`](Part01/03_formulas/25_电容充电与仪器读数.md#37-综合算例电容充电)　·　[`max`](Part01/04_arrays/04_按维统计.md)　·　[`break`](Part01/05_programming/02_循环.md)　·　[`plot`](Part01/06_graphics/01_折线与多列数据.md#62-三行两列能画几条线)　·　[`readtable`](Part01/07_data/01_读写矩阵与表.md#72-同一份文件两种读法)
 
 ## Windows 批量检查
 
