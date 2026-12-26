@@ -66,7 +66,7 @@
 ### 保证全窗图的字号和清晰度
 
 1. 在 Windows MATLAB R2026b 的隔离练习会话中拍摄。小字在缩到正文宽度时容易混淆 `.`、`-`、`;` 和下标。先收起无关侧栏，拖动面板分界让完整命令和关键输出同时可见，保留标题栏、工具条、工作区与读者需要找的位置。
-2. 在“主页 → 设置 → MATLAB → 外观 → 字体”调整桌面代码字体，可先试 14–16 磅，再按实拍结果调整。编辑器的“视图 → 放大”只调整编辑区，应另看命令窗口。代码字号不控制文件和工作区表格，必要时另在命令窗口打印关键数值。详见 [MathWorks 桌面字体说明](https://www.mathworks.com/help/matlab/matlab_env/change-fonts.html)。不要把教学偏好写入用户日常配置。
+2. 在“主页 → 设置 → MATLAB → 外观 → 字体”调整桌面代码字体，可先试 16–18 磅，再按实拍结果调整。[命令历史记录](Part01/01_desktop/README.md#112-选取命令和执行命令)用 19 磅区分待执行的输入和旧回显。编辑器的“视图 → 放大”只调整编辑区，应另看命令窗口。代码字号不控制文件和工作区表格，必要时另在命令窗口打印关键数值。详见 [MathWorks 桌面字体说明](https://www.mathworks.com/help/matlab/matlab_env/change-fonts.html)。不要把教学偏好写入用户日常配置。
 3. 标注用简短动词、编号和高对比框箭头，对准实际控件。先在 1920 × 1080 原图检查边缘、指向和脱敏，再按约 960 像素正文宽度复看。要能辨认关键代码、刻度、图例和结果。若需局部放大才读得清关键数字，回到软件调字号、简化同屏内容并重新拍摄。不要截半张图、拼接或拉伸凑尺寸。正文同时保留可复制命令、预期输出和按钮名称。
 4. 操作截图和计算结果图分别核验。前者要能沿真实界面重做，后者应从随文脚本直接导出。借用已有窗口图说明相同按钮时，写明图中程序、当前程序和结果的区别。示意图不得当作新程序的实拍记录。
 
@@ -119,6 +119,8 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 更新实验时，用同一命令将 `-batch` 后的内容换为 `"check_part1('write-logs')"`。全部断言通过后才写入导论、降温选读、七章与综合实验的十份 `assets/` 实测摘录和八份 `examples/pNN_lab.txt` 脚本回显。核对八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=18`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
 
+**验证命令行的删变量示例。** 在 Windows R2026b 的独立练习会话中，执行 `n = 5; y = 2*n; clear y` 后查询 `y`，命令行和脚本会提示“函数或变量 'y' 无法识别”。把相同语句直接写进检查函数时，局部变量已经被清除，捕获的 `E.identifier` 为 `MATLAB:refClearedVar`，与本例脚本的 `MATLAB:UndefinedFunction` 不同。若日志检查因此失败，先分别核对两处的错误标识。用[原脚本](Part01/01_desktop/examples/command_history.m)重放命令，让检查函数调用它。重跑 `check_part1` 应看到 `P01_OK` 和 `LAB_OK p01_lab`，另核对查询失败、重建结果和删除输入后旧值仍在。命令历史还要在桌面实际按 ↑、Enter，分别核对待执行的整行和执行后的工作区。
+
 Windows 环境检查用[首页命令](README.md#windows-批量检查)。`matlab.exe -wait` 等待进程退出，`-sd` 指向仓库的 `review/P00_start/`。遇到找不到函数，先核对起始目录和 `which check_environment -all`，无需修改全局搜索路径。输出 `MATLAB_NOTE_OK result=[5; 11]` 且退出码为 0 才通过。通用主机检查只验证基础矩阵运算，其他依赖按专题实测。排错见[运行环境](review/P00_start/README.md#怎样判断检查是否通过)。
 
 修改示例后在对应目录运行受影响的 `.m` 文件，并单独复算正文代码和故意报错的反例。验算专题在 `review/P05_verification/` 运行 [check_formulas](review/P05_verification/实验.md#运行带断言的检查函数)，应看到 `FORMULAS_OK`。单题在各自目录运行同编号函数，应看到对应的 `Qxx_OK`。这些函数只检验固定输入。
@@ -137,6 +139,8 @@ python -m venv .cache/doc_tools
 [检查器](tools/check_repository.py)应报告问题 0，[回归](tools/test_repository.py)应显示 `OK`。检查范围为工作树中的代码块语言标记、本地链接、常用标题锚点、已有标识、专题进度、配套文件和专题配图尺寸。提交前还要对照暂存内容确认从首页能到达正文、实验、题面、题解和代码。
 
 本地复用资料放在根目录 `.cache/`，临时验收另建独立目录。隔离 `TEMP`、`TMP` 和 `MATLAB_PREFDIR`，用 `prefdir` 核对。只关闭本次进程并清理本次临时文件，保留真实工程、用户工作和约定的验收成果。
+
+**独立复验暂存副本。** 在 `.cache/` 下导出的文件若没有自己的 Git 根，检查器按上级仓库的忽略规则枚举文件，可能报告 0 篇并提示缺少首页。先核对两边的 `git rev-parse --show-toplevel`。在无 `GIT_DIR`、`GIT_WORK_TREE` 和 `GIT_INDEX_FILE` 覆盖的进程中，只对新导出的临时副本运行 `git init -q <副本目录>`。回归用例本身会创建仓库，继承指向主仓库的变量可能改写主仓库的 `core.worktree`。若定位异常，先核对原配置与实际路径，再恢复本次引入的覆盖。分别在副本和原目录重跑上面的两个检查，确认有文档、问题 0、回归 `OK`，且两边的 Git 根各自正确。
 
 ## 提交和维护
 

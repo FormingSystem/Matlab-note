@@ -207,35 +207,40 @@ end
 
 function desktop_check(root)
     cd(fullfile(root,'01_desktop','examples'))
-    disp('【逐行计算，重复上次命令】')
+    % 保留脚本中的变量查找行为。函数内直接访问已清除的局部变量会报另一种错误。
+    command_history
+    assert(base == 5 && n == 4 && y == 8)
+    disp('【1.2　练习：两次从 3 出发】')
     disp('>> 1 + 2')
     1 + 2
-    assert(ans==3)
-    disp('>> ans + 1')
-    ans + 1
-    assert(ans==4)
-    disp('>> ans + 1')
-    ans + 1
-    assert(ans==5)
+    disp('>> base = ans;')
+    base = ans;
+    disp('>> base + 1')
+    base + 1
+    assert(ans == 4 && base == 3)
+    disp('>> base + 1')
+    base + 1
+    assert(ans == 4 && base == 3)
+    disp('【1.2　练习：每次保存三个数】')
+    disp('>> n = 4;')
+    n = 4;
+    disp('>> y = 3*n')
+    y = 3*n
+    disp('>> n = 6;')
+    n = 6;
+    disp('>> y')
+    y
+    assert(n == 6 && y == 12)
+    disp('>> y = 3*n')
+    y = 3*n
+    assert(n == 6 && y == 18)
+    disp('【复习区　温差减半与温度减半】')
     disp('>> 20 + (80 - 20)/2')
     20 + (80 - 20)/2
-    assert(ans==50)
+    assert(ans == 50)
     disp('>> 80/2')
     80/2
-    assert(ans==40)
-
-    disp('【改变输入后，比较读取原值、重新赋值与整份重跑】')
-    disp('>> n = 4; y = 2*n; n = 5; y, y = 2*n')
-    n = 4; y = 2*n; n = 5;
-    y
-    assert(y==8)
-    y = 2*n
-    assert(y==10)
-    disp('>> n = 4; y = 2*n, n = 5; y = 2*n')
-    n = 4; y = 2*n
-    assert(y==8)
-    n = 5; y = 2*n
-    assert(y==10)
+    assert(ans == 40)
     disp('【只执行第二节，再依次完整执行新旧两份文件的语句】')
     disp('>> n = 4; y = 2*n, n = 5; y = 2*n, n = 4; y = 2*n')
     n = 4;

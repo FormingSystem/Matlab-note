@@ -18,7 +18,7 @@
 
 **[第 1 章　使用 MATLAB 桌面](Part01/01_desktop/README.md)**
 
-[1.1 在命令窗口做一次计算](Part01/01_desktop/README.md#11-在命令窗口做一次计算) · [1.2 从工作区读出当前值](Part01/01_desktop/README.md#12-从工作区读出当前值) · [1.3 打开程序和确认位置](Part01/01_desktop/README.md#13-打开程序和确认位置) · [1.4 编写、保存和运行脚本](Part01/01_desktop/README.md#14-编写保存和运行脚本) · [1.5 查帮助和重新开始](Part01/01_desktop/README.md#15-查帮助和重新开始)
+[1.1 调出旧命令再算一次](Part01/01_desktop/README.md#11-调出旧命令再算一次) · [1.2 清屏以后怎样重新计算](Part01/01_desktop/README.md#12-清屏以后怎样重新计算) · [1.3 打开程序和确认位置](Part01/01_desktop/README.md#13-打开程序和确认位置) · [1.4 编写、保存和运行脚本](Part01/01_desktop/README.md#14-编写保存和运行脚本) · [1.5 查帮助和重新开始](Part01/01_desktop/README.md#15-查帮助和重新开始)
 
 ### 二　用 MATLAB 写出算法
 
@@ -58,6 +58,9 @@
 | --- | --- | --- |
 | 只改一个读数，为什么温差没有变？ | [查询和复算](Part01/00_intro/README.md#04读数变了温差会跟着变吗) | 先查 `delta`，再重新计算 |
 | 前两个读数都吻合，模型就可用吗？ | [留出数据检验](Part01/00_intro/cooling.md#哪几条数据可以检验预测) | 改动一个没有参与定参数的读数 |
+| 调出同一行加法，答案为什么会变？ | [调出与执行](Part01/01_desktop/README.md#112-选取命令和执行命令) | 比较按 ↑ 和按 Enter 后的 `ans` |
+| 清屏后还能查到数，删除输入以后还能重算吗？ | [清屏和移除变量](Part01/01_desktop/README.md#124-移除结果和移除输入有什么区别) | 分别移除 `y` 和 `n`，先查值再复算 |
+| 已经改了采样次数，为什么重算仍是 8？ | [分行与整行](Part01/01_desktop/README.md#125-为什么重做了乘法还是八个位置) | 查看乘法前有没有再次给 `n` 赋值 |
 | 按了运行却看到旧值，应该先查什么？ | [工作区与运行节](Part01/01_desktop/README.md#144-整份运行与运行节) | 同一个脚本先得到 8、再得到 10、最后又得到 8 |
 | `size D` 与 `size(D)` 有什么差别？ | [命令形式和函数调用](Part01/01_desktop/README.md#151-传名字还是传数据) | 分别交给它字符和一个五行两列的数组 |
 | 怎么把采集码换成位移？ | [`double` 与 `int16`](Part01/02_statements/README.md#24-类型与精度) · [`str2double`](Part01/02_statements/README.md#253-串口发来的两个字符) | 检查发生取整的那一步 |

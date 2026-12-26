@@ -1,13 +1,8 @@
 % 第 1 章　工作区里的值取决于哪些语句真正执行过。
 % SPDX-License-Identifier: Apache-2.0
-disp('【1.2】清屏以后，读取已经保存的值')
-n = 4; y = 2*n;
-n = 5;
-evalc('clc');
-y
-assert(y == 8)
-y = 2*n
-assert(y == 10)
+command_history
+assert(base == 5 && n == 4 && y == 8)
+
 disp('【1.4】从第一行重建输入，再比较两个节')
 sample_log
 assert(isequal(last,[5 7]))
