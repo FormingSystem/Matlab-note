@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">两路读数逐元素乘增益，按列配对与全部组合</title>
+  <desc id="desc">横向依次为 A 路 2 mV、B 路 4 mV。增益按 A、B 写成一行时，分别乘 3、2，输出 6、8 mV。增益写成一列时，第 1 行的两路读数都乘 A 路增益 3，得到 6、12 mV。第 2 行都乘 B 路增益 2，得到 4、8 mV。主对角线上的两项使用本通道的增益。</desc>
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 39px; fill: #183148 }
+      .code { font-family: Consolas, 'Courier New', monospace; font-size: 46px; font-weight: bold }
+      .heading { font-size: 46px; font-weight: bold }
+      .axis { font-weight: bold; fill: #214b70 }
+      .math { font-family: 'Segoe UI', Arial, sans-serif; font-size: 44px; font-weight: 600 }
+      .same { fill: #00645f }
+      .cross { fill: #9b3b12 }
+      .rule { stroke: #a5b6c3; stroke-width: 2.5; fill: none }
+      .flow { stroke: #00766f; stroke-width: 5; fill: none; marker-end: url(#tip) }
+    </style>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="32" markerHeight="26" refX="29" refY="13" orient="auto">
+      <path fill="#00766f" d="M0 0 30 13 0 26Z"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <text x="66" y="89" class="code">reading .* gain</text>
+  <text x="592" y="89" class="code">reading = [2 4]</text>
+  <text x="1850" y="88" text-anchor="end">读数按 A、B 排列，单位为 mV，增益无量纲。</text>
+  <path class="rule" d="M65 132H1855 M909 176V1021"/>
+
+  <g aria-label="读数和增益都是行向量">
+    <text class="heading" x="66" y="222">按列配对</text>
+    <text class="code" x="848" y="222" text-anchor="end">gain = [3 2]</text>
+    <g text-anchor="middle">
+      <text class="axis" x="382" y="332">A 路</text>
+      <text class="axis" x="692" y="332">B 路</text>
+      <path class="rule" d="M66 368H848 M537 283V625"/>
+      <text x="142" y="452">读数</text>
+      <text class="math" x="382" y="452">2 mV</text>
+      <text class="math" x="692" y="452">4 mV</text>
+      <text x="142" y="581">增益</text>
+      <text class="math" x="382" y="581">3</text>
+      <text class="math" x="692" y="581">2</text>
+      <path class="flow" d="M382 613V689"/>
+      <path class="flow" d="M692 613V689"/>
+      <rect x="227" y="716" width="621" height="147" fill="#e3f5f1"/>
+      <path d="M537 716V863" class="rule"/>
+      <text x="142" y="804">结果</text>
+      <text class="math same" x="382" y="766">2 × 3</text>
+      <text class="math same" x="692" y="766">4 × 2</text>
+      <text class="math same" x="382" y="833">6 mV</text>
+      <text class="math same" x="692" y="833">8 mV</text>
+    </g>
+    <path class="rule" d="M66 905H848"/>
+    <text class="axis" x="66" y="990">1 × 2 行向量</text>
+    <text class="code" text-anchor="middle" x="624" y="992">[6 8]</text>
+  </g>
+
+  <g aria-label="读数为行向量，增益为列向量">
+    <text class="heading" x="967" y="222">全部组合</text>
+    <text class="code" x="1852" y="222" text-anchor="end">gain = [3;2]</text>
+    <g text-anchor="middle">
+      <text class="axis" x="1342" y="332">A 路读数</text>
+      <text class="axis" x="1683" y="332">B 路读数</text>
+      <text class="math" x="1342" y="405">2 mV</text>
+      <text class="math" x="1683" y="405">4 mV</text>
+      <text class="axis" x="1055" y="527">A 路增益</text>
+      <text class="math" x="1055" y="602">3</text>
+      <text class="axis" x="1055" y="734">B 路增益</text>
+      <text class="math" x="1055" y="809">2</text>
+      <rect fill="#fff1e5" x="1172" y="449" width="682" height="414"/>
+      <path fill="#e3f5f1" d="M1172 449H1513V656H1172Z M1513 656H1854V863H1513Z"/>
+      <path class="rule" d="M963 449H1854 M963 656H1854 M1172 283V863 M1513 283V863"/>
+      <text class="math same" x="1342" y="527">2 × 3 = 6 mV</text>
+      <text class="same" x="1342" y="605">同通道</text>
+      <text class="math cross" x="1683" y="527">4 × 3 = 12 mV</text>
+      <text class="cross" x="1683" y="605">跨通道</text>
+      <text class="math cross" x="1342" y="734">2 × 2 = 4 mV</text>
+      <text class="cross" x="1342" y="812">跨通道</text>
+      <text class="math same" x="1683" y="734">4 × 2 = 8 mV</text>
+      <text class="same" x="1683" y="812">同通道</text>
+    </g>
+    <path class="rule" d="M966 905H1854"/>
+    <text class="axis" x="965" y="990">2 × 2 矩阵</text>
+    <text class="code" text-anchor="middle" x="1513" y="992">[6 12; 4 8]</text>
+  </g>
+</svg>

@@ -592,6 +592,312 @@ back_mm =
      1
 FUNCTION_CHECKS_OK
 
+【3.4.1　同一个码，比较两种分组】
+>> x = 3;
+>> y = 2*x + 1
+y =
+     7
+>> z = 2*(x + 1)
+z =
+     8
+
+【3.4.1　只替换输入，查看两个变量】
+>> x = 3;
+>> y = 2*x + 1;
+>> x = [1 2 3]
+x =
+     1     2     3
+>> size(x)
+ans =
+     1     3
+>> y
+y =
+     7
+>> size(y)
+ans =
+     1     1
+
+【3.4.1　先放大，再逐项加偏移】
+>> x = [1 2 3];
+>> twice = 2*x
+twice =
+     2     4     6
+>> y = twice + 1
+y =
+     3     5     7
+>> size(y)
+ans =
+     1     3
+
+【3.4.1　两种乘法与逐笔观测，单位 mV】
+>> x = [1 2 3];
+>> y = 2.*x + 1
+y =
+     3     5     7
+>> observed = [3 6 7];
+>> gap = observed - y
+gap =
+     0     1     0
+>> size(gap)
+ans =
+     1     3
+
+【3.4.2　一个底数换成一行底数，保留报错】
+>> x = 3;
+>> x^2
+ans =
+     9
+>> x = [1 2 3];
+>> x^2
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+
+【3.4.2　每个底数分别平方】
+>> x = [1 2 3];
+>> squares = x.^2
+squares =
+     1     4     9
+>> size(squares)
+ans =
+     1     3
+
+【3.4.2　定位销的位移和距离，单位 mm】
+>> x = [1 3 5];
+>> u = (3*x-3)/2
+u =
+     0     3     6
+>> inside = u.^2 + 4^2
+inside =
+    16    25    52
+>> d = sqrt(inside)
+d =
+    4.0000    5.0000    7.2111
+>> size(d)
+ans =
+     1     3
+
+【3.4.2　同一个底数，四个指数，每步十分钟】
+>> ratio = 0.5;
+>> steps = [0 1 2 3];
+>> remaining = ratio.^steps
+remaining =
+    1.0000    0.5000    0.2500    0.1250
+>> predicted_C = 20 + 60.*remaining
+predicted_C =
+   80.0000   50.0000   35.0000   27.5000
+
+【3.4.2　把一排剩余比例变成指数，再逐项还原】
+>> fraction = [1 0.5 0.25];
+>> exponent = log(fraction)
+exponent =
+         0   -0.6931   -1.3863
+>> restored = exp(exponent)
+restored =
+    1.0000    0.5000    0.2500
+>> size(restored)
+ans =
+     1     3
+
+【3.4.3　每路用自己的增益，再除以相同的数】
+>> reading = [2 4];
+>> gain = [3 2];
+>> scaled = reading .* gain
+scaled =
+     6     8
+>> same = scaled / 2
+same =
+     3     4
+>> each = scaled ./ 2
+each =
+     3     4
+
+【3.4.3　两个行向量之间省略乘号前的点】
+>> reading = [2 4];
+>> gain = [3 2];
+>> reading * gain
+用于矩阵乘法的维度不正确。请检查并确保第一个矩阵中的列数与第二个矩阵中的行数匹配。要单独对矩阵的每个元素进行运算，请使用 TIMES (.*)执行按元素相乘。
+
+【3.4.3　分路换算及还原，单位 mV】
+>> scaled = [6 8];
+>> scale = [2 4];
+>> paired = scaled ./ scale
+paired =
+     3     2
+>> size(paired)
+ans =
+     1     2
+>> back = paired .* scale
+back =
+     6     8
+
+【3.4.3　右除得到一个数，比较乘回结果】
+>> scaled = [6 8];
+>> scale = [2 4];
+>> common = scaled / scale
+common =
+    2.2000
+>> size(common)
+ans =
+     1     1
+>> back = common * scale
+back =
+    4.4000    8.8000
+>> gap = scaled - back
+gap =
+    1.6000   -0.8000
+
+【3.4.3　通道恰好成比例时，两种回算都吻合】
+>> scaled = [6 12];
+>> scale = [2 4];
+>> paired = scaled ./ scale
+paired =
+     3     3
+>> common = scaled / scale
+common =
+    3.0000
+>> paired .* scale
+ans =
+     6    12
+>> common * scale
+ans =
+    6.0000   12.0000
+
+【3.4.4　增益改成一列，查看组合表】
+>> reading = [2 4];
+>> gain = [3; 2]
+gain =
+     3
+     2
+>> grid_mV = reading .* gain
+grid_mV =
+     6    12
+     4     8
+>> size(grid_mV)
+ans =
+     2     2
+
+【3.4.4　行乘列只得到一个数】
+>> reading = [2 4];
+>> gain = [3; 2];
+>> total = reading * gain
+total =
+    14
+>> size(total)
+ans =
+     1     1
+
+【3.4.4　按通道排成两行输入，各占一行】
+>> reading = [2 4];
+>> gain = [3 2];
+>> scaled = reading .* gain
+scaled =
+     6     8
+>> size(scaled)
+ans =
+     1     2
+
+【3.4.4　只换增益次序，尺寸不变】
+>> reading = [2 4];
+>> gain = [2 3];
+>> scaled = reading .* gain
+scaled =
+     4    12
+>> size(scaled)
+ans =
+     1     2
+
+【3.4.5　同一次释放，按两个目标求时刻并代回】
+>> target_mm = [2 1];
+>> ratio = target_mm / 4
+ratio =
+    0.5000    0.2500
+>> t_ms = -5*log(ratio)
+t_ms =
+    3.4657    6.9315
+>> back_mm = 4*exp(-t_ms/5)
+back_mm =
+     2     1
+>> size(t_ms)
+ans =
+     1     2
+
+【3.4.5　电压一行、电流一列，辨别四项和一项】
+>> v = [3 5];
+>> i_mA = [4; 2];
+>> grid_mW = v .* i_mA
+grid_mW =
+    12    20
+     6    10
+>> total_mW = v * i_mA
+total_mW =
+    22
+
+【3.4.5　按时间配对，再只交换电流】
+>> v = [3 5];
+>> i_mA = [4 2];
+>> p_mW = v .* i_mA
+p_mW =
+    12    10
+>> mixed_mW = v .* [2 4]
+mixed_mW =
+     6    20
+>> size(mixed_mW)
+ans =
+     1     2
+
+【3.4.5　交换两条完整记录并保留各自标签】
+>> v = [5 3];
+>> i_mA = [2 4];
+>> p_mW = v .* i_mA
+p_mW =
+    10    12
+>> size(p_mW)
+ans =
+     1     2
+
+【3.4.5　重建三次直线预测】
+>> x = [1 2 3];
+>> y = 2.*x + 1
+y =
+     3     5     7
+>> size(y)
+ans =
+     1     3
+
+【向量化练习　从头复算】
+>> vector_checks
+
+【练习 1　一次求出两个时刻】
+ratio =
+    0.5000    0.2500
+t_ms =
+    3.4657    6.9315
+back_mm =
+     2     1
+ans =
+     1     2
+
+【练习 2　按记录核对功率】
+grid_mW =
+    12    20
+     6    10
+total_mW =
+    22
+p_mW =
+    12    10
+mixed_mW =
+     6    20
+ans =
+     1     2
+p_mW =
+    10    12
+ans =
+     1     2
+y =
+     3     5     7
+ans =
+     1     3
+VECTOR_CHECKS_OK
+
 【补充实验　以下按复习用例独立编号，请按标题查找】
 
 【例 3.1，读出乘法、加法和分组】

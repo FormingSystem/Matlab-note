@@ -2958,6 +2958,291 @@ function builtin_function_check
     assert(abs(back_mm-target_mm) < tol)
 end
 
+function vector_formula_check
+    % 逐组复算 3.4 的输入，包括两次预期的维度错误。
+    tol = 1e-10;
+
+    disp('【3.4.1　同一个码，比较两种分组】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> y = 2*x + 1')
+    y = 2*x + 1
+    disp('>> z = 2*(x + 1)')
+    z = 2*(x + 1)
+    assert(y == 7 && z == 8)
+
+    disp('【3.4.1　只替换输入，查看两个变量】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> y = 2*x + 1;')
+    y = 2*x + 1;
+    disp('>> x = [1 2 3]')
+    x = [1 2 3]
+    disp('>> size(x)')
+    size(x)
+    disp('>> y')
+    y
+    disp('>> size(y)')
+    size(y)
+    assert(isequal(size(x),[1 3]) && isscalar(y) && y == 7)
+
+    disp('【3.4.1　先放大，再逐项加偏移】')
+    disp('>> x = [1 2 3];')
+    x = [1 2 3];
+    disp('>> twice = 2*x')
+    twice = 2*x
+    disp('>> y = twice + 1')
+    y = twice + 1
+    disp('>> size(y)')
+    size(y)
+    assert(isequal(twice,[2 4 6]) && isequal(y,[3 5 7]))
+
+    disp('【3.4.1　两种乘法与逐笔观测，单位 mV】')
+    disp('>> x = [1 2 3];')
+    x = [1 2 3];
+    disp('>> y = 2.*x + 1')
+    y = 2.*x + 1
+    disp('>> observed = [3 6 7];')
+    observed = [3 6 7];
+    disp('>> gap = observed - y')
+    gap = observed - y
+    disp('>> size(gap)')
+    size(gap)
+    assert(isequal(y,2*x+1) && isequal(gap,[0 1 0]))
+
+    disp('【3.4.2　一个底数换成一行底数，保留报错】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> x^2')
+    x^2
+    disp('>> x = [1 2 3];')
+    x = [1 2 3];
+    disp('>> x^2')
+    try
+        x^2
+        error('该尺寸应拒绝这次运算')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:mpower:notScalarAndSquareMatrix'))
+        disp(err.message)
+    end
+
+    disp('【3.4.2　每个底数分别平方】')
+    disp('>> x = [1 2 3];')
+    x = [1 2 3];
+    disp('>> squares = x.^2')
+    squares = x.^2
+    disp('>> size(squares)')
+    size(squares)
+    assert(isequal(squares,[1 4 9]))
+
+    disp('【3.4.2　定位销的位移和距离，单位 mm】')
+    disp('>> x = [1 3 5];')
+    x = [1 3 5];
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> inside = u.^2 + 4^2')
+    inside = u.^2 + 4^2
+    disp('>> d = sqrt(inside)')
+    d = sqrt(inside)
+    disp('>> size(d)')
+    size(d)
+    assert(isequal(u,[0 3 6]) && isequal(inside,[16 25 52]) && isequal(d,[4 5 sqrt(52)]))
+
+    disp('【3.4.2　同一个底数，四个指数，每步十分钟】')
+    disp('>> ratio = 0.5;')
+    ratio = 0.5;
+    disp('>> steps = [0 1 2 3];')
+    steps = [0 1 2 3];
+    disp('>> remaining = ratio.^steps')
+    remaining = ratio.^steps
+    disp('>> predicted_C = 20 + 60.*remaining')
+    predicted_C = 20 + 60.*remaining
+    assert(isequal(remaining,[1 .5 .25 .125]) && isequal(predicted_C,[80 50 35 27.5]))
+
+    disp('【3.4.2　把一排剩余比例变成指数，再逐项还原】')
+    disp('>> fraction = [1 0.5 0.25];')
+    fraction = [1 0.5 0.25];
+    disp('>> exponent = log(fraction)')
+    exponent = log(fraction)
+    disp('>> restored = exp(exponent)')
+    restored = exp(exponent)
+    disp('>> size(restored)')
+    size(restored)
+    assert(isequal(size(exponent),[1 3]) && all(abs(exponent-[0 -log(2) -log(4)])<tol))
+    assert(all(abs(restored-fraction)<tol))
+
+    disp('【3.4.3　每路用自己的增益，再除以相同的数】')
+    disp('>> reading = [2 4];')
+    reading = [2 4];
+    disp('>> gain = [3 2];')
+    gain = [3 2];
+    disp('>> scaled = reading .* gain')
+    scaled = reading .* gain
+    disp('>> same = scaled / 2')
+    same = scaled / 2
+    disp('>> each = scaled ./ 2')
+    each = scaled ./ 2
+    assert(isequal(scaled,[6 8]) && isequal(same,each,[3 4]))
+
+    disp('【3.4.3　两个行向量之间省略乘号前的点】')
+    disp('>> reading = [2 4];')
+    reading = [2 4];
+    disp('>> gain = [3 2];')
+    gain = [3 2];
+    disp('>> reading * gain')
+    try
+        reading * gain
+        error('该尺寸应拒绝这次运算')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:innerdim'))
+        disp(err.message)
+    end
+
+    disp('【3.4.3　分路换算及还原，单位 mV】')
+    disp('>> scaled = [6 8];')
+    scaled = [6 8];
+    disp('>> scale = [2 4];')
+    scale = [2 4];
+    disp('>> paired = scaled ./ scale')
+    paired = scaled ./ scale
+    disp('>> size(paired)')
+    size(paired)
+    disp('>> back = paired .* scale')
+    back = paired .* scale
+    assert(isequal(paired,[3 2]) && isequal(back,scaled))
+
+    disp('【3.4.3　右除得到一个数，比较乘回结果】')
+    disp('>> scaled = [6 8];')
+    scaled = [6 8];
+    disp('>> scale = [2 4];')
+    scale = [2 4];
+    disp('>> common = scaled / scale')
+    common = scaled / scale
+    disp('>> size(common)')
+    size(common)
+    disp('>> back = common * scale')
+    back = common * scale
+    disp('>> gap = scaled - back')
+    gap = scaled - back
+    assert(isscalar(common) && abs(common-2.2)<tol && all(abs(gap-[1.6 -0.8])<tol))
+
+    disp('【3.4.3　通道恰好成比例时，两种回算都吻合】')
+    disp('>> scaled = [6 12];')
+    scaled = [6 12];
+    disp('>> scale = [2 4];')
+    scale = [2 4];
+    disp('>> paired = scaled ./ scale')
+    paired = scaled ./ scale
+    disp('>> common = scaled / scale')
+    common = scaled / scale
+    disp('>> paired .* scale')
+    paired .* scale
+    disp('>> common * scale')
+    common * scale
+    assert(isequal(paired,[3 3]) && isscalar(common) && abs(common-3)<tol)
+
+    disp('【3.4.4　增益改成一列，查看组合表】')
+    disp('>> reading = [2 4];')
+    reading = [2 4];
+    disp('>> gain = [3; 2]')
+    gain = [3; 2]
+    disp('>> grid_mV = reading .* gain')
+    grid_mV = reading .* gain
+    disp('>> size(grid_mV)')
+    size(grid_mV)
+    assert(isequal(grid_mV,[6 12;4 8]))
+
+    disp('【3.4.4　行乘列只得到一个数】')
+    disp('>> reading = [2 4];')
+    reading = [2 4];
+    disp('>> gain = [3; 2];')
+    gain = [3; 2];
+    disp('>> total = reading * gain')
+    total = reading * gain
+    disp('>> size(total)')
+    size(total)
+    assert(isequal(total,14))
+
+    disp('【3.4.4　按通道排成两行输入，各占一行】')
+    disp('>> reading = [2 4];')
+    reading = [2 4];
+    disp('>> gain = [3 2];')
+    gain = [3 2];
+    disp('>> scaled = reading .* gain')
+    scaled = reading .* gain
+    disp('>> size(scaled)')
+    size(scaled)
+    assert(isequal(scaled,[6 8]))
+
+    disp('【3.4.4　只换增益次序，尺寸不变】')
+    disp('>> reading = [2 4];')
+    reading = [2 4];
+    disp('>> gain = [2 3];')
+    gain = [2 3];
+    disp('>> scaled = reading .* gain')
+    scaled = reading .* gain
+    disp('>> size(scaled)')
+    size(scaled)
+    assert(isequal(scaled,[4 12]))
+
+    disp('【3.4.5　同一次释放，按两个目标求时刻并代回】')
+    disp('>> target_mm = [2 1];')
+    target_mm = [2 1];
+    disp('>> ratio = target_mm / 4')
+    ratio = target_mm / 4
+    disp('>> t_ms = -5*log(ratio)')
+    t_ms = -5*log(ratio)
+    disp('>> back_mm = 4*exp(-t_ms/5)')
+    back_mm = 4*exp(-t_ms/5)
+    disp('>> size(t_ms)')
+    size(t_ms)
+    assert(isequal(size(t_ms),[1 2]) && all(abs(t_ms-5*[log(2) log(4)])<tol) && all(abs(back_mm-target_mm)<tol))
+
+    disp('【3.4.5　电压一行、电流一列，辨别四项和一项】')
+    disp('>> v = [3 5];')
+    v = [3 5];
+    disp('>> i_mA = [4; 2];')
+    i_mA = [4; 2];
+    disp('>> grid_mW = v .* i_mA')
+    grid_mW = v .* i_mA
+    disp('>> total_mW = v * i_mA')
+    total_mW = v * i_mA
+    assert(isequal(grid_mW,[12 20;6 10]) && isequal(total_mW,22))
+
+    disp('【3.4.5　按时间配对，再只交换电流】')
+    disp('>> v = [3 5];')
+    v = [3 5];
+    disp('>> i_mA = [4 2];')
+    i_mA = [4 2];
+    disp('>> p_mW = v .* i_mA')
+    p_mW = v .* i_mA
+    disp('>> mixed_mW = v .* [2 4]')
+    mixed_mW = v .* [2 4]
+    disp('>> size(mixed_mW)')
+    size(mixed_mW)
+    assert(isequal(p_mW,[12 10]) && isequal(mixed_mW,[6 20]))
+
+    disp('【3.4.5　交换两条完整记录并保留各自标签】')
+    disp('>> v = [5 3];')
+    v = [5 3];
+    disp('>> i_mA = [2 4];')
+    i_mA = [2 4];
+    disp('>> p_mW = v .* i_mA')
+    p_mW = v .* i_mA
+    disp('>> size(p_mW)')
+    size(p_mW)
+    assert(isequal(p_mW,[10 12]))
+
+    disp('【3.4.5　重建三次直线预测】')
+    disp('>> x = [1 2 3];')
+    x = [1 2 3];
+    disp('>> y = 2.*x + 1')
+    y = 2.*x + 1
+    disp('>> size(y)')
+    size(y)
+    assert(isequal(y,[3 5 7]))
+end
+
 function expression_check(root)
     cd(fullfile(root,'03_formulas','examples'))
     pin_distance_check
@@ -2972,6 +3257,13 @@ function expression_check(root)
     assert(contains(practice,'FUNCTION_CHECKS_OK'))
     disp('【内置函数练习　从头复算】')
     disp('>> function_checks')
+    disp(practice)
+
+    vector_formula_check
+    practice = run_lab(fullfile(root,'03_formulas','examples','vector_checks.m'));
+    assert(contains(practice,'VECTOR_CHECKS_OK'))
+    disp('【向量化练习　从头复算】')
+    disp('>> vector_checks')
     disp(practice)
 
     disp('【补充实验　以下按复习用例独立编号，请按标题查找】')
