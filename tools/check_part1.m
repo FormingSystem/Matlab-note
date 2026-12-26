@@ -3243,6 +3243,241 @@ function vector_formula_check
     assert(isequal(y,[3 5 7]))
 end
 
+function diagnosis_check
+    % 逐组复算 3.5 的输入，包括三次预期的维度错误。
+    tol = 1e-10;
+
+    disp('【3.5.1　重建电压】')
+    disp('>> x = [1 2 3];')
+    x = [1 2 3];
+    disp('>> y = 2.*x + 1')
+    y = 2.*x + 1
+    disp('>> size(y)')
+    size(y)
+    assert(isequal(y,[3 5 7]))
+
+    disp('【3.5.1　改用电子尺的三个码】')
+    disp('>> x = [1 3 5];')
+    x = [1 3 5];
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> size(u)')
+    size(u)
+    assert(isequal(u,[0 3 6]))
+
+    disp('【3.5.1　已有 y 时试算矩阵平方】')
+    disp('>> y = sqrt(u^2+16)')
+    try
+        y = sqrt(u^2+16)
+        error('该尺寸应拒绝这次运算')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:mpower:notScalarAndSquareMatrix'))
+        disp(err.message)
+    end
+
+    disp('【3.5.1　逐个读出工作区的值】')
+    disp('>> u')
+    u
+    disp('>> y')
+    y
+    disp('>> size(y)')
+    size(y)
+    disp('>> exist(''y'',''var'')')
+    exist('y','var')
+    assert(isequal(u,[0 3 6]) && isequal(y,[3 5 7]) && exist('y','var') == 1)
+
+    disp('【3.5.1　只清除旧电压】')
+    disp('>> clear y')
+    clear y
+    disp('>> exist(''y'',''var'')')
+    exist('y','var')
+    disp('>> u')
+    u
+    assert(isequal(u,[0 3 6]) && exist('y','var') == 0)
+
+    disp('【3.5.1　没有 y 时重试原式】')
+    disp('>> y = sqrt(u^2+16)')
+    try
+        y = sqrt(u^2+16)
+        error('该尺寸应拒绝这次运算')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:mpower:notScalarAndSquareMatrix'))
+        disp(err.message)
+    end
+
+    disp('【3.5.1　查名字是否出现】')
+    disp('>> exist(''y'',''var'')')
+    exist('y','var')
+    assert(exist('y','var') == 0)
+
+    disp('【3.5.1　只改一个运算符】')
+    disp('>> y = sqrt(u.^2+16)')
+    y = sqrt(u.^2+16)
+    disp('>> size(y)')
+    size(y)
+    assert(isequal(size(y),[1 3]) && all(abs(y-[4 5 sqrt(52)]) < tol))
+
+    disp('【3.5.1　把位移与距离分开命名】')
+    disp('>> x = [1 3 5];')
+    x = [1 3 5];
+    disp('>> u = (3*x-3)/2;')
+    u = (3*x-3)/2;
+    disp('>> d_mm = sqrt(u.^2+16)')
+    d_mm = sqrt(u.^2+16)
+    assert(isequal(d_mm,y))
+
+    disp('【3.5.1　退回单个输入】')
+    disp('>> u = 3;')
+    u = 3;
+    disp('>> y = sqrt(u^2+16)')
+    y = sqrt(u^2+16)
+    assert(y == 5)
+
+    disp('【3.5.2　用新换算结果覆盖旧电压】')
+    disp('>> y = [3 5 7];')
+    y = [3 5 7];
+    disp('>> x = [-1 0 2];')
+    x = [-1 0 2];
+    disp('>> num = 2.*x-4')
+    num = 2.*x-4
+    disp('>> den = x+1')
+    den = x+1
+    disp('>> y = num./den')
+    y = num./den
+    assert(isequal(y,[-Inf -4 0]) && isequal(num,[-6 -4 0]) && isequal(den,[0 1 3]))
+
+    disp('【3.5.2　逐项查找再判断整行】')
+    disp('>> ok = isfinite(y)')
+    ok = isfinite(y)
+    disp('>> all(ok)')
+    all(ok)
+    assert(isequal(ok,logical([0 1 1])) && ~all(ok))
+
+    disp('【3.5.2　零与三种非有限结果】')
+    disp('>> a = [0 -6 6 0];')
+    a = [0 -6 6 0];
+    disp('>> b = [3 0 0 0];')
+    b = [3 0 0 0];
+    disp('>> z = a./b')
+    z = a./b
+    disp('>> isfinite(z)')
+    isfinite(z)
+    disp('>> isinf(z)')
+    isinf(z)
+    disp('>> isnan(z)')
+    isnan(z)
+    assert(isequaln(z,[0 -Inf Inf NaN]) && isequal(isfinite(z),logical([1 0 0 0])) && isequal(isinf(z),logical([0 1 1 0])) && isequal(isnan(z),logical([0 0 0 1])))
+
+    disp('【3.5.2　比较与判别】')
+    disp('>> NaN == NaN')
+    NaN == NaN
+    disp('>> isnan(NaN)')
+    isnan(NaN)
+    assert(~(NaN == NaN) && isnan(NaN))
+
+    disp('【3.5.2　换一批正常读数】')
+    disp('>> x = [0 2 5];')
+    x = [0 2 5];
+    disp('>> y = (2.*x-4)./(x+1)')
+    y = (2.*x-4)./(x+1)
+    disp('>> pass = (x >= 0) & isfinite(y)')
+    pass = (x >= 0) & isfinite(y)
+    disp('>> all(pass)')
+    all(pass)
+    assert(isequal(y,[-4 0 1]) && all(pass))
+
+    disp('【3.5.2　有限也可能超出协议】')
+    disp('>> x = [0 2 -2];')
+    x = [0 2 -2];
+    disp('>> y = (2.*x-4)./(x+1)')
+    y = (2.*x-4)./(x+1)
+    disp('>> all(isfinite(y))')
+    all(isfinite(y))
+    disp('>> pass = (x >= 0) & isfinite(y)')
+    pass = (x >= 0) & isfinite(y)
+    disp('>> all(pass)')
+    all(pass)
+    assert(isequal(y,[-4 0 8]) && all(isfinite(y)) && isequal(pass,logical([1 1 0])) && ~all(pass))
+
+    disp('【3.5.3　移动根号的终点】')
+    disp('>> u = [-3 0 3];')
+    u = [-3 0 3];
+    disp('>> d = sqrt(u.^2+16)')
+    d = sqrt(u.^2+16)
+    disp('>> b = sqrt(u.^2)+16')
+    b = sqrt(u.^2)+16
+    disp('>> all(isfinite(b))')
+    all(isfinite(b))
+    assert(isequal(d,[5 4 5]) && isequal(b,[19 16 19]) && all(isfinite(b)))
+
+    disp('【3.5.3　核对三个已知位置】')
+    disp('>> u = [-3 0 3];')
+    u = [-3 0 3];
+    disp('>> c = sqrt(3.*abs(u)+16)')
+    c = sqrt(3.*abs(u)+16)
+    disp('>> c == d')
+    c == d
+    assert(isequal(c,[5 4 5]) && all(c == d))
+
+    disp('【3.5.3　另选一个位置】')
+    disp('>> u = 6;')
+    u = 6;
+    disp('>> d = sqrt(u.^2+16)')
+    d = sqrt(u.^2+16)
+    disp('>> c = sqrt(3.*abs(u)+16)')
+    c = sqrt(3.*abs(u)+16)
+    disp('>> c < abs(u)')
+    c < abs(u)
+    assert(abs(d-7.21110255093) < tol && abs(c-5.83095189485) < tol && c < abs(u))
+
+    disp('【3.5.4　行向量上的旧功率】')
+    disp('>> p_W = [2 4 8];')
+    p_W = [2 4 8];
+    disp('>> v = [2 3 4];')
+    v = [2 3 4];
+    disp('>> p_W = v^2/2')
+    try
+        p_W = v^2/2
+        error('该尺寸应拒绝这次运算')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:mpower:notScalarAndSquareMatrix'))
+        disp(err.message)
+    end
+    assert(isequal(p_W,[2 4 8]))
+
+    disp('【3.5.4　旧功率和本次功率】')
+    disp('>> p_W')
+    p_W
+    disp('>> p_W = v.^2/2')
+    p_W = v.^2/2
+    assert(isequal(p_W,[2 4.5 8]))
+
+    disp('【3.5.4　两通道的差与和】')
+    disp('>> left = [0 2 4 1];')
+    left = [0 2 4 1];
+    disp('>> right = [0 2 0 3];')
+    right = [0 2 0 3];
+    disp('>> total = left + right')
+    total = left + right
+    disp('>> r = (left-right)./total')
+    r = (left-right)./total
+    disp('>> ok = isfinite(r)')
+    ok = isfinite(r)
+    assert(isequaln(r,[NaN 0 1 -0.5]) && isequal(ok,logical([0 1 1 1])))
+
+    disp('【3.5.4　交换两路再算一次】')
+    disp('>> swapped = (right-left)./total')
+    swapped = (right-left)./total
+    assert(isequaln(swapped,[NaN 0 -1 0.5]) && isequaln(swapped,-r))
+
+    disp('【3.5.4　按规程保留逐笔和整批结果】')
+    disp('>> pass = (total > 0) & ok')
+    pass = (total > 0) & ok
+    disp('>> accepted = all(pass)')
+    accepted = all(pass)
+    assert(isequal(pass,logical([0 1 1 1])) && ~accepted)
+end
+
 function expression_check(root)
     cd(fullfile(root,'03_formulas','examples'))
     pin_distance_check
@@ -3264,6 +3499,13 @@ function expression_check(root)
     assert(contains(practice,'VECTOR_CHECKS_OK'))
     disp('【向量化练习　从头复算】')
     disp('>> vector_checks')
+    disp(practice)
+
+    diagnosis_check
+    practice = run_lab(fullfile(root,'03_formulas','examples','diagnosis_checks.m'));
+    assert(contains(practice,'DIAGNOSIS_CHECKS_OK'))
+    disp('【判断结果练习　从头复算】')
+    disp('>> diagnosis_checks')
     disp(practice)
 
     disp('【补充实验　以下按复习用例独立编号，请按标题查找】')
