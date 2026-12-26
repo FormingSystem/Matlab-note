@@ -26,7 +26,33 @@ offset_mm = pitch_mm*steps
 first_mm
 assert(first_mm == -0.5 && offset_mm == 0.25)
 
-disp('【2.1 到 2.3】读旧值、计算、再写回')
+disp('【2.2.3　清单 2.1】核对第一格的位移，单位 mm')
+x = 2;
+product = 3*x
+top = product-3
+travel = top/2
+assert(product == 6 && top == 3 && travel == 1.5)
+
+disp('【2.2.6　读程序】负号管到哪里')
+b = 3;
+p = -b^2+1
+q = (-b)^2+1
+r = -(b^2+1)
+assert(p == -8 && q == 10 && r == -10)
+
+disp('【2.2.6　写程序】滑台的平均速度，单位 mm/s')
+start_mm = 8;
+stop_mm = 14;
+dt_s = 20e-3;
+v = (stop_mm-start_mm)/dt_s
+assert(v == 300)
+stop_mm = 5;
+v = (stop_mm-start_mm)/dt_s
+assert(v == -150)
+% 在桌面清除命令行显示后再查 v，批处理保留上面两次回显。
+v
+
+disp('【2.3】读旧值、计算、再写回')
 x = 2;
 y = 2*x + 1
 size(y)
@@ -35,11 +61,6 @@ x = 3;
 y
 y = 2*x + 1
 assert(x == 3 && y == 7)
-x = 2;
-product = 3*x
-top = product-3
-travel = top/2
-assert(travel == 1.5)
 D = [2 3 4];
 dims = size(D)
 [rows,cols] = size(D)

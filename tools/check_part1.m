@@ -693,8 +693,154 @@ function assignment_check(root)
     assert(~isvarname(repmat('a',1,namelengthmax+1)))
 end
 
+function scalar_check
+    % 本节只比较普通实数标量。每次都先记录读者输入，再由 MATLAB 回显。
+    disp('【2.2.1　分步算、直接代入和带括号代入，位移单位 mm】')
+    disp('>> rawCode = 2;')
+    rawCode = 2;
+    disp('>> zeroCode = 1;')
+    zeroCode = 1;
+    disp('>> steps = rawCode - zeroCode;')
+    steps = rawCode - zeroCode;
+    disp('>> offset_mm = 1.5*steps')
+    offset_mm = 1.5*steps
+    disp('>> test_mm = 1.5*rawCode - zeroCode')
+    test_mm = 1.5*rawCode - zeroCode
+    disp('>> one_mm = 1.5*(rawCode - zeroCode)')
+    one_mm = 1.5*(rawCode - zeroCode)
+    assert(steps == 1 && offset_mm == 1.5 && test_mm == 2 && one_mm == offset_mm)
+    disp('【2.2.2　格距的两种单位、取负和减法】')
+    disp('>> pitch_m = 1.5e-3')
+    pitch_m = 1.5e-3
+    disp('>> pitch_mm = 1e3*pitch_m')
+    pitch_mm = 1e3*pitch_m
+    disp('>> left_m = -1.5e-3')
+    left_m = -1.5e-3
+    disp('>> gap_m = 1.5-3')
+    gap_m = 1.5-3
+    assert(pitch_m == 0.0015 && pitch_mm == 1.5 && left_m == -pitch_m && gap_m == -1.5)
+    disp('【2.2.2　普通标量的五种运算】')
+    disp('>> a = 5;')
+    a = 5;
+    disp('>> b = 2;')
+    b = 2;
+    disp('>> a+b')
+    a+b
+    assert(ans == 7)
+    disp('>> a-b')
+    a-b
+    assert(ans == 3)
+    disp('>> a*b')
+    a*b
+    assert(ans == 10)
+    disp('>> a/b')
+    a/b
+    assert(ans == 2.5)
+    disp('>> a^b')
+    a^b
+    assert(ans == 25)
+    assert(isa(a/b,'double') && isscalar(a))
+    disp('【2.2.3　单独执行缺少乘号的式子，再补上乘号】')
+    disp('>> x = 2;')
+    x = 2;
+    disp('>> 3x')
+    % 将语法错误隔离在这一行，确保检查程序本身仍能解析。
+    try
+        eval('3x')
+        error('scalar:MissingOperatorExpected','3x 应缺少乘号')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:m_missing_operator'))
+        disp(err.message)
+    end
+    disp('>> 3*x')
+    3*x
+    assert(ans == 6)
+    disp('【2.2.3　清单 2.1，按乘积、分子、商核对】')
+    disp('>> x = 2;')
+    x = 2;
+    disp('>> product = 3*x')
+    product = 3*x
+    disp('>> top = product-3')
+    top = product-3
+    disp('>> travel = top/2')
+    travel = top/2
+    assert(product == 6 && top == 3 && travel == 1.5)
+    disp('【2.2.3　码 2，漏掉分子括号】')
+    disp('>> x = 2;')
+    x = 2;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> trial = 3*x-3/2')
+    trial = 3*x-3/2
+    assert(u == travel && trial == 4.5)
+    disp('【2.2.4　从码 0 移到零位码 1】')
+    disp('>> x = 0;')
+    x = 0;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> trial = 3*x-3/2')
+    trial = 3*x-3/2
+    assert(u == -1.5 && trial == u)
+    disp('>> x = 1;')
+    x = 1;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> trial = 3*x-3/2')
+    trial = 3*x-3/2
+    assert(u == 0 && trial == 1.5)
+    disp('【2.2.4　右移两格，码 3】')
+    disp('>> x = 3;')
+    x = 3;
+    disp('>> u = (3*x-3)/2')
+    u = (3*x-3)/2
+    disp('>> trial = 3*x-3/2')
+    trial = 3*x-3/2
+    assert(u == 3 && trial == 7.5)
+    disp('【2.2.5　乘除同级，加减同级】')
+    disp('>> 12/2*3')
+    12/2*3
+    assert(ans == 18)
+    disp('>> 12/(2*3)')
+    12/(2*3)
+    assert(ans == 2)
+    disp('>> 12-2+3')
+    12-2+3
+    assert(ans == 13)
+    disp('>> 12-(2+3)')
+    12-(2+3)
+    assert(ans == 7)
+    disp('【2.2.5　平方的底数】')
+    disp('>> a = 5;')
+    a = 5;
+    disp('>> b = 2;')
+    b = 2;
+    disp('>> a+b^2')
+    a+b^2
+    assert(ans == 9)
+    disp('>> (a+b)^2')
+    (a+b)^2
+    assert(ans == 49)
+    disp('>> -b^2')
+    -b^2
+    assert(ans == -4)
+    disp('>> (-b)^2')
+    (-b)^2
+    assert(ans == 4)
+    disp('【2.2.5　连幂和负指数】')
+    disp('>> 2^3^2')
+    2^3^2
+    assert(ans == 64)
+    disp('>> 2^(3^2)')
+    2^(3^2)
+    assert(ans == 512)
+    disp('>> 2^(-3)')
+    2^(-3)
+    assert(ans == 0.125)
+end
+
 function type_check(root)
     assignment_check(root)
+    scalar_check
     disp('【直线的一个点，修改 x 前后比较 y】')
     disp('>> x = 2; y = 2*x + 1, size(y), class(y)')
     x = 2;
