@@ -3,6 +3,16 @@
 command_history
 assert(base == 5 && n == 4 && y == 8)
 
+disp('【1.3】用文件位置区分两个同名脚本')
+n = 5; y = 2*n
+assert(y == 10)
+run(fullfile('two','count_slots.m'))
+assert(n == 4 && y == 8)
+run(fullfile('three','count_slots.m'))
+assert(n == 4 && y == 12)
+run(fullfile('two','count_slots.m'))
+assert(n == 4 && y == 8)
+
 disp('【1.4】从第一行重建输入，再比较两个节')
 sample_log
 assert(isequal(last,[5 7]))

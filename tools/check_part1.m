@@ -205,6 +205,93 @@ function cooling_check(root)
     assert(isnan(ans))
 end
 
+function desktop_names
+    % 保持与命令窗口相同的按名查找方式，保留相对位置，隐去本机路径。
+    here = pwd;
+    restoreDir = onCleanup(@() cd(here)); %#ok<NASGU>
+    prefix = fileparts(fileparts(fileparts(here)));
+    disp('【1.3　分别从 10 开始，先运行指定文件，再按名运行】')
+    cd two
+    for k = 1:2
+        disp('>> n = 5; y = 2*n')
+        n = 5; y = 2*n
+        assert(y == 10 && n == 5)
+        if k == 1
+            disp('指定文件 two/count_slots.m（批处理用 run 复算）')
+            run('count_slots.m')
+        else
+            disp('>> count_slots')
+            fprintf('%s',evalc('count_slots'))
+        end
+        assert(n == 4 && y == 8)
+    end
+    disp('【1.3　依次进入 two、上一级、three、two】')
+    for folder = {'two','','three','two'}
+        cd(fullfile(here,folder{1}))
+        disp('>> pwd')
+        fprintf('%s',strrep(evalc('pwd'),prefix,'…'))
+        disp('>> which count_slots')
+        fprintf('%s',strrep(evalc('which count_slots'),prefix,'…'))
+        disp('>> which count_slots -all')
+        fprintf('%s',strrep(evalc('which count_slots -all'),prefix,'…'))
+        disp('>> count_slots')
+        if isempty(folder{1})
+            assert(isempty(which('count_slots')))
+            try
+                evalc('count_slots');
+                error('desktop:UnexpectedScript','上一级不应找到子目录的脚本')
+            catch E
+                assert(strcmp(E.identifier,'MATLAB:UndefinedFunction'))
+                disp(E.identifier)
+            end
+            disp('>> y')
+            y
+            assert(y == 8)
+        else
+            assert(strcmpi(which('count_slots'),fullfile(pwd,'count_slots.m')))
+            fprintf('%s',evalc('count_slots'))
+            assert(n == 4 && y == 8 + 4*strcmp(folder{1},'three'))
+        end
+    end
+    disp('【1.3　同名变量与脚本】')
+    disp('>> count_slots = 99;')
+    % 在运行时引入变量，避免函数解析阶段把此前的脚本名也认作局部变量。
+    eval('count_slots = 99;')
+    disp('>> which count_slots')
+    which count_slots
+    disp('>> which count_slots -all')
+    fprintf('%s',strrep(evalc('which count_slots -all'),prefix,'…'))
+    disp('>> count_slots')
+    fprintf('%s',evalc('count_slots'))
+    assert(eval('count_slots') == 99 && y == 8)
+    disp('>> clear count_slots')
+    clear count_slots
+    disp('>> which count_slots')
+    fprintf('%s',strrep(evalc('which count_slots'),prefix,'…'))
+    assert(strcmpi(which('count_slots'),fullfile(pwd,'count_slots.m')))
+    disp('>> count_slots')
+    fprintf('%s',evalc('count_slots'))
+    assert(n == 4 && y == 8)
+    disp('【1.3　读程序练习：两种记录方案】')
+    cd(fullfile(here,'three'))
+    disp('>> n = 6; y = 2*n')
+    n = 6; y = 2*n
+    fprintf('试算后 n = %d, y = %d\n',n,y)
+    assert(n == 6 && y == 12)
+    disp('指定文件 three/count_slots.m（批处理用 run 复算）')
+    run('count_slots.m')
+    fprintf('运行后 n = %d, y = %d\n',n,y)
+    assert(n == 4 && y == 12)
+    disp('>> n = 7;')
+    n = 7;
+    fprintf('单独赋值后 n = %d, y = %d\n',n,y)
+    assert(n == 7 && y == 12)
+    disp('>> count_slots')
+    fprintf('%s',evalc('count_slots'))
+    fprintf('按名运行后 n = %d, y = %d\n',n,y)
+    assert(n == 4 && y == 12)
+end
+
 function desktop_check(root)
     cd(fullfile(root,'01_desktop','examples'))
     % 保留脚本中的变量查找行为。函数内直接访问已清除的局部变量会报另一种错误。
@@ -241,6 +328,7 @@ function desktop_check(root)
     disp('>> 80/2')
     80/2
     assert(ans == 40)
+    desktop_names
     disp('【只执行第二节，再依次完整执行新旧两份文件的语句】')
     disp('>> n = 4; y = 2*n, n = 5; y = 2*n, n = 4; y = 2*n')
     n = 4;

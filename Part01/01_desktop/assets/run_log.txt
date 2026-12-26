@@ -100,6 +100,97 @@ ans =
 ans =
     40
 
+【1.3　分别从 10 开始，先运行指定文件，再按名运行】
+>> n = 5; y = 2*n
+y =
+    10
+指定文件 two/count_slots.m（批处理用 run 复算）
+y =
+     8
+>> n = 5; y = 2*n
+y =
+    10
+>> count_slots
+y =
+     8
+
+【1.3　依次进入 two、上一级、three、two】
+>> pwd
+ans =
+    '…\Part01\01_desktop\examples\two'
+>> which count_slots
+…\Part01\01_desktop\examples\two\count_slots.m
+>> which count_slots -all
+…\Part01\01_desktop\examples\two\count_slots.m
+>> count_slots
+y =
+     8
+>> pwd
+ans =
+    '…\Part01\01_desktop\examples'
+>> which count_slots
+未找到 'count_slots'。
+>> which count_slots -all
+未找到 'count_slots'。
+>> count_slots
+MATLAB:UndefinedFunction
+>> y
+y =
+     8
+>> pwd
+ans =
+    '…\Part01\01_desktop\examples\three'
+>> which count_slots
+…\Part01\01_desktop\examples\three\count_slots.m
+>> which count_slots -all
+…\Part01\01_desktop\examples\three\count_slots.m
+>> count_slots
+y =
+    12
+>> pwd
+ans =
+    '…\Part01\01_desktop\examples\two'
+>> which count_slots
+…\Part01\01_desktop\examples\two\count_slots.m
+>> which count_slots -all
+…\Part01\01_desktop\examples\two\count_slots.m
+>> count_slots
+y =
+     8
+
+【1.3　同名变量与脚本】
+>> count_slots = 99;
+>> which count_slots
+count_slots is a variable.
+>> which count_slots -all
+count_slots is a variable.
+…\Part01\01_desktop\examples\two\count_slots.m  % Shadowed
+>> count_slots
+count_slots =
+    99
+>> clear count_slots
+>> which count_slots
+…\Part01\01_desktop\examples\two\count_slots.m
+>> count_slots
+y =
+     8
+
+【1.3　读程序练习：两种记录方案】
+>> n = 6; y = 2*n
+y =
+    12
+试算后 n = 6, y = 12
+指定文件 three/count_slots.m（批处理用 run 复算）
+y =
+    12
+运行后 n = 4, y = 12
+>> n = 7;
+单独赋值后 n = 7, y = 12
+>> count_slots
+y =
+    12
+按名运行后 n = 4, y = 12
+
 【只执行第二节，再依次完整执行新旧两份文件的语句】
 >> n = 4; y = 2*n, n = 5; y = 2*n, n = 4; y = 2*n
 y =
