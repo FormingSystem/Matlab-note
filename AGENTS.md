@@ -121,6 +121,8 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 **验证命令行的删变量示例。** 在 Windows R2026b 的独立练习会话中，执行 `n = 5; y = 2*n; clear y` 后查询 `y`，命令行和脚本会提示“函数或变量 'y' 无法识别”。把相同语句直接写进检查函数时，局部变量已经被清除，捕获的 `E.identifier` 为 `MATLAB:refClearedVar`，与本例脚本的 `MATLAB:UndefinedFunction` 不同。若日志检查因此失败，先分别核对两处的错误标识。用[原脚本](Part01/01_desktop/examples/command_history.m)重放命令，让检查函数调用它。重跑 `check_part1` 应看到 `P01_OK` 和 `LAB_OK p01_lab`，另核对查询失败、重建结果和删除输入后旧值仍在。命令历史还要在桌面实际按 ↑、Enter，分别核对待执行的整行和执行后的工作区。
 
+**验证编辑器保存和分节运行。** 在 Windows 中文 R2026b 上，空文件夹仍能看到旧变量，保存后查询末行也可能仍是旧值。先核对当前文件夹、活动文件及工作区，按[保存与重开实验](Part01/01_desktop/README.md#143-文件改了工作区会自己变吗)在独立练习副本中改 7 为 9，单独保存、关闭标签、重开后查询 `last`，应先看到 `[5 7]`，整份运行后才是 `[5 9]`。不要用一次 F5 同时验证保存与运行。按[分节实验](Part01/01_desktop/README.md#145-改了末码为什么最后一行仍是旧值)核对当前节边界。若末行没变，先查 `c(end)` 和 `D(end,:)`，再依次点第二节、第三节的 **运行节**。批处理 `check_part1` 能复算赋值和中间结果，按钮、保存状态和光标所在的节要在桌面另验。
+
 **验证脚本名与变量同名的示例。** 在 Windows R2026b 中，若桌面能运行 `two/count_slots.m`，而检查函数在第一次按名运行时已报“变量 'count_slots' 无法识别”，先核对 `pwd` 和 `which count_slots -all`。若位置和文件都正确，检查函数后面是否直接写了 `count_slots = 99;`。函数解析时会把前面的同名引用也当作局部变量。按 [desktop_names](tools/check_part1.m) 的做法，仅在模拟冲突的步骤动态创建这个临时变量，按原顺序逐条查找和执行。不得以添加全局搜索路径代替排查。重跑 `check_part1` 应看到 `P01_OK` 和 `LAB_OK p01_lab`。对照[实测日志](Part01/01_desktop/assets/run_log.txt)，先得到 8，遇到同名变量时回显 99，移除该变量后又得到 8。另在[桌面实测](Part01/01_desktop/README.md#133-怎样查出一个名字指向哪里)中核对退到父目录后出现的定位提示，批处理仅记录错误标识。
 
 Windows 环境检查用[首页命令](README.md#windows-批量检查)。`matlab.exe -wait` 等待进程退出，`-sd` 指向仓库的 `review/P00_start/`。遇到找不到函数，先核对起始目录和 `which check_environment -all`，无需修改全局搜索路径。输出 `MATLAB_NOTE_OK result=[5; 11]` 且退出码为 0 才通过。通用主机检查只验证基础矩阵运算，其他依赖按专题实测。排错见[运行环境](review/P00_start/README.md#怎样判断检查是否通过)。

@@ -329,41 +329,152 @@ function desktop_check(root)
     80/2
     assert(ans == 40)
     desktop_names
-    disp('【只执行第二节，再依次完整执行新旧两份文件的语句】')
-    disp('>> n = 4; y = 2*n, n = 5; y = 2*n, n = 4; y = 2*n')
-    n = 4;
-    y = 2*n
-    assert(y==8)
-    n = 5; y = 2*n
-    assert(y==10)
-    n = 4; y = 2*n
-    assert(y==8)
-    disp('【运行整份脚本，读第 3 帧和末帧】')
-    disp('>> replay_sections')
-    replay_sections
-    disp('>> size(D)')
-    size(D)
+    desktop_scripts
+end
+
+function desktop_scripts
+    % 用文件中的原语句复算。保存、重开和按钮操作另在桌面验证。
+    disp('【1.4　从四行脚本生成五条模拟记录】')
+    disp('>> sample_log')
+    sample_log
+    assert(isequal(D,[0 1; 1 3; 2 -1; 3 5; 5 7]) && isequal(last,[5 7]))
+    disp('>> [0 1]')
+    [0 1]
+    disp('>> [0; 1]')
+    [0; 1]
+    disp('>> t')
+    t
+    disp('>> c')
+    c
+    assert(isequal(size(t),[5 1]) && isequal(size(c),[5 1]))
+    disp('【1.4　取一个数、一行和最后一个元素】')
+    disp('>> D(3,2)')
+    D(3,2)
     disp('>> D(3,:)')
     D(3,:)
-    assert(isequal(size(D),[5 2]) && isequal(D(3,:),[2 -1]) && isequal(last,[5 7]))
-    disp('【改 c 后只运行第三节，再依次重算 D 与 last】')
-    disp('>> c(end) = 9; last = D(end,:)')
-    c(end) = 9;
-    assert(isequal(c,[1;3;-1;5;9]))
-    last = D(end,:)
-    assert(isequal(last,[5 7]))
-    disp('>> D = [t c]; D(end,:), last')
-    D = [t c];
+    disp('>> D(5,:)')
+    D(5,:)
+    disp('>> D(end,:)')
     D(end,:)
+    disp('>> D(end,end)')
+    D(end,end)
+    disp('>> D(6)')
+    D(6)
+    disp('>> D(end)')
+    D(end)
+    assert(D(3,2) == -1 && isequal(D(3,:),[2 -1]) && isequal(D(5,:),last))
+    assert(D(end,end) == 7 && D(6) == 1 && D(end) == 7)
+    disp('【1.4　短一行与交换两列】')
+    disp('>> short_c = [1; 3; -1; 5];')
+    short_c = [1; 3; -1; 5];
+    disp('>> [t short_c]')
+    try
+        [t short_c]
+        error('desktop:ExpectedSizeMismatch','不同长度的两列不应拼接成功')
+    catch E
+        disp(E.identifier)
+        disp(E.message)
+        assert(strcmp(E.identifier,'MATLAB:catenate:dimensionMismatch'))
+    end
+    disp('>> swapped = [c t]')
+    swapped = [c t]
+    disp('>> swapped(3,:)')
+    swapped(3,:)
+    assert(isequal(swapped(3,:),[-1 2]))
+    disp('【1.4　末码从 7 改为 9，再恢复原稿】')
+    % 在内存中复算两个版本，避免写入读者的文件。
+    original = fileread('sample_log.m');
+    changed = strrep(original,'-1; 5; 7]','-1; 5; 9]');
+    assert(~strcmp(original,changed))
+    disp('>> last')
+    last
+    assert(isequal(last,[5 7]))
+    disp('执行末码为 9 的四行语句')
+    fprintf('%s',evalc(changed))
+    assert(isequal(last,[5 9]))
+    disp('>> clear t c D last')
+    clear t c D last
+    disp('>> sample_log')
+    sample_log
+    assert(isequal(last,[5 7]))
+    disp('【1.4　整份、第二节、再整份】')
+    disp('>> double_count')
+    double_count
+    assert(n == 4 && y == 8)
+    disp('>> n = 5;')
+    n = 5;
+    disp('>> y = 2*n')
+    y = 2*n
+    assert(y == 10)
+    disp('>> double_count')
+    double_count
+    assert(n == 4 && y == 8)
+    disp('【1.4　缺少输入时只执行第二节】')
+    disp('>> clear n')
+    clear n
+    disp('>> y = 2*n')
+    try
+        y = 2*n;
+        error('desktop:MissingError','缺少 n 应停在乘法处')
+    catch E
+        % 函数工作区清除局部变量时的错误标识可能不同，脚本另由 p01_lab 验证。
+        assert(ismember(E.identifier,{'MATLAB:refClearedVar','MATLAB:UndefinedFunction'}))
+        disp('本次乘法没有完成')
+    end
+    disp('>> y')
+    y
+    assert(y == 8)
+    disp('>> double_count')
+    double_count
+    assert(n == 4 && y == 8)
+    disp('【1.4　按第三节、第二节、第三节的顺序复算】')
+    disp('>> replay_sections')
+    replay_sections
+    disp('>> c(end) = 9;')
+    c(end) = 9;
+    disp('>> c(end)')
+    c(end)
+    disp('>> last = D(end,:)')
+    last = D(end,:)
+    assert(c(end) == 9 && isequal(last,[5 7]))
+    disp('>> D = [t c]')
+    D = [t c]
+    disp('>> last')
     last
     assert(isequal(last,[5 7]) && isequal(D(end,:),[5 9]))
     disp('>> last = D(end,:)')
     last = D(end,:)
     assert(isequal(last,[5 9]))
-    disp('【重新运行整份文件，第一节也会执行】')
     disp('>> replay_sections')
     replay_sections
-    assert(isequal(last,[5 7]))
+    assert(c(end) == 7 && isequal(last,[5 7]))
+    disp('【1.4　读程序与追加第六条记录】')
+    disp('>> a = D(5,:)')
+    a = D(5,:)
+    disp('>> b = D(end,:)')
+    b = D(end,:)
+    disp('>> d = D(end)')
+    d = D(end)
+    assert(isequal(a,b) && isequal(b,[5 7]) && d == 7)
+    clear t c D last
+    disp('>> append_log')
+    append_log
+    disp('>> a = D(5,:)')
+    a = D(5,:)
+    disp('>> b = D(end,:)')
+    b = D(end,:)
+    disp('>> d = D(end)')
+    d = D(end)
+    disp('>> D(3,2)')
+    D(3,2)
+    assert(isequal(D,[0 1; 1 3; 2 -1; 3 5; 5 7; 8 11]))
+    assert(isequal(a,[5 7]) && isequal(b,[8 11]) && isequal(last,b) && d == 11)
+    disp('【1.4　回到原来的五条记录】')
+    disp('>> sample_log')
+    sample_log
+    disp('>> size(D)')
+    size(D)
+    assert(isequal(size(D),[5 2]) && isequal(last,[5 7]))
 end
 
 function type_check(~)

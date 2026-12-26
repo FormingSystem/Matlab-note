@@ -191,17 +191,199 @@ y =
     12
 按名运行后 n = 4, y = 12
 
-【只执行第二节，再依次完整执行新旧两份文件的语句】
->> n = 4; y = 2*n, n = 5; y = 2*n, n = 4; y = 2*n
+【1.4　从四行脚本生成五条模拟记录】
+>> sample_log
+D =
+     0     1
+     1     3
+     2    -1
+     3     5
+     5     7
+last =
+     5     7
+>> [0 1]
+ans =
+     0     1
+>> [0; 1]
+ans =
+     0
+     1
+>> t
+t =
+     0
+     1
+     2
+     3
+     5
+>> c
+c =
+     1
+     3
+    -1
+     5
+     7
+
+【1.4　取一个数、一行和最后一个元素】
+>> D(3,2)
+ans =
+    -1
+>> D(3,:)
+ans =
+     2    -1
+>> D(5,:)
+ans =
+     5     7
+>> D(end,:)
+ans =
+     5     7
+>> D(end,end)
+ans =
+     7
+>> D(6)
+ans =
+     1
+>> D(end)
+ans =
+     7
+
+【1.4　短一行与交换两列】
+>> short_c = [1; 3; -1; 5];
+>> [t short_c]
+MATLAB:catenate:dimensionMismatch
+要串联的数组的维度不一致。
+>> swapped = [c t]
+swapped =
+     1     0
+     3     1
+    -1     2
+     5     3
+     7     5
+>> swapped(3,:)
+ans =
+    -1     2
+
+【1.4　末码从 7 改为 9，再恢复原稿】
+>> last
+last =
+     5     7
+执行末码为 9 的四行语句
+D =
+     0     1
+     1     3
+     2    -1
+     3     5
+     5     9
+last =
+     5     9
+>> clear t c D last
+>> sample_log
+D =
+     0     1
+     1     3
+     2    -1
+     3     5
+     5     7
+last =
+     5     7
+
+【1.4　整份、第二节、再整份】
+>> double_count
 y =
      8
+>> n = 5;
+>> y = 2*n
 y =
     10
+>> double_count
 y =
      8
 
-【运行整份脚本，读第 3 帧和末帧】
+【1.4　缺少输入时只执行第二节】
+>> clear n
+>> y = 2*n
+本次乘法没有完成
+>> y
+y =
+     8
+>> double_count
+y =
+     8
+
+【1.4　按第三节、第二节、第三节的顺序复算】
 >> replay_sections
+D =
+     0     1
+     1     3
+     2    -1
+     3     5
+     5     7
+last =
+     5     7
+>> c(end) = 9;
+>> c(end)
+ans =
+     9
+>> last = D(end,:)
+last =
+     5     7
+>> D = [t c]
+D =
+     0     1
+     1     3
+     2    -1
+     3     5
+     5     9
+>> last
+last =
+     5     7
+>> last = D(end,:)
+last =
+     5     9
+>> replay_sections
+D =
+     0     1
+     1     3
+     2    -1
+     3     5
+     5     7
+last =
+     5     7
+
+【1.4　读程序与追加第六条记录】
+>> a = D(5,:)
+a =
+     5     7
+>> b = D(end,:)
+b =
+     5     7
+>> d = D(end)
+d =
+     7
+>> append_log
+D =
+     0     1
+     1     3
+     2    -1
+     3     5
+     5     7
+     8    11
+last =
+     8    11
+>> a = D(5,:)
+a =
+     5     7
+>> b = D(end,:)
+b =
+     8    11
+>> d = D(end)
+d =
+    11
+>> D(3,2)
+ans =
+    -1
+
+【1.4　回到原来的五条记录】
+>> sample_log
 D =
      0     1
      1     3
@@ -213,30 +395,3 @@ last =
 >> size(D)
 ans =
      5     2
->> D(3,:)
-ans =
-     2    -1
-
-【改 c 后只运行第三节，再依次重算 D 与 last】
->> c(end) = 9; last = D(end,:)
-last =
-     5     7
->> D = [t c]; D(end,:), last
-ans =
-     5     9
-last =
-     5     7
->> last = D(end,:)
-last =
-     5     9
-
-【重新运行整份文件，第一节也会执行】
->> replay_sections
-D =
-     0     1
-     1     3
-     2    -1
-     3     5
-     5     7
-last =
-     5     7
