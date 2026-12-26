@@ -330,6 +330,7 @@ function desktop_check(root)
     assert(ans == 40)
     desktop_names
     desktop_scripts
+    desktop_help
 end
 
 function desktop_scripts
@@ -475,6 +476,121 @@ function desktop_scripts
     disp('>> size(D)')
     size(D)
     assert(isequal(size(D),[5 2]) && isequal(last,[5 7]))
+end
+
+function desktop_help
+    disp('【1.5　从帮助中选取两种调用形式】')
+    % 只摘出实际语法，避免把帮助链接中的本机安装路径写入日志。
+    for query = {'help size','help(''size'')'}
+        fprintf('>> %s\n',query{1})
+        page = evalc(query{1});
+        whole = regexp(page,'sz\s*=\s*size\(A\)','match','once');
+        oneDim = regexp(page,'szdim\s*=\s*size\(A,\s*dim\)','match','once');
+        assert(~isempty(whole) && ~isempty(oneDim),'未找到 size 的两条参考语法')
+        fprintf('%s\n%s\n',whole,oneDim)
+    end
+    disp('>> sample_log')
+    sample_log
+    disp('>> shape = size(D)')
+    shape = size(D)
+    disp('>> size(shape)')
+    size(shape)
+    assert(isequal(shape,[5 2]) && isequal(ans,[1 2]))
+
+    disp('【1.5　读变量的值与读名字中的字符】')
+    disp('>> check_size')
+    check_size
+    assert(isequal(byValue,[5 2]) && isequal(ans,[1 1]))
+    disp('>> size(''D'')')
+    size('D')
+    assert(isequal(ans,[1 1]))
+    disp('>> size(''DD'')')
+    size('DD')
+    assert(isequal(ans,[1 2]))
+    disp('>> size(last)')
+    size(last)
+    assert(isequal(ans,[1 2]))
+    disp('>> size last')
+    size last
+    assert(isequal(ans,[1 4]))
+
+    disp('【1.5　同样的尺寸能证明输入相同吗】')
+    disp('>> ab = [4 9];')
+    ab = [4 9];
+    disp('>> size(ab)')
+    size(ab)
+    assert(isequal(ans,[1 2]))
+    disp('>> size ab')
+    size ab
+    assert(isequal(ans,[1 2]))
+    disp('>> ab = [4; 9];')
+    ab = [4; 9];
+    disp('>> size(ab)')
+    size(ab)
+    assert(isequal(ans,[2 1]))
+    disp('>> size ab')
+    size ab
+    assert(isequal(ans,[1 2]))
+    disp('>> clear ab')
+    clear ab
+    disp('>> size ab')
+    size ab
+    assert(isequal(ans,[1 2]))
+    disp('>> size(ab)')
+    try
+        size(ab)
+        error('desktop:MissingError','清除 ab 后不应再读到它的值')
+    catch E
+        assert(ismember(E.identifier,{'MATLAB:refClearedVar','MATLAB:UndefinedFunction'}))
+        disp(E.message)
+    end
+
+    disp('【1.5　查行列数与取一行记录】')
+    disp('>> nRows = size(D,1)')
+    nRows = size(D,1)
+    disp('>> nCols = size(D,2)')
+    nCols = size(D,2)
+    assert(nRows == 5 && nCols == 2)
+    disp('>> D(1,:)')
+    D(1,:)
+    disp('>> D(3,:)')
+    D(3,:)
+    assert(isequal(D(1,:),[0 1]) && isequal(D(3,:),[2 -1]))
+    disp('>> D(:,1)')
+    D(:,1)
+    assert(isequal(ans,[0;1;2;3;5]))
+
+    disp('【1.5　移除四个变量后重建原始记录】')
+    disp('>> clear t c D last')
+    clear t c D last
+    disp('>> sample_log')
+    sample_log
+    disp('>> size(D)')
+    size(D)
+    assert(isequal(ans,[5 2]) && isequal(last,[5 7]) && D(3,2) == -1)
+    disp('【1.5　只改末码，尺寸不变】')
+    disp('>> c(end) = 9; D = [t c]; last = D(end,:)')
+    c(end) = 9; D = [t c]; last = D(end,:)
+    disp('>> size(D)')
+    size(D)
+    assert(isequal(ans,[5 2]) && isequal(last,[5 9]))
+    disp('>> D(3,:)')
+    D(3,:)
+    assert(isequal(ans,[2 -1]))
+    disp('【1.5　恢复末码后只改第三个码，尺寸和末行都不变】')
+    disp('>> c(end) = 7; c(3) = 6;')
+    c(end) = 7; c(3) = 6;
+    disp('>> D = [t c]; last = D(end,:)')
+    D = [t c]; last = D(end,:)
+    disp('>> size(D)')
+    size(D)
+    assert(isequal(ans,[5 2]) && isequal(last,[5 7]))
+    disp('>> D(3,:)')
+    D(3,:)
+    assert(isequal(ans,[2 6]))
+    disp('>> sample_log')
+    sample_log
+    assert(isequal(D,[0 1; 1 3; 2 -1; 3 5; 5 7]) && isequal(last,[5 7]))
 end
 
 function type_check(~)
