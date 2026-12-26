@@ -1,6 +1,31 @@
 % 第 2 章　从一次手算追到存盘的值。仅需基础 MATLAB。
 % 原码无单位，标定后的有向位移以 mm 计。故障码保留在原记录中。
 format short
+disp('【2.1.5　读程序】相邻脉冲相隔 2 ms')
+pulses = 6;
+periods = pulses - 1;
+span_ms = 2*periods
+assert(periods == 5 && span_ms == 10)
+pulses = pulses + 1;
+span_ms
+assert(pulses == 7 && span_ms == 10)
+periods = pulses - 1;
+span_ms = 2*periods
+assert(periods == 6 && span_ms == 12)
+
+disp('【2.1.5　换一把尺】比较零位两侧的位移')
+zeroCode = 8;
+pitch_mm = 0.25;
+rawCode = 6;
+steps = rawCode - zeroCode;
+offset_mm = pitch_mm*steps
+first_mm = offset_mm;
+rawCode = 9;
+steps = rawCode - zeroCode;
+offset_mm = pitch_mm*steps
+first_mm
+assert(first_mm == -0.5 && offset_mm == 0.25)
+
 disp('【2.1 到 2.3】读旧值、计算、再写回')
 x = 2;
 y = 2*x + 1

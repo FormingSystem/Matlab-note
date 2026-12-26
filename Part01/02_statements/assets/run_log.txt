@@ -1,5 +1,111 @@
-P02　变量、类型和精度
+第 2 章　语句、变量与数值
 MATLAB R2026b（win64）实测摘录，命令与关键输出按实验分组。
+
+【2.1.1　第一次运行电子尺脚本】
+>> ruler_step
+offset_mm =
+    1.5000
+
+【2.1.2　同一次换算的两种存法】
+>> steps
+steps =
+     1
+>> 1.5*steps
+ans =
+    1.5000
+>> offset_mm = 1.5*steps;
+>> 1 + 2
+ans =
+     3
+>> offset_mm
+offset_mm =
+    1.5000
+>> ans
+ans =
+     3
+
+【2.1.3　右移一格，先只重做末行，再按顺序重算】
+>> previousCode = rawCode;
+>> rawCode = rawCode + 1
+rawCode =
+     3
+>> previousCode
+previousCode =
+     2
+>> steps
+steps =
+     1
+>> offset_mm = 1.5*steps
+offset_mm =
+    1.5000
+>> steps = rawCode - zeroCode
+steps =
+     2
+>> offset_mm = 1.5*steps
+offset_mm =
+     3
+
+【2.1.3　整份重跑，另存的变量仍在】
+>> ruler_step
+offset_mm =
+    1.5000
+>> rawCode
+rawCode =
+     2
+>> steps
+steps =
+     1
+>> previousCode
+previousCode =
+     2
+
+【2.1.4　没有大写开头的 Steps】
+>> offset_mm = 1.5*Steps
+函数或变量 'Steps' 无法识别。
+>> offset_mm
+offset_mm =
+    1.5000
+
+【2.1.4　有同名旧值时再试，再用正确的名字重算】
+>> Steps = 8;
+>> offset_mm = 1.5*Steps
+offset_mm =
+    12
+>> steps
+steps =
+     1
+>> Steps
+Steps =
+     8
+>> offset_mm = 1.5*steps
+offset_mm =
+    1.5000
+>> clear Steps
+
+【2.1.4　检查名字和当前版本的长度上限】
+>> isvarname('offset_mm')
+ans =
+  logical
+   1
+>> isvarname('2nd')
+ans =
+  logical
+   0
+>> isvarname('offset-mm')
+ans =
+  logical
+   0
+>> iskeyword('if')
+ans =
+  logical
+   1
+>> isvarname('size')
+ans =
+  logical
+   1
+>> namelengthmax
+ans =
+        2048
 
 【直线的一个点，修改 x 前后比较 y】
 >> x = 2; y = 2*x + 1, size(y), class(y)

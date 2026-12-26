@@ -1,5 +1,19 @@
 MATLAB R2026b (win64)
 >> p02_lab
+【2.1.5　读程序】相邻脉冲相隔 2 ms
+span_ms =
+    10
+span_ms =
+    10
+span_ms =
+    12
+【2.1.5　换一把尺】比较零位两侧的位移
+offset_mm =
+   -0.5000
+offset_mm =
+    0.2500
+first_mm =
+   -0.5000
 【2.1 到 2.3】读旧值、计算、再写回
 y =
      5

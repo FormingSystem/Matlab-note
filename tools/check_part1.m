@@ -16,7 +16,7 @@ function check_part1(mode)
     cases = {
         '00_intro',        'cooling_log.txt',  @cooling_check,    '导论　温差与降温预测',    'COOLING_OK'
         '01_desktop',      'run_log.txt',      @desktop_check,    'P01　命令窗口与脚本',    'P01_OK'
-        '02_statements',   'run_log.txt',      @type_check,       'P02　变量、类型和精度',  'P02_OK'
+        '02_statements',   'run_log.txt',      @type_check,       '第 2 章　语句、变量与数值',  'P02_OK'
         '03_formulas',     'run_log.txt',      @expression_check, 'P03　数学表达式',        'P03_OK'
         '04_arrays',       'run_log.txt',      @array_check,      'P04　数组、矩阵与索引',  'P04_OK'
         '05_programming',  'run_log.txt',      @program_check,    'P05　程序设计与调试',    'P05_OK'
@@ -593,7 +593,108 @@ function desktop_help
     assert(isequal(D,[0 1; 1 3; 2 -1; 3 5; 5 7]) && isequal(last,[5 7]))
 end
 
-function type_check(~)
+function assignment_check(root)
+    previous = pwd;
+    restore = onCleanup(@() cd(previous)); %#ok<NASGU>
+    cd(fullfile(root,'02_statements','examples'))
+    disp('【2.1.1　第一次运行电子尺脚本】')
+    disp('>> ruler_step')
+    ruler_step
+    assert(rawCode == 2 && zeroCode == 1 && steps == 1 && offset_mm == 1.5)
+
+    disp('【2.1.2　同一次换算的两种存法】')
+    disp('>> steps')
+    steps
+    disp('>> 1.5*steps')
+    1.5*steps
+    assert(ans == 1.5)
+    disp('>> offset_mm = 1.5*steps;')
+    offset_mm = 1.5*steps;
+    disp('>> 1 + 2')
+    1 + 2
+    disp('>> offset_mm')
+    offset_mm
+    disp('>> ans')
+    ans
+    assert(offset_mm == 1.5 && ans == 3)
+
+    disp('【2.1.3　右移一格，先只重做末行，再按顺序重算】')
+    disp('>> previousCode = rawCode;')
+    previousCode = rawCode;
+    disp('>> rawCode = rawCode + 1')
+    rawCode = rawCode + 1
+    disp('>> previousCode')
+    previousCode
+    disp('>> steps')
+    steps
+    disp('>> offset_mm = 1.5*steps')
+    offset_mm = 1.5*steps
+    assert(previousCode == 2 && rawCode == 3 && steps == 1 && offset_mm == 1.5)
+    disp('>> steps = rawCode - zeroCode')
+    steps = rawCode - zeroCode
+    disp('>> offset_mm = 1.5*steps')
+    offset_mm = 1.5*steps
+    assert(steps == 2 && offset_mm == 3)
+    disp('【2.1.3　整份重跑，另存的变量仍在】')
+    disp('>> ruler_step')
+    ruler_step
+    disp('>> rawCode')
+    rawCode
+    disp('>> steps')
+    steps
+    disp('>> previousCode')
+    previousCode
+    assert(rawCode == 2 && steps == 1 && offset_mm == 1.5 && previousCode == 2)
+
+    disp('【2.1.4　没有大写开头的 Steps】')
+    disp('>> offset_mm = 1.5*Steps')
+    try
+        offset_mm = 1.5*Steps
+        error('assignment:ExpectedMissingName','本次试验要求 Steps 未定义')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:UndefinedFunction'))
+        disp(err.message)
+    end
+    disp('>> offset_mm')
+    offset_mm
+    assert(offset_mm == 1.5)
+    disp('【2.1.4　有同名旧值时再试，再用正确的名字重算】')
+    disp('>> Steps = 8;')
+    Steps = 8;
+    disp('>> offset_mm = 1.5*Steps')
+    offset_mm = 1.5*Steps
+    disp('>> steps')
+    steps
+    disp('>> Steps')
+    Steps
+    assert(offset_mm == 12 && steps == 1 && Steps == 8)
+    disp('>> offset_mm = 1.5*steps')
+    offset_mm = 1.5*steps
+    assert(offset_mm == 1.5)
+    disp('>> clear Steps')
+    clear Steps
+
+    disp('【2.1.4　检查名字和当前版本的长度上限】')
+    disp('>> isvarname(''offset_mm'')')
+    isvarname('offset_mm')
+    disp('>> isvarname(''2nd'')')
+    isvarname('2nd')
+    disp('>> isvarname(''offset-mm'')')
+    isvarname('offset-mm')
+    disp('>> iskeyword(''if'')')
+    iskeyword('if')
+    disp('>> isvarname(''size'')')
+    isvarname('size')
+    disp('>> namelengthmax')
+    namelengthmax
+    assert(isvarname('offset_mm') && ~isvarname('2nd') && ~isvarname('offset-mm'))
+    assert(iskeyword('if') && ~isvarname('if') && isvarname('size'))
+    assert(isvarname(repmat('a',1,namelengthmax)))
+    assert(~isvarname(repmat('a',1,namelengthmax+1)))
+end
+
+function type_check(root)
+    assignment_check(root)
     disp('【直线的一个点，修改 x 前后比较 y】')
     disp('>> x = 2; y = 2*x + 1, size(y), class(y)')
     x = 2;
