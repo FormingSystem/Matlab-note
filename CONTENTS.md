@@ -28,9 +28,15 @@
 
 [2.4 类型与精度](Part01/02_statements/08_类型与精度.md) · [整数舍入和饱和](Part01/02_statements/09_整数舍入和饱和.md) · [显示位数和浮点精度](Part01/02_statements/10_显示位数和浮点精度.md) · [类型选择与复算练习](Part01/02_statements/11_类型选择与复算练习.md)
 
-[2.5 比较和文本](Part01/02_statements/12_比较和文本.md) · [与、或、非和括号](Part01/02_statements/13_与或非和括号.md) · [逐项判断与整组判断](Part01/02_statements/14_逐项判断与整组判断.md) · [短路求值](Part01/02_statements/15_短路求值.md) · [文本与读数](Part01/02_statements/16_文本与读数.md) · [判断与读数练习](Part01/02_statements/17_判断与读数练习.md)
+[2.5 比较、真假和第一次选择](Part01/02_statements/12_比较和文本.md)
 
-[2.6 保存和恢复](Part01/02_statements/18_保存和恢复.md) · [重开与选择读取](Part01/02_statements/19_重开与选择读取.md) · [更新文件与核对记录](Part01/02_statements/20_更新文件与核对记录.md) · [存取练习与整章复算](Part01/02_statements/21_存取练习与整章复算.md)
+- [2.5.1 赋值 `=`、相等 `==` 和不等 `~=`](Part01/02_statements/12_比较和文本.md) · [2.5.2 门限与容差 `<`、`<=`、`>`、`>=`](Part01/02_statements/12a_刚好等于门限.md)
+- [2.5.3 逻辑标量 `logical`](Part01/02_statements/12b_逻辑标量.md) · [2.5.4 第一次选择 `if … end`](Part01/02_statements/12c_第一次选择.md) · [指示灯脚本](Part01/02_statements/examples/lamp_once.m)
+- [从 C/C++ 查写法　`!` 对应 `~`，`!=` 对应 `~=`](Part01/02_statements/12_比较和文本.md)
+
+**补充阅读（原编号 2.5.3–12）**　[与 `&`、或 `|`、非 `~` 和括号](Part01/02_statements/13_与或非和括号.md) · [逐项判断与整组判断](Part01/02_statements/14_逐项判断与整组判断.md) · [短路与 `&&` 和短路或 `||`](Part01/02_statements/15_短路求值.md) · [文本与读数](Part01/02_statements/16_文本与读数.md) · [判断与读数练习](Part01/02_statements/17_判断与读数练习.md)
+
+**原编号 2.6**　[保存和恢复](Part01/02_statements/18_保存和恢复.md) · [重开与选择读取](Part01/02_statements/19_重开与选择读取.md) · [更新文件与核对记录](Part01/02_statements/20_更新文件与核对记录.md) · [存取练习与整章复算](Part01/02_statements/21_存取练习与整章复算.md)
 
 [章末小结与练习](Part01/02_statements/22_小结与练习.md) · [读程序复习题解答](Part01/02_statements/23_读程序复习题解答.md) · [编程练习解答](Part01/02_statements/24_编程练习解答.md) · [三题复算脚本](Part01/02_statements/examples/p02_practice.m)
 
@@ -116,9 +122,13 @@
 | `uint8` 结果为 255，如何查是舍入还是饱和？ | [`intmin`、`intmax` 和 `fix`](Part01/02_statements/09_整数舍入和饱和.md) · [乘法越界与混算排错](Part01/02_statements/09_整数舍入和饱和.md#244-算到一半就越界了) | 查原码与第一次改变数值的运算 |
 | 两个 0.1000 相等吗？ | [`single` 与 `format long`](Part01/02_statements/10_显示位数和浮点精度.md) | 保存参考值，计算绝对误差再与容差比较 |
 | 为什么时间戳相减少了 1 ms？ | [`eps`、`flintmax` 和时间刻度图](Part01/02_statements/10_显示位数和浮点精度.md#246-计时器少走了一毫秒吗) · [三毫秒存储练习](Part01/02_statements/11_类型选择与复算练习.md) | 分别尝试存时刻和存间隔 |
-| 怎样把温度和电流两路报警合起来？ | [六种比较](Part01/02_statements/12_比较和文本.md) · [与、或、非和 `xor`](Part01/02_statements/13_与或非和括号.md) | 让两路同时达标，再移动括号 |
+| 给变量赋值和比较是否相等，分别用几个等号？ | [`=`、`==` 与 `~=`](Part01/02_statements/12_比较和文本.md) | 改掉原码，再看已经存下的判断 |
+| 刚好等于门限时算不算达标？ | [六种比较与容差](Part01/02_statements/12a_刚好等于门限.md) | 分别试门限下、门限上和刚好相等的值 |
+| 屏幕上同样是 1，为什么工作区的类型不同？ | [`logical`、`true` 和 `false`](Part01/02_statements/12b_逻辑标量.md) | 用 `class` 和 `size` 分开查类型与尺寸 |
+| 算出条件为假，指示灯就一定熄灭吗？ | [第一次用 `if` 选择语句](Part01/02_statements/12c_第一次选择.md) | 先让灯亮，再降到门限以下，查哪条语句给灯赋值 |
+| 怎样把温度和电流两路报警合起来？ | [门限比较](Part01/02_statements/12a_刚好等于门限.md) · [与、或、非和 `xor`](Part01/02_statements/13_与或非和括号.md) | 让两路同时达标，再移动括号 |
 | 为什么没有一帧合格却显示有？ | [上下界、`fix`、`any` 和 `all`](Part01/02_statements/14_逐项判断与整组判断.md) | 检查满足条件的是不是同一帧 |
-| 怎样避免空包取首项？ | [`isempty` 与短路求值](Part01/02_statements/15_短路求值.md) | 分开测试空包、首项达标和只有第二项达标 |
+| 怎样避免空包取首项？ | [`isempty`、`&&` 和 `\|\|`](Part01/02_statements/15_短路求值.md) | 分开测试空包、首项达标和只有第二项达标 |
 | 通道号和读数都要转成数吗？ | [`strlength`、`str2double` 与 `isnan`](Part01/02_statements/16_文本与读数.md) · [保存前的三帧练习](Part01/02_statements/17_判断与读数练习.md) | 保留前导零，分清故障与有效的零 |
 | 昨天保存的原码到哪里找？ | [`save` 与 `whos`](Part01/02_statements/18_保存和恢复.md) · [`isfile` 与 `load`](Part01/02_statements/19_重开与选择读取.md) | 重新打开 MATLAB，同时读出昨日三帧与今天的 99 |
 | 为什么补写标签后只剩一个变量？ | [普通保存与 `-append`](Part01/02_statements/20_更新文件与核对记录.md) · [存取练习](Part01/02_statements/21_存取练习与整章复算.md) | 对照两份文件，逐项核对故障位置 |

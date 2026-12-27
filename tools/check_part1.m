@@ -1299,9 +1299,36 @@ function precision_check(root)
     assert(isequal(int16(2)+double(single(0.5)),int16(3)))
 end
 
-function logic_check
+function missing_lamp_check
+    % 新工作区没有灯的旧值，避免同一函数先赋值再 clear 改变报错标识。
+    disp('>> clear lamp')
+    clear lamp
+    disp('>> temp = 79;')
+    temp = 79;
+    disp('>> hot = temp >= 80;')
+    hot = temp >= 80;
+    disp('>> if hot')
+    disp('>>     lamp = true;')
+    disp('>> end')
+    if hot
+        lamp = true;
+    end
+    disp('>> hot')
+    hot
+    assert(~hot && ~exist('lamp','var'))
+    disp('>> lamp')
+    try
+        lamp
+        error('logic:ExpectedMissingLamp','首次低温不应创建未初始化的灯变量')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:UndefinedFunction'))
+        disp(err.message)
+    end
+end
+
+function logic_check(root)
     format short
-    disp('【2.5.1　零和故障码】')
+    disp('【2.5.1　原码 0 与两个问题】')
     disp('>> code = 0;')
     code = 0;
     disp('>> atZero = code == 0')
@@ -1314,7 +1341,149 @@ function logic_check
     size(atZero)
     assert(islogical(atZero) && isscalar(atZero) && atZero && ~failed && code == 0)
 
-    disp('【2.5.1　改掉原码，再算一次】')
+    disp('【2.5.1　转换前识别故障码】')
+    disp('>> code = -1;')
+    code = -1;
+    disp('>> notFault = code ~= -1')
+    notFault = code ~= -1
+    disp('>> saved = uint8(code)')
+    saved = uint8(code)
+    disp('>> saved == 0')
+    saved == 0
+    assert(~notFault && code == -1 && isa(saved,'uint8') && ans)
+    disp('>> code = 0;')
+    code = 0;
+    disp('>> uint8(code)')
+    uint8(code)
+    assert(isa(ans,'uint8') && ans == saved && code == 0)
+
+    disp('【2.5.1　比较和覆盖】')
+    disp('>> code = 7;')
+    code = 7;
+    disp('>> code == 0')
+    code == 0
+    disp('>> code')
+    code
+    assert(islogical(ans) && ~ans && code == 7)
+    disp('>> code = 0')
+    code = 0
+    disp('>> code')
+    code
+    assert(code == 0)
+
+    disp('【2.5.1　赋值不能藏进比较】')
+    disp('>> code = 7;')
+    code = 7;
+    disp('>> atZero = (code = 0)')
+    % 在独立语句中捕获语法错误，避免整份复算程序无法解析。
+    try
+        eval('atZero = (code = 0)')
+        error('logic:ExpectedSyntaxError','括号内的单个等号应引发语法错误')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:lang:InvalidEqualsInParens'))
+        disp(err.message)
+    end
+    assert(code == 7)
+
+    disp('【2.5.1　恢复原码与改正】')
+    disp('>> code = 7;')
+    code = 7;
+    disp('>> atZero = (code == 0)')
+    atZero = (code == 0)
+    disp('>> code')
+    code
+    assert(islogical(atZero) && ~atZero && code == 7)
+
+    disp('【2.5.2　上限和越过上限的第一个数】')
+    disp('>> code = 255;')
+    code = 255;
+    disp('>> [code < 255, code <= 255, code > 255, code >= 255]')
+    [code < 255, code <= 255, code > 255, code >= 255]
+    assert(islogical(ans) && isequal(ans,[0 1 0 1]))
+    disp('>> code = 256;')
+    code = 256;
+    disp('>> [code < 255, code <= 255, code > 255, code >= 255]')
+    [code < 255, code <= 255, code > 255, code >= 255]
+    assert(islogical(ans) && isequal(ans,[0 0 1 1]))
+
+    disp('【2.5.2　三个相邻温度】')
+    disp('>> limit = 80;')
+    limit = 80;
+    disp('>> temp = 79;')
+    temp = 79;
+    disp('>> [temp > limit, temp >= limit]')
+    [temp > limit, temp >= limit]
+    assert(isequal(ans,[0 0]))
+    disp('>> temp = 80;')
+    temp = 80;
+    disp('>> [temp > limit, temp >= limit]')
+    [temp > limit, temp >= limit]
+    assert(isequal(ans,[0 1]))
+    disp('>> temp = 81;')
+    temp = 81;
+    disp('>> [temp > limit, temp >= limit]')
+    [temp > limit, temp >= limit]
+    assert(isequal(ans,[1 1]))
+
+    disp('【2.5.2　双侧偏差与端点】')
+    disp('>> a = 9.75;')
+    a = 9.75;
+    disp('>> b = 10;')
+    b = 10;
+    disp('>> gap = abs(a-b)')
+    gap = abs(a-b)
+    disp('>> a == b')
+    a == b
+    assert(gap == 0.25 && ~ans)
+    disp('>> gap <= 0.25')
+    gap <= 0.25
+    assert(ans)
+    disp('>> a = 9.5;')
+    a = 9.5;
+    disp('>> [a-b <= 0.25, abs(a-b) <= 0.25]')
+    [a-b <= 0.25, abs(a-b) <= 0.25]
+    assert(isequal(ans,[1 0]))
+
+    disp('【2.5.3　确认类型和尺寸】')
+    disp('>> flag = true')
+    flag = true
+    disp('>> one = 1')
+    one = 1
+    disp('>> class(flag)')
+    class(flag)
+    disp('>> class(one)')
+    class(one)
+    disp('>> size(flag)')
+    size(flag)
+    disp('>> size(one)')
+    size(one)
+    assert(islogical(flag) && flag && isa(one,'double') && one == 1)
+
+    disp('【2.5.3　单独查看假】')
+    disp('>> off = false')
+    off = false
+    disp('>> class(off)')
+    class(off)
+    assert(islogical(off) && ~off && isscalar(flag) && isscalar(one))
+
+    disp('【2.5.3　数值转逻辑和排除故障】')
+    disp('>> code = -1;')
+    code = -1;
+    disp('>> [logical(code), code ~= -1]')
+    [logical(code), code ~= -1]
+    assert(islogical(ans) && isequal(ans,[1 0]))
+    disp('>> code = 0;')
+    code = 0;
+    disp('>> [logical(code), code ~= -1]')
+    [logical(code), code ~= -1]
+    assert(isequal(ans,[0 1]))
+    disp('>> code = 256;')
+    code = 256;
+    disp('>> [logical(code), code ~= -1]')
+    [logical(code), code ~= -1]
+    assert(isequal(ans,[1 1]))
+
+    disp('【2.5.3　改掉原码，再算一次】')
     disp('>> code = 0;')
     code = 0;
     disp('>> atZero = code == 0;')
@@ -1330,18 +1499,144 @@ function logic_check
     notFault = code ~= -1
     assert(~atZero && ~notFault && code == -1)
 
-    disp('【2.5.2　上限和越过上限的第一个数】')
-    disp('>> code = 255;')
-    code = 255;
-    disp('>> [code < 255, code <= 255, code > 255, code >= 255]')
-    [code < 255, code <= 255, code > 255, code >= 255]
-    assert(islogical(ans) && isequal(ans,[0 1 0 1]))
-    disp('>> code = 256;')
-    code = 256;
-    disp('>> [code < 255, code <= 255, code > 255, code >= 255]')
-    [code < 255, code <= 255, code > 255, code >= 255]
-    assert(islogical(ans) && isequal(ans,[0 0 1 1]))
+    lampScript = fullfile(root,'02_statements','examples','lamp_once.m');
+    disp('【2.5.4　达到门限】')
+    disp('>> temp = 80;')
+    temp = 80;
+    disp('>> lamp_once')
+    run(lampScript)
+    assert(limit == 80 && islogical(hot) && hot && islogical(lamp) && lamp)
 
+    disp('【2.5.4　降低一度】')
+    disp('>> temp = 79;')
+    temp = 79;
+    disp('>> lamp_once')
+    run(lampScript)
+    assert(~hot && ~lamp)
+
+    disp('【2.5.4　缺少复位，先高后低】')
+    disp('>> temp = 81;')
+    temp = 81;
+    disp('>> hot = temp >= 80;')
+    hot = temp >= 80;
+    disp('>> if hot')
+    disp('>>     lamp = true;')
+    disp('>> end')
+    if hot
+        lamp = true;
+    end
+    assert(hot && lamp)
+    disp('>> temp = 79;')
+    temp = 79;
+    disp('>> hot = temp >= 80;')
+    hot = temp >= 80;
+    disp('>> if hot')
+    disp('>>     lamp = true;')
+    disp('>> end')
+    if hot
+        lamp = true;
+    end
+    disp('>> hot')
+    hot
+    disp('>> lamp')
+    lamp
+    assert(~hot && lamp)
+
+    disp('【2.5.4　没有旧灯值】')
+    missing_lamp_check
+
+    disp('【2.5.4　恢复复位再测两次】')
+    disp('>> temp = 81;')
+    temp = 81;
+    disp('>> lamp_once')
+    run(lampScript)
+    assert(hot && lamp)
+    disp('>> temp = 79;')
+    temp = 79;
+    disp('>> lamp_once')
+    run(lampScript)
+    assert(~hot && ~lamp)
+
+    disp('【2.5.4　练习一　读旧判断】')
+    disp('>> v = 12;')
+    v = 12;
+    disp('>> low = v < 12;')
+    low = v < 12;
+    disp('>> v = 11;')
+    v = 11;
+    disp('>> low')
+    low
+    disp('>> class(low)')
+    class(low)
+    assert(islogical(low) && ~low && v == 11)
+    disp('>> low = v < 12')
+    low = v < 12
+    disp('>> v')
+    v
+    assert(low && v == 11)
+
+    disp('【2.5.4　练习二　辨认边界】')
+    disp('>> limit = 5;')
+    limit = 5;
+    disp('>> v = 4;')
+    v = 4;
+    disp('>> [v < limit, v <= limit]')
+    [v < limit, v <= limit]
+    assert(isequal(ans,[1 1]))
+    disp('>> v = 6;')
+    v = 6;
+    disp('>> [v < limit, v <= limit]')
+    [v < limit, v <= limit]
+    assert(isequal(ans,[0 0]))
+    disp('>> v = 5;')
+    v = 5;
+    disp('>> [v < limit, v <= limit]')
+    [v < limit, v <= limit]
+    assert(isequal(ans,[0 1]))
+
+    disp('【2.5.4　练习三　反向位移】')
+    disp('>> raw = -2;')
+    raw = -2;
+    disp('>> reverse = raw < 0;')
+    reverse = raw < 0;
+    disp('>> distance = raw;')
+    distance = raw;
+    disp('>> if reverse')
+    disp('>>     distance = -raw;')
+    disp('>> end')
+    if reverse
+        distance = -raw;
+    end
+    disp('>> raw')
+    raw
+    disp('>> reverse')
+    reverse
+    disp('>> distance')
+    distance
+    assert(raw == -2 && reverse && distance == 2)
+
+    disp('【2.5.4　练习三　正向位移】')
+    disp('>> raw = 3;')
+    raw = 3;
+    disp('>> reverse = raw < 0;')
+    reverse = raw < 0;
+    disp('>> distance = raw;')
+    distance = raw;
+    disp('>> if reverse')
+    disp('>>     distance = -raw;')
+    disp('>> end')
+    if reverse
+        distance = -raw;
+    end
+    disp('>> raw')
+    raw
+    disp('>> reverse')
+    reverse
+    disp('>> distance')
+    distance
+    assert(raw == 3 && ~reverse && distance == 3)
+
+    disp('【补充阅读　原编号 2.5.3–12】')
     disp('【2.5.3　只有温度达到阈值】')
     disp('>> temp = 80;')
     temp = 80;
@@ -2235,7 +2530,7 @@ function type_check(root)
     scalar_check
     calls_check(root)
     precision_check(root)
-    logic_check
+    logic_check(root)
     archive_check
     chapter_end_check
     % 独立运行章末解答，前六节的复算脚本不会提前显示练习结果。

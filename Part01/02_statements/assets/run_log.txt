@@ -733,7 +733,7 @@ wrong =
 gap =
      1
 
-【2.5.1　零和故障码】
+【2.5.1　原码 0 与两个问题】
 >> code = 0;
 >> atZero = code == 0
 atZero =
@@ -750,7 +750,155 @@ ans =
 ans =
      1     1
 
-【2.5.1　改掉原码，再算一次】
+【2.5.1　转换前识别故障码】
+>> code = -1;
+>> notFault = code ~= -1
+notFault =
+  logical
+   0
+>> saved = uint8(code)
+saved =
+  uint8
+   0
+>> saved == 0
+ans =
+  logical
+   1
+>> code = 0;
+>> uint8(code)
+ans =
+  uint8
+   0
+
+【2.5.1　比较和覆盖】
+>> code = 7;
+>> code == 0
+ans =
+  logical
+   0
+>> code
+code =
+     7
+>> code = 0
+code =
+     0
+>> code
+code =
+     0
+
+【2.5.1　赋值不能藏进比较】
+>> code = 7;
+>> atZero = (code = 0)
+错误:  不支持使用 '=' 运算符。要比较值是否相等，请使用 '=='。要指定名称-值参量，请检查名称是有效的标识符且没有用引号引起来。
+
+【2.5.1　恢复原码与改正】
+>> code = 7;
+>> atZero = (code == 0)
+atZero =
+  logical
+   0
+>> code
+code =
+     7
+
+【2.5.2　上限和越过上限的第一个数】
+>> code = 255;
+>> [code < 255, code <= 255, code > 255, code >= 255]
+ans =
+  1×4 logical 数组
+   0   1   0   1
+>> code = 256;
+>> [code < 255, code <= 255, code > 255, code >= 255]
+ans =
+  1×4 logical 数组
+   0   0   1   1
+
+【2.5.2　三个相邻温度】
+>> limit = 80;
+>> temp = 79;
+>> [temp > limit, temp >= limit]
+ans =
+  1×2 logical 数组
+   0   0
+>> temp = 80;
+>> [temp > limit, temp >= limit]
+ans =
+  1×2 logical 数组
+   0   1
+>> temp = 81;
+>> [temp > limit, temp >= limit]
+ans =
+  1×2 logical 数组
+   1   1
+
+【2.5.2　双侧偏差与端点】
+>> a = 9.75;
+>> b = 10;
+>> gap = abs(a-b)
+gap =
+    0.2500
+>> a == b
+ans =
+  logical
+   0
+>> gap <= 0.25
+ans =
+  logical
+   1
+>> a = 9.5;
+>> [a-b <= 0.25, abs(a-b) <= 0.25]
+ans =
+  1×2 logical 数组
+   1   0
+
+【2.5.3　确认类型和尺寸】
+>> flag = true
+flag =
+  logical
+   1
+>> one = 1
+one =
+     1
+>> class(flag)
+ans =
+    'logical'
+>> class(one)
+ans =
+    'double'
+>> size(flag)
+ans =
+     1     1
+>> size(one)
+ans =
+     1     1
+
+【2.5.3　单独查看假】
+>> off = false
+off =
+  logical
+   0
+>> class(off)
+ans =
+    'logical'
+
+【2.5.3　数值转逻辑和排除故障】
+>> code = -1;
+>> [logical(code), code ~= -1]
+ans =
+  1×2 logical 数组
+   1   0
+>> code = 0;
+>> [logical(code), code ~= -1]
+ans =
+  1×2 logical 数组
+   0   1
+>> code = 256;
+>> [logical(code), code ~= -1]
+ans =
+  1×2 logical 数组
+   1   1
+
+【2.5.3　改掉原码，再算一次】
 >> code = 0;
 >> atZero = code == 0;
 >> code = -1;
@@ -767,17 +915,152 @@ notFault =
   logical
    0
 
-【2.5.2　上限和越过上限的第一个数】
->> code = 255;
->> [code < 255, code <= 255, code > 255, code >= 255]
+【2.5.4　达到门限】
+>> temp = 80;
+>> lamp_once
+hot =
+  logical
+   1
+lamp =
+  logical
+   1
+
+【2.5.4　降低一度】
+>> temp = 79;
+>> lamp_once
+hot =
+  logical
+   0
+lamp =
+  logical
+   0
+
+【2.5.4　缺少复位，先高后低】
+>> temp = 81;
+>> hot = temp >= 80;
+>> if hot
+>>     lamp = true;
+>> end
+>> temp = 79;
+>> hot = temp >= 80;
+>> if hot
+>>     lamp = true;
+>> end
+>> hot
+hot =
+  logical
+   0
+>> lamp
+lamp =
+  logical
+   1
+
+【2.5.4　没有旧灯值】
+>> clear lamp
+>> temp = 79;
+>> hot = temp >= 80;
+>> if hot
+>>     lamp = true;
+>> end
+>> hot
+hot =
+  logical
+   0
+>> lamp
+函数或变量 'lamp' 无法识别。
+
+【2.5.4　恢复复位再测两次】
+>> temp = 81;
+>> lamp_once
+hot =
+  logical
+   1
+lamp =
+  logical
+   1
+>> temp = 79;
+>> lamp_once
+hot =
+  logical
+   0
+lamp =
+  logical
+   0
+
+【2.5.4　练习一　读旧判断】
+>> v = 12;
+>> low = v < 12;
+>> v = 11;
+>> low
+low =
+  logical
+   0
+>> class(low)
 ans =
-  1×4 logical 数组
-   0   1   0   1
->> code = 256;
->> [code < 255, code <= 255, code > 255, code >= 255]
+    'logical'
+>> low = v < 12
+low =
+  logical
+   1
+>> v
+v =
+    11
+
+【2.5.4　练习二　辨认边界】
+>> limit = 5;
+>> v = 4;
+>> [v < limit, v <= limit]
 ans =
-  1×4 logical 数组
-   0   0   1   1
+  1×2 logical 数组
+   1   1
+>> v = 6;
+>> [v < limit, v <= limit]
+ans =
+  1×2 logical 数组
+   0   0
+>> v = 5;
+>> [v < limit, v <= limit]
+ans =
+  1×2 logical 数组
+   0   1
+
+【2.5.4　练习三　反向位移】
+>> raw = -2;
+>> reverse = raw < 0;
+>> distance = raw;
+>> if reverse
+>>     distance = -raw;
+>> end
+>> raw
+raw =
+    -2
+>> reverse
+reverse =
+  logical
+   1
+>> distance
+distance =
+     2
+
+【2.5.4　练习三　正向位移】
+>> raw = 3;
+>> reverse = raw < 0;
+>> distance = raw;
+>> if reverse
+>>     distance = -raw;
+>> end
+>> raw
+raw =
+     3
+>> reverse
+reverse =
+  logical
+   0
+>> distance
+distance =
+     3
+
+【补充阅读　原编号 2.5.3–12】
 
 【2.5.3　只有温度达到阈值】
 >> temp = 80;
