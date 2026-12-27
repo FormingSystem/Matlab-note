@@ -95,7 +95,7 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 [新第 4 章章末复算](Part01/04_math/examples/check_math_review.m)独立运行[十二题清单](Part01/04_math/examples/math_review.m)，再在同一工作区复验 P4 的六轮输入。核对[章末日志](Part01/04_math/assets/math_review_log.txt)，注意 `ready`、`ok` 和 `pass` 分别表示是否可比较、逐项标记与整批结论。最后把 4.1 至 4.8 和章末共 9 份脚本连跑，与 114 段清单单独运行的回显和最终工作区对照。末尾应出现 `MATH_SEQUENCE_OK scripts=9 sections=114` 和 `MATH_REVIEW_OK sections=12`。
 
-核对 `VALUES_OK sections=14`、`RELATIONS_OK sections=8`、`TRUTH_OK sections=8`、`EVALUATION_OK sections=8`、`GROUPING_OK sections=9`、`REDUCTION_OK sections=12`、`CHOICE_OK sections=15`、`ORDER_OK sections=12`、`SWITCH_OK sections=12`、`CHAPTER3_OK sections=12`、`FORMULA_OK sections=10`、`ROOTS_OK sections=14`、`TRIG_OK sections=13`、`COMPLEX_OK sections=13`、`ELEMENT_OK sections=13`、`RESULT_OK sections=13`、`ROUNDING_OK sections=13`、`RC_RESPONSE_OK sections=13`、`MATH_SEQUENCE_OK scripts=9 sections=114`、`MATH_REVIEW_OK sections=12`、`BUILD_ARRAYS_OK sections=15`、`INDEX_ARRAYS_OK sections=18`、`MASK_ARRAYS_OK sections=22`、`ARRANGE_ARRAYS_OK sections=18`、`COMPUTE_ARRAYS_OK sections=18`、`LOGIC27_OK`、`LAYOUT44_OK`、`OPERATORS45_OK`、`STATS46_OK`、`CHAPTER4_OK`、八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=48`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。新编 [5.1 的复算](Part01/05_arrays/examples/check_build_arrays.m) 先逐节独跑，再连跑 [15 段清单](Part01/05_arrays/examples/build_arrays.m)，分别比较回显、最终变量名、类型、尺寸和值。核对[日志](Part01/05_arrays/assets/build_arrays_log.txt)中【02】独立试错的 `MATLAB:catenate:dimensionMismatch`、【10】的 `counts` 和【11】的 `seen`。同一份数值表可有不同的写入记录。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
+核对 `VALUES_OK sections=14`、`RELATIONS_OK sections=8`、`TRUTH_OK sections=8`、`EVALUATION_OK sections=8`、`GROUPING_OK sections=9`、`REDUCTION_OK sections=12`、`CHOICE_OK sections=15`、`ORDER_OK sections=12`、`SWITCH_OK sections=12`、`CHAPTER3_OK sections=12`、`FORMULA_OK sections=10`、`ROOTS_OK sections=14`、`TRIG_OK sections=13`、`COMPLEX_OK sections=13`、`ELEMENT_OK sections=13`、`RESULT_OK sections=13`、`ROUNDING_OK sections=13`、`RC_RESPONSE_OK sections=13`、`MATH_SEQUENCE_OK scripts=9 sections=114`、`MATH_REVIEW_OK sections=12`、`BUILD_ARRAYS_OK sections=15`、`INDEX_ARRAYS_OK sections=18`、`MASK_ARRAYS_OK sections=22`、`ARRANGE_ARRAYS_OK sections=18`、`COMPUTE_ARRAYS_OK sections=18`、`SUMMARY_ARRAYS_OK sections=20`、`LOGIC27_OK`、`LAYOUT44_OK`、`OPERATORS45_OK`、`STATS46_OK`、`CHAPTER4_OK`、八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=49`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。新编 [5.1 的复算](Part01/05_arrays/examples/check_build_arrays.m) 先逐节独跑，再连跑 [15 段清单](Part01/05_arrays/examples/build_arrays.m)，分别比较回显、最终变量名、类型、尺寸和值。核对[日志](Part01/05_arrays/assets/build_arrays_log.txt)中【02】独立试错的 `MATLAB:catenate:dimensionMismatch`、【10】的 `counts` 和【11】的 `seen`。同一份数值表可有不同的写入记录。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
 
 **长清单首行不全或分号看成冒号。** 在 Windows 中文 R2026b 的 19 磅命令窗口中运行[结果检查【12、13】](Part01/04_math/4.6_结果检查/05_组合容差与整组验收.md)。若结果出现时首行滚到窗口标题下面，先给命令窗口腾出高度，也可把短小的初始化语句并排写在一行，同步清单与脚本后重跑。【12】应从 `ref =` 一直看到 `accept` 为 0。若【13】中的 `isreal(ref);` 只在加标注后变得像以冒号结尾，检查下一行文字框的左上角。把标签移到所有相邻行的行尾以外，再检查原图和约 960 像素宽的显示效果，确认分号下尾、括号及下一行赋值完整可辨。
 
@@ -142,14 +142,16 @@ python -m venv .cache/doc_tools
 | [5.3](Part01/05_arrays/README.md#5.3_逻辑索引与原位置)　[mask_arrays.m](Part01/05_arrays/examples/mask_arrays.m) | [check_mask_arrays](Part01/05_arrays/examples/check_mask_arrays.m) | [mask_lab](Part01/05_arrays/examples/mask_lab.m) | [check_mask_lab](Part01/05_arrays/examples/check_mask_lab.m) |
 | [5.4](Part01/05_arrays/README.md#5.4_拼接、转置与重排)　[arrange_arrays.m](Part01/05_arrays/examples/arrange_arrays.m) | [check_arrange_arrays](Part01/05_arrays/examples/check_arrange_arrays.m) | [arrange_lab](Part01/05_arrays/examples/arrange_lab.m) | [check_arrange_lab](Part01/05_arrays/examples/check_arrange_lab.m) |
 | [5.5](Part01/05_arrays/README.md#5.5_兼容尺寸、隐式扩展与矩阵乘除幂)　[compute_arrays.m](Part01/05_arrays/examples/compute_arrays.m) | [check_compute_arrays](Part01/05_arrays/examples/check_compute_arrays.m) | [compute_lab](Part01/05_arrays/examples/compute_lab.m) | [check_compute_lab](Part01/05_arrays/examples/check_compute_lab.m) |
+| [5.6](Part01/05_arrays/README.md#5.6_按维统计、峰值与原帧回查)　[summary_arrays.m](Part01/05_arrays/examples/summary_arrays.m) | [check_summary_arrays](Part01/05_arrays/examples/check_summary_arrays.m) | [summary_lab](Part01/05_arrays/examples/summary_lab.m) | [check_summary_lab](Part01/05_arrays/examples/check_summary_lab.m) |
 
-**清单复算**　四节均已接入第一篇的 `check_part1`。单独检查时按下列顺序运行。
+**清单复算**　五节均已接入第一篇的 `check_part1`。单独检查时按下列顺序运行。
 
 ```matlab
 check_index_arrays
 check_mask_arrays
 check_arrange_arrays
 check_compute_arrays
+check_summary_arrays
 ```
 
 复算程序先逐段比对变量名、类型、尺寸和值，另试 `% 试错：` 后的语句，核对错误标识和失败后的原表。再连跑整份脚本，核对回显和最终工作区。连跑时试错语句仍是注释。
@@ -158,17 +160,19 @@ check_compute_arrays
 - [5.3 日志](Part01/05_arrays/assets/mask_arrays_log.txt)有 22 段、8 次试错。【17】绝对误差达到 0.25 仍通过。【18】超差和参考缺失分别落在第 3、4 行，空批次的 `hasData` 为假。【22】失败行是 3。[例 5.1 整批脚本](Part01/05_arrays/examples/calibrate_frames.m)的初值应通过。[清单复算](Part01/05_arrays/examples/check_mask_arrays.m)再单独检查参考缺行、帧序错位、超差、参考缺失、非有限读数和空批次。这六次都应失败，前两次不写回。P1 将门槛从 6 提到 8、9，报告行数应为 2、1、0。P2 比较全假时从头运行与沿用旧表，`pass` 同为假，`kept` 分别为真、假。日志末行应为 `MASK_ARRAYS_OK sections=22`。
 - [5.4 日志](Part01/05_arrays/assets/arrange_arrays_log.txt)有 18 段、10 次试错。【09】两种变换都得到 3 × 2，检查 `B(3,1)` 与 `C(2,1)` 均为 12。【12】同形重塑和置换在同一格分别为 9 和 5。日志末尾另查帧号错配后输出为 0 × 3、交织拆分后误按通道装回时两个 2 掩盖换位、短包余项与下一段拼成两帧、只改指定的 8 时该读数从原表到还原表都变成 81。确认 `ARRANGE_ARRAYS_OK sections=18`。
 - [5.5 日志](Part01/05_arrays/assets/compute_arrays_log.txt)有 18 段、7 次试错。【01】与配对图核对 24、26、9。【10】用同一记录关系回代得到 8、70、30。【11】连续两步和逐项平方的第一项分别为 20 和 29。变式检查 `x = [2;0]` 时两种变换难以区分，以及只改 `B(1,2)` 时回代通过但独立校验失败。确认 `COMPUTE_ARRAYS_OK sections=18`。
+- [5.6 日志](Part01/05_arrays/assets/summary_arrays_log.txt)有 20 段、3 次试错。【08】区分逐格比较与指定维。【12】空表的极值和下标均为 0 × 2，全缺测列有下标但无有效值。【14】对照[峰值回查图](Part01/05_arrays/assets/summary_map.svg)核对首峰 52 帧与最早采样的 63 帧。【15～16】按通道号核对各步的帧号和峰值。【20】在同一工作区先用有效输入，再分别换成全部未写和乙全缺测重跑。若只在非空分支赋值，旧的 `hit` 可能被复用。每次从 `hit = r;` 初始化，再按非空条件筛选。复跑 `check_summary_arrays`，两次 `hit` 均为 0 × 1、`out` 为 0 × 2，末行 `SUMMARY_ARRAYS_OK sections=20`。
 
-**图窗回调与导出**　四节共享 [array_lab.m](Part01/05_arrays/examples/array_lab.m) 和 [check_array_lab.m](Part01/05_arrays/examples/check_array_lab.m)。修改共享代码后，另行执行四项检查。程序在隐藏图窗中逐项调用选择和运行回调，检查输入全文、换题时清空旧回显和诊断、提示控件显隐、运行结果及试错信息。
+**图窗回调与导出**　五节共享 [array_lab.m](Part01/05_arrays/examples/array_lab.m) 和 [check_array_lab.m](Part01/05_arrays/examples/check_array_lab.m)。修改共享代码后，另行执行五项检查。程序在隐藏图窗中逐项调用选择和运行回调，检查输入全文、换题时清空旧回显和诊断、提示控件显隐、运行结果及试错信息。
 
 ```matlab
 check_index_lab
 check_mask_lab
 check_arrange_lab
 check_compute_lab
+check_summary_lab
 ```
 
-分别确认 `INDEX_LAB_OK sections=18`、`MASK_LAB_OK sections=22`、`ARRANGE_LAB_OK sections=18` 和 `COMPUTE_LAB_OK sections=18`。图窗里的字符串完整，仍可能有一部分在屏幕上看不见。复验版面时，在四个不同的新目录中各导出一次。
+分别确认 `INDEX_LAB_OK sections=18`、`MASK_LAB_OK sections=22`、`ARRANGE_LAB_OK sections=18`、`COMPUTE_LAB_OK sections=18` 和 `SUMMARY_LAB_OK sections=20`。图窗里的字符串完整，仍可能有一部分在屏幕上看不见。复验版面时，在五个不同的新目录中各导出一次。
 
 ```matlab
 cacheRoot = fullfile(pwd,'..','..','..','.cache');
@@ -183,26 +187,29 @@ arrangeFolder = tempname(cacheRoot);
 check_arrange_lab(arrangeFolder)
 computeFolder = tempname(cacheRoot);
 check_compute_lab(computeFolder)
+summaryFolder = tempname(cacheRoot);
+check_summary_lab(summaryFolder)
 info = imfinfo(fullfile(maskFolder,'full07.png'));
 [info.Width info.Height]
 ```
 
 带目录参数时，`exportapp` 在各自目录内生成 `full01.png` 至 `full18.png` 或 `full22.png`。先核对实际宽高，再按完整图窗等比放入 1920 × 1080 画布。按原图和约 960 像素正文宽度各看一次，核对字号、按钮、输入和输出末行。正文标为图窗导出图。保留正式配图后清理本次临时目录。
 
-**长诊断或输入末行显示不全**　Windows 中文 MATLAB R2026b 上，先把 5.3、5.4 和 5.5 的导出图与脚本和日志逐行比对。遇到以下情况，检查 `array_lab.m` 和清单的显示行数，按上面的命令重新导出到新目录。
+**长诊断或输入末行显示不全**　Windows 中文 MATLAB R2026b 上，先把 5.3～5.6 的导出图与脚本和日志逐行比对。遇到以下情况，检查 `array_lab.m` 和清单的显示行数，按上面的命令重新导出到新目录。
 
 - [【07】长诊断](Part01/05_arrays/assets/a53_07.png)底部若只显示前半句，检查底部标签 `check` 的 `WordWrap`。单行显示时，超出控件宽度的文字被截掉。设置 `check.WordWrap = 'on';` 并留足行高。复验 `full07.png`，应读到最后一句中的 `AND (&)` 和 `OR (|)`，并看到“运算符”后的句号。
 - [【10】空结果](Part01/05_arrays/assets/a53_10.png)末行若被读图提示覆盖，检查运行后 `hint` 的显示条件。提示框占据输入区下部，输入超过九行时即使另有试错也应隐藏。复验 `full10.png`，左侧应看全 `missing = isempty(hit)`，右侧应有对应结果，底部仍有试错诊断。
 - [【17】容差边界](Part01/05_arrays/assets/a53_17.png)和[【22】写回检查](Part01/05_arrays/assets/a53_22.png)左下角若有空白盖住输入，检查提示标签 `hint`。仅清空 `Text` 时背景仍可能挡住代码。每次选题先设置 `hint.Visible = 'off';`，只有运行后需要另示试错提示时才显示。复验 `full17.png` 和 `full22.png`，两张图都应看全输入末行 `pass = any(W) && isempty(bad) && kept`，右侧的 `pass` 分别为 1、0。
 - [5.4【09】同为三行两列](Part01/05_arrays/assets/a54_09.png)的回显如果只剩半个变量名，先查看 `index_run` 返回的完整文本。在本版图窗的固定字号下，16 行回显会超出右栏。对无需展示的中间结果加句末分号，保留计算和独立断言。例如给 `back = reshape(B,size(A));` 加上末尾分号，回显就从 16 行减到 13 行。`check_array_lab` 对左右栏各检查 13 行上限。重新运行 `check_arrange_lab` 并导出，`full09.png` 右栏应完整显示 `same` 的逻辑值 1，左栏末行仍是 `back` 的赋值。行数通过后仍要检查长行和底栏折行。
 
-**桌面实点与全窗实拍**　在可交互的桌面分别打开四个图窗，按各自的清单号验证。
+**桌面实点与全窗实拍**　在可交互的桌面分别打开五个图窗，按各自的清单号验证。
 
 ```matlab
 index_lab(5)
 mask_lab(7)
 arrange_lab(9)
 compute_lab(6)
+summary_lab(8)
 ```
 
 1. 在 **数组下标实验** 确认选中【05】，右侧为“等待运行”。单击 **运行本例**，核对 `block` 为两行两列，`k` 为 `[6 1]`，`pair` 为 `[31 10]`。
@@ -210,7 +217,8 @@ compute_lab(6)
 3. 在 **逻辑索引实验** 运行【07】，核对 `chosen` 为 `[3 9]`，读到底部长诊断末字。切到【17】和【22】时，分别确认旧提示消失、输入末行可见。各按一次 **运行本例**，对照上述两个 `pass`。再切回【07】运行，确认诊断和提示重新出现。
 4. 在 **拼接重排实验** 运行【09】，对照上面的 `same`。切到【10】后检查两条试错，再切到【18】运行，诊断消失，`point` 为 8，`ok` 为真。
 5. 在 **矩阵运算实验** 运行【06】，确认底部关于多维乘法的诊断末尾完整。切到【10】，先确认旧诊断和回显清空，运行后核对右栏末行 `8 70 30`。再切到【13】，核对左下角的 `Inf` 及两列还原结果。
-6. 实拍时保留完整窗口，标明选单、按钮和回显位置。清单复算、回调检查、图窗导出、鼠标实点和全窗实拍分别记录。桌面锁定时，将未做的实点和实拍列为待验，解锁后再按上述步骤补验。
+6. 在 **按维统计实验** 运行【08】，确认两个输入数组不支持两个输出的诊断。切到【14】，确认旧诊断清空。运行后核对 `early` 为 63，首峰为 52 帧。再运行【20】，核对输出帧号 31 和 38。
+7. 实拍时保留完整窗口，标明选单、按钮和回显位置。清单复算、回调检查、图窗导出、鼠标实点和全窗实拍分别记录。桌面锁定时，将未做的实点和实拍列为待验，解锁后再按上述步骤补验。
 
 ### 章节目录与标题
 
@@ -234,7 +242,7 @@ git diff --check
 
 Windows 中文 MATLAB R2026b 批处理的数值和英文标记正常，但通过 PowerShell 捕获的中文可能出现乱码。先对照命令行窗口和 UTF-8 文件中的同一段输出，区分控制台解码与脚本本身的问题。试算时在隔离目录内用 `evalc` 收集固定清单的回显，再按 [write_log](tools/check_part1.m) 的写法用 `fopen` 指定 `UTF-8`，通过 `fprintf` 写入并关闭文件。不要从乱码文本反推原字。
 
-复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认全部 48 份日志写入成功。
+复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认全部 49 份日志写入成功。
 
 ### 表格中的运算符
 

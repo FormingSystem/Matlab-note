@@ -129,6 +129,9 @@ function check_part1(mode)
     computeLog = run_lab(fullfile(root,'05_arrays','examples','check_compute_arrays.m'));
     assert(contains(computeLog,'COMPUTE_ARRAYS_OK sections=18'))
     disp('COMPUTE_ARRAYS_OK sections=18')
+    summaryLog = run_lab(fullfile(root,'05_arrays','examples','check_summary_arrays.m'));
+    assert(contains(summaryLog,'SUMMARY_ARRAYS_OK sections=20'))
+    disp('SUMMARY_ARRAYS_OK sections=20')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -142,7 +145,7 @@ function check_part1(mode)
     reviewLog = evalc('review_logic');
     assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog reductionLog ...
             choiceLog orderLog switchLog chapter3Log formulaLog rootsLog trigLog complexLog elementLog ...
-            resultLog roundingLog rcLog mathLog buildLog indexingLog maskLog arrangeLog computeLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
+            resultLog roundingLog rcLog mathLog buildLog indexingLog maskLog arrangeLog computeLog summaryLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
@@ -198,6 +201,8 @@ function check_part1(mode)
             clean_log('5.4　拼接、转置与重排',arrangeLog))
         write_log(fullfile(root,'05_arrays','assets','compute_arrays_log.txt'), ...
             clean_log('5.5　兼容尺寸、隐式扩展与矩阵乘除幂',computeLog))
+        write_log(fullfile(root,'05_arrays','assets','summary_arrays_log.txt'), ...
+            clean_log('5.6　按维统计、峰值与原帧回查',summaryLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -223,7 +228,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+31)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+32)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end

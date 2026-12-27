@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">乙通道的两笔峰值，哪一笔先收到，哪一笔先采样？</title>
+  <desc id="desc">原表按接收顺序排列。乙通道电压为 [0;99;8;NaN;8] mV，帧号为 [41;44;52;59;63]，采样时刻为 [0;1;4;5;2] 秒，已写标记为 [1;0;1;1;1]。第一行实测为 0，保留该笔，第二行未写入，第四行缺测。只保留已写且有限的读数，原行号 origin 为 [1;3;5]，电压 y 为 [0;8;8] mV。两个峰值均为 8 mV。先收到的峰值在 y 的位置 2，来自原行 3，即第 52 帧，采样于 4 秒。位置 3 的并列峰值来自原行 5，即第 63 帧，采样于 2 秒，在两笔峰值中采样更早。</desc>
+  <rect width="1920" height="1080" fill="#fafcfd"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#173653">
+    <text x="960" y="80" font-size="56" font-weight="700">乙通道的两笔峰值，哪一笔先收到，哪一笔先采样？</text>
+    <text x="960" y="153" font-size="37">只保留已写入的有限值。<tspan font-family="Consolas, monospace" font-size="38" font-weight="700">origin = find(W &amp; isfinite(v)); y = v(origin); [m,k] = max(y)</tspan></text>
+    <path d="M40 191H1880" stroke="#d4e0e9" stroke-width="3"/>
+    <g font-size="43" font-weight="700">
+      <text x="466" y="251" fill="#124e7b">原表按接收顺序排列</text>
+      <text x="1240" y="251" fill="#00645a">筛后仍按接收顺序</text>
+      <text x="1720" y="251" fill="#57438c">按原行号回查</text>
+    </g>
+
+    <g id="received">
+      <g font-size="35" fill="#124e7b">
+        <text x="102" y="345">原行</text>
+        <text x="225" y="315">帧号</text><text x="225" y="361">F</text>
+        <text x="382" y="315">采样时刻</text><text x="382" y="361">t (s)</text>
+        <text x="544" y="315">电压</text><text x="544" y="361">v (mV)</text>
+        <text x="680" y="315">已写</text><text x="680" y="361">W</text>
+        <text x="810" y="345">取舍</text>
+      </g>
+      <rect x="40" y="388" width="852" height="80" rx="12" fill="#dfedfc"/>
+      <rect x="40" y="480" width="852" height="80" rx="12" fill="#ebeff3"/>
+      <rect x="40" y="572" width="852" height="80" rx="12" fill="#fff4dc" stroke="#b6520b" stroke-width="4"/>
+      <rect x="40" y="664" width="852" height="80" rx="12" fill="#ebeff3"/>
+      <rect x="40" y="756" width="852" height="80" rx="12" fill="#daf3ed" stroke="#007568" stroke-width="4"/>
+      <g font-family="Consolas, monospace" font-size="48" font-weight="700">
+        <g id="row-1">
+          <text x="102" y="444">1</text><text x="225" y="444">41</text><text x="382" y="444">0</text><text x="544" y="444">0</text><text x="680" y="444">1</text>
+        </g>
+        <g id="row-2" fill="#526373">
+          <text x="102" y="536">2</text><text x="225" y="536">44</text><text x="382" y="536">1</text><text x="544" y="536">99</text><text x="680" y="536">0</text>
+        </g>
+        <g id="row-3">
+          <text x="102" y="628">3</text><text x="225" y="628">52</text><text x="382" y="628">4</text><text x="544" y="628">8</text><text x="680" y="628">1</text>
+        </g>
+        <g id="row-4" fill="#526373">
+          <text x="102" y="720">4</text><text x="225" y="720">59</text><text x="382" y="720">5</text><text x="544" y="720">NaN</text><text x="680" y="720">1</text>
+        </g>
+        <g id="row-5">
+          <text x="102" y="812">5</text><text x="225" y="812">63</text><text x="382" y="812">2</text><text x="544" y="812">8</text><text x="680" y="812">1</text>
+        </g>
+      </g>
+      <g font-size="35" font-weight="700">
+        <text x="810" y="440" fill="#124e7b">保留 0</text>
+        <text x="810" y="532" fill="#526373">未写入</text>
+        <text x="810" y="624" fill="#964000">保留</text>
+        <text x="810" y="716" fill="#526373">缺测</text>
+        <text x="810" y="808" fill="#00645a">保留</text>
+      </g>
+    </g>
+
+    <g id="filtered">
+      <g font-size="35" fill="#00645a">
+        <text x="1084" y="345">位置</text>
+        <text x="1233" y="315">电压</text><text x="1233" y="361">y (mV)</text>
+        <text x="1390" y="315">原行</text><text x="1390" y="361" font-family="Consolas, monospace" font-size="39">origin</text>
+      </g>
+      <rect x="1016" y="388" width="448" height="140" rx="12" fill="#dfedfc"/>
+      <rect x="1016" y="542" width="448" height="140" rx="12" fill="#fff4dc" stroke="#b6520b" stroke-width="4"/>
+      <rect x="1016" y="696" width="448" height="140" rx="12" fill="#daf3ed" stroke="#007568" stroke-width="4"/>
+      <path d="M1152 408V508 M1152 562V662 M1152 716V816 M1312 408V508 M1312 562V662 M1312 716V816" stroke="#9eafbc" stroke-width="3"/>
+      <g font-size="54" font-weight="700" font-family="Consolas, monospace">
+        <text x="1084" y="476">1</text><text x="1233" y="476">0</text><text x="1390" y="476">1</text>
+        <text x="1084" y="630">2</text><text x="1233" y="630">8</text><text x="1390" y="630">3</text>
+        <text x="1084" y="784">3</text><text x="1233" y="784">8</text><text x="1390" y="784">5</text>
+      </g>
+    </g>
+
+    <g id="lookup">
+      <g font-size="35" fill="#57438c">
+        <text x="1636" y="315">帧号</text><text x="1636" y="361">F</text>
+        <text x="1794" y="315">采样时刻</text><text x="1794" y="361">t (s)</text>
+      </g>
+      <rect x="1560" y="388" width="320" height="140" rx="12" fill="#dfedfc"/>
+      <rect x="1560" y="542" width="320" height="140" rx="12" fill="#fff4dc" stroke="#b6520b" stroke-width="4"/>
+      <rect x="1560" y="696" width="320" height="140" rx="12" fill="#daf3ed" stroke="#007568" stroke-width="4"/>
+      <g font-size="54" font-weight="700" font-family="Consolas, monospace">
+        <text x="1636" y="476">41</text><text x="1794" y="476">0</text>
+        <text x="1636" y="630">52</text><text x="1794" y="630">4</text>
+        <text x="1636" y="784">63</text><text x="1794" y="784">2</text>
+      </g>
+    </g>
+
+    <g id="trace">
+      <path d="M905 428C942 428 948 458 976 458 M1476 458H1522" stroke="#124e7b" stroke-width="7" fill="none"/>
+      <path d="M972 444L1002 458L972 472Z M1518 444L1548 458L1518 472Z" fill="#124e7b"/>
+      <path d="M905 612H976 M1476 612H1522" stroke="#b6520b" stroke-width="7"/>
+      <path d="M972 598L1002 612L972 626Z M1518 598L1548 612L1518 626Z" fill="#b6520b"/>
+      <path d="M905 796C942 796 948 766 976 766 M1476 766H1522" stroke="#007568" stroke-width="7" fill="none"/>
+      <path d="M972 752L1002 766L972 780Z M1518 752L1548 766L1518 780Z" fill="#007568"/>
+    </g>
+
+    <g id="peaks" fill="white">
+      <rect x="40" y="875" width="900" height="164" rx="14" fill="#964000"/>
+      <rect x="980" y="875" width="900" height="164" rx="14" fill="#00645a"/>
+      <g font-size="42" font-weight="700">
+        <text x="490" y="936">先收到第 52 帧的峰值</text>
+        <text x="1430" y="936">第 63 帧的峰值采样更早</text>
+      </g>
+      <g font-size="38">
+        <text x="490" y="1003">首个 8 mV 的位置 k = 2，origin(2) = 3</text>
+        <text x="1430" y="1003">origin(3) = 5，采样时刻 2 s 早于 4 s</text>
+      </g>
+    </g>
+  </g>
+</svg>
