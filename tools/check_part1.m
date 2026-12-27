@@ -85,6 +85,9 @@ function check_part1(mode)
     chapter3Log = run_lab(fullfile(root,'03_logic','examples','check_chapter3.m'));
     assert(contains(chapter3Log,'CHAPTER3_OK sections=12'))
     disp('CHAPTER3_OK sections=12')
+    formulaLog = run_lab(fullfile(root,'04_math','examples','check_formula.m'));
+    assert(contains(formulaLog,'FORMULA_OK sections=10'))
+    disp('FORMULA_OK sections=10')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -97,7 +100,8 @@ function check_part1(mode)
     assert(contains(endLog,'CHAPTER4_OK'))
     reviewLog = evalc('review_logic');
     assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog reductionLog ...
-            choiceLog orderLog switchLog chapter3Log frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
+            choiceLog orderLog switchLog chapter3Log formulaLog frameLog layoutLog ...
+            operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
@@ -125,6 +129,8 @@ function check_part1(mode)
             clean_log('3.8　switch 语句',switchLog))
         write_log(fullfile(root,'03_logic','assets','chapter3_log.txt'), ...
             clean_log('第 3 章　章末复习与编程练习',chapter3Log))
+        write_log(fullfile(root,'04_math','assets','formula_log.txt'), ...
+            clean_log('4.1　公式转写',formulaLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -150,7 +156,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+17)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+18)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end

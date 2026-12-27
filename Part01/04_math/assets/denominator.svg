@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">少一对括号，d 还在分母里吗？</title>
+  <desc id="desc">固定 a 为 3、b 为 1、c 为 2。左式 (a+b)/(c+d) 的最后一步是除法。右式 (a+b)/c+d 只除以 c，最后加 d。取 d 为 0 时两式都得 2。改为 2 后，左式得 1，右式得 4。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="76" y="89" font-size="56" font-weight="bold">少一对括号，d 还在分母里吗？</text>
+    <text x="1844" y="86" text-anchor="end" font-size="41">固定输入　<tspan font-family="Consolas, monospace">a = 3, b = 1, c = 2</tspan></text>
+    <rect x="76" y="141" width="294" height="90" fill="#eaf0f6"/>
+    <rect x="370" y="141" width="736" height="90" fill="#dbf2ee"/>
+    <rect x="1106" y="141" width="738" height="90" fill="#ffeedc"/>
+    <rect x="76" y="432" width="1768" height="110" fill="#f2f6fa"/>
+    <rect x="370" y="761" width="736" height="126" fill="#eff9f7"/>
+    <rect x="1106" y="761" width="738" height="126" fill="#fff7ef"/>
+    <path d="M370 141 V887 M1106 141 V887 M76 231 H1844 M76 432 H1844 M76 542 H1844 M76 642 H1844 M76 761 H1844 M76 887 H1844"
+          fill="none" stroke="#bdcddc" stroke-width="2"/>
+
+    <g text-anchor="middle">
+      <g font-size="41" font-weight="bold">
+        <text x="223" y="201">分母的范围</text>
+        <text x="738" y="201" fill="#00675f">分母是 c + d</text>
+        <text x="1475" y="201" fill="#994004">分母只有 c</text>
+      </g>
+      <g font-size="40">
+        <text x="223" y="346">纸面公式</text>
+        <text x="223" y="501">MATLAB 写法</text>
+        <text x="223" y="606">最后一步</text>
+        <text x="223" y="716">先取 <tspan font-family="Consolas, monospace">d = 0</tspan></text>
+        <text x="223" y="838" font-weight="bold">改为 <tspan font-family="Consolas, monospace">d = 2</tspan></text>
+      </g>
+
+      <!-- 两条分数线等长。右式中的 + d 与分数线同高，位于线外。 -->
+      <g font-family="Times New Roman, Liberation Serif, serif" font-size="72" font-style="italic">
+        <text x="738" y="309">a<tspan font-style="normal">&#160;+&#160;</tspan>b</text>
+        <path d="M626 331 H850" stroke="#183552" stroke-width="5"/>
+        <text x="738" y="401" fill="#00675f">c<tspan font-style="normal">&#160;+&#160;</tspan>d</text>
+        <text x="1404" y="309">a<tspan font-style="normal">&#160;+&#160;</tspan>b</text>
+        <path d="M1292 331 H1516" stroke="#183552" stroke-width="5"/>
+        <text x="1404" y="401">c</text>
+        <text x="1597" y="350" fill="#994004"><tspan font-style="normal">+ </tspan>d</text>
+      </g>
+      <g font-family="Consolas, Liberation Mono, monospace" font-size="58" font-weight="bold">
+        <text x="738" y="505">(a+b)/<tspan fill="#00675f">(c+d)</tspan></text>
+        <text x="1475" y="505">(a+b)/c<tspan fill="#994004">+d</tspan></text>
+      </g>
+      <g font-size="41">
+        <text x="738" y="606"><tspan font-weight="bold" fill="#00675f">除法</tspan>　分子除以 c 与 d 的和</text>
+        <text x="1475" y="606"><tspan font-weight="bold" fill="#994004">加法</tspan>　把商与 d 相加</text>
+      </g>
+      <g font-family="Cambria, Times New Roman, serif" font-size="55">
+        <text x="738" y="720">4 ÷ <tspan fill="#00675f">(2 + 0)</tspan> = 2</text>
+        <text x="1475" y="720">4 ÷ 2 <tspan fill="#994004">+ 0</tspan> = 2</text>
+        <text x="738" y="843">4 ÷ <tspan fill="#00675f">(2 + 2)</tspan> = <tspan fill="#00675f" font-weight="bold">1</tspan></text>
+        <text x="1475" y="843">4 ÷ 2 <tspan fill="#994004">+ 2</tspan> = <tspan fill="#994004" font-weight="bold">4</tspan></text>
+      </g>
+    </g>
+    <rect x="76" y="938" width="1768" height="102" fill="#183552"/>
+    <text x="960" y="1004" text-anchor="middle" font-size="42" fill="#fff">把 d 从 0 改为 2，左式的分母从 2 增至 4，右式则在原来的商上加了 2。</text>
+  </g>
+</svg>

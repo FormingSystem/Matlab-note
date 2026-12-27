@@ -2,7 +2,9 @@
 
 [全书目录](../CONTENTS.md)　·　[从导论读起](00_intro/README.md)　·　[按计算任务找方法](../CASES.md)　·　[复习区](../review/README.md)
 
-[第一篇新编目录](新编目录.md)按语言知识列出学习顺序。在[第 2 章](02_basics/README.md)学过表达式和数据类型后，转到第 3 章。先用[关系运算符](03_logic/3.1_关系运算符与逻辑值/01_关系表达式.md)比较数值，再用[与、或、非和异或](03_logic/3.2_逻辑运算与真值表/02_与或异或.md#四种输入一张真值表)组合条件。接下来比较[逐元素逻辑](03_logic/3.3_逐元素逻辑与短路求值/01_逐元素逻辑.md)和[短路求值](03_logic/3.3_逐元素逻辑与短路求值/02_短路与和短路或.md)，再按[运算优先级](03_logic/3.4_组合条件与运算优先级/01_运算符与分组.md)读懂[区间条件](03_logic/3.4_组合条件与运算优先级/03_区间条件.md)。对于一行读数，可以用 [`any` 和 `all`](03_logic/3.5_逐项判断与整组判断/01_any、all与空输入.md) 把一组判断归成一个答案。有了这个答案，就能用 [`if` 语句](03_logic/3.6_if语句/01_单路选择.md) 选择要执行的一组语句。几个条件可能同时成立时，比较[多个独立的 `if`](03_logic/3.7_分支顺序与嵌套/01_多个独立的if.md)、[一条 `elseif` 链](03_logic/3.7_分支顺序与嵌套/02_一条elseif链.md)和[嵌套选择](03_logic/3.7_分支顺序与嵌套/03_嵌套选择.md)。要按量程名或模式码选一个分支，可以用 [`switch` 语句](03_logic/3.8_switch语句/01_按值匹配.md)。数学表达式与后续应用仍沿用原版章号。也可以[按符号找到例子](../CONTENTS.md#我想找一个符号)。
+[第一篇新编目录](新编目录.md)按语言知识列出学习顺序。在[第 2 章](02_basics/README.md)学过表达式和数据类型后，转到第 3 章。先用[关系运算符](03_logic/3.1_关系运算符与逻辑值/01_关系表达式.md)比较数值，再用[与、或、非和异或](03_logic/3.2_逻辑运算与真值表/02_与或异或.md#四种输入一张真值表)组合条件。接下来比较[逐元素逻辑](03_logic/3.3_逐元素逻辑与短路求值/01_逐元素逻辑.md)和[短路求值](03_logic/3.3_逐元素逻辑与短路求值/02_短路与和短路或.md)，再按[运算优先级](03_logic/3.4_组合条件与运算优先级/01_运算符与分组.md)读懂[区间条件](03_logic/3.4_组合条件与运算优先级/03_区间条件.md)。对于一行读数，可以用 [`any` 和 `all`](03_logic/3.5_逐项判断与整组判断/01_any、all与空输入.md) 把一组判断归成一个答案。有了这个答案，就能用 [`if` 语句](03_logic/3.6_if语句/01_单路选择.md) 选择要执行的一组语句。几个条件可能同时成立时，比较[多个独立的 `if`](03_logic/3.7_分支顺序与嵌套/01_多个独立的if.md)、[一条 `elseif` 链](03_logic/3.7_分支顺序与嵌套/02_一条elseif链.md)和[嵌套选择](03_logic/3.7_分支顺序与嵌套/03_嵌套选择.md)。要按量程名或模式码选一个分支，可以用 [`switch` 语句](03_logic/3.8_switch语句/01_按值匹配.md)。
+
+接着读[第 4 章　数学函数与公式计算](04_math/README.md)。从[分式的写法](04_math/4.1_公式转写/01_乘积与分式.md)开始，把纸上的公式写成 MATLAB 表达式。也可以[按符号找到例子](../CONTENTS.md#我想找一个符号)。
 
 ## 怎样使用这一篇
 
@@ -22,8 +24,9 @@
 | 🔴 | [第 1 章　使用 MATLAB 桌面](01_desktop/README.md) | 明明保存了文件，为什么工作区里的数还没变？ | [程序](01_desktop/examples/p01_lab.m) | [日志](01_desktop/examples/p01_lab.txt) |
 | 🔴 | [第 2 章　变量、表达式与数据类型](02_basics/README.md) | 返回的 3 是数值还是位置？ | [14 节程序](02_basics/examples/values.m) | [分节日志](02_basics/assets/values_log.txt) |
 | 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) · [3.6](03_logic/examples/choose_path.m) · [3.7](03_logic/examples/branch_order.m) · [3.8](03_logic/examples/select_range.m) · [章末](03_logic/examples/time_window.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) · [3.6](03_logic/assets/choice_log.txt) · [3.7](03_logic/assets/order_log.txt) · [3.8](03_logic/assets/switch_log.txt) · [章末](03_logic/assets/chapter3_log.txt) |
+| 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) | [4.1](04_math/assets/formula_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
-| 🔴 | [第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
+| 🔴 | [原第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
 | 🔴 | [第 6 章　数据可视化](06_graphics/README.md) | 两个测量点之间，图上画出的数是谁算的？ | [程序](06_graphics/examples/p06_lab.m) | [日志](06_graphics/examples/p06_lab.txt) |
 | 🔴 | [第 7 章　从文件到可复核的结果](07_data/README.md) | 文件里少一行和少一个值，会影响哪些计算？ | [程序](07_data/examples/p07_lab.m) | [日志](07_data/examples/p07_lab.txt) |
@@ -101,7 +104,14 @@
   - [P1 哪些时刻落在窗内](03_logic/章末_小结与练习/03_编程练习.md#p1-哪些时刻落在窗内) · [P2 这批记录怎样处理](03_logic/章末_小结与练习/03_编程练习.md#p2-这批记录怎样处理) · [P3 在窗内达到门限了吗](03_logic/章末_小结与练习/03_编程练习.md#p3-在窗内达到门限了吗)
   - [复习题解答](03_logic/章末_小结与练习/04_复习题解答.md) · [改错题解答](03_logic/章末_小结与练习/05_改错题解答.md) · [编程练习解答](03_logic/章末_小结与练习/06_编程练习解答.md)
 
-按新编次序，下一章是[第 4 章　数学函数与公式计算（提纲）](新编目录.md#第-4-章-数学函数与公式计算)。下方保留原版课文，供复习查阅。
+## 4 数学函数与公式计算
+
+[第 4 章目录](04_math/README.md) · [4.1 公式转写](04_math/README.md#41-公式转写) · [例 4.1 分母少一对括号](04_math/4.1_公式转写/01_乘积与分式.md#例-41-分母少一对括号) · [4.2～4.8 提纲](第4章分节提纲.md)
+
+- [4.1.1 乘积与分式](04_math/4.1_公式转写/01_乘积与分式.md) · [4.1.2 幂与根号](04_math/4.1_公式转写/02_幂与根号.md) · [4.1.3 函数调用与下标](04_math/4.1_公式转写/03_函数调用与下标.md)
+- [4.1.4 中间量与公式验算](04_math/4.1_公式转写/04_中间量与公式验算.md) · [4.1 小结与练习](04_math/4.1_公式转写/05_小结与练习.md) · [复算程序](04_math/examples/write_formula.m) · [实测日志](04_math/assets/formula_log.txt)
+
+以下保留原版课文与节号，供复习查阅。
 
 ## 原第 3 章 数学表达式、内置函数与公式验证
 
@@ -115,7 +125,7 @@
 - [选读 A　显示限幅](03_formulas/选读_显示限幅/01_仪器读数.md) · [选读 B　电压与分贝](03_formulas/选读_电压与分贝/01_电压与分贝.md)
 - [小结与练习](03_formulas/章末_小结与练习/01_小结与练习.md)
 
-## 4 数组、索引与矩阵
+## 原第 4 章 数组、索引与矩阵
 
 - [4.1 构造数组](04_arrays/4.1_构造数组/01_把一笔记录写成一行.md)
 - [4.2 按下标读取](04_arrays/4.2_按下标读取/01_按下标读取.md)
