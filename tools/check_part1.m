@@ -76,6 +76,9 @@ function check_part1(mode)
     choiceLog = run_lab(fullfile(root,'03_logic','examples','check_choice.m'));
     assert(contains(choiceLog,'CHOICE_OK sections=15'))
     disp('CHOICE_OK sections=15')
+    orderLog = run_lab(fullfile(root,'03_logic','examples','check_order.m'));
+    assert(contains(orderLog,'ORDER_OK sections=12'))
+    disp('ORDER_OK sections=12')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -88,7 +91,7 @@ function check_part1(mode)
     assert(contains(endLog,'CHAPTER4_OK'))
     reviewLog = evalc('review_logic');
     assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog reductionLog ...
-            choiceLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
+            choiceLog orderLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
@@ -110,6 +113,8 @@ function check_part1(mode)
             clean_log('3.5　逐项判断与整组判断',reductionLog))
         write_log(fullfile(root,'03_logic','assets','choice_log.txt'), ...
             clean_log('3.6　if 语句',choiceLog))
+        write_log(fullfile(root,'03_logic','assets','order_log.txt'), ...
+            clean_log('3.7　分支顺序与嵌套',orderLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -135,7 +140,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+14)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+15)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end
