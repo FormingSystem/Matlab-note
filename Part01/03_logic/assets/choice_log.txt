@@ -1,0 +1,185 @@
+3.6　if 语句
+MATLAB R2026b (win64)
+
+【01】例 3.9　条件为真
+result =
+     2     4     5
+
+【02】条件为假
+positive =
+  logical
+   0
+result =
+     0     9    10
+
+【03】把最后一次计算移入块内
+result =
+     0     9     5
+
+【04】例 3.9 变式　两路都赋值
+saveFlag =
+     0
+
+【05】两次运行只在真路径写入
+first =
+     1
+second =
+     1
+
+【06】根据整批检查结果选择
+every =
+  logical
+   0
+action =
+    "报告失败"
+
+【07】例 3.10　剩下的一定是零吗
+kind =
+    "零"
+
+【08】把零单独列出
+kind =
+    "缺测"
+
+【09】没有分支命中
+k =
+     9
+
+【10】后面的条件会求值吗
+code =
+     0
+
+【11】例 3.11　一次只选一路
+route =
+     0
+
+【12】空输入的三种判断
+paths =
+     0     1     0
+
+【13】看一列还是看全表
+cols =
+  1×2 logical 数组
+   1   0
+whole =
+  logical
+   1
+paths =
+     0     1
+
+【14】在条件中保护首项
+paths =
+     0     1
+
+【15】明确要求标量短路
+ready =
+  logical
+   0
+skip =
+  logical
+   1
+code =
+     0
+
+【反例】
+E1
+n = 0;
+y = 0; z = 9;
+clear q
+if n > 0
+    y = n + 1;
+    z = 2*y;
+    q = z + 1;
+end
+result = [y z q]
+MATLAB:UndefinedFunction
+函数或变量 'q' 无法识别。
+
+E2
+clear saveFlag
+n = 0;
+if n > 0
+    saveFlag = 1;
+end
+second = saveFlag
+MATLAB:UndefinedFunction
+函数或变量 'saveFlag' 无法识别。
+
+E3
+v = [];
+ready = ~isempty(v) & v(1) > 0
+MATLAB:badsubscript
+索引超出数组范围。
+
+E4
+v = [];
+skip = isempty(v) | v(1) <= 0
+MATLAB:badsubscript
+索引超出数组范围。
+
+【变式】
+有旧值时，n=0 → q=5，saveFlag=1
+n=1 → [y z q]=[2 4 5]，两路都赋值时 saveFlag=1
+n=0 → [y z q]=[0 9 10]，两路都赋值时 saveFlag=0
+[1 1 1] → every=1，action="保存"
+[] → every=0，action="报告失败"
+n → 把剩余情况当作零，单独检查零
+-1 → "负数"，"负数"
+0 → "零"，"零"
+1 → "正数"，"正数"
+NaN → "零"，"缺测"
+v → if v 的 route，先检查 isempty(v) 再判断首项的 code
+[] → 0，0
+    条件中的 [a b]=[0 1]，先用 && 和 || 得到 [ready skip]=[0 1]
+[1 0] → 0，1
+    条件中的 [a b]=[1 0]，先用 && 和 || 得到 [ready skip]=[1 0]
+[1 2] → 1，1
+    条件中的 [a b]=[1 0]，先用 && 和 || 得到 [ready skip]=[1 0]
+-2 → 1，2
+    条件中的 [a b]=[0 1]，先用 && 和 || 得到 [ready skip]=[0 1]
+0 → 0，2
+    条件中的 [a b]=[0 1]，先用 && 和 || 得到 [ready skip]=[0 1]
+【练习】
+R1
+连续运行 n=1 → [y q]=[2 3]
+连续运行 n=0 → [y q]=[2 3]
+从 y=3 开始 n=0 → [y q]=[3 4]
+R2
+M、any(M)、all(M,2)、any(M,'all') 的进入标记为 [0 1 0 1]
+P1
+mag =
+     3
+x=0
+mag =
+     0
+x=3
+mag =
+     3
+P2
+level =
+     2
+t=9
+level =
+     0
+t=10
+level =
+     1
+t=29
+level =
+     1
+t=NaN
+level =
+    -1
+P3
+state =
+     1
+v=[]
+state =
+    -1
+v=[0 4]
+state =
+     0
+v=[4 3]
+state =
+     2
+CHOICE_OK sections=15
