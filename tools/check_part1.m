@@ -67,6 +67,9 @@ function check_part1(mode)
     evaluationLog = run_lab(fullfile(root,'03_logic','examples','check_evaluation.m'));
     assert(contains(evaluationLog,'EVALUATION_OK sections=8'))
     disp('EVALUATION_OK sections=8')
+    groupingLog = run_lab(fullfile(root,'03_logic','examples','check_grouping.m'));
+    assert(contains(groupingLog,'GROUPING_OK sections=9'))
+    disp('GROUPING_OK sections=9')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -78,7 +81,7 @@ function check_part1(mode)
     endLog = run_lab(fullfile(root,'04_arrays','examples','check_chapter4.m'));
     assert(contains(endLog,'CHAPTER4_OK'))
     reviewLog = evalc('review_logic');
-    assert(~contains([valuesLog relationsLog truthLog evaluationLog frameLog ...
+    assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog frameLog ...
             layoutLog operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
@@ -95,6 +98,8 @@ function check_part1(mode)
             clean_log('3.2　逻辑运算与真值表',truthLog))
         write_log(fullfile(root,'03_logic','assets','evaluation_log.txt'), ...
             clean_log('3.3　逐元素逻辑与短路求值',evaluationLog))
+        write_log(fullfile(root,'03_logic','assets','grouping_log.txt'), ...
+            clean_log('3.4　组合条件与运算优先级',groupingLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -120,7 +125,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+11)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+12)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end
