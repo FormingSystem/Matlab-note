@@ -135,7 +135,7 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 第一篇在隔离环境中以仓库根目录为起点运行 [check_part1.m](tools/check_part1.m)。PowerShell 使用 `matlab.exe -wait -sd "$((git rev-parse --show-toplevel))/tools" -batch "check_part1"`。应看到 `FIRST_READING_OK`、`COOLING_OK`、P01 至 P07 和 `HANDOFF_OK` 的成功标志，末尾为 `MATLAB_PART1_OK chapters=7 handoff=1` 且退出码为 0。它检查固定输入、反例、文件往返、图像尺寸和跨章报警结果。真实按钮与窗口另做交互验收。
 
-更新实验时，用同一命令将 `-batch` 后的内容换为 `"check_part1('write-logs')"`。全部断言通过后才写入导论、降温选读、各章与综合实验的十份 `assets/` 实测摘录和八份 `examples/pNN_lab.txt` 脚本回显。另有逐帧判定和复习区各一份日志。核对 `LOGIC27_OK`、八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=20`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
+更新实验时，用同一命令将 `-batch` 后的内容换为 `"check_part1('write-logs')"`。全部断言通过后才写入导论、降温选读、各章与综合实验的十份 `assets/` 实测摘录和八份 `examples/pNN_lab.txt` 脚本回显。另有逐帧判定、[拼接与重排](Part01/04_arrays/assets/layout_log.txt)和复习区各一份日志。[第 4 章逐课复算](Part01/04_arrays/examples/check_layout.m)分别核对原始位置、重排、筛选及跨批余项。核对 `LOGIC27_OK`、`LAYOUT44_OK`、八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=21`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
 
 **清屏后保留完整输入。** 在 Windows 中文 R2026b 的独立练习会话中，把 `clearvars; clc` 和[两路报警清单](Part01/02_statements/2.6_标量逻辑与短路求值/01_短路或.md#两项中有一项就够了)作为同一块粘贴并执行，可能只剩四项输出。命令窗口先显示整块输入，随后 `clc` 把它清掉。需要空工作区时只在隔离会话中单独执行 `clearvars; clc`，等 `>>` 返回，再粘贴并运行清单。拍摄前核对同一完整窗口中同时可见首行 `temp = 79; amps = 3;`、末行 `[hot high alarm lamp]`、结果 `0 1 1 1` 和下一行提示符。要观察旧值的连续实验，组内不要清空变量。
 
@@ -151,7 +151,7 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 同一规则也适用于 [2.3.4 的同名变量实验](Part01/02_statements/2.3_调用函数与接收返回值/02_输入和输出的个数.md#234-两个输入怎样排调用怎样嵌套)。Windows R2026b 的命令行逐条执行 `size = 9;`、`size(1)`、`clear size`、`size(1)`，先得 9，最后得 `[1 1]`。如果整段写进同一个检查函数，清除后的字面调用仍可能按已清除的局部变量解析，报 `MATLAB:refClearedVar`。核对 [shadowed_size_check](tools/check_part1.m)，在独立局部工作区逐次解析固定的实验语句，禁止向 `eval` 传入外来文本。重跑 `check_part1('write-logs')` 应见 `P02_OK`，并在[日志](Part01/02_statements/assets/run_log.txt)的 2.3.4 核对 9、越界提示、清除后 `[1 1]` 与 `[1 3]`。
 
-**脚本独立运行正确，函数内读结果却报错。** 在 Windows MATLAB R2026b 中，[report_frames.m](Part01/04_arrays/examples/report_frames.m) 单独运行能生成两行三列的 `report`。若在 [editing_check](tools/check_part1.m) 内直接调用脚本、再用 `isequal(report,...)` 检查，解析器可能将只在脚本内赋值的 `report` 当作同名函数，提示 `varargout{1}` 未赋值。先核对单独运行时 `size(report)` 为 `[2 3]`，再对比函数内的报错位置。调用脚本前在检查函数中显式初始化 `report = [];`，并断言脚本覆盖了初值。重跑 `check_part1('write-logs')`，应看到 `P04_OK` 和 18 份日志写入完成，[练习三日志](Part01/04_arrays/assets/run_log.txt) 中报告应为 `[2 3 0;3 3 9]`。
+**脚本独立运行正确，函数内读结果却报错。** 在 Windows MATLAB R2026b 中，[report_frames.m](Part01/04_arrays/examples/report_frames.m) 单独运行能生成两行三列的 `report`。若在 [editing_check](tools/check_part1.m) 内直接调用脚本、再用 `isequal(report,...)` 检查，解析器可能将只在脚本内赋值的 `report` 当作同名函数，提示 `varargout{1}` 未赋值。先核对单独运行时 `size(report)` 为 `[2 3]`，再对比函数内的报错位置。调用脚本前在检查函数中显式初始化 `report = [];`，并断言脚本覆盖了初值。重跑 `check_part1('write-logs')`，应看到 `P04_OK` 和全部日志写入完成，[练习三日志](Part01/04_arrays/assets/run_log.txt) 中报告应为 `[2 3 0;3 3 9]`。
 
 Windows 环境检查用[首页命令](README.md#windows-批量检查)。`matlab.exe -wait` 等待进程退出，`-sd` 指向仓库的 `review/P00_start/`。遇到找不到函数，先核对起始目录和 `which check_environment -all`，无需修改全局搜索路径。输出 `MATLAB_NOTE_OK result=[5; 11]` 且退出码为 0 才通过。通用主机检查只验证基础矩阵运算，其他依赖按专题实测。排错见[运行环境](review/P00_start/README.md#怎样判断检查是否通过)。
 

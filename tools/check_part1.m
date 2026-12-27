@@ -57,12 +57,17 @@ function check_part1(mode)
     % 每项在独立工作区运行。复习材料与本章顺读日志分开。
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
+    layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
+    assert(contains(layoutLog,'LAYOUT44_OK'))
     reviewLog = evalc('review_logic');
-    assert(~contains([frameLog reviewLog],{fileparts(root),tempdir},'IgnoreCase',true))
+    assert(~contains([frameLog layoutLog reviewLog],{fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
+    disp('LAYOUT44_OK')
     if mode == "write-logs"
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
+        write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
+            clean_log('4.4　拼接与重排',layoutLog))
         write_log(fullfile(fileparts(root),'review','logic_cases','run_log.txt'), ...
             clean_log('复习　报警、逐项判断与短路求值',reviewLog))
         for k = 1:numel(logs)
@@ -78,7 +83,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+3)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+4)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end
