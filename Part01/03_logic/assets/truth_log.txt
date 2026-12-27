@@ -1,0 +1,166 @@
+3.2　逻辑运算与真值表
+MATLAB R2026b (win64)
+
+【01】非放在哪里
+high =
+  logical
+   0
+notHigh =
+  logical
+   1
+first =
+  logical
+   0
+flags =
+  1×3 logical 数组
+   0   1   0
+
+【02】不等、取反、忽略输出
+different =
+  1×3 logical 数组
+   1   0   0
+negated =
+  1×3 logical 数组
+   1   0   0
+k =
+     2
+missingTest =
+  1×2 logical 数组
+   1   0
+
+【03】例 3.4　两个条件都成立时
+both =
+  logical
+   1
+either =
+  logical
+   1
+one =
+  logical
+   0
+plain =
+  1×2 logical 数组
+   1   1
+
+【04】例 3.4　并排核对四种组合
+truth =
+  4×6 logical 数组
+   0   0   1   0   0   0
+   0   1   1   0   1   1
+   1   0   0   0   1   1
+   1   1   0   1   1   0
+
+【05】逻辑与和按位与
+both =
+  logical
+   1
+bits =
+  uint8
+   0
+kind =
+    'uint8'
+checks =
+  1×2 logical 数组
+   0   1
+
+【06】并非都成立
+check =
+  4×5 logical 数组
+   0   0   1   1   1
+   0   1   1   1   0
+   1   0   1   1   0
+   1   1   0   0   0
+
+【07】都不成立
+check =
+  4×4 logical 数组
+   0   0   1   1
+   0   1   0   0
+   1   0   0   0
+   1   1   0   0
+
+【08】未通过与已越界
+inside =
+  1×4 logical 数组
+   0   1   0   0
+notInside =
+  1×4 logical 数组
+   1   0   1   1
+outside =
+  1×4 logical 数组
+   1   0   1   0
+bad =
+  1×4 logical 数组
+   0   0   0   1
+
+【边界】逐项运算、标量真值与短路
+逐项与标量逐行相同，[与 或 异或] → [0 0 0;0 1 1;0 1 1;1 1 0]
+B=true，单独取三列逻辑结果 → [0 1 1;0 1 1;1 1 0;1 1 0]
+横拼 4×1 的 A 和 1×1 的 B → MATLAB:catenate:dimensionMismatch
+false && probe → 0
+true || probe → 1
+true && probe → MATLAB:UndefinedFunction
+false || probe → MATLAB:UndefinedFunction
+【练习】否定范围、量程、按位与和两列状态
+R1 x=0, [~x < 1, ~(x < 1)] → [0 0]
+R1 x=-1, [~x < 1, ~(x < 1)] → [1 0]
+R2 A=1, B=0, [~(A & B), (~A) & (~B)] → [1 0]
+R2 A=1, B=1, [A | B, xor(A,B)] → [1 0]
+P1
+pass =
+  1×5 logical 数组
+   0   1   1   0   0
+fail =
+  1×5 logical 数组
+   1   0   0   1   1
+outside =
+  1×5 logical 数组
+   1   0   0   1   0
+P2 a=4, b=5
+common =
+  uint8
+   4
+active =
+  logical
+   1
+onlyOne =
+  logical
+   0
+different =
+  logical
+   1
+P2 a=4, b=2
+common =
+  uint8
+   0
+active =
+  logical
+   1
+onlyOne =
+  logical
+   0
+different =
+  logical
+   1
+P3
+either =
+  3×1 logical 数组
+   1
+   1
+   1
+one =
+  3×1 logical 数组
+   1
+   1
+   0
+both =
+  3×1 logical 数组
+   0
+   0
+   1
+alternative =
+  3×1 logical 数组
+   1
+   1
+   0
+TRUTH_OK sections=8

@@ -61,6 +61,9 @@ function check_part1(mode)
     relationsLog = run_lab(fullfile(root,'03_logic','examples','check_relations.m'));
     assert(contains(relationsLog,'RELATIONS_OK sections=8'))
     disp('RELATIONS_OK sections=8')
+    truthLog = run_lab(fullfile(root,'03_logic','examples','check_truth.m'));
+    assert(contains(truthLog,'TRUTH_OK sections=8'))
+    disp('TRUTH_OK sections=8')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -72,7 +75,7 @@ function check_part1(mode)
     endLog = run_lab(fullfile(root,'04_arrays','examples','check_chapter4.m'));
     assert(contains(endLog,'CHAPTER4_OK'))
     reviewLog = evalc('review_logic');
-    assert(~contains([valuesLog relationsLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
+    assert(~contains([valuesLog relationsLog truthLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
@@ -84,6 +87,8 @@ function check_part1(mode)
             clean_log('第 2 章　变量、表达式与数据类型',valuesLog))
         write_log(fullfile(root,'03_logic','assets','relations_log.txt'), ...
             clean_log('3.1　关系运算符与逻辑值',relationsLog))
+        write_log(fullfile(root,'03_logic','assets','truth_log.txt'), ...
+            clean_log('3.2　逻辑运算与真值表',truthLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -109,7 +114,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+9)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+10)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end
