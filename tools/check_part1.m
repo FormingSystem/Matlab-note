@@ -117,6 +117,9 @@ function check_part1(mode)
     buildLog = run_lab(fullfile(root,'05_arrays','examples','check_build_arrays.m'));
     assert(contains(buildLog,'BUILD_ARRAYS_OK sections=15'))
     disp('BUILD_ARRAYS_OK sections=15')
+    indexingLog = run_lab(fullfile(root,'05_arrays','examples','check_index_arrays.m'));
+    assert(contains(indexingLog,'INDEX_ARRAYS_OK sections=18'))
+    disp('INDEX_ARRAYS_OK sections=18')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -130,7 +133,7 @@ function check_part1(mode)
     reviewLog = evalc('review_logic');
     assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog reductionLog ...
             choiceLog orderLog switchLog chapter3Log formulaLog rootsLog trigLog complexLog elementLog ...
-            resultLog roundingLog rcLog mathLog buildLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
+            resultLog roundingLog rcLog mathLog buildLog indexingLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
@@ -178,6 +181,8 @@ function check_part1(mode)
             clean_log('第 4 章　章末复习与编程练习',mathLog))
         write_log(fullfile(root,'05_arrays','assets','build_arrays_log.txt'), ...
             clean_log('5.1　构造与预分配',buildLog))
+        write_log(fullfile(root,'05_arrays','assets','index_arrays_log.txt'), ...
+            clean_log('5.2　位置下标、线性下标与赋值',indexingLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -203,7 +208,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+27)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+28)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end
