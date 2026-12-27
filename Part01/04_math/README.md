@@ -200,7 +200,7 @@ MATH_SEQUENCE_OK scripts=9 sections=114
 MATH_REVIEW_OK sections=12
 ```
 
-[下一章提纲　数组、索引与矩阵运算](../新编目录.md#第-5-章-数组索引与矩阵运算)
+[下一章　数组、索引与矩阵运算](../05_arrays/README.md) · [5.1 构造与预分配](../05_arrays/5.1_构造与预分配/01_方括号与行列.md)
 
 原版的[表达式与函数](../03_formulas/README.md)和[数组与矩阵](../04_arrays/README.md)保留作复习材料。
 

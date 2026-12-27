@@ -2,15 +2,15 @@
 
 [全书目录](../CONTENTS.md)　·　[从导论读起](00_intro/README.md)　·　[按计算任务找方法](../CASES.md)　·　[复习区](../review/README.md)
 
-**按章跳转**　[导论](00_intro/README.md) · [1 桌面](01_desktop/README.md) · [2 变量与表达式](02_basics/README.md) · [3 逻辑与选择](03_logic/README.md) · [4 数学函数与公式](04_math/README.md)
+**按章跳转**　[导论](00_intro/README.md) · [1 桌面](01_desktop/README.md) · [2 变量与表达式](02_basics/README.md) · [3 逻辑与选择](03_logic/README.md) · [4 数学函数与公式](04_math/README.md) · [5 数组、索引与矩阵运算](05_arrays/README.md)
 
-**后续专题**　[编程与调试](05_programming/README.md) · [绘图](06_graphics/README.md) · [数据文件](07_data/README.md) · [综合实验](M_alarm/README.md) · [新编提纲](新编目录.md)
+**后续专题**　[绘图](06_graphics/README.md) · [数据文件](07_data/README.md) · [综合实验](M_alarm/README.md) · [新编提纲](新编目录.md)
 
-**原章复习**　[原第 2 章 语句与逻辑](02_statements/README.md) · [原第 3 章 公式与函数](03_formulas/README.md) · [原第 4 章 数组与矩阵](04_arrays/README.md)
+**原章复习**　[原第 2 章 语句与逻辑](02_statements/README.md) · [原第 3 章 公式与函数](03_formulas/README.md) · [原第 4 章 数组与矩阵](04_arrays/README.md) · [原第 5 章 编程与调试](05_programming/README.md)
 
 [第一篇新编目录](新编目录.md)按语言知识列出学习顺序。在[第 2 章](02_basics/README.md)学过表达式和数据类型后，转到第 3 章。先用[关系运算符](03_logic/3.1_关系运算符与逻辑值/01_关系表达式.md)比较数值，再用[与、或、非和异或](03_logic/3.2_逻辑运算与真值表/02_与或异或.md#%281%29_四种输入一张真值表)组合条件。接下来比较[逐元素逻辑](03_logic/3.3_逐元素逻辑与短路求值/01_逐元素逻辑.md)和[短路求值](03_logic/3.3_逐元素逻辑与短路求值/02_短路与和短路或.md)，再按[运算优先级](03_logic/3.4_组合条件与运算优先级/01_运算符与分组.md)读懂[区间条件](03_logic/3.4_组合条件与运算优先级/03_区间条件.md)。对于一行读数，可以用 [`any` 和 `all`](03_logic/3.5_逐项判断与整组判断/01_any、all与空输入.md) 把一组判断归成一个答案。有了这个答案，就能用 [`if` 语句](03_logic/3.6_if语句/01_单路选择.md) 选择要执行的一组语句。几个条件可能同时成立时，比较[多个独立的 `if`](03_logic/3.7_分支顺序与嵌套/01_多个独立的if.md)、[一条 `elseif` 链](03_logic/3.7_分支顺序与嵌套/02_一条elseif链.md)和[嵌套选择](03_logic/3.7_分支顺序与嵌套/03_嵌套选择.md)。要按量程名或模式码选一个分支，可以用 [`switch` 语句](03_logic/3.8_switch语句/01_按值匹配.md)。
 
-接着读[第 4 章　数学函数与公式计算](04_math/README.md)。从[分式的写法](04_math/4.1_公式转写/01_乘积与分式.md)开始，把纸上的公式写成 MATLAB 表达式。也可以[按符号找到例子](../CONTENTS.md#我想找一个符号)。
+接着读[第 4 章　数学函数与公式计算](04_math/README.md)。从[分式的写法](04_math/4.1_公式转写/01_乘积与分式.md)开始，把纸上的公式写成 MATLAB 表达式。也可以[按符号找到例子](../CONTENTS.md#我想找一个符号)。多路读数一起代入公式时，怎样确定每个数属于哪个通道？[第 5 章](05_arrays/README.md)从[约定行列的含义](05_arrays/5.1_构造与预分配/01_方括号与行列.md)开始。
 
 ## 怎样使用这一篇
 
@@ -31,9 +31,10 @@
 | 🔴 | [第 2 章　变量、表达式与数据类型](02_basics/README.md) | 返回的 3 是数值还是位置？ | [14 节程序](02_basics/examples/values.m) | [分节日志](02_basics/assets/values_log.txt) |
 | 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) · [3.6](03_logic/examples/choose_path.m) · [3.7](03_logic/examples/branch_order.m) · [3.8](03_logic/examples/select_range.m) · [章末](03_logic/examples/time_window.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) · [3.6](03_logic/assets/choice_log.txt) · [3.7](03_logic/assets/order_log.txt) · [3.8](03_logic/assets/switch_log.txt) · [章末](03_logic/assets/chapter3_log.txt) |
 | 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) · [4.2](04_math/examples/roots_logs.m) · [4.3](04_math/examples/trig_angles.m) · [4.4](04_math/examples/complex_numbers.m) · [4.5](04_math/examples/element_ops.m) · [4.6](04_math/examples/result_checks.m) · [4.7](04_math/examples/rounding.m) · [4.8](04_math/examples/rc_response.m) · [章末](04_math/examples/math_review.m) | [4.1](04_math/assets/formula_log.txt) · [4.2](04_math/assets/roots_log.txt) · [4.3](04_math/assets/trig_log.txt) · [4.4](04_math/assets/complex_log.txt) · [4.5](04_math/assets/element_log.txt) · [4.6](04_math/assets/result_log.txt) · [4.7](04_math/assets/rounding_log.txt) · [4.8](04_math/assets/rc_response_log.txt) · [章末](04_math/assets/math_review_log.txt) |
+| 🔴 | [第 5 章　数组、索引与矩阵运算](05_arrays/README.md) | 表中全是零的那一行已经写入了吗？ | [5.1](05_arrays/examples/build_arrays.m) | [5.1](05_arrays/assets/build_arrays_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [原第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
-| 🔴 | [第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
+| 🔴 | [原第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
 | 🔴 | [第 6 章　数据可视化](06_graphics/README.md) | 两个测量点之间，图上画出的数是谁算的？ | [程序](06_graphics/examples/p06_lab.m) | [日志](06_graphics/examples/p06_lab.txt) |
 | 🔴 | [第 7 章　从文件到可复核的结果](07_data/README.md) | 文件里少一行和少一个值，会影响哪些计算？ | [程序](07_data/examples/p07_lab.m) | [日志](07_data/examples/p07_lab.txt) |
 | 🔴 | [综合实验　首次报警能否确定](M_alarm/README.md) | 曲线上的有效点相同，报警结论也相同吗？ | [程序](M_alarm/examples/p08_lab.m) | [日志](M_alarm/examples/p08_lab.txt) |
@@ -134,6 +135,14 @@
   - [P1 把一个码值换成毫伏](04_math/章末_小结与练习/03_编程练习.md#1%29_P1%20把一个码值换成毫伏) · [P2 两路各用一套参数](04_math/章末_小结与练习/03_编程练习.md#2%29_P2%20两路各用一套参数) · [P3 标出超差的格子](04_math/章末_小结与练习/03_编程练习.md#3%29_P3%20标出超差的格子) · [P4 这次还能比较吗](04_math/章末_小结与练习/03_编程练习.md#4%29_P4%20这次还能比较吗)
   - [复习题解答](04_math/章末_小结与练习/04_复习题解答.md) · [改错题解答](04_math/章末_小结与练习/05_改错题解答.md) · [编程练习解答](04_math/章末_小结与练习/06_编程练习解答.md)
 
+## 5 数组、索引与矩阵运算
+
+[第 5 章目录](05_arrays/README.md) · [5.1 构造与预分配](05_arrays/README.md#5.1_构造与预分配) · [5.2～5.7 提纲](第5章分节提纲.md)
+
+- [5.1.1 方括号与行列](05_arrays/5.1_构造与预分配/01_方括号与行列.md) · [5.1.2 尺寸与空数组](05_arrays/5.1_构造与预分配/02_尺寸与空数组.md) · [5.1.3 冒号与 `linspace`](05_arrays/5.1_构造与预分配/03_冒号与linspace.md)
+- [5.1.4 按尺寸和类型创建数组](05_arrays/5.1_构造与预分配/04_按尺寸和类型创建数组.md) · [5.1.5 预分配与写入记录](05_arrays/5.1_构造与预分配/05_预分配与写入记录.md)
+- [5.1 小结与练习](05_arrays/5.1_构造与预分配/06_小结与练习.md) · [复算程序](05_arrays/examples/build_arrays.m) · [实测日志](05_arrays/assets/build_arrays_log.txt)
+
 以下保留原版课文与节号，供复习查阅。
 
 ## 原第 3 章 数学表达式、内置函数与公式验证
@@ -162,13 +171,13 @@
 - [小结与练习](04_arrays/章末_小结与练习/01_小结与练习.md) · [复习题解答](04_arrays/章末_小结与练习/02_复习题解答.md)
   - [P1 从缓存找回两个峰时](04_arrays/章末_小结与练习/03_从缓存找回两个峰时.md) · [P2 校正双通道读数](04_arrays/章末_小结与练习/04_校正双通道读数.md) · [P3 标定台的复测名单](04_arrays/章末_小结与练习/05_标定台的复测名单.md)
 
-## 5 分支、循环、函数与调试
+## 原第 5 章 分支、循环、函数与调试
 
-- [5.1 条件分支的应用（分段公式与 `switch`）](05_programming/5.1_条件分支/01_选择.md) · [`if` 语法见 3.6](03_logic/3.6_if语句/01_单路选择.md)
-- [5.2 循环与退出条件](05_programming/5.2_循环与退出条件/01_循环.md)
-- [5.3 函数文件与作用域](05_programming/5.3_函数文件与作用域/01_函数.md)
-- [5.4 调试与防错](05_programming/5.4_调试与防错/01_调试.md)
-- [小结与练习](05_programming/章末_小结与练习/01_小结与练习.md)
+- [原 5.1 条件分支的应用（分段公式与 `switch`）](05_programming/5.1_条件分支/01_选择.md) · [`if` 语法见 3.6](03_logic/3.6_if语句/01_单路选择.md)
+- [原 5.2 循环与退出条件](05_programming/5.2_循环与退出条件/01_循环.md)
+- [原 5.3 函数文件与作用域](05_programming/5.3_函数文件与作用域/01_函数.md)
+- [原 5.4 调试与防错](05_programming/5.4_调试与防错/01_调试.md)
+- [原第 5 章小结与练习](05_programming/章末_小结与练习/01_小结与练习.md)
 
 ## 6 数据可视化
 
