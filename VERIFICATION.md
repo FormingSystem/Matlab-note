@@ -91,7 +91,9 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 [新 4.7 复算](Part01/04_math/examples/check_rounding.m)分别运行[取整与余数](Part01/04_math/examples/rounding.m)各节，再对照连跑的工作区和回显。用【01～06】复核正负中点、非中点及末次采样的两种规则，用【07～11】核对两种商的符号、零除数、小数输入、负整周期和两侧。用【12、13】检查只扩大上限时，下限仍然有效，原始值与显示值不能互相替代。核对[十三段清单及四题回显](Part01/04_math/assets/rounding_log.txt)和末行 `ROUNDING_OK sections=13`。
 
-核对 `VALUES_OK sections=14`、`RELATIONS_OK sections=8`、`TRUTH_OK sections=8`、`EVALUATION_OK sections=8`、`GROUPING_OK sections=9`、`REDUCTION_OK sections=12`、`CHOICE_OK sections=15`、`ORDER_OK sections=12`、`SWITCH_OK sections=12`、`CHAPTER3_OK sections=12`、`FORMULA_OK sections=10`、`ROOTS_OK sections=14`、`TRIG_OK sections=13`、`COMPLEX_OK sections=13`、`ELEMENT_OK sections=13`、`RESULT_OK sections=13`、`ROUNDING_OK sections=13`、`LOGIC27_OK`、`LAYOUT44_OK`、`OPERATORS45_OK`、`STATS46_OK`、`CHAPTER4_OK`、八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=41`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
+[新 4.8 复算](Part01/04_math/examples/check_rc_response.m)分别运行[综合计算](Part01/04_math/examples/rc_response.m)的十三段清单，对照整份运行的回显和最终工作区。用【01～05】核对初压、单位、时间常数和反算方向，用【06～08】区分连续时刻、记录下标、窗口边界与等号。用【09～13】分查显示舍入、指数下溢和小量相消，检查稳态容差及正反算。核对[十三段清单及四题回显](Part01/04_math/assets/rc_response_log.txt)和末行 `RC_RESPONSE_OK sections=13`。
+
+核对 `VALUES_OK sections=14`、`RELATIONS_OK sections=8`、`TRUTH_OK sections=8`、`EVALUATION_OK sections=8`、`GROUPING_OK sections=9`、`REDUCTION_OK sections=12`、`CHOICE_OK sections=15`、`ORDER_OK sections=12`、`SWITCH_OK sections=12`、`CHAPTER3_OK sections=12`、`FORMULA_OK sections=10`、`ROOTS_OK sections=14`、`TRIG_OK sections=13`、`COMPLEX_OK sections=13`、`ELEMENT_OK sections=13`、`RESULT_OK sections=13`、`ROUNDING_OK sections=13`、`RC_RESPONSE_OK sections=13`、`LOGIC27_OK`、`LAYOUT44_OK`、`OPERATORS45_OK`、`STATS46_OK`、`CHAPTER4_OK`、八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=42`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
 
 **长清单首行不全或分号看成冒号。** 在 Windows 中文 R2026b 的 19 磅命令窗口中运行[结果检查【12、13】](Part01/04_math/4.6_结果检查/05_组合容差与整组验收.md)。若结果出现时首行滚到窗口标题下面，先给命令窗口腾出高度，也可把短小的初始化语句并排写在一行，同步清单与脚本后重跑。【12】应从 `ref =` 一直看到 `accept` 为 0。若【13】中的 `isreal(ref);` 只在加标注后变得像以冒号结尾，检查下一行文字框的左上角。把标签移到所有相邻行的行尾以外，再检查原图和约 960 像素宽的显示效果，确认分号下尾、括号及下一行赋值完整可辨。
 
@@ -132,7 +134,7 @@ python -m venv .cache/doc_tools
 
 Windows 中文 MATLAB R2026b 批处理的数值和英文标记正常，但通过 PowerShell 捕获的中文可能出现乱码。先对照命令行窗口和 UTF-8 文件中的同一段输出，区分控制台解码与脚本本身的问题。试算时在隔离目录内用 `evalc` 收集固定清单的回显，再按 [write_log](tools/check_part1.m) 的写法用 `fopen` 指定 `UTF-8`，通过 `fprintf` 写入并关闭文件。不要从乱码文本反推原字。
 
-复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认全部 41 份日志写入成功。
+复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认全部 42 份日志写入成功。
 
 ### 表格中的运算符
 

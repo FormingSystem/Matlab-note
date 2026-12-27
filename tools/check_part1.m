@@ -106,6 +106,9 @@ function check_part1(mode)
     roundingLog = run_lab(fullfile(root,'04_math','examples','check_rounding.m'));
     assert(contains(roundingLog,'ROUNDING_OK sections=13'))
     disp('ROUNDING_OK sections=13')
+    rcLog = run_lab(fullfile(root,'04_math','examples','check_rc_response.m'));
+    assert(contains(rcLog,'RC_RESPONSE_OK sections=13'))
+    disp('RC_RESPONSE_OK sections=13')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -119,7 +122,7 @@ function check_part1(mode)
     reviewLog = evalc('review_logic');
     assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog reductionLog ...
             choiceLog orderLog switchLog chapter3Log formulaLog rootsLog trigLog complexLog elementLog ...
-            resultLog roundingLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
+            resultLog roundingLog rcLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
@@ -161,6 +164,8 @@ function check_part1(mode)
             clean_log('4.6　结果检查',resultLog))
         write_log(fullfile(root,'04_math','assets','rounding_log.txt'), ...
             clean_log('4.7　取整与余数',roundingLog))
+        write_log(fullfile(root,'04_math','assets','rc_response_log.txt'), ...
+            clean_log('4.8　综合计算',rcLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -186,7 +191,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+24)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+25)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end

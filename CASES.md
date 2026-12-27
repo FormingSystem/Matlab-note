@@ -91,7 +91,7 @@
 
 ## 第 4 章 数学函数与公式计算
 
-[章目录](Part01/04_math/README.md) · [4.1 小结与练习](Part01/04_math/4.1_公式转写/05_小结与练习.md) · [4.1 程序](Part01/04_math/examples/write_formula.m) · [4.1 日志](Part01/04_math/assets/formula_log.txt) · [4.2 小结与练习](Part01/04_math/4.2_根式、指数与对数/06_小结与练习.md) · [4.2 程序](Part01/04_math/examples/roots_logs.m) · [4.2 日志](Part01/04_math/assets/roots_log.txt) · [4.3 小结与练习](Part01/04_math/4.3_三角函数与方向角/06_小结与练习.md) · [4.3 程序](Part01/04_math/examples/trig_angles.m) · [4.3 日志](Part01/04_math/assets/trig_log.txt) · [4.4 小结与练习](Part01/04_math/4.4_复数与相角/06_小结与练习.md) · [4.4 程序](Part01/04_math/examples/complex_numbers.m) · [4.4 日志](Part01/04_math/assets/complex_log.txt) · [4.5 小结与练习](Part01/04_math/4.5_逐元素运算/06_小结与练习.md) · [4.5 程序](Part01/04_math/examples/element_ops.m) · [4.5 日志](Part01/04_math/assets/element_log.txt) · [4.6 小结与练习](Part01/04_math/4.6_结果检查/06_小结与练习.md) · [4.6 程序](Part01/04_math/examples/result_checks.m) · [4.6 日志](Part01/04_math/assets/result_log.txt) · [4.7 小结与练习](Part01/04_math/4.7_取整与余数/06_小结与练习.md) · [4.7 程序](Part01/04_math/examples/rounding.m) · [4.7 日志](Part01/04_math/assets/rounding_log.txt)
+[章目录](Part01/04_math/README.md) · [4.1 小结与练习](Part01/04_math/4.1_公式转写/05_小结与练习.md) · [4.1 程序](Part01/04_math/examples/write_formula.m) · [4.1 日志](Part01/04_math/assets/formula_log.txt) · [4.2 小结与练习](Part01/04_math/4.2_根式、指数与对数/06_小结与练习.md) · [4.2 程序](Part01/04_math/examples/roots_logs.m) · [4.2 日志](Part01/04_math/assets/roots_log.txt) · [4.3 小结与练习](Part01/04_math/4.3_三角函数与方向角/06_小结与练习.md) · [4.3 程序](Part01/04_math/examples/trig_angles.m) · [4.3 日志](Part01/04_math/assets/trig_log.txt) · [4.4 小结与练习](Part01/04_math/4.4_复数与相角/06_小结与练习.md) · [4.4 程序](Part01/04_math/examples/complex_numbers.m) · [4.4 日志](Part01/04_math/assets/complex_log.txt) · [4.5 小结与练习](Part01/04_math/4.5_逐元素运算/06_小结与练习.md) · [4.5 程序](Part01/04_math/examples/element_ops.m) · [4.5 日志](Part01/04_math/assets/element_log.txt) · [4.6 小结与练习](Part01/04_math/4.6_结果检查/06_小结与练习.md) · [4.6 程序](Part01/04_math/examples/result_checks.m) · [4.6 日志](Part01/04_math/assets/result_log.txt) · [4.7 小结与练习](Part01/04_math/4.7_取整与余数/06_小结与练习.md) · [4.7 程序](Part01/04_math/examples/rounding.m) · [4.7 日志](Part01/04_math/assets/rounding_log.txt) · [4.8 小结与练习](Part01/04_math/4.8_综合计算/06_小结与练习.md) · [4.8 程序](Part01/04_math/examples/rc_response.m) · [4.8 日志](Part01/04_math/assets/rc_response_log.txt)
 
 | 例题与问题 | 先看哪一节 | 用什么来检验 |
 | --- | --- | --- |
@@ -143,6 +143,13 @@
 | 从第 2 项出发，移动零步却到了第 3 项，错在哪里？ | [从指定位置出发](Part01/04_math/4.7_取整与余数/04_周期与位置下标.md) | 比较 `mod(start - 1 + steps,M) + 1` 与漏写 `- 1` 的结果 |
 | 两次都显示上限 4，原来的读数一样吗？ | [选读　到界与越界](Part01/04_math/4.7_取整与余数/05_选读_显示限幅.md) | 将 4 和 6 限制在区间 [−2, 4] 内，再把上限放宽到 8。对照从原值和从已限幅的值重新计算的结果 |
 | 查五项循环表，倒退一整圈和多退一步分别读到什么？ | [4.7 编程练习 P2](Part01/04_math/4.7_取整与余数/06_小结与练习.md#p2-循环查表与显示) | 从第 1 项独立移动 −6、−5、−4 步，先核对下标和原值。选做部分再判断哪些显示值改变了 |
+| 0 ms 的电压算对了，为什么还要再查 10 ms？ | [`exp` 和时间常数](Part01/04_math/4.8_综合计算/01_RC电压与时间常数.md) | 先用 1 kΩ 和 10 μF 算出时间常数，再看 10 ms 处的指数是否为 −1。分母少一对括号和毫秒漏换成秒，能靠起点查出来吗？ |
+| 电容电压从 0 V 向 3.3 V 上升，门限取 2 V 和 3.3 V，有什么不同？ | [用 `log` 反算到达时刻](Part01/04_math/4.8_综合计算/02_反算到达时刻.md) | 先看初压、方向和稳态值，再判断哪些门限有有限的到达时刻。把求出的时间代回电压公式 |
+| 最接近理论到达时刻的一笔读数一定达标吗？ | [相邻样点与首次达标](Part01/04_math/4.8_综合计算/03_首次达标的采样点.md) | 从 0 ms 开始每隔 1 ms 采一笔，比较 9 ms 和 10 ms 的电压。换成 20 μF，若记录止于 18 ms，记录里有达到 2 V 的读数吗？ |
+| 屏幕显示稳态值，能断言指数项已经下溢为零吗？ | [指数项与剩余差额](Part01/04_math/4.8_综合计算/04_下溢与稳态读数.md) | 先比较存下的值，再单独查看 `exp(-x)`，区别显示舍入、减法舍入和指数下溢 |
+| 时间很短，`1 - exp(-x)` 算成了零，怎样保留微小的变化？ | [`expm1`](Part01/04_math/4.8_综合计算/05_相消与小量计算.md#用-expm1-计算很小的变化) · [`log1p`](Part01/04_math/4.8_综合计算/05_相消与小量计算.md#用-log1p-反算很短的时间) | 让两种写法都从原始的 `x` 算起。反算时另给一笔很小的进度，检查在哪一步丢了它 |
+| 环境温度为 20 ℃，从 80 ℃ 降到 40 ℃ 要多久？ | [4.8 编程练习 P1](Part01/04_math/4.8_综合计算/06_小结与练习.md#p1-降温到四十摄氏度) | 从初温和目标温度分别减去环境温度，用两次温差的比值反算，再代回检查 |
+| 单看一条充电曲线，能把电阻和电容分别求出来吗？ | [4.8 编程练习 P2](Part01/04_math/4.8_综合计算/06_小结与练习.md#p2-同一条曲线能认出哪只元件吗) | 保持电源、初压和计时起点不变，选两组乘积相同的电阻和电容，比较各时刻的电压 |
 
 
 ## 原第 2 章复习
