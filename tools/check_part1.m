@@ -5247,47 +5247,368 @@ function [A,predicted,residual] = indexing_check
     assert(isequal(outside,[true;false;false;true]) && isequal(D,[4 8.5;1 3.25;3 7;2 5.5]))
 end
 
+function editing_check
+    % 一页内沿用上一组的变量，按正文顺序核对改动前后的数据。
+    format compact
+    format short
+
+    disp('【4.3　订正一格，保留原件】')
+    disp('>> A = [1 3; 2 6; 3 7];')
+    A = [1 3; 2 6; 3 7];
+    disp('>> x = A(:,1);')
+    x = A(:,1);
+    disp('>> observed = A(:,2);')
+    observed = A(:,2);
+    disp('>> f = @(x) 2.*x + 1;')
+    f = @(x) 2.*x + 1;
+    disp('>> predicted = f(x);')
+    predicted = f(x);
+    disp('>> residual = observed - predicted;')
+    residual = observed - predicted;
+    disp('>> original = A;')
+    original = A;
+    disp('>> A(2,2) = 5;')
+    A(2,2) = 5;
+    disp('>> [original(2,2) A(2,2)]')
+    [original(2,2) A(2,2)]
+    disp('>> [observed predicted residual]')
+    [observed predicted residual]
+    assert(isequal(original,[1 3;2 6;3 7]) && isequal(A,[1 3;2 5;3 7]))
+    assert(isequal([observed predicted residual],[3 3 0;6 5 1;7 7 0]))
+
+    disp('【4.3　重新取列再算残差】')
+    disp('>> residual = observed - predicted')
+    residual = observed - predicted
+    assert(isequal(residual,[0;1;0]))
+    disp('>> observed = A(:,2);')
+    observed = A(:,2);
+    disp('>> residual = observed - predicted')
+    residual = observed - predicted
+    disp('>> [A(:,2) observed]')
+    [A(:,2) observed]
+    assert(isequal(observed,A(:,2),[3;5;7]) && isequal(residual,zeros(3,1)))
+
+    disp('【4.3　改码后重算预测】')
+    disp('>> A = original;')
+    A = original;
+    disp('>> A(2,1) = 4;')
+    A(2,1) = 4;
+    disp('>> observed = A(:,2);')
+    observed = A(:,2);
+    disp('>> [observed predicted observed-predicted]')
+    [observed predicted observed-predicted]
+    assert(isequal([observed predicted observed-predicted],[3 3 0;6 5 1;7 7 0]))
+    disp('>> x = A(:,1);')
+    x = A(:,1);
+    disp('>> predicted = f(x);')
+    predicted = f(x);
+    disp('>> residual = observed - predicted;')
+    residual = observed - predicted;
+    disp('>> [x observed predicted residual]')
+    [x observed predicted residual]
+    assert(isequal([x observed predicted residual],[1 3 3 0;4 6 9 -3;3 7 7 0]))
+
+    disp('【4.3　例 4.2　改一格与换一行】')
+    disp('>> B = [1 1 2; 2 3 4; 3 5 6];')
+    B = [1 1 2; 2 3 4; 3 5 6];
+    disp('>> D = [1 2; 3 4; 5 6];')
+    D = [1 2; 3 4; 5 6];
+    disp('>> [(1:3).'' D]')
+    [(1:3).' D]
+    assert(isequal([(1:3).' D],B))
+    disp('>> one = B;')
+    one = B;
+    disp('>> one(2,3) = 8;')
+    one(2,3) = 8;
+    disp('>> B(2,:) = [2 3 8]')
+    B(2,:) = [2 3 8]
+    disp('>> one(2,:)')
+    one(2,:)
+    assert(isequal(one,B,[1 1 2;2 3 8;3 5 6]))
+
+    disp('【4.3　标量填充与整体替换】')
+    disp('>> B = [1 1 2; 2 3 4; 3 5 6];')
+    B = [1 1 2; 2 3 4; 3 5 6];
+    disp('>> B(2,:) = 8')
+    B(2,:) = 8
+    disp('>> size(B)')
+    size(B)
+    assert(isequal(B,[1 1 2;8 8 8;3 5 6]))
+    disp('>> B = 8')
+    B = 8
+    disp('>> size(B)')
+    size(B)
+    assert(isequal(B,8) && isequal(size(B),[1 1]))
+
+    disp('【4.3　三个位置只给两个数】')
+    disp('>> B = [1 1 2; 2 3 4; 3 5 6];')
+    B = [1 1 2; 2 3 4; 3 5 6];
+    disp('>> B(2,:) = [3 8]')
+    try
+        B(2,:) = [3 8]
+        error('arrays:ExpectedWidthError','三列不能只填两个数')
+    catch problem
+        assert(strcmp(problem.identifier,'MATLAB:subsassigndimmismatch'))
+        disp(problem.identifier)
+        disp(problem.message)
+    end
+    assert(isequal(B,[1 1 2;2 3 4;3 5 6]))
+
+    disp('【4.3　失败后核对原行并追加】')
+    disp('>> B(2,:)')
+    B(2,:)
+    disp('>> B(2,:) = [2 3 8];')
+    B(2,:) = [2 3 8];
+    disp('>> B(end+1,:) = [4 7 9]')
+    B(end+1,:) = [4 7 9]
+    disp('>> size(B)')
+    size(B)
+    assert(isequal(B,[1 1 2;2 3 8;3 5 6;4 7 9]))
+
+    disp('【4.3　置零与删除】')
+    disp('>> Z = B;')
+    Z = B;
+    disp('>> Z(2,:) = 0;')
+    Z(2,:) = 0;
+    disp('>> B(2,:) = []')
+    B(2,:) = []
+    disp('>> [size(Z) size(B)]')
+    [size(Z) size(B)]
+    disp('>> Z(2,:)')
+    Z(2,:)
+    disp('>> B(2,1)')
+    B(2,1)
+    assert(isequal(Z,[1 1 2;0 0 0;3 5 6;4 7 9]))
+    assert(isequal(B,[1 1 2;3 5 6;4 7 9]) && B(2,1)==3)
+
+    disp('【4.3　实验 4.1　先读第四行】')
+    disp('>> A = [1 2; 3 4; 5 6];')
+    A = [1 2; 3 4; 5 6];
+    disp('>> size(A)')
+    size(A)
+    disp('>> A(4,2)')
+    try
+        A(4,2)
+        error('arrays:ExpectedIndexError','三行数据不能读取第四行')
+    catch problem
+        assert(strcmp(problem.identifier,'MATLAB:badsubscript'))
+        disp(problem.identifier)
+        disp(problem.message)
+    end
+    assert(isequal(A,[1 2;3 4;5 6]))
+
+    disp('【4.3　写入第四行第二列】')
+    disp('>> grow_array')
+    grow_array
+    assert(isequal(A,[1 2;3 4;5 6;0 9]) && isequal(last,[0 9]))
+    assert(peak==9 && idx==4 && A(idx,1)==0)
+
+    disp('【4.3　已有第四行时再次追加】')
+    disp('>> A')
+    A
+    disp('>> A(idx,1)')
+    A(idx,1)
+    disp('>> A(end+1,:) = [7 9];')
+    A(end+1,:) = [7 9];
+    disp('>> [peak,idx] = max(A(:,2));')
+    [peak,idx] = max(A(:,2));
+    disp('>> A(4:5,:)')
+    A(4:5,:)
+    disp('>> [peak idx A(idx,1)]')
+    [peak idx A(idx,1)]
+    assert(isequal(A(4:5,:),[0 9;7 9]) && isequal([peak idx A(idx,1)],[9 4 0]))
+
+    disp('【4.3　两条路径补全时刻】')
+    disp('>> A = [1 2; 3 4; 5 6];')
+    A = [1 2; 3 4; 5 6];
+    disp('>> A(4,2) = 9;')
+    A(4,2) = 9;
+    disp('>> A(4,1) = 7;')
+    A(4,1) = 7;
+    disp('>> B = [1 2; 3 4; 5 6];')
+    B = [1 2; 3 4; 5 6];
+    disp('>> B(end+1,:) = [7 9];')
+    B(end+1,:) = [7 9];
+    disp('>> [A(end,:) B(end,:)]')
+    [A(end,:) B(end,:)]
+    disp('>> [peak,idx] = max(A(:,2));')
+    [peak,idx] = max(A(:,2));
+    disp('>> [peak idx A(idx,1)]')
+    [peak idx A(idx,1)]
+    assert(isequal(A,B,[1 2;3 4;5 6;7 9]) && isequal([peak idx A(idx,1)],[9 4 7]))
+
+    disp('【4.3　接例 2.5，保留合法的零】')
+    disp('>> decoded = [-1 0 2.5 255 256];')
+    decoded = [-1 0 2.5 255 256];
+    disp('>> inRange = (decoded >= 0) & (decoded <= 255)')
+    inRange = (decoded >= 0) & (decoded <= 255)
+    disp('>> whole = decoded == fix(decoded)')
+    whole = decoded == fix(decoded)
+    disp('>> valid = inRange & whole')
+    valid = inRange & whole
+    disp('>> decoded(valid)')
+    decoded(valid)
+    disp('>> decoded([2 4])')
+    decoded([2 4])
+    assert(isequal(inRange,[false true true true false]) && ...
+        isequal(whole,[true true false true true]))
+    assert(islogical(valid) && isequal(find(valid),[2 4]) && ...
+        isequal(decoded(valid),decoded([2 4]),[0 255]))
+
+    disp('【4.3　标记与筛选】')
+    disp('>> tagged = decoded;')
+    tagged = decoded;
+    disp('>> tagged(~valid) = -1;')
+    tagged(~valid) = -1;
+    disp('>> kept = decoded(valid);')
+    kept = decoded(valid);
+    disp('>> decoded')
+    decoded
+    disp('>> tagged')
+    tagged
+    disp('>> kept')
+    kept
+    disp('>> [size(tagged) size(kept)]')
+    [size(tagged) size(kept)]
+    assert(isequal(decoded,[-1 0 2.5 255 256]))
+    assert(isequal(tagged,[-1 0 -1 255 -1]) && isequal(kept,[0 255]))
+
+    disp('【4.3　第三帧和第三秒】')
+    disp('>> D = [0 1; 1 3; 2 -1; 3 5; 5 7]')
+    D = [0 1; 1 3; 2 -1; 3 5; 5 7]
+    disp('>> thirdFrame = D(3,2)')
+    thirdFrame = D(3,2)
+    disp('>> atThree = D(D(:,1)==3,2)')
+    atThree = D(D(:,1)==3,2)
+    disp('>> size(D(D(:,1)==4,2))')
+    size(D(D(:,1)==4,2))
+    assert(thirdFrame==-1 && isequal(atThree,5) && isequal(size(D(D(:,1)==4,2)),[0 1]))
+
+    disp('【4.3　同一秒有两帧】')
+    disp('>> E = D;')
+    E = D;
+    disp('>> E(end+1,:) = [5 8];')
+    E(end+1,:) = [5 8];
+    disp('>> atFive = E(E(:,1)==5,2)')
+    atFive = E(E(:,1)==5,2)
+    disp('>> size(atFive)')
+    size(atFive)
+    disp('>> E(E(:,1)==5,:)')
+    E(E(:,1)==5,:)
+    assert(isequal(atFive,[7;8]) && isequal(E(E(:,1)==5,:),[5 7;5 8]))
+    assert(isequal(D,[0 1;1 3;2 -1;3 5;5 7]))
+
+    disp('【4.3　非零位置与有效位置】')
+    disp('>> v = [0 -1 7];')
+    v = [0 -1 7];
+    disp('>> find(v)')
+    find(v)
+    disp('>> find(v ~= -1)')
+    find(v ~= -1)
+    disp('>> c = [0; -1; 7];')
+    c = [0; -1; 7];
+    disp('>> find(c ~= -1)')
+    find(c ~= -1)
+    assert(isequal(find(v),[2 3]) && isequal(find(v~=-1),[1 3]) && isequal(find(c~=-1),[1;3]))
+
+    disp('【4.3　从筛选结果回查原行】')
+    disp('>> D = [0 1; 1 3; 2 -1; 3 5; 5 7];')
+    D = [0 1; 1 3; 2 -1; 3 5; 5 7];
+    disp('>> ok = D(:,2) ~= -1;')
+    ok = D(:,2) ~= -1;
+    disp('>> id = find(ok);')
+    id = find(ok);
+    disp('>> good = D(ok,:);')
+    good = D(ok,:);
+    disp('>> [id good]')
+    [id good]
+    disp('>> good(3,:)')
+    good(3,:)
+    disp('>> D(id(3),:)')
+    D(id(3),:)
+    assert(isequal([id good],[1 0 1;2 1 3;4 3 5;5 5 7]))
+    assert(isequal(good(3,:),D(id(3),:),[3 5]))
+
+    disp('【4.3　第一帧的码改成零】')
+    disp('>> D(1,2) = 0;')
+    D(1,2) = 0;
+    disp('>> find(D(:,2) > 0)')
+    find(D(:,2) > 0)
+    disp('>> id = find(D(:,2) ~= -1)')
+    id = find(D(:,2) ~= -1)
+    disp('>> D(id(1),:)')
+    D(id(1),:)
+    assert(isequal(find(D(:,2)>0),[2;4;5]) && isequal(id,[1;2;4;5]))
+    assert(isequal(D(id(1),:),[0 0]))
+
+    disp('【4.3　时刻变了，旧条件还在】')
+    disp('>> probe = [0 4; 1 5; 3 7];')
+    probe = [0 4; 1 5; 3 7];
+    disp('>> keep = probe(:,1) >= 1;')
+    keep = probe(:,1) >= 1;
+    assert(isequal(probe(keep,:),[1 5;3 7]))
+    disp('>> probe(2,1) = 0.5;')
+    probe(2,1) = 0.5;
+    disp('>> [keep (probe(:,1) >= 1)]')
+    [keep (probe(:,1) >= 1)]
+    disp('>> probe(keep,:)')
+    probe(keep,:)
+    disp('>> probe(probe(:,1) >= 1,:)')
+    probe(probe(:,1) >= 1,:)
+    assert(isequal(keep,[false;true;true]) && isequal(probe(:,1)>=1,[false;false;true]))
+    assert(isequal(probe(keep,:),[0.5 5;3 7]) && isequal(probe(probe(:,1)>=1,:),[3 7]))
+
+    disp('【4.3　练习一　删除再追加】')
+    disp('>> B = [7 1 3; 8 4 6; 9 7 2];')
+    B = [7 1 3; 8 4 6; 9 7 2];
+    disp('>> old = B;')
+    old = B;
+    disp('>> B(2,:) = [];')
+    B(2,:) = [];
+    disp('>> B(end+1,:) = [10 8 5];')
+    B(end+1,:) = [10 8 5];
+    disp('>> B')
+    B
+    disp('>> [old(2,1) B(2,1)]')
+    [old(2,1) B(2,1)]
+    disp('>> B(end,2)')
+    B(end,2)
+    assert(isequal(old,[7 1 3;8 4 6;9 7 2]) && isequal(B,[7 1 3;9 7 2;10 8 5]))
+    assert(isequal([old(2,1) B(2,1) B(end,2)],[8 9 8]))
+
+    disp('【4.3　练习二　找回峰值时刻】')
+    disp('>> D = [0 -1; 2 0; 4 8; 6 5];')
+    D = [0 -1; 2 0; 4 8; 6 5];
+    disp('>> ok = D(:,2) ~= -1;')
+    ok = D(:,2) ~= -1;
+    disp('>> good = D(ok,:);')
+    good = D(ok,:);
+    disp('>> [peak,k] = max(good(:,2));')
+    [peak,k] = max(good(:,2));
+    disp('>> id = find(ok);')
+    id = find(ok);
+    disp('>> [peak k D(k,1)]')
+    [peak k D(k,1)]
+    disp('>> [peak id(k) good(k,1)]')
+    [peak id(k) good(k,1)]
+    assert(isequal([peak k D(k,1)],[8 2 2]) && isequal([peak id(k) good(k,1)],[8 3 4]))
+    assert(isequal(good(k,:),D(id(k),:)))
+
+    disp('【4.3　练习三　订正后的报告】')
+    % 先声明脚本输出，避免函数中的断言把 report 解析成同名函数。
+    report = [];
+    disp('>> report_frames')
+    report_frames
+    assert(isequal(D,[1 8;2 0;3 9;3 -1;5 4]) && isequal(work,[1 8;3 0;3 9;3 -1;5 4]))
+    assert(isequal(take,[false;true;true;false;false]) && isequal(report,[2 3 0;3 3 9]))
+end
+
 function array_check(root)
     cd(fullfile(root,'04_arrays','examples'))
     construction_check
     [A,predicted,residual] = indexing_check;
-    disp('【改动第二点，分别查看旧残差和重新计算的残差】')
-    disp('>> A(2,2) = 5; residual')
-    A(2,2) = 5;
-    residual
-    assert(residual(2)==1)
-    disp('>> observed = A(:,2); residual = observed - predicted')
-    observed = A(:,2);
-    residual = observed - predicted
-    assert(isequal(residual,zeros(3,1)))
-
-    disp('【接例 2.5，逻辑索引保留第 2、4 项，包括合法的零】')
-    disp('>> decoded = [-1 0 2.5 255 256]; inRange = (decoded >= 0) & (decoded <= 255);')
-    disp('>> whole = decoded == fix(decoded); valid = inRange & whole, decoded(valid), decoded([2 4])')
-    decoded = [-1 0 2.5 255 256];
-    inRange = (decoded >= 0) & (decoded <= 255);
-    whole = decoded == fix(decoded);
-    valid = inRange & whole
-    decoded(valid)
-    decoded([2 4])
-    assert(islogical(valid) && isequal(decoded(valid),[0 255]) && isequal(decoded(valid),decoded([2 4])))
-    disp('【把比较结果放在行下标位置，取出偏离直线的点】')
-    disp('>> A = [1 3; 2 6; 3 7]; residual = A(:,2) - (2.*A(:,1) + 1);')
-    disp('>> offLine = residual ~= 0, A(offLine,:)')
-    A = [1 3; 2 6; 3 7]; residual = A(:,2) - (2.*A(:,1) + 1);
-    offLine = residual ~= 0
-    A(offLine,:)
-    assert(islogical(offLine) && isequal(A(offLine,:),[2 6]))
-    disp('【更改时刻，再用旧条件和新条件分别筛选】')
-    disp('>> probe = [0 4;1 5;3 7]; keep = probe(:,1)>=1; probe(2,1) = 0.5;')
-    disp('>> probe(keep,:), probe(probe(:,1)>=1,:)')
-    probe = [0 4;1 5;3 7];
-    keep = probe(:,1)>=1;
-    assert(isequal(probe(keep,:),[1 5;3 7]))
-    probe(2,1) = 0.5;
-    probe(keep,:)
-    probe(probe(:,1)>=1,:)
-    assert(isequal(probe(probe(:,1)>=1,:),[3 7]) && size(probe(keep,:),1)==2)
+    assert(isequal(A,[1 3;2 6;3 7]) && isequal(predicted,[3;5;7]) && isequal(residual,[0;1;0]))
+    editing_check
     disp('【按列填入相同的十个数，先指定两行与直接指定两列】')
     disp('>> raw = [0 1 1 3 2 -1 3 5 5 7]; pairs = reshape(raw,2,[])')
     disp(">> D = pairs.', wrong = reshape(raw,[],2)")

@@ -138,6 +138,8 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 同一规则也适用于 [2.3.4 的同名变量实验](Part01/02_statements/06_输入和输出的个数.md#234-两个输入怎样排调用怎样嵌套)。Windows R2026b 的命令行逐条执行 `size = 9;`、`size(1)`、`clear size`、`size(1)`，先得 9，最后得 `[1 1]`。如果整段写进同一个检查函数，清除后的字面调用仍可能按已清除的局部变量解析，报 `MATLAB:refClearedVar`。核对 [shadowed_size_check](tools/check_part1.m)，在独立局部工作区逐次解析固定的实验语句，禁止向 `eval` 传入外来文本。重跑 `check_part1('write-logs')` 应见 `P02_OK`，并在[日志](Part01/02_statements/assets/run_log.txt)的 2.3.4 核对 9、越界提示、清除后 `[1 1]` 与 `[1 3]`。
 
+**脚本独立运行正确，函数内读结果却报错。** 在 Windows MATLAB R2026b 中，[report_frames.m](Part01/04_arrays/examples/report_frames.m) 单独运行能生成两行三列的 `report`。若在 [editing_check](tools/check_part1.m) 内直接调用脚本、再用 `isequal(report,...)` 检查，解析器可能将只在脚本内赋值的 `report` 当作同名函数，提示 `varargout{1}` 未赋值。先核对单独运行时 `size(report)` 为 `[2 3]`，再对比函数内的报错位置。调用脚本前在检查函数中显式初始化 `report = [];`，并断言脚本覆盖了初值。重跑 `check_part1('write-logs')`，应看到 `P04_OK` 和 18 份日志写入完成，[练习三日志](Part01/04_arrays/assets/run_log.txt) 中报告应为 `[2 3 0;3 3 9]`。
+
 Windows 环境检查用[首页命令](README.md#windows-批量检查)。`matlab.exe -wait` 等待进程退出，`-sd` 指向仓库的 `review/P00_start/`。遇到找不到函数，先核对起始目录和 `which check_environment -all`，无需修改全局搜索路径。输出 `MATLAB_NOTE_OK result=[5; 11]` 且退出码为 0 才通过。通用主机检查只验证基础矩阵运算，其他依赖按专题实测。排错见[运行环境](review/P00_start/README.md#怎样判断检查是否通过)。
 
 修改示例后在对应目录运行受影响的 `.m` 文件，并单独复算正文代码和故意报错的反例。验算专题在 `review/P05_verification/` 运行 [check_formulas](review/P05_verification/实验.md#运行带断言的检查函数)，应看到 `FORMULAS_OK`。单题在各自目录运行同编号函数，应看到对应的 `Qxx_OK`。这些函数只检验固定输入。
