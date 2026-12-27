@@ -24,7 +24,8 @@ class repository_test(unittest.TestCase):
         self.root = Path(temp.name)
         subprocess.run(["git", "init", "--quiet"], cwd=self.root, check=True)
         (self.root / "tools").mkdir()
-        shutil.copyfile(ROOT / "tools/check_repository.py", self.root / "tools/check_repository.py")
+        for script in ("check_repository.py", "chapter_navigation.py"):
+            shutil.copyfile(ROOT / "tools" / script, self.root / "tools" / script)
         self.page("README.md", f"<!-- id: home -->\n\n| 进度 | 专题 |\n| --- | --- |\n| 🔴 | [数组]({NOTE}#测试) |")
         self.page("AGENTS.md", "协作约定")
         self.page(NOTE, "[练习](Q01_两个数/题目.md)\n\n```matlab\n% [代码示意](missing.m)\n<!-- id: home -->\n```")
@@ -34,10 +35,10 @@ class repository_test(unittest.TestCase):
         self.assets = self.root / "P01_arrays/assets"
         self.assets.mkdir()
 
-    def page(self, name, body):
+    def page(self, name, body, title="测试"):
         file = self.root / name
         file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_text(f"# 测试\n\n{body}\n", encoding="utf-8")
+        file.write_text(f"# {title}\n\n{body}\n", encoding="utf-8")
 
     def check(self, expected=None):
         result = subprocess.run(
@@ -48,6 +49,16 @@ class repository_test(unittest.TestCase):
         if expected:
             self.assertIn(expected, result.stderr)
 
+    def test_chapter_requires_direct_entry_even_if_reachable(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/README.md)")
+        self.page("Part01/README.md", "🔴 [综合实验](M_alarm/README.md)")
+        self.page("Part01/M_alarm/README.md", "[第一课](01.md)")
+        self.page("Part01/M_alarm/01.md", "[下一课](02.md)")
+        self.page("Part01/M_alarm/02.md", "[章目录](README.md)")
+        self.check("章目录缺少直达课文 Part01/M_alarm/02.md")
+        self.page("Part01/M_alarm/README.md", "[第一课](01.md) · [第二课](02.md)")
+        self.check()
+
     def test_handoff_requires_its_own_progress_entry(self):
         self.page("Part01/README.md", "[综合实验](M_alarm/README.md)")
         self.page("Part01/M_alarm/README.md", "如何判断首次报警")
@@ -57,7 +68,7 @@ class repository_test(unittest.TestCase):
         self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/README.md)")
         self.page("Part01/README.md", "🔴 [综合实验](M_alarm/README.md)")
         self.page("Part01/M_alarm/README.md", "综合实验")
-        self.page("Part01/M_alarm/M.1_证据/01_观察.md", "起点")
+        self.page("Part01/M_alarm/M.1_证据/01_观察.md", "起点", r"M.1\_观察")
         self.check("Part01/M_alarm/M.1_证据/01_观察.md — 从首页无法到达")
         self.page("Part01/M_alarm/README.md", "[观察](M.1_证据/01_观察.md)")
         self.check()

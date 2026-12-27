@@ -14,6 +14,8 @@ from xml.etree import ElementTree
 
 from markdown_it import MarkdownIt
 
+import chapter_navigation
+
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 DOC_ID = re.compile(r"<!--\s*id:\s*([\w.-]+)\s*-->")
@@ -212,6 +214,17 @@ def check_repository(root):
         if required not in documents:
             issues.append(f"缺少入口 {required}")
     issues.extend(check_topics(files, listed, navigation))
+    for name in sorted(documents):
+        if match := chapter_navigation.CHAPTER.match(name):
+            catalog = match[0] + "README.md"
+            if name != catalog and name not in navigation[catalog]:
+                issues.append(f"{catalog} — 章目录缺少直达课文 {name}")
+    try:
+        texts = {p: (root / p).read_text(encoding="utf-8-sig") for p in sorted(documents)}
+        for name in chapter_navigation.plan(texts):
+            issues.append(f"{name} — 标题、目录或锚点有变化，请核对 tools/chapter_navigation.py --check")
+    except (OSError, ValueError) as error:
+        issues.append(f"章节导航 — {error}")
     print(f"文档 {len(documents)}，本地引用 {local_count}，配图 {len(images)}，问题 {len(issues)}")
     return issues
 

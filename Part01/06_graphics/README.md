@@ -1,4 +1,4 @@
-# 第 6 章 数据可视化
+# 第6章\_数据可视化
 
 [第一篇目录](../README.md)　·　[上一章　程序设计](../05_programming/README.md)　·　[下一章　文件与结果](../07_data/README.md)
 
