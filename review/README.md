@@ -2,6 +2,8 @@
 
 [复习　报警组合](logic_cases/01_与或非和括号.md) · [逐帧与整包判断](logic_cases/02_逐项判断与整组判断.md) · [短路求值](logic_cases/03_短路求值.md) · [复习实验日志](logic_cases/run_log.txt)
 
+[原第 2 章　语句、数据与逻辑判断](../Part01/02_statements/README.md) · [新第 2 章　变量、表达式与数据类型](../Part01/02_basics/README.md)
+
 [第一版入门讲义与习题](first_edition/README.md) · [新版第一篇](../Part01/README.md)
 
 [回到教材首页](../README.md) · [运行检查](../README.md#windows-批量检查)

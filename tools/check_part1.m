@@ -55,6 +55,9 @@ function check_part1(mode)
         fprintf('LAB_OK %s\n',script)
     end
     % 每项在独立工作区运行。复习材料与本章顺读日志分开。
+    valuesLog = run_lab(fullfile(root,'02_basics','examples','check_values.m'));
+    assert(contains(valuesLog,'VALUES_OK sections=14'))
+    disp('VALUES_OK sections=14')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -66,13 +69,15 @@ function check_part1(mode)
     endLog = run_lab(fullfile(root,'04_arrays','examples','check_chapter4.m'));
     assert(contains(endLog,'CHAPTER4_OK'))
     reviewLog = evalc('review_logic');
-    assert(~contains([frameLog layoutLog operatorLog statsLog endLog reviewLog],{fileparts(root),tempdir},'IgnoreCase',true))
+    assert(~contains([valuesLog frameLog layoutLog operatorLog statsLog endLog reviewLog],{fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
     disp('OPERATORS45_OK')
     disp('STATS46_OK')
     disp('CHAPTER4_OK')
     if mode == "write-logs"
+        write_log(fullfile(root,'02_basics','assets','values_log.txt'), ...
+            clean_log('第 2 章　变量、表达式与数据类型',valuesLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -98,7 +103,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+7)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+8)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end

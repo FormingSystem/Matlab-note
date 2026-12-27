@@ -1,6 +1,6 @@
 # 第 1 章 使用 MATLAB 桌面
 
-[第一篇目录](../README.md)　·　[导论](../00_intro/README.md)　·　[第 2 章　语句、数据与逻辑判断](../02_statements/README.md)
+[第一篇目录](../README.md)　·　[导论](../00_intro/README.md)　·　[第 2 章　变量、表达式与数据类型](../02_basics/README.md)
 
 在导论中，外壳温度变了，我们又输入了一遍 `delta = temp - room`。式子短，重打一遍也不费事。要是式子有半行那么长，能不能让 MATLAB 把刚才那一行找回来？
 
