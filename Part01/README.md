@@ -2,7 +2,7 @@
 
 [全书目录](../CONTENTS.md)　·　[从导论读起](00_intro/README.md)　·　[按计算任务找方法](../CASES.md)　·　[复习区](../review/README.md)
 
-[第一篇新编目录](新编目录.md)按语言知识列出完整教学计划。[第 2 章](02_basics/README.md)已按新纲编写。新第 3 章为[关系、逻辑与选择的提纲](第3章分节提纲.md)，下方第 3 章起仍沿用现有课文的节号。可以按节学习，也可以[按符号找到例子](../CONTENTS.md#我想找一个符号)。
+[第一篇新编目录](新编目录.md)按语言知识列出学习顺序。在[第 2 章](02_basics/README.md)学过表达式和数据类型后，就可以读[第 3 章的关系运算符与逻辑值](03_logic/README.md)。3.2～3.8 见[分节提纲](第3章分节提纲.md#32-逻辑运算与真值表)。数学表达式与后续应用仍沿用原版章号。也可以[按符号找到例子](../CONTENTS.md#我想找一个符号)。
 
 ## 怎样使用这一篇
 
@@ -21,7 +21,8 @@
 | 🔴 | [导论　认识 MATLAB，完成第一次计算](00_intro/README.md) | 改了读数，为什么保存的温差还没变？ | [程序](00_intro/examples/first_reading.m) | [日志](00_intro/assets/first_reading.txt) |
 | 🔴 | [第 1 章　使用 MATLAB 桌面](01_desktop/README.md) | 明明保存了文件，为什么工作区里的数还没变？ | [程序](01_desktop/examples/p01_lab.m) | [日志](01_desktop/examples/p01_lab.txt) |
 | 🔴 | [第 2 章　变量、表达式与数据类型](02_basics/README.md) | 返回的 3 是数值还是位置？ | [14 节程序](02_basics/examples/values.m) | [分节日志](02_basics/assets/values_log.txt) |
-| 🔴 | [第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
+| 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 3.1　两笔读数各有一个上限，为什么会得到四个判断？ | [分节程序](03_logic/examples/relations.m) | [分节日志](03_logic/assets/relations_log.txt) |
+| 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
 | 🔴 | [第 6 章　数据可视化](06_graphics/README.md) | 两个测量点之间，图上画出的数是谁算的？ | [程序](06_graphics/examples/p06_lab.m) | [日志](06_graphics/examples/p06_lab.txt) |
@@ -56,9 +57,19 @@
 - 2.6　[字符与字符串](02_basics/2.6_字符、字符串与数值转换/01_字符与字符串.md) · [文本转数值](02_basics/2.6_字符、字符串与数值转换/02_文本转数值.md)
 - [例 2.7 与章末练习](02_basics/章末_小结与练习/01_小结与练习.md) · [参考解答](02_basics/章末_小结与练习/02_参考解答.md)
 
-[下一章提纲　关系、逻辑与选择](第3章分节提纲.md) · [原版逻辑判断与存取复习](02_statements/README.md)
+[原版逻辑判断与存取复习](02_statements/README.md)
 
-## 3 数学表达式、内置函数与公式验证
+## 3 关系运算、逻辑运算与选择结构
+
+[章目录](03_logic/README.md) · [例 3.1～3.3](../CASES.md#第-3-章-关系运算逻辑运算与选择结构) · [3.2～3.8 分节提纲](第3章分节提纲.md#32-逻辑运算与真值表)
+
+- [3.1.1 关系表达式与 `logical`](03_logic/3.1_关系运算符与逻辑值/01_关系表达式.md)
+- [3.1.2 六种比较与端点](03_logic/3.1_关系运算符与逻辑值/02_六种比较.md)
+- [3.1.3 输入怎样配对](03_logic/3.1_关系运算符与逻辑值/03_输入怎样配对.md)
+- [3.1.4 比较的适用条件、绝对容差与 `NaN`](03_logic/3.1_关系运算符与逻辑值/04_比较的适用条件.md)
+- [3.1 小结与练习](03_logic/3.1_关系运算符与逻辑值/05_小结与练习.md)
+
+## 原第 3 章 数学表达式、内置函数与公式验证
 
 - [3.1 拆读表达式](03_formulas/3.1_拆读表达式/01_表达式与分组.md)
 - [3.2 转写纸面公式](03_formulas/3.2_转写纸面公式/01_分数线与根号.md)

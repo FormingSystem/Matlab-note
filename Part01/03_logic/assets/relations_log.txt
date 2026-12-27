@@ -1,0 +1,131 @@
+3.1　关系运算符与逻辑值
+MATLAB R2026b (win64)
+
+【01】算术、比较、赋值
+p =
+  logical
+   1
+q =
+  logical
+   0
+pair =
+  1×2 logical 数组
+   1   0
+kind =
+    'logical'
+dims =
+     1     2
+
+【02】逻辑转换与比较
+nonzero =
+  1×3 logical 数组
+   1   0   1
+positive =
+  1×3 logical 数组
+   0   0   1
+same =
+  1×2 logical 数组
+   1   0
+numType =
+    'double'
+flagType =
+    'logical'
+
+【03】赋值前后的比较
+before =
+  logical
+   0
+saved =
+   254
+after =
+  logical
+   1
+x =
+   255
+
+【04】例 3.1　六行对应六种关系
+r =
+  6×3 logical 数组
+   1   0   0
+   1   1   0
+   0   1   0
+   1   0   1
+   0   1   1
+   0   0   1
+
+【05】例 3.2　同列配对，行列展开
+one =
+  2×1 logical 数组
+   1
+   0
+two =
+  2×1 logical 数组
+   1
+   1
+gridOK =
+  2×2 logical 数组
+   1   1
+   0   1
+cell21 =
+  logical
+   0
+
+【06】舍入与测量容差
+exact =
+  logical
+   0
+gap =
+   5.5511e-17
+err =
+    0.2500         0    0.2500    0.5000
+inside =
+  1×4 logical 数组
+   1   1   1   0
+
+【07】例 3.3　保留原文
+v =
+     2   NaN   NaN
+same =
+  1×3 logical 数组
+   1   0   0
+other =
+  1×3 logical 数组
+   0   1   1
+bad =
+  1×3 logical 数组
+   0   1   1
+
+【08】例 3.3　逐个核对非数
+order =
+  1×6 logical 数组
+   0   0   0   1   0   0
+self =
+  1×2 logical 数组
+   0   1
+test =
+  1×3 logical 数组
+   1   0   0
+
+【边界】尺寸不兼容、空数组、非数和容差端点
+c=4, [2+3 >= c, 2+3 > c] → [1 1]
+uint8([254 255 256]) → [254 255 255]
+z-2=NaN, abs(z-2)=NaN, abs(z-2)<=0.25 → 0
+z=NaN, [z<1, z>3, z>=1, z<=3] → [0 0 0 0]
+x=[2;4], u=[3;5;6], ok=x<=u → MATLAB:sizeDimensionsMustMatch，ok 保留旧值 99
+对于此运算，数组的大小不兼容。
+u=[3;5]，重算 ok=x<=u → [1;1]
+size((3:2)<=5) → [1 0]
+logical(NaN) → MATLAB:nologicalnan
+abs((0.1+0.2)-0.3) → 5.5511151231257827e-17
+u=[1.75 2 2.25 2.5], abs(u-2)<0.25 → [0 1 0 0]
+【练习】温度上限、允许误差和数值文本
+R1 x=4, [p q]=[1 1]
+R1 改写后 x=3, [p q]=[1 0]
+R2 rpm>=600 → [0 1 1]
+t=[12;18;15], u=[12;17;16], t<=u → [1;0;1]
+u=[12 17 16], t<=u → [1 1 1;0 0 0;0 1 1]
+v=[2.125 1.875 2.25], abs(v-2)<=0.125 → [1 1 0]
+raw=["0" "ERR" "NaN" "-1"], x=str2double(raw) → [0 NaN NaN -1]
+isnan(x) → [0 1 1 0], x~=0 → [0 1 1 1]
+fault=[0 0 0 1], source="-1"
+RELATIONS_OK sections=8
