@@ -1636,6 +1636,8 @@ function logic_check(root)
     distance
     assert(raw == 3 && ~reverse && distance == 3)
 
+    short_circuit_check(root)
+
     disp('【补充阅读　原编号 2.5.3–12】')
     disp('【2.5.3　只有温度达到阈值】')
     disp('>> temp = 80;')
@@ -1981,6 +1983,500 @@ function logic_check(root)
     assert((any(r) & any(w)) && any(r & w))
 end
 
+function short_circuit_check(root)
+    disp('【2.6.1　温度未到而电流已到】')
+    disp('>> temp = 79; amps = 3;')
+    temp = 79; amps = 3;
+    disp('>> hot = temp >= 80;')
+    hot = temp >= 80;
+    disp('>> high = amps >= 3;')
+    high = amps >= 3;
+    disp('>> alarm = hot || high;')
+    alarm = hot || high;
+    disp('>> lamp = false;')
+    lamp = false;
+    disp('>> if alarm')
+    disp('>>     lamp = true;')
+    disp('>> end')
+    if alarm
+        lamp = true;
+    end
+    disp('>> [hot high alarm lamp]')
+    [hot high alarm lamp]
+    assert(islogical(ans) && isequal(ans,[0 1 1 1]))
+
+    disp('【2.6.1　两路同时达到门限】')
+    disp('>> temp = 80; amps = 3;')
+    temp = 80; amps = 3;
+    disp('>> hot = temp >= 80;')
+    hot = temp >= 80;
+    disp('>> high = amps >= 3;')
+    high = amps >= 3;
+    disp('>> alarm = hot || high;')
+    alarm = hot || high;
+    disp('>> lamp = false;')
+    lamp = false;
+    disp('>> if alarm')
+    disp('>>     lamp = true;')
+    disp('>> end')
+    if alarm
+        lamp = true;
+    end
+    disp('>> [hot high alarm lamp]')
+    [hot high alarm lamp]
+    assert(islogical(ans) && isequal(ans,[1 1 1 1]))
+
+    disp('【2.6.1　首项和空数组】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> v(1)')
+    v(1)
+    disp('>> isempty(v)')
+    isempty(v)
+    assert(v(1) == 3 && ~ans)
+    disp('>> v = [];')
+    v = [];
+    disp('>> size(v)')
+    size(v)
+    disp('>> isempty(v)')
+    isempty(v)
+    assert(ans && isequal(size(v),[0 0]))
+
+    disp('【2.6.1　空包与两种首码的重试判据】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(retry)
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(~retry)
+    disp('>> v = [1 3];')
+    v = [1 3];
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(retry)
+
+    disp('【2.6.2　使能后等待就绪】')
+    disp('>> enabled = true; ready = false;')
+    enabled = true; ready = false;
+    disp('>> start = enabled && ready')
+    start = enabled && ready
+    assert(~start)
+    disp('>> ready = true;')
+    ready = true;
+    disp('>> start = enabled && ready')
+    start = enabled && ready
+    assert(start)
+
+    disp('【2.6.2　从空包到首码为 3】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> hasData = isempty(v) == false;')
+    hasData = isempty(v) == false;
+    disp('>> hit = hasData && (v(1) >= 3)')
+    hit = hasData && (v(1) >= 3)
+    assert(~hasData && ~hit)
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> hasData = isempty(v) == false;')
+    hasData = isempty(v) == false;
+    disp('>> hit = hasData && (v(1) >= 3)')
+    hit = hasData && (v(1) >= 3)
+    assert(hasData && hit)
+
+    disp('【2.6.2　只检查首码下限】')
+    disp('>> v = [1 3];')
+    v = [1 3];
+    disp('>> hasData = isempty(v) == false;')
+    hasData = isempty(v) == false;
+    disp('>> hit = hasData && (v(1) >= 3)')
+    hit = hasData && (v(1) >= 3)
+    assert(hasData && ~hit)
+    disp('>> v = 256;')
+    v = 256;
+    disp('>> hasData = isempty(v) == false;')
+    hasData = isempty(v) == false;
+    disp('>> hit = hasData && (v(1) >= 3)')
+    hit = hasData && (v(1) >= 3)
+    assert(hasData && hit)
+
+    disp('【2.6.2　一排判断与一个判断的尺寸】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> flags = v >= 3')
+    flags = v >= 3
+    disp('>> size(flags)')
+    size(flags)
+    assert(islogical(flags) && isequal(flags,[1 0]) && isequal(ans,[1 2]))
+    disp('>> size(v(1) >= 3)')
+    size(v(1) >= 3)
+    assert(isequal(ans,[1 1]))
+
+    disp('【2.6.2　把整排判断交给短路与】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> ok = (v >= 0) && (v <= 255)')
+    try
+        ok = (v >= 0) && (v <= 255)
+        error('logic:ExpectedScalarError','短路与应拒绝向量操作数')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:nonLogicalConditional'))
+        disp(err.message)
+    end
+    assert(~isscalar(v >= 0))
+
+    disp('【2.6.2　改为只检查首项】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> ok = (v(1) >= 0) && (v(1) <= 255)')
+    ok = (v(1) >= 0) && (v(1) <= 255)
+    assert(islogical(ok) && isscalar(ok) && ok)
+
+    scalar_range_check
+    negation_check
+    guarded_index_check
+    packet_action_check(root)
+end
+
+function scalar_range_check
+    disp('【2.6.3　上界外的一个整数】')
+    disp('>> code = 256;')
+    code = 256;
+    disp('>> left = 0 <= code')
+    left = 0 <= code
+    disp('>> inside = left && (code <= 255)')
+    inside = left && (code <= 255)
+    disp('>> outside = (code < 0) || (code > 255)')
+    outside = (code < 0) || (code > 255)
+    assert(left && ~inside && outside)
+
+    disp('【2.6.3　左右端点分别取等】')
+    disp('>> code = 0;')
+    code = 0;
+    disp('>> [0 <= code && code < 255, 0 < code && code <= 255]')
+    [0 <= code && code < 255, 0 < code && code <= 255]
+    assert(isequal(ans,[1 0]))
+    disp('>> code = 255;')
+    code = 255;
+    disp('>> [0 <= code && code < 255, 0 < code && code <= 255]')
+    [0 <= code && code < 255, 0 < code && code <= 255]
+    assert(isequal(ans,[0 1]))
+
+    disp('【2.6.3　拆开连写比较】')
+    disp('>> code = 256;')
+    code = 256;
+    disp('>> left = 0 <= code;')
+    left = 0 <= code;
+    disp('>> [left, left <= 255]')
+    [left, left <= 255]
+    assert(isequal(ans,[1 1]))
+    disp('>> wrong = 0 <= code <= 255')
+    wrong = 0 <= code <= 255
+    disp('>> right = 0 <= code && code <= 255')
+    right = 0 <= code && code <= 255
+    assert(wrong && ~right)
+
+    disp('【2.6.3　在范围内还要看整数性】')
+    disp('>> code = 2.5;')
+    code = 2.5;
+    disp('>> inside = 0 <= code && code <= 255;')
+    inside = 0 <= code && code <= 255;
+    disp('>> whole = code == fix(code);')
+    whole = code == fix(code);
+    disp('>> [inside whole]')
+    [inside whole]
+    disp('>> valid = inside && whole')
+    valid = inside && whole
+    assert(inside && ~whole && ~valid)
+
+    % -1 与 256 在闭区间外，0 与 255 是首尾两个允许值。
+    for code = [-1 0 255 256]
+        inside = (0 <= code) && (code <= 255);
+        outside = (code < 0) || (code > 255);
+        assert(inside == ismember(code,[0 255]) && outside == ~inside)
+        assert(0 <= code <= 255)  % 连写比较会误收两个越界码。
+    end
+end
+
+function negation_check
+    disp('【2.6.4　只否定使能与否定整个条件】')
+    disp('>> enabled = true; ready = false;')
+    enabled = true; ready = false;
+    disp('>> allow = enabled && ready;')
+    allow = enabled && ready;
+    disp('>> local = (~enabled) && ready;')
+    local = (~enabled) && ready;
+    disp('>> block = ~(enabled && ready);')
+    block = ~(enabled && ready);
+    disp('>> [allow local block]')
+    [allow local block]
+    assert(isequal(ans,[0 0 1]))
+
+    disp('【2.6.4　将否定分别移入与和或】')
+    disp('>> enabled = false; ready = true;')
+    enabled = false; ready = true;
+    disp('>> a = ~(enabled && ready);')
+    a = ~(enabled && ready);
+    disp('>> b = (~enabled) || (~ready);')
+    b = (~enabled) || (~ready);
+    disp('>> c = ~(enabled || ready);')
+    c = ~(enabled || ready);
+    disp('>> d = (~enabled) && (~ready);')
+    d = (~enabled) && (~ready);
+    disp('>> [a b c d]')
+    [a b c d]
+    assert(isequal(ans,[1 1 0 0]))
+
+    disp('【2.6.4　取反和排除故障码】')
+    disp('>> code = -1;')
+    code = -1;
+    disp('>> [~code, code ~= -1, ~(code == -1)]')
+    [~code, code ~= -1, ~(code == -1)]
+    assert(isequal(ans,[0 0 0]))
+    disp('>> code = 0;')
+    code = 0;
+    disp('>> [~code, code ~= -1, ~(code == -1)]')
+    [~code, code ~= -1, ~(code == -1)]
+    assert(isequal(ans,[1 1 1]))
+    disp('>> code = 256;')
+    code = 256;
+    disp('>> [~code, code ~= -1, ~(code == -1)]')
+    [~code, code ~= -1, ~(code == -1)]
+    assert(isequal(ans,[0 1 1]))
+
+    disp('【2.6.5　先取反还是先比较】')
+    disp('>> temp = 79;')
+    temp = 79;
+    disp('>> [~temp, ~temp >= 80, ~(temp >= 80)]')
+    [~temp, ~temp >= 80, ~(temp >= 80)]
+    assert(isequal(ans,[0 0 1]))
+    disp('>> temp = 80;')
+    temp = 80;
+    disp('>> [~temp, ~temp >= 80, ~(temp >= 80)]')
+    [~temp, ~temp >= 80, ~(temp >= 80)]
+    assert(isequal(ans,[0 0 0]))
+
+    disp('【2.6.5　总开关能否管住过温报警】')
+    disp('>> temp = 80; amps = 2; armed = false;')
+    temp = 80; amps = 2; armed = false;
+    disp('>> hot = temp >= 80; high = amps >= 3;')
+    hot = temp >= 80; high = amps >= 3;
+    disp('>> a = hot || high && armed;')
+    a = hot || high && armed;
+    disp('>> b = hot || (high && armed);')
+    b = hot || (high && armed);
+    disp('>> c = (hot || high) && armed;')
+    c = (hot || high) && armed;
+    disp('>> [a b c]')
+    [a b c]
+    assert(isequal(ans,[1 1 0]))
+
+    disp('【2.6.5　仅电流达到门限时再试】')
+    disp('>> temp = 79; amps = 3; armed = false;')
+    temp = 79; amps = 3; armed = false;
+    disp('>> hot = temp >= 80; high = amps >= 3;')
+    hot = temp >= 80; high = amps >= 3;
+    disp('>> a = hot || high && armed;')
+    a = hot || high && armed;
+    disp('>> c = (hot || high) && armed;')
+    c = (hot || high) && armed;
+    disp('>> [a c]')
+    [a c]
+    assert(isequal(ans,[0 0]))
+
+    % 两个输入的四种组合都要验证，不能只看一个能区分分组的例子。
+    cases = logical([0 0 0 0; 0 1 1 0; 1 0 1 0; 1 1 1 1]);
+    for k = 1:size(cases,1)
+        a = cases(k,1);
+        b = cases(k,2);
+        assert((a || b) == cases(k,3) && (a && b) == cases(k,4))
+        assert(~(a || b) == (~a && ~b) && ~(a && b) == (~a || ~b))
+        for armed = [false true]
+            assert((a || b && armed) == (a || (b && armed)))
+        end
+    end
+end
+
+function guarded_index_check
+    disp('【2.6.6　空包时两条语句都跳过首项】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> isempty(v)')
+    isempty(v)
+    disp('>> hit = ~isempty(v) && (v(1) >= 3)')
+    hit = ~isempty(v) && (v(1) >= 3)
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(~hit && retry)
+
+    disp('【2.6.6　先读首项再查非空，命中标志保留旧值】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> hit = true;')
+    hit = true;
+    disp('>> hit = (v(1) >= 3) && ~isempty(v)')
+    try
+        hit = (v(1) >= 3) && ~isempty(v)
+        error('logic:ExpectedIndexError','先读取空包的首项应越界')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:badsubscript'))
+        disp(err.message)
+    end
+    disp('>> hit')
+    hit
+    assert(islogical(hit) && hit)
+
+    disp('【2.6.6　先读首项再查空包，重试标志保留旧值】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> retry = false;')
+    retry = false;
+    disp('>> retry = (v(1) < 3) || isempty(v)')
+    try
+        retry = (v(1) < 3) || isempty(v)
+        error('logic:ExpectedIndexError','先读取空包的首项应越界')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:badsubscript'))
+        disp(err.message)
+    end
+    disp('>> retry')
+    retry
+    assert(islogical(retry) && ~retry)
+
+    disp('【2.6.6　没有旧值时失败的赋值不会创建变量】')
+    disp('>> clear hit')
+    clear hit
+    disp('>> v = [];')
+    v = [];
+    disp('>> hit = (v(1) >= 3) && ~isempty(v)')
+    try
+        hit = (v(1) >= 3) && ~isempty(v)
+        error('logic:ExpectedIndexError','先读取空包的首项应越界')
+    catch err
+        assert(strcmp(err.identifier,'MATLAB:badsubscript'))
+        disp(err.message)
+    end
+    disp('>> exist(''hit'',''var'')')
+    exist('hit','var')
+    assert(ans == 0)
+
+    disp('【2.6.6　首码为 3 时两条语句都读首项】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> isempty(v)')
+    isempty(v)
+    disp('>> hit = ~isempty(v) && (v(1) >= 3)')
+    hit = ~isempty(v) && (v(1) >= 3)
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(hit && ~retry)
+
+    disp('【2.6.6　赋值和分支中的短路与】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> hit = ~isempty(v) && (v(1) >= 3);')
+    hit = ~isempty(v) && (v(1) >= 3);
+    disp('>> lamp = false;')
+    lamp = false;
+    disp('>> if ~isempty(v) && (v(1) >= 3)')
+    disp('>>     lamp = true;')
+    disp('>> end')
+    if ~isempty(v) && (v(1) >= 3)
+        lamp = true;
+    end
+    disp('>> [hit lamp]')
+    [hit lamp]
+    assert(~hit && ~lamp)
+
+end
+
+function packet_action_check(root)
+    disp('【2.6.7　读程序　改变开关后重算】')
+    disp('>> v = [2 8]; armed = true;')
+    v = [2 8]; armed = true;
+    disp('>> risk = armed && (isempty(v) || v(1) < 3)')
+    risk = armed && (isempty(v) || v(1) < 3)
+    assert(risk)
+    disp('>> armed = false;')
+    armed = false;
+    disp('>> risk = armed && (isempty(v) || v(1) < 3)')
+    risk = armed && (isempty(v) || v(1) < 3)
+    assert(~risk)
+
+    disp('【2.6.7　改错　先查空包再读首码】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(retry)
+    disp('>> v = [3 2];')
+    v = [3 2];
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(~retry)
+
+    packetScript = fullfile(root,'02_statements','examples','packet_action.m');
+    blocked = []; accept = [];
+    disp('【2.6.7　编程　未使能时禁止采样】')
+    disp('>> enabled = false; ready = true;')
+    enabled = false; ready = true;
+    disp('>> v = [];')
+    v = [];
+    disp('>> packet_action')
+    run(packetScript)
+    assert(isequal([blocked retry accept],[1 0 0]))
+
+    disp('【2.6.7　编程　空包、故障码、零和下限】')
+    disp('>> enabled = true; ready = true;')
+    enabled = true; ready = true;
+    disp('>> v = []; packet_action')
+    v = []; run(packetScript)
+    assert(isequal([blocked retry accept],[0 1 0]))
+    disp('>> v = -1; packet_action')
+    v = -1; run(packetScript)
+    assert(isequal([blocked retry accept],[0 1 0]))
+    disp('>> v = 0; packet_action')
+    v = 0; run(packetScript)
+    assert(isequal([blocked retry accept],[0 1 0]))
+    disp('>> v = [3 1]; packet_action')
+    v = [3 1]; run(packetScript)
+    assert(isequal([blocked retry accept],[0 0 1]))
+
+    disp('【2.6.7　编程　上限、越界和未就绪】')
+    disp('>> enabled = true; ready = true;')
+    enabled = true; ready = true;
+    disp('>> v = 255; packet_action')
+    v = 255; run(packetScript)
+    assert(isequal([blocked retry accept],[0 0 1]))
+    disp('>> v = 256; packet_action')
+    v = 256; run(packetScript)
+    assert(isequal([blocked retry accept],[0 1 0]))
+    disp('>> ready = false;')
+    ready = false;
+    disp('>> v = 3; packet_action')
+    v = 3; run(packetScript)
+    assert(isequal([blocked retry accept],[1 0 0]))
+
+    % 清除 v 后重跑，连 isempty(v) 也不能求值。先设相反的旧状态。
+    clear v
+    enabled = false; ready = true;
+    blocked = false; retry = true; accept = true;
+    evalc('run(packetScript)');
+    assert(isequal([blocked retry accept],[1 0 0]) && ~exist('v','var'))
+
+    % 允许采样时覆盖下限两侧，再把同一对首尾码交换位置。
+    enabled = true;
+    for packet = {[2 3],[3 2],254}
+        v = packet{1};
+        evalc('run(packetScript)');
+        assert(islogical([blocked retry accept]) && nnz([blocked retry accept]) == 1)
+        assert(~blocked && retry == (v(1) == 2) && accept == ~retry)
+    end
+end
+
 function archive_check
     % 两个空目录模拟重开前后的不同位置。回到原目录后只清理本次的文件。
     original = pwd;
@@ -1990,6 +2486,7 @@ function archive_check
     cleanup = onCleanup(@() close_archive(original,savedDir,otherDir)); %#ok<NASGU>
     cd(savedDir)
     format short
+    disp('【补充阅读　原编号 2.6.1–8】')
     disp('【2.6.1　封存前核对类型、尺寸和名称】')
     disp('>> raw = [-1 0 3];')
     raw = [-1 0 3];

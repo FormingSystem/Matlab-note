@@ -56,9 +56,15 @@
 - [2.5.3 逻辑标量 `logical`](02_statements/12b_逻辑标量.md) · [2.5.4 第一次选择 `if … end`](02_statements/12c_第一次选择.md) · [指示灯脚本](02_statements/examples/lamp_once.m)
 - [从 C/C++ 查写法　`!` 对应 `~`，`!=` 对应 `~=`](02_statements/12_比较和文本.md)
 
+[2.6 标量逻辑运算符与短路求值](02_statements/12d_短路或.md)
+
+- [2.6.1 短路或 `||`](02_statements/12d_短路或.md) · [2.6.2 短路与 `&&`](02_statements/12e_短路与.md) · [2.6.3 用短路与写范围](02_statements/12f_用短路与写范围.md)
+- [2.6.4 逻辑非 `~` 和不等 `~=`](02_statements/12g_逻辑非和不等.md) · [2.6.5 优先级和括号](02_statements/12h_优先级和括号.md)
+- [2.6.6 求值顺序与安全访问](02_statements/12i_求值顺序与安全访问.md) · [2.6.7 综合与练习](02_statements/12j_综合与练习.md) · [采样判定脚本](02_statements/examples/packet_action.m)
+
 **补充阅读（原编号 2.5.3–12）**　[与 `&`、或 `|`、非 `~` 和括号](02_statements/13_与或非和括号.md) · [逐项判断与整组判断](02_statements/14_逐项判断与整组判断.md) · [短路与 `&&` 和短路或 `||`](02_statements/15_短路求值.md) · [文本与读数](02_statements/16_文本与读数.md) · [判断与读数练习](02_statements/17_判断与读数练习.md)
 
-**原编号 2.6**　[保存和恢复](02_statements/18_保存和恢复.md) · [重开与选择读取](02_statements/19_重开与选择读取.md) · [更新文件与核对记录](02_statements/20_更新文件与核对记录.md) · [存取练习与整章复算](02_statements/21_存取练习与整章复算.md)
+**补充阅读（原编号 2.6）**　[保存和恢复](02_statements/18_保存和恢复.md) · [重开与选择读取](02_statements/19_重开与选择读取.md) · [更新文件与核对记录](02_statements/20_更新文件与核对记录.md) · [存取练习与整章复算](02_statements/21_存取练习与整章复算.md)
 
 [章末小结与练习](02_statements/22_小结与练习.md) · [读程序复习题解答](02_statements/23_读程序复习题解答.md) · [编程练习解答](02_statements/24_编程练习解答.md) · [三题复算脚本](02_statements/examples/p02_practice.m)
 

@@ -1060,6 +1060,399 @@ reverse =
 distance =
      3
 
+【2.6.1　温度未到而电流已到】
+>> temp = 79; amps = 3;
+>> hot = temp >= 80;
+>> high = amps >= 3;
+>> alarm = hot || high;
+>> lamp = false;
+>> if alarm
+>>     lamp = true;
+>> end
+>> [hot high alarm lamp]
+ans =
+  1×4 logical 数组
+   0   1   1   1
+
+【2.6.1　两路同时达到门限】
+>> temp = 80; amps = 3;
+>> hot = temp >= 80;
+>> high = amps >= 3;
+>> alarm = hot || high;
+>> lamp = false;
+>> if alarm
+>>     lamp = true;
+>> end
+>> [hot high alarm lamp]
+ans =
+  1×4 logical 数组
+   1   1   1   1
+
+【2.6.1　首项和空数组】
+>> v = [3 1];
+>> v(1)
+ans =
+     3
+>> isempty(v)
+ans =
+  logical
+   0
+>> v = [];
+>> size(v)
+ans =
+     0     0
+>> isempty(v)
+ans =
+  logical
+   1
+
+【2.6.1　空包与两种首码的重试判据】
+>> v = [];
+>> retry = isempty(v) || (v(1) < 3)
+retry =
+  logical
+   1
+>> v = [3 1];
+>> retry = isempty(v) || (v(1) < 3)
+retry =
+  logical
+   0
+>> v = [1 3];
+>> retry = isempty(v) || (v(1) < 3)
+retry =
+  logical
+   1
+
+【2.6.2　使能后等待就绪】
+>> enabled = true; ready = false;
+>> start = enabled && ready
+start =
+  logical
+   0
+>> ready = true;
+>> start = enabled && ready
+start =
+  logical
+   1
+
+【2.6.2　从空包到首码为 3】
+>> v = [];
+>> hasData = isempty(v) == false;
+>> hit = hasData && (v(1) >= 3)
+hit =
+  logical
+   0
+>> v = [3 1];
+>> hasData = isempty(v) == false;
+>> hit = hasData && (v(1) >= 3)
+hit =
+  logical
+   1
+
+【2.6.2　只检查首码下限】
+>> v = [1 3];
+>> hasData = isempty(v) == false;
+>> hit = hasData && (v(1) >= 3)
+hit =
+  logical
+   0
+>> v = 256;
+>> hasData = isempty(v) == false;
+>> hit = hasData && (v(1) >= 3)
+hit =
+  logical
+   1
+
+【2.6.2　一排判断与一个判断的尺寸】
+>> v = [3 1];
+>> flags = v >= 3
+flags =
+  1×2 logical 数组
+   1   0
+>> size(flags)
+ans =
+     1     2
+>> size(v(1) >= 3)
+ans =
+     1     1
+
+【2.6.2　把整排判断交给短路与】
+>> v = [3 1];
+>> ok = (v >= 0) && (v <= 255)
+短路 AND (&&)和 OR (||)运算符的操作数必须可转换为逻辑标量。请使用 ANY 或 ALL 函数将数组操作数简化为逻辑标量。对于按元素运算，请改用 AND (&)和 OR (|)运算符。
+
+【2.6.2　改为只检查首项】
+>> v = [3 1];
+>> ok = (v(1) >= 0) && (v(1) <= 255)
+ok =
+  logical
+   1
+
+【2.6.3　上界外的一个整数】
+>> code = 256;
+>> left = 0 <= code
+left =
+  logical
+   1
+>> inside = left && (code <= 255)
+inside =
+  logical
+   0
+>> outside = (code < 0) || (code > 255)
+outside =
+  logical
+   1
+
+【2.6.3　左右端点分别取等】
+>> code = 0;
+>> [0 <= code && code < 255, 0 < code && code <= 255]
+ans =
+  1×2 logical 数组
+   1   0
+>> code = 255;
+>> [0 <= code && code < 255, 0 < code && code <= 255]
+ans =
+  1×2 logical 数组
+   0   1
+
+【2.6.3　拆开连写比较】
+>> code = 256;
+>> left = 0 <= code;
+>> [left, left <= 255]
+ans =
+  1×2 logical 数组
+   1   1
+>> wrong = 0 <= code <= 255
+wrong =
+  logical
+   1
+>> right = 0 <= code && code <= 255
+right =
+  logical
+   0
+
+【2.6.3　在范围内还要看整数性】
+>> code = 2.5;
+>> inside = 0 <= code && code <= 255;
+>> whole = code == fix(code);
+>> [inside whole]
+ans =
+  1×2 logical 数组
+   1   0
+>> valid = inside && whole
+valid =
+  logical
+   0
+
+【2.6.4　只否定使能与否定整个条件】
+>> enabled = true; ready = false;
+>> allow = enabled && ready;
+>> local = (~enabled) && ready;
+>> block = ~(enabled && ready);
+>> [allow local block]
+ans =
+  1×3 logical 数组
+   0   0   1
+
+【2.6.4　将否定分别移入与和或】
+>> enabled = false; ready = true;
+>> a = ~(enabled && ready);
+>> b = (~enabled) || (~ready);
+>> c = ~(enabled || ready);
+>> d = (~enabled) && (~ready);
+>> [a b c d]
+ans =
+  1×4 logical 数组
+   1   1   0   0
+
+【2.6.4　取反和排除故障码】
+>> code = -1;
+>> [~code, code ~= -1, ~(code == -1)]
+ans =
+  1×3 logical 数组
+   0   0   0
+>> code = 0;
+>> [~code, code ~= -1, ~(code == -1)]
+ans =
+  1×3 logical 数组
+   1   1   1
+>> code = 256;
+>> [~code, code ~= -1, ~(code == -1)]
+ans =
+  1×3 logical 数组
+   0   1   1
+
+【2.6.5　先取反还是先比较】
+>> temp = 79;
+>> [~temp, ~temp >= 80, ~(temp >= 80)]
+ans =
+  1×3 logical 数组
+   0   0   1
+>> temp = 80;
+>> [~temp, ~temp >= 80, ~(temp >= 80)]
+ans =
+  1×3 logical 数组
+   0   0   0
+
+【2.6.5　总开关能否管住过温报警】
+>> temp = 80; amps = 2; armed = false;
+>> hot = temp >= 80; high = amps >= 3;
+>> a = hot || high && armed;
+>> b = hot || (high && armed);
+>> c = (hot || high) && armed;
+>> [a b c]
+ans =
+  1×3 logical 数组
+   1   1   0
+
+【2.6.5　仅电流达到门限时再试】
+>> temp = 79; amps = 3; armed = false;
+>> hot = temp >= 80; high = amps >= 3;
+>> a = hot || high && armed;
+>> c = (hot || high) && armed;
+>> [a c]
+ans =
+  1×2 logical 数组
+   0   0
+
+【2.6.6　空包时两条语句都跳过首项】
+>> v = [];
+>> isempty(v)
+ans =
+  logical
+   1
+>> hit = ~isempty(v) && (v(1) >= 3)
+hit =
+  logical
+   0
+>> retry = isempty(v) || (v(1) < 3)
+retry =
+  logical
+   1
+
+【2.6.6　先读首项再查非空，命中标志保留旧值】
+>> v = [];
+>> hit = true;
+>> hit = (v(1) >= 3) && ~isempty(v)
+索引超出数组范围。
+>> hit
+hit =
+  logical
+   1
+
+【2.6.6　先读首项再查空包，重试标志保留旧值】
+>> v = [];
+>> retry = false;
+>> retry = (v(1) < 3) || isempty(v)
+索引超出数组范围。
+>> retry
+retry =
+  logical
+   0
+
+【2.6.6　没有旧值时失败的赋值不会创建变量】
+>> clear hit
+>> v = [];
+>> hit = (v(1) >= 3) && ~isempty(v)
+索引超出数组范围。
+>> exist('hit','var')
+ans =
+     0
+
+【2.6.6　首码为 3 时两条语句都读首项】
+>> v = [3 1];
+>> isempty(v)
+ans =
+  logical
+   0
+>> hit = ~isempty(v) && (v(1) >= 3)
+hit =
+  logical
+   1
+>> retry = isempty(v) || (v(1) < 3)
+retry =
+  logical
+   0
+
+【2.6.6　赋值和分支中的短路与】
+>> v = [];
+>> hit = ~isempty(v) && (v(1) >= 3);
+>> lamp = false;
+>> if ~isempty(v) && (v(1) >= 3)
+>>     lamp = true;
+>> end
+>> [hit lamp]
+ans =
+  1×2 logical 数组
+   0   0
+
+【2.6.7　读程序　改变开关后重算】
+>> v = [2 8]; armed = true;
+>> risk = armed && (isempty(v) || v(1) < 3)
+risk =
+  logical
+   1
+>> armed = false;
+>> risk = armed && (isempty(v) || v(1) < 3)
+risk =
+  logical
+   0
+
+【2.6.7　改错　先查空包再读首码】
+>> v = [];
+>> retry = isempty(v) || (v(1) < 3)
+retry =
+  logical
+   1
+>> v = [3 2];
+>> retry = isempty(v) || (v(1) < 3)
+retry =
+  logical
+   0
+
+【2.6.7　编程　未使能时禁止采样】
+>> enabled = false; ready = true;
+>> v = [];
+>> packet_action
+ans =
+  1×3 logical 数组
+   1   0   0
+
+【2.6.7　编程　空包、故障码、零和下限】
+>> enabled = true; ready = true;
+>> v = []; packet_action
+ans =
+  1×3 logical 数组
+   0   1   0
+>> v = -1; packet_action
+ans =
+  1×3 logical 数组
+   0   1   0
+>> v = 0; packet_action
+ans =
+  1×3 logical 数组
+   0   1   0
+>> v = [3 1]; packet_action
+ans =
+  1×3 logical 数组
+   0   0   1
+
+【2.6.7　编程　上限、越界和未就绪】
+>> enabled = true; ready = true;
+>> v = 255; packet_action
+ans =
+  1×3 logical 数组
+   0   0   1
+>> v = 256; packet_action
+ans =
+  1×3 logical 数组
+   0   1   0
+>> ready = false;
+>> v = 3; packet_action
+ans =
+  1×3 logical 数组
+   1   0   0
+
 【补充阅读　原编号 2.5.3–12】
 
 【2.5.3　只有温度达到阈值】
@@ -1384,6 +1777,8 @@ firstOK =
 >> channel
 channel =
     "03"
+
+【补充阅读　原编号 2.6.1–8】
 
 【2.6.1　封存前核对类型、尺寸和名称】
 >> raw = [-1 0 3];

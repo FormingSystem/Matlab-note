@@ -34,9 +34,15 @@
 - [2.5.3 逻辑标量 `logical`](Part01/02_statements/12b_逻辑标量.md) · [2.5.4 第一次选择 `if … end`](Part01/02_statements/12c_第一次选择.md) · [指示灯脚本](Part01/02_statements/examples/lamp_once.m)
 - [从 C/C++ 查写法　`!` 对应 `~`，`!=` 对应 `~=`](Part01/02_statements/12_比较和文本.md)
 
+[2.6 标量逻辑运算符与短路求值](Part01/02_statements/12d_短路或.md)
+
+- [2.6.1 短路或 `||`](Part01/02_statements/12d_短路或.md) · [2.6.2 短路与 `&&`](Part01/02_statements/12e_短路与.md) · [2.6.3 用短路与写范围](Part01/02_statements/12f_用短路与写范围.md)
+- [2.6.4 逻辑非 `~` 和不等 `~=`](Part01/02_statements/12g_逻辑非和不等.md) · [2.6.5 优先级和括号](Part01/02_statements/12h_优先级和括号.md)
+- [2.6.6 求值顺序与安全访问](Part01/02_statements/12i_求值顺序与安全访问.md) · [2.6.7 综合与练习](Part01/02_statements/12j_综合与练习.md) · [采样判定脚本](Part01/02_statements/examples/packet_action.m)
+
 **补充阅读（原编号 2.5.3–12）**　[与 `&`、或 `|`、非 `~` 和括号](Part01/02_statements/13_与或非和括号.md) · [逐项判断与整组判断](Part01/02_statements/14_逐项判断与整组判断.md) · [短路与 `&&` 和短路或 `||`](Part01/02_statements/15_短路求值.md) · [文本与读数](Part01/02_statements/16_文本与读数.md) · [判断与读数练习](Part01/02_statements/17_判断与读数练习.md)
 
-**原编号 2.6**　[保存和恢复](Part01/02_statements/18_保存和恢复.md) · [重开与选择读取](Part01/02_statements/19_重开与选择读取.md) · [更新文件与核对记录](Part01/02_statements/20_更新文件与核对记录.md) · [存取练习与整章复算](Part01/02_statements/21_存取练习与整章复算.md)
+**补充阅读（原编号 2.6）**　[保存和恢复](Part01/02_statements/18_保存和恢复.md) · [重开与选择读取](Part01/02_statements/19_重开与选择读取.md) · [更新文件与核对记录](Part01/02_statements/20_更新文件与核对记录.md) · [存取练习与整章复算](Part01/02_statements/21_存取练习与整章复算.md)
 
 [章末小结与练习](Part01/02_statements/22_小结与练习.md) · [读程序复习题解答](Part01/02_statements/23_读程序复习题解答.md) · [编程练习解答](Part01/02_statements/24_编程练习解答.md) · [三题复算脚本](Part01/02_statements/examples/p02_practice.m)
 
@@ -126,9 +132,13 @@
 | 刚好等于门限时算不算达标？ | [六种比较与容差](Part01/02_statements/12a_刚好等于门限.md) | 分别试门限下、门限上和刚好相等的值 |
 | 屏幕上同样是 1，为什么工作区的类型不同？ | [`logical`、`true` 和 `false`](Part01/02_statements/12b_逻辑标量.md) | 用 `class` 和 `size` 分开查类型与尺寸 |
 | 算出条件为假，指示灯就一定熄灭吗？ | [第一次用 `if` 选择语句](Part01/02_statements/12c_第一次选择.md) | 先让灯亮，再降到门限以下，查哪条语句给灯赋值 |
-| 怎样把温度和电流两路报警合起来？ | [门限比较](Part01/02_statements/12a_刚好等于门限.md) · [与、或、非和 `xor`](Part01/02_statements/13_与或非和括号.md) | 让两路同时达标，再移动括号 |
+| 怎样把温度和电流两路报警合起来？ | [门限比较](Part01/02_statements/12a_刚好等于门限.md) · [短路或 `\|\|`](Part01/02_statements/12d_短路或.md) · [与、或、非和 `xor`](Part01/02_statements/13_与或非和括号.md) | 让两路同时达标，再移动括号 |
+| 使能和就绪必须同时满足，怎样写？ | [短路与 `&&`](Part01/02_statements/12e_短路与.md) | 让左边的条件变成假，检查右边还会不会执行 |
+| 越界的码为什么也能通过范围检查？ | [用两次比较写区间](Part01/02_statements/12f_用短路与写范围.md) | 分别试两个端点，再试越界的值 |
+| C/C++ 里的 `!` 和 `!=` 在 MATLAB 里怎么写？ | [逻辑非 `~` 和不等 `~=`](Part01/02_statements/12g_逻辑非和不等.md) · [优先级和括号](Part01/02_statements/12h_优先级和括号.md) | 对照否定一个条件和否定整个表达式 |
 | 为什么没有一帧合格却显示有？ | [上下界、`fix`、`any` 和 `all`](Part01/02_statements/14_逐项判断与整组判断.md) | 检查满足条件的是不是同一帧 |
-| 怎样避免空包取首项？ | [`isempty`、`&&` 和 `\|\|`](Part01/02_statements/15_短路求值.md) | 分开测试空包、首项达标和只有第二项达标 |
+| 怎样避免空包取首项？ | [求值顺序与安全访问](Part01/02_statements/12i_求值顺序与安全访问.md) · [`isempty`、`&&` 和 `\|\|`](Part01/02_statements/15_短路求值.md) | 分开测试空包、首项达标和只有第二项达标 |
+| 什么时候禁止采样，什么时候重试或接受？ | [综合与练习](Part01/02_statements/12j_综合与练习.md) · [采样判定脚本](Part01/02_statements/examples/packet_action.m) | 先看使能与就绪，再换空包、边界码和故障码 |
 | 通道号和读数都要转成数吗？ | [`strlength`、`str2double` 与 `isnan`](Part01/02_statements/16_文本与读数.md) · [保存前的三帧练习](Part01/02_statements/17_判断与读数练习.md) | 保留前导零，分清故障与有效的零 |
 | 昨天保存的原码到哪里找？ | [`save` 与 `whos`](Part01/02_statements/18_保存和恢复.md) · [`isfile` 与 `load`](Part01/02_statements/19_重开与选择读取.md) | 重新打开 MATLAB，同时读出昨日三帧与今天的 99 |
 | 为什么补写标签后只剩一个变量？ | [普通保存与 `-append`](Part01/02_statements/20_更新文件与核对记录.md) · [存取练习](Part01/02_statements/21_存取练习与整章复算.md) | 对照两份文件，逐项核对故障位置 |

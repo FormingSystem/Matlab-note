@@ -130,6 +130,8 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 更新实验时，用同一命令将 `-batch` 后的内容换为 `"check_part1('write-logs')"`。全部断言通过后才写入导论、降温选读、七章与综合实验的十份 `assets/` 实测摘录和八份 `examples/pNN_lab.txt` 脚本回显。核对八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=18`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
 
+**清屏后保留完整输入。** 在 Windows 中文 R2026b 的独立练习会话中，把 `clearvars; clc` 和[两路报警清单](Part01/02_statements/12d_短路或.md#两项中有一项就够了)作为同一块粘贴并执行，可能只剩四项输出。命令窗口先显示整块输入，随后 `clc` 把它清掉。需要空工作区时只在隔离会话中单独执行 `clearvars; clc`，等 `>>` 返回，再粘贴并运行清单。拍摄前核对同一完整窗口中同时可见首行 `temp = 79; amps = 3;`、末行 `[hot high alarm lamp]`、结果 `0 1 1 1` 和下一行提示符。要观察旧值的连续实验，组内不要清空变量。
+
 **先保留报错时的工作区。** 在 Windows 中文 R2026b 中，按[大小写对照实验](Part01/02_statements/02_变量名与排错.md)建立 `steps = 1` 和 `offset_mm = 1.5`。没有变量或程序 `Steps` 时输入 `offset_mm = 1.5*Steps`，红字后可能出现“是不是想输入”并预填小写版本。建议此时还没执行，直接按 Enter 会重新计算，掩盖失败后的状态。先拍下报错和待执行行，按 End、Shift+Home、退格键清掉本行建议，确认只剩空白提示符再查 `offset_mm`。应读到旧值 1.5。另建 `Steps = 8;` 重试应得 12，改回小写后恢复 1.5。`check_part1` 复核数值与报错，预填建议和按键效果需在命令行另验。
 
 **单独验证语法错误和改正结果。** 在 Windows 中文 R2026b 按[标量算式](Part01/02_statements/03_标量算式.md#223-在电子尺上核对第一格)先执行 `x = 2;`，再单独输入 `3x`。缺乘号的语句若直接放入脚本，会在解析阶段阻止整份脚本执行。桌面核对红字和可能预填的 `3*x`，确认后按 Enter 应得 6。批处理用 `try` 内的 `eval('3x')` 单独解析这个固定反例，核对 `MATLAB:m_missing_operator`，再执行正常乘法。运行 `check_part1` 应出现 `P02_OK`，桌面另查按键前后的两张实拍，勿把预填建议当成批处理回显。
