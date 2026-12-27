@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">为什么 30° 和 150° 的正弦相同？</title>
+  <desc id="desc">以原点为圆心，半径为 1。逆时针从正 x 轴转过 30° 到达 P，转过 150° 到达 Q。两点的纵坐标都是 0.5，横坐标约为 0.8660 和 −0.8660。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="66" y="93" font-size="53" font-weight="bold">为什么 30° 和 150° 的正弦相同？</text>
+    <text x="1852" y="91" font-size="38" fill="#415e78" text-anchor="end">从正 x 轴量起，逆时针为正</text>
+    <path d="M68 139 L1852 139" fill="none" stroke="#b7ccda" stroke-width="3"/>
+    <path d="M1095 193 L1095 1014" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <!-- 单位圆半径为 360 像素。两条半径与正横轴的夹角分别为 30° 和 150°。 -->
+    <circle cx="547" cy="615" r="360" fill="#f6fafc" stroke="#9cb6ca" stroke-width="4"/>
+    <path d="M547 615 L858.769 435 L858.769 615 Z" fill="#e0f4ef"/>
+    <path d="M547 615 L235.231 435 L235.231 615 Z" fill="#fff0e5"/>
+    <path d="M57 615 L1034 615" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M1043 615 L1015 627 L1015 603 Z" fill="#25455f"/>
+    <path d="M547 1022 L547 181" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M547 172 L559 200 L535 200 Z" fill="#25455f"/>
+    <text x="1033" y="592" font-size="44" fill="#25455f" text-anchor="end" font-weight="bold">x</text>
+    <text x="572" y="201" font-size="44" fill="#25455f" font-weight="bold">y</text>
+    <circle cx="547" cy="615" r="8" fill="#25455f"/>
+    <text x="565" y="660" font-size="37" fill="#25455f">0</text>
+    <path d="M235.231 435 L858.769 435" fill="none" stroke="#415e78" stroke-width="4" stroke-dasharray="11 9"/>
+    <path d="M858.769 435 L858.769 615" fill="none" stroke="#00756c" stroke-width="4" stroke-dasharray="11 9"/>
+    <path d="M858.769 623 L858.769 591" fill="none" stroke="#00756c" stroke-width="4"/>
+    <path d="M858.769 591 L834.769 591" fill="none" stroke="#00756c" stroke-width="4"/>
+    <path d="M834.769 591 L834.769 615" fill="none" stroke="#00756c" stroke-width="4"/>
+    <path d="M547 615 L858.769 435" fill="none" stroke="#00756c" stroke-width="7"/>
+    <circle cx="858.769" cy="435" r="14" fill="#00756c" stroke="#fff" stroke-width="4"/>
+    <path d="M235.231 435 L235.231 615" fill="none" stroke="#b24612" stroke-width="4" stroke-dasharray="11 9"/>
+    <path d="M235.231 623 L235.231 591" fill="none" stroke="#b24612" stroke-width="4"/>
+    <path d="M235.231 591 L259.231 591" fill="none" stroke="#b24612" stroke-width="4"/>
+    <path d="M259.231 591 L259.231 615" fill="none" stroke="#b24612" stroke-width="4"/>
+    <path d="M547 615 L235.231 435" fill="none" stroke="#b24612" stroke-width="7"/>
+    <path d="M235.231 416 L254.231 435 L235.231 454 L216.231 435 Z" fill="#b24612" stroke="#fff" stroke-width="4"/>
+    <circle cx="547" cy="615" r="8" fill="#25455f"/>
+    <path d="M537 435 L557 435" fill="none" stroke="#25455f" stroke-width="4"/>
+    <text x="525" y="419" font-size="38" fill="#25455f" text-anchor="end">0.5</text>
+    <text x="527" y="244" font-size="36" fill="#25455f" text-anchor="end">1</text>
+    <text x="568" y="1011" font-size="36" fill="#25455f">−1</text>
+    <text x="269.231" y="672" font-size="36" fill="#b24612" text-anchor="middle" font-weight="bold">−0.8660</text>
+    <text x="824.769" y="672" font-size="36" fill="#00756c" text-anchor="middle" font-weight="bold">0.8660</text>
+    <text x="891.769" y="437" font-size="44" fill="#00756c" font-weight="bold">P</text>
+    <text x="203.231" y="437" font-size="44" fill="#b24612" text-anchor="end" font-weight="bold">Q</text>
+    <path d="M678 615 A131 131 0 0 0 444.831 533.009" stroke-width="6" fill="none" stroke="#b24612"/>
+    <path d="M433.551 549.5 L439.151 521.83 L457.309 534.251 Z" fill="#b24612"/>
+    <path d="M753 615 A206 206 0 0 0 734.545 529.778" stroke-width="6" fill="none" stroke="#00756c"/>
+    <path d="M725.401 512 L747.075 530.09 L727.511 540.152 Z" fill="#00756c"/>
+    <text x="797" y="569" font-size="38" fill="#00756c" text-anchor="middle" font-weight="bold">30°</text>
+    <text x="429" y="506" font-size="38" fill="#b24612" text-anchor="middle" font-weight="bold">150°</text>
+    <path d="M547 615 L367 926.769" fill="none" stroke="#7894a9" stroke-width="3" stroke-dasharray="6 8"/>
+    <text x="352" y="767" font-size="36" fill="#415e78" text-anchor="middle">半径 1</text>
+    <text x="1160" y="251" font-size="45" font-weight="bold">单位圆上的点 (x, y)</text>
+    <text x="1160" y="328" font-size="40">横坐标取余弦，纵坐标取正弦。</text>
+    <circle cx="1176" cy="411" r="14" fill="#00756c" stroke="#fff" stroke-width="4"/>
+    <text x="1215" y="425" font-size="42" fill="#00756c" font-weight="bold">P 点在原点右侧</text>
+    <text x="1160" y="503" font-size="44" font-family="Consolas, DejaVu Sans Mono, monospace">x = cosd(30)</text>
+    <text x="1580" y="503" font-size="43" fill="#00756c" font-weight="bold">≈ 0.8660</text>
+    <text x="1160" y="571" font-size="44" font-family="Consolas, DejaVu Sans Mono, monospace">y = sind(30)</text>
+    <text x="1580" y="571" font-size="43" font-weight="bold">= 0.5</text>
+    <path d="M1176 651 L1195 670 L1176 689 L1157 670 Z" fill="#b24612" stroke="#fff" stroke-width="4"/>
+    <text x="1215" y="684" font-size="42" fill="#b24612" font-weight="bold">Q 点在原点左侧</text>
+    <text x="1160" y="762" font-size="44" font-family="Consolas, DejaVu Sans Mono, monospace">x = cosd(150)</text>
+    <text x="1580" y="762" font-size="43" fill="#b24612" font-weight="bold">≈ −0.8660</text>
+    <text x="1160" y="830" font-size="44" font-family="Consolas, DejaVu Sans Mono, monospace">y = sind(150)</text>
+    <text x="1580" y="830" font-size="43" font-weight="bold">= 0.5</text>
+    <path d="M1160 615 L1845 615" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <path d="M1160 882 L1845 882" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <text x="1160" y="952" font-size="40" font-weight="bold">两点关于 y 轴对称，高度相同。</text>
+    <text x="1160" y="1016" font-size="37" fill="#415e78">只知道正弦值，无法区分这两个角。</text>
+  </g>
+</svg>
