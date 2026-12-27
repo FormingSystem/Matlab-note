@@ -2,7 +2,7 @@
 
 [全书目录](../CONTENTS.md)　·　[从导论读起](00_intro/README.md)　·　[按计算任务找方法](../CASES.md)　·　[复习区](../review/README.md)
 
-[第一篇新编目录](新编目录.md)按语言知识列出学习顺序。在[第 2 章](02_basics/README.md)学过表达式和数据类型后，转到第 3 章。先用[关系运算符](03_logic/3.1_关系运算符与逻辑值/01_关系表达式.md)比较数值，再用[与、或、非和异或](03_logic/3.2_逻辑运算与真值表/02_与或异或.md#四种输入一张真值表)组合条件。接下来比较[逐元素逻辑](03_logic/3.3_逐元素逻辑与短路求值/01_逐元素逻辑.md)和[短路求值](03_logic/3.3_逐元素逻辑与短路求值/02_短路与和短路或.md)，再按[运算优先级](03_logic/3.4_组合条件与运算优先级/01_运算符与分组.md)读懂[区间条件](03_logic/3.4_组合条件与运算优先级/03_区间条件.md)。3.5～3.8 见[分节提纲](第3章分节提纲.md#35-逐项判断与整组判断)。数学表达式与后续应用仍沿用原版章号。也可以[按符号找到例子](../CONTENTS.md#我想找一个符号)。
+[第一篇新编目录](新编目录.md)按语言知识列出学习顺序。在[第 2 章](02_basics/README.md)学过表达式和数据类型后，转到第 3 章。先用[关系运算符](03_logic/3.1_关系运算符与逻辑值/01_关系表达式.md)比较数值，再用[与、或、非和异或](03_logic/3.2_逻辑运算与真值表/02_与或异或.md#四种输入一张真值表)组合条件。接下来比较[逐元素逻辑](03_logic/3.3_逐元素逻辑与短路求值/01_逐元素逻辑.md)和[短路求值](03_logic/3.3_逐元素逻辑与短路求值/02_短路与和短路或.md)，再按[运算优先级](03_logic/3.4_组合条件与运算优先级/01_运算符与分组.md)读懂[区间条件](03_logic/3.4_组合条件与运算优先级/03_区间条件.md)。对于一行读数，可以用 [`any` 和 `all`](03_logic/3.5_逐项判断与整组判断/01_any、all与空输入.md) 把一组判断归成一个答案。3.6～3.8 见[分节提纲](第3章分节提纲.md#36-if-语句)。数学表达式与后续应用仍沿用原版章号。也可以[按符号找到例子](../CONTENTS.md#我想找一个符号)。
 
 ## 怎样使用这一篇
 
@@ -21,7 +21,7 @@
 | 🔴 | [导论　认识 MATLAB，完成第一次计算](00_intro/README.md) | 改了读数，为什么保存的温差还没变？ | [程序](00_intro/examples/first_reading.m) | [日志](00_intro/assets/first_reading.txt) |
 | 🔴 | [第 1 章　使用 MATLAB 桌面](01_desktop/README.md) | 明明保存了文件，为什么工作区里的数还没变？ | [程序](01_desktop/examples/p01_lab.m) | [日志](01_desktop/examples/p01_lab.txt) |
 | 🔴 | [第 2 章　变量、表达式与数据类型](02_basics/README.md) | 返回的 3 是数值还是位置？ | [14 节程序](02_basics/examples/values.m) | [分节日志](02_basics/assets/values_log.txt) |
-| 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) |
+| 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
@@ -61,7 +61,7 @@
 
 ## 3 关系运算、逻辑运算与选择结构
 
-[章目录](03_logic/README.md) · [例 3.1～3.7](../CASES.md#第-3-章-关系运算逻辑运算与选择结构) · [3.5～3.8 分节提纲](第3章分节提纲.md#35-逐项判断与整组判断)
+[章目录](03_logic/README.md) · [例 3.1～3.8](../CASES.md#第-3-章-关系运算逻辑运算与选择结构) · [3.6～3.8 分节提纲](第3章分节提纲.md#36-if-语句)
 
 - [3.1.1 关系表达式与 `logical`](03_logic/3.1_关系运算符与逻辑值/01_关系表达式.md)
 - [3.1.2 六种比较与端点](03_logic/3.1_关系运算符与逻辑值/02_六种比较.md)
@@ -80,6 +80,10 @@
 - [3.4.2 分组与求值，短路时跳过哪一部分](03_logic/3.4_组合条件与运算优先级/02_分组与求值.md)
 - [3.4.3 区间条件、开闭端点与整数判断](03_logic/3.4_组合条件与运算优先级/03_区间条件.md)
 - [3.4 小结与练习](03_logic/3.4_组合条件与运算优先级/04_小结与练习.md)
+- [3.5.1 `any`、`all` 与空输入](03_logic/3.5_逐项判断与整组判断/01_any、all与空输入.md)
+- [3.5.2 按维判断，怎样指定行、列或整张表](03_logic/3.5_逐项判断与整组判断/02_按维判断.md)
+- [3.5.3 同一个位置，先组合还是先归约](03_logic/3.5_逐项判断与整组判断/03_同一个位置.md)
+- [3.5 小结与练习](03_logic/3.5_逐项判断与整组判断/04_小结与练习.md)
 
 ## 原第 3 章 数学表达式、内置函数与公式验证
 
