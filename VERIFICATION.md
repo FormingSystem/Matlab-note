@@ -79,7 +79,9 @@ Windows R2026b 下用 [load_surface.m](Part01/06_graphics/examples/load_surface.
 
 [新 4.1 复算](Part01/04_math/examples/check_formula.m)按节读取[公式转写清单](Part01/04_math/examples/write_formula.m)，在单独的工作区运行 10 段，再核对整份脚本的回显与最终变量。换值后查 `back` 的 4 和 16，比较 `stale`、`before` 和 `level` 的 5、5 和 7。【边界】检查 `x = 1e-200` 时平方下溢为 0，开方也得 0，而 `abs(x)` 仍等于 `x`。末尾核对 R1、R2、P1 和 P2。`FORMULA_OK` 对应新第 4 章的第一节，`CHAPTER4_OK` 仍指原数组章的章末实验。
 
-核对 `VALUES_OK sections=14`、`RELATIONS_OK sections=8`、`TRUTH_OK sections=8`、`EVALUATION_OK sections=8`、`GROUPING_OK sections=9`、`REDUCTION_OK sections=12`、`CHOICE_OK sections=15`、`ORDER_OK sections=12`、`SWITCH_OK sections=12`、`CHAPTER3_OK sections=12`、`FORMULA_OK sections=10`、`LOGIC27_OK`、`LAYOUT44_OK`、`OPERATORS45_OK`、`STATS46_OK`、`CHAPTER4_OK`、八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=35`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
+[新 4.2 复算](Part01/04_math/examples/check_roots.m)独立运行[根式、指数与对数](Part01/04_math/examples/roots_logs.m)的 14 段清单，再连跑并核对回显和最终工作区。【09】区分 `log2(0)` 的单输出 `-Inf` 和双输出的两个零。【10】的 `NaN` 是无效输入标记，复算用 `isnan` 检查，比较两次工作区用 `isequaln`。【14】固定第一只电阻作参考，还原 0.5 V、0.000625 W。四道练习见[日志](Part01/04_math/assets/roots_log.txt)末尾，成功标记为 `ROOTS_OK sections=14`。
+
+核对 `VALUES_OK sections=14`、`RELATIONS_OK sections=8`、`TRUTH_OK sections=8`、`EVALUATION_OK sections=8`、`GROUPING_OK sections=9`、`REDUCTION_OK sections=12`、`CHOICE_OK sections=15`、`ORDER_OK sections=12`、`SWITCH_OK sections=12`、`CHAPTER3_OK sections=12`、`FORMULA_OK sections=10`、`ROOTS_OK sections=14`、`LOGIC27_OK`、`LAYOUT44_OK`、`OPERATORS45_OK`、`STATS46_OK`、`CHAPTER4_OK`、八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=36`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
 
 **清屏后保留完整输入。** 在 Windows 中文 R2026b 的独立练习会话中，把 `clearvars; clc` 和[两路报警清单](Part01/02_statements/2.6_标量逻辑与短路求值/01_短路或.md#两项中有一项就够了)作为同一块粘贴并执行，可能只剩四项输出。命令窗口先显示整块输入，随后 `clc` 把它清掉。需要空工作区时只在隔离会话中单独执行 `clearvars; clc`，等 `>>` 返回，再粘贴并运行清单。拍摄前核对同一完整窗口中同时可见首行 `temp = 79; amps = 3;`、末行 `[hot high alarm lamp]`、结果 `0 1 1 1` 和下一行提示符。要观察旧值的连续实验，组内不要清空变量。
 
@@ -118,7 +120,7 @@ python -m venv .cache/doc_tools
 
 Windows 中文 MATLAB R2026b 批处理的数值和英文标记正常，但通过 PowerShell 捕获的中文可能出现乱码。先对照命令行窗口和 UTF-8 文件中的同一段输出，区分控制台解码与脚本本身的问题。试算时在隔离目录内用 `evalc` 收集固定清单的回显，再按 [write_log](tools/check_part1.m) 的写法用 `fopen` 指定 `UTF-8`，通过 `fprintf` 写入并关闭文件。不要从乱码文本反推原字。
 
-复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认全部 35 份日志写入成功。
+复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认全部 36 份日志写入成功。
 
 ### 表格中的运算符
 

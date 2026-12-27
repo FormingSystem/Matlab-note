@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">把两个时间代回原式，哪一个能得到 2 V？</title>
+  <desc id="desc">初始电压 8 V，时间常数 4 ms，目标电压 2 V。两条路径都从电压比 2/8 出发。用 log 反算得约 5.5452 ms，代回原指数函数得 2 V。用 log10 反算得约 2.4082 ms，代回得约 4.3815 V。代回时直接使用工作区变量。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="72" y="96" font-size="54" font-weight="bold">把两个时间代回原式，哪一个能得到 2 V？</text>
+    <text x="1848" y="93" font-size="39" text-anchor="end">初始电压 8 V　时间常数 4 ms</text>
+    <path d="M72 145 H1848 M72 917 H1848" stroke="#bbcddd" stroke-width="3"/>
+    <g font-size="41" font-weight="bold" text-anchor="middle">
+      <text x="206" y="221">求电压比</text>
+      <text x="726" y="221">反算时间</text>
+      <text x="1238" y="221">代回原式</text>
+      <text x="1692" y="221">与目标比较</text>
+    </g>
+
+    <!-- 两次反算共用同一电压比。 -->
+    <g text-anchor="middle">
+      <text x="206" y="462" font-size="39">目标电压</text>
+      <text x="206" y="544" font-size="53" font-weight="bold">2 V</text>
+      <path d="M96 572 H316" stroke="#183552" stroke-width="4"/>
+      <text x="206" y="644" font-size="53" font-weight="bold">8 V</text>
+      <text x="206" y="710" font-size="39">初始电压</text>
+      <text x="206" y="811" font-size="45" font-family="Consolas, monospace">2/8 = 0.25</text>
+    </g>
+    <path d="M334 572 H406 M406 408 V736 M406 408 H478 M406 736 H478"
+          fill="none" stroke="#47627d" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="406" cy="572" r="10" fill="#47627d"/>
+    <path d="M472 392 L500 408 L472 424 Z M472 720 L500 736 L472 752 Z" fill="#47627d"/>
+
+    <g text-anchor="middle">
+      <g fill="#00675f">
+        <text x="726" y="324" font-size="39" font-weight="bold">自然对数</text>
+        <text x="726" y="424" font-family="Consolas, monospace" font-size="51" font-weight="bold">-4*log(2/8)</text>
+        <path d="M942 408 H997 M1462 408 H1499" stroke="#00675f" stroke-width="6"/>
+        <path d="M992 392 L1020 408 L992 424 Z M1494 392 L1522 408 L1494 424 Z"/>
+        <rect x="1536" y="290" width="312" height="236" rx="12" fill="#e0f4ef"/>
+        <text x="1692" y="398" font-size="60" font-weight="bold">2 V</text>
+        <text x="1692" y="474" font-size="39">达到目标</text>
+      </g>
+      <text x="726" y="505" font-size="43"><tspan font-family="Consolas, monospace">t</tspan> ≈ 5.5452 ms</text>
+      <text x="1238" y="424" font-family="Consolas, monospace" font-size="45">8*exp(-t/4)</text>
+      <text x="1238" y="505" font-size="38">指数约为 −1.3863</text>
+
+      <path d="M505 572 H1848" stroke="#cdd9e4" stroke-width="2.5"/>
+      <g fill="#994004">
+        <text x="726" y="652" font-size="39" font-weight="bold">常用对数</text>
+        <text x="726" y="752" font-family="Consolas, monospace" font-size="51" font-weight="bold">-4*log10(2/8)</text>
+        <path d="M942 736 H997 M1462 736 H1499" stroke="#994004" stroke-width="6"/>
+        <path d="M992 720 L1020 736 L992 752 Z M1494 720 L1522 736 L1494 752 Z"/>
+        <rect x="1536" y="618" width="312" height="236" rx="12" fill="#fff0e2"/>
+        <text x="1692" y="726" font-size="47" font-weight="bold">≈ 4.3815 V</text>
+        <text x="1692" y="802" font-size="39">仍高于目标</text>
+      </g>
+      <text x="726" y="833" font-size="43"><tspan font-family="Consolas, monospace">wrong</tspan> ≈ 2.4082 ms</text>
+      <text x="1238" y="752" font-family="Consolas, monospace" font-size="45">8*exp(-wrong/4)</text>
+      <text x="1238" y="833" font-size="38">指数约为 −0.6021</text>
+    </g>
+    <text x="960" y="1010" text-anchor="middle" font-size="38">图中的时间已四舍五入。代回时直接使用工作区中保存的 <tspan font-family="Consolas, monospace">t</tspan> 或 <tspan font-family="Consolas, monospace">wrong</tspan>，保留计算精度。</text>
+  </g>
+</svg>
