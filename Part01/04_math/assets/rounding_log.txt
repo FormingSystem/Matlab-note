@@ -1,0 +1,196 @@
+4.7　取整与余数
+MATLAB R2026b (win64)
+
+【01】在相邻的两次采样之间
+u =
+    2.5000    2.2500
+k =
+     2     2
+     3     2
+     3     3
+time =
+     4     4
+     6     4
+     6     6
+
+【02】正数和负数向哪里取整
+towardZero =
+    -2    -2    -2     2     2     2
+down =
+    -3    -3    -3     2     2     2
+up =
+    -2    -2    -2     3     3     3
+nearest =
+    -3    -3    -2     2     3     3
+stillDouble =
+  logical
+   1
+
+【03】恰好赶上与严格晚于
+atOrAfter =
+     2     2     3     4
+later =
+     2     3     3     5
+index =
+     3     4     4     6
+valid =
+  1×4 logical 数组
+   1   1   1   0
+
+【04】显示相同的两笔读数
+x =
+    1.2346    1.2346
+same =
+  logical
+   0
+y =
+    1.2346    1.2346
+saved =
+  logical
+   1
+gap =
+   7.8000e-05
+
+【05】小数位与有效数字
+places =
+    0.0100   12.6400  126.4000
+digits2 =
+    0.0130   13.0000  130.0000
+units =
+     0    13   126
+tens =
+     0    10   130
+
+【06】正负中点的六种取法
+away =
+    -3    -2     2     3     3
+toward =
+    -2    -1     1     2     3
+evens =
+    -2    -2     2     2     3
+odds =
+    -3    -1     1     3     3
+higher =
+    -2    -1     2     3     3
+lower =
+    -3    -2     1     2     3
+
+【07】两种商都能乘回原数
+q =
+    -3    -2
+r =
+     2    -1
+back =
+    -7    -7
+
+【08】非零余数的符号跟谁走
+byFloor =
+     1     2    -2    -1     0
+byFix =
+     1    -1     1    -1     0
+checkM =
+     7    -7     7    -7    -6
+checkR =
+     7    -7     7    -7    -6
+
+【09】零除数与小数除法
+zeroM =
+    -7     0     7
+zeroR =
+   NaN   NaN   NaN
+q =
+     2     2
+byHand =
+    0.1000    0.1000
+builtIn =
+     0     0
+
+【10】周期内的位置和数组下标
+phase =
+     3     0     1     3     0     0
+idx =
+     4     1     2     4     1     1
+value =
+    80    20    40    80    20    20
+signed =
+    -1     0    -3    -1     0     0
+
+【11】从指定位置出发
+turns =
+    -1    -1     0     0     1
+left =
+    -1     0    -3     0     3
+pos =
+     1     2     3     2     1
+wrong =
+     2     3     4     3     2
+
+【12】原始读数与显示范围
+rangeEnds =
+    -3     6
+low =
+    -2    -2     0     4     6
+shown =
+    -2    -2     0     4     4
+changed =
+  1×5 logical 数组
+   1   0   0   0   1
+atEdge =
+  1×5 logical 数组
+   1   1   0   1   1
+
+【13】调换限幅次序能否还原
+upperFirst =
+    -2    -2     0     4     4
+swapped =
+    -2    -2    -2    -2    -2
+locked =
+     1     1     1     1     1
+fromRaw =
+    -2    -2     0     4     6
+fromShown =
+    -2    -2     0     4     4
+
+【R1】同一个中点，两种选择
+ordinary =
+    -4    -3     3     4
+even =
+    -4    -2     2     4
+cut =
+    -3    -2     2     3
+isDouble =
+  logical
+   1
+【R2】余数相同能推出什么
+r1 =
+     0    -3    -1
+r2 =
+     0    -3     3
+multiple =
+  1×3 logical 数组
+   1   0   0
+【P1】一段有限的采样记录
+k =
+     3     3     4     5
+     3     4     4     6
+index =
+     4     4     5     6
+     4     5     5     7
+times =
+     9     9    12    15
+     9    12    12    18
+valid =
+  2×4 logical 数组
+   1   1   1   1
+   1   1   1   0
+【P2】循环查表与显示
+idx =
+     5     1     2     1     1
+raw =
+     0     6    -3     6     6
+shown =
+     0     4    -2     4     4
+changed =
+  1×5 logical 数组
+   0   1   1   1   1
+ROUNDING_OK sections=13

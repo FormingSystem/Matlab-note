@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">负偏移落在周期表的哪一项？</title>
+  <desc id="desc">周期长度为 4。k 的六个输入依次为 −5、−4、−3、−1、0、4。每列自上而下读，mod(k,4) 分别为 3、0、1、3、0、0。加 1 后对应下标 4、1、2、4、1、1，再取出 80、20、40、80、20、20。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="66" y="93" text-anchor="start" font-size="52" font-weight="bold">负偏移落在周期表的哪一项？</text>
+    <text x="1852" y="91" text-anchor="end" font-size="41" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">codes = [20 40 60 80]; M = numel(codes);</text>
+    <path d="M68 139 H1852" stroke="#b7ccda" stroke-width="3" fill="none"/>
+    <!-- 横轴每步 124 px。只标出清单中的六个偏移，周期起点以浅绿竖带对齐。 -->
+    <rect x="691" y="269" width="106" height="554" fill="#def4ee"/>
+    <rect x="1187" y="269" width="106" height="554" fill="#def4ee"/>
+    <rect x="1683" y="269" width="106" height="554" fill="#def4ee"/>
+    <path d="M744 252 V221 H1240 V252" stroke="#00756c" stroke-width="4" fill="none"/>
+    <rect x="900" y="177" width="184" height="68" fill="#ffffff"/>
+    <text x="992" y="236" text-anchor="middle" font-size="41" fill="#00756c" font-weight="bold">4 步</text>
+    <path d="M1240 252 V221 H1736 V252" stroke="#00756c" stroke-width="4" fill="none"/>
+    <rect x="1396" y="177" width="184" height="68" fill="#ffffff"/>
+    <text x="1488" y="236" text-anchor="middle" font-size="41" fill="#00756c" font-weight="bold">4 步</text>
+    <path d="M524 294 H1796" stroke="#183552" stroke-width="4" fill="none"/>
+    <path d="M1817 294 l-29 -16 v32 Z" fill="#183552"/>
+    <text x="1856" y="308" text-anchor="middle" font-size="46" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">k</text>
+    <path d="M620 284 V310" stroke="#183552" stroke-width="4" fill="none"/>
+    <circle cx="620" cy="294" r="10" fill="#28569b"/>
+    <text x="620" y="363" text-anchor="middle" font-size="44" fill="#28569b" font-weight="bold">−5</text>
+    <path d="M744 284 V310" stroke="#183552" stroke-width="4" fill="none"/>
+    <circle cx="744" cy="294" r="10" fill="#00756c"/>
+    <text x="744" y="363" text-anchor="middle" font-size="44" fill="#00756c" font-weight="bold">−4</text>
+    <path d="M868 284 V310" stroke="#183552" stroke-width="4" fill="none"/>
+    <circle cx="868" cy="294" r="10" fill="#28569b"/>
+    <text x="868" y="363" text-anchor="middle" font-size="44" fill="#28569b" font-weight="bold">−3</text>
+    <path d="M992 294 V311" stroke="#728da8" stroke-width="4" fill="none"/>
+    <path d="M1116 284 V310" stroke="#183552" stroke-width="4" fill="none"/>
+    <circle cx="1116" cy="294" r="10" fill="#28569b"/>
+    <text x="1116" y="363" text-anchor="middle" font-size="44" fill="#28569b" font-weight="bold">−1</text>
+    <path d="M1240 284 V310" stroke="#183552" stroke-width="4" fill="none"/>
+    <circle cx="1240" cy="294" r="10" fill="#00756c"/>
+    <text x="1240" y="363" text-anchor="middle" font-size="44" fill="#00756c" font-weight="bold">0</text>
+    <path d="M1364 294 V311" stroke="#728da8" stroke-width="4" fill="none"/>
+    <path d="M1488 294 V311" stroke="#728da8" stroke-width="4" fill="none"/>
+    <path d="M1612 294 V311" stroke="#728da8" stroke-width="4" fill="none"/>
+    <path d="M1736 284 V310" stroke="#183552" stroke-width="4" fill="none"/>
+    <circle cx="1736" cy="294" r="10" fill="#00756c"/>
+    <text x="1736" y="363" text-anchor="middle" font-size="44" fill="#00756c" font-weight="bold">4</text>
+    <path d="M68 394 H1852" stroke="#b7ccda" stroke-width="2" fill="none"/>
+    <path d="M68 536 H1852" stroke="#b7ccda" stroke-width="2" fill="none"/>
+    <path d="M68 676 H1852" stroke="#b7ccda" stroke-width="2" fill="none"/>
+    <path d="M68 823 H1852" stroke="#b7ccda" stroke-width="2" fill="none"/>
+    <text x="69" y="292" text-anchor="start" font-size="42" font-weight="bold">偏移步数</text>
+    <text x="69" y="355" text-anchor="start" font-size="39" fill="#28569b" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">k = [-5 -4 -3 -1 0 4]</text>
+    <text x="69" y="454" text-anchor="start" font-size="39" font-weight="bold">周期内的位置</text>
+    <text x="69" y="510" text-anchor="start" font-size="42" fill="#183552" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">phase = mod(k,M)</text>
+    <text x="620" y="482" text-anchor="middle" font-size="46" fill="#183552" font-weight="bold">3</text>
+    <text x="744" y="482" text-anchor="middle" font-size="46" fill="#00756c" font-weight="bold">0</text>
+    <text x="868" y="482" text-anchor="middle" font-size="46" fill="#183552" font-weight="bold">1</text>
+    <text x="1116" y="482" text-anchor="middle" font-size="46" fill="#183552" font-weight="bold">3</text>
+    <text x="1240" y="482" text-anchor="middle" font-size="46" fill="#00756c" font-weight="bold">0</text>
+    <text x="1736" y="482" text-anchor="middle" font-size="46" fill="#00756c" font-weight="bold">0</text>
+    <text x="69" y="595" text-anchor="start" font-size="39" font-weight="bold">MATLAB 下标</text>
+    <text x="69" y="651" text-anchor="start" font-size="42" fill="#183552" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">idx = phase + 1</text>
+    <text x="620" y="623" text-anchor="middle" font-size="46" fill="#183552" font-weight="bold">4</text>
+    <text x="744" y="623" text-anchor="middle" font-size="46" fill="#00756c" font-weight="bold">1</text>
+    <text x="868" y="623" text-anchor="middle" font-size="46" fill="#183552" font-weight="bold">2</text>
+    <text x="1116" y="623" text-anchor="middle" font-size="46" fill="#183552" font-weight="bold">4</text>
+    <text x="1240" y="623" text-anchor="middle" font-size="46" fill="#00756c" font-weight="bold">1</text>
+    <text x="1736" y="623" text-anchor="middle" font-size="46" fill="#00756c" font-weight="bold">1</text>
+    <text x="69" y="737" text-anchor="start" font-size="39" font-weight="bold">取出的值</text>
+    <text x="69" y="793" text-anchor="start" font-size="42" fill="#183552" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">value = codes(idx)</text>
+    <text x="620" y="765" text-anchor="middle" font-size="46" fill="#183552" font-weight="bold">80</text>
+    <circle cx="744" cy="748" r="49" fill="#00756c"/>
+    <text x="744" y="765" text-anchor="middle" font-size="46" fill="#ffffff" font-weight="bold">20</text>
+    <text x="868" y="765" text-anchor="middle" font-size="46" fill="#183552" font-weight="bold">40</text>
+    <text x="1116" y="765" text-anchor="middle" font-size="46" fill="#183552" font-weight="bold">80</text>
+    <circle cx="1240" cy="748" r="49" fill="#00756c"/>
+    <text x="1240" y="765" text-anchor="middle" font-size="46" fill="#ffffff" font-weight="bold">20</text>
+    <circle cx="1736" cy="748" r="49" fill="#00756c"/>
+    <text x="1736" y="765" text-anchor="middle" font-size="46" fill="#ffffff" font-weight="bold">20</text>
+    <text x="69" y="914" text-anchor="start" font-size="43" fill="#183552">从 −5 到 −4，余数从 3 回到 0，下标从 4 回到 1。</text>
+    <text x="69" y="1006" text-anchor="start" font-size="45" fill="#00756c" font-weight="bold">−4、0、4 都是 4 的整数倍，对应下标 1，取出的值都是 20。</text>
+  </g>
+</svg>
