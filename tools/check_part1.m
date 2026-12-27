@@ -59,15 +59,20 @@ function check_part1(mode)
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
     assert(contains(layoutLog,'LAYOUT44_OK'))
+    operatorLog = run_lab(fullfile(root,'04_arrays','examples','check_operators.m'));
+    assert(contains(operatorLog,'OPERATORS45_OK'))
     reviewLog = evalc('review_logic');
-    assert(~contains([frameLog layoutLog reviewLog],{fileparts(root),tempdir},'IgnoreCase',true))
+    assert(~contains([frameLog layoutLog operatorLog reviewLog],{fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
+    disp('OPERATORS45_OK')
     if mode == "write-logs"
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
             clean_log('4.4　拼接与重排',layoutLog))
+        write_log(fullfile(root,'04_arrays','assets','operators_log.txt'), ...
+            clean_log('4.5　兼容尺寸与矩阵运算',operatorLog))
         write_log(fullfile(fileparts(root),'review','logic_cases','run_log.txt'), ...
             clean_log('复习　报警、逐项判断与短路求值',reviewLog))
         for k = 1:numel(logs)
@@ -83,7 +88,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+4)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+5)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end
