@@ -1,10 +1,25 @@
 # 全书目录与索引
 
-[教材首页](README.md) · [符号与语法](#我想找一个符号) · [任务与函数](#我想让-matlab-做一件事) · [按函数名查](#按函数名查) · [题例](CASES.md) · [数学参考书对照](BOOKS.md)
+[教材首页](README.md) · [符号与语法](#我想找一个符号) · [任务与函数](#我想让-matlab-做一件事) · [基础函数](#按函数名查) · [数学函数](#数学函数与计算方法) · [题例](CASES.md) · [数学参考书对照](BOOKS.md)
+
+## 新编学习顺序
+
+第一篇正在按语法和方法重排。新纲标出各类写法和示例，原有课文仍可按下方章号和[题例](CASES.md)查阅。第二、三篇目前为规划。
+
+| 学习内容 | 从知识点进入 | 例题用途 |
+| --- | --- | --- |
+| 工具界面 | [桌面、脚本、帮助](Part01/新编目录.md#第-1-章-桌面与程序文件) | 打开、保存和重算同一文件 |
+| 语言基础 | [变量、表达式、函数调用和数据类型](Part01/新编目录.md#第-2-章-变量表达式与数据类型) | 比较更新前后的值、类型和尺寸 |
+| 逻辑与选择 | [关系、逻辑运算](Part01/新编目录.md#第-3-章-关系运算逻辑运算与选择结构) · [`if` 的三种格式](Part01/新编目录.md#36-if-语句) · [`switch`](Part01/新编目录.md#38-switch-语句) | 同一组输入，分别看逐项结果、整组判断和执行路径 |
+| 函数计算与数组 | [公式转写与验算](Part01/新编目录.md#第-4-章-数学函数与公式计算) · [数组与矩阵](Part01/新编目录.md#第-5-章-数组索引与矩阵运算) | 对比一一配对、所有组合和矩阵乘积 |
+| 循环与程序组织 | [`for`](Part01/新编目录.md#61-for-语句) · [`while`](Part01/新编目录.md#62-while-语句) · [退出与跳过](Part01/新编目录.md#65-break-与-continue) · [函数和调试](Part01/新编目录.md#第-7-章-函数定义作用域与调试) | 同题互改，核对每轮状态 |
+| 数据应用 | [绘图](Part01/新编目录.md#第-8-章-图形对象与数据可视化) · [文件](Part01/新编目录.md#第-9-章-表文件与数据处理) · [综合实验](Part01/新编目录.md#综合实验-从采样记录到报警结论) | 按图上的点查原始记录 |
+| 数学计算 | [按 MATLAB 方法查](#数学函数与计算方法) · [按数学书查](BOOKS.md) | 从输入选方法，再用另一种方法验算 |
+| 工程建模 | [建模步骤](Part03/README.md#建模步骤与方法选择) · [按现象选项目](Part03/README.md#按现象查阅) | 用新工况检验模型 |
 
 ## 第一篇　MATLAB 基础入门
 
-[分节目录、进度、程序与实测](Part01/README.md)。第一次使用先读导论。已会运行脚本，可以从第 2 章的电子尺开始。
+[分节目录、进度、程序与实测](Part01/README.md)。下列链接指向现有课文。第一次使用先读导论。已会运行脚本，可以从赋值和标量表达式开始。
 
 - [0 导论　认识 MATLAB，完成第一次计算](Part01/README.md#0-导论-认识-matlab完成第一次计算)
 - [1 使用 MATLAB 桌面](Part01/README.md#1-使用-matlab-桌面)
@@ -48,6 +63,8 @@
 
 ## 我想找一个符号
 
+下列条目直达现有例子。要查同族用法的完整编排，可看[新纲中的关系、逻辑与选择](Part01/新编目录.md#第-3-章-关系运算逻辑运算与选择结构)和[循环语句](Part01/新编目录.md#第-6-章-循环语句与执行控制)。
+
 - `=` 赋值 [2.1](Part01/02_statements/2.1_赋值与更新/01_赋值与更新.md)。`==` 与 `~=` 查 [2.5.1](Part01/02_statements/2.5_比较、真假和第一次选择/01_相等、不等与赋值.md)。`<`、`<=`、`>`、`>=` 与端点查 [2.5.2](Part01/02_statements/2.5_比较、真假和第一次选择/02_刚好等于门限.md)。C/C++ 的 `!=` 在这里查 `~=`。
 - `||` 短路或 [2.6.1](Part01/02_statements/2.6_标量逻辑与短路求值/01_短路或.md)，`&&` 短路与 [2.6.2](Part01/02_statements/2.6_标量逻辑与短路求值/02_短路与.md)，用 `&&` 写区间 [2.6.3](Part01/02_statements/2.6_标量逻辑与短路求值/03_用短路与写范围.md)。
 - C/C++ 的 `!` 对应 MATLAB 的逻辑非 `~`。迁移与误用查 [2.6.4](Part01/02_statements/2.6_标量逻辑与短路求值/04_逻辑非和不等.md)。`~` 忽略函数输出另查 [2.3](Part01/02_statements/2.3_调用函数与接收返回值/01_调用函数和接收返回值.md)。
@@ -71,9 +88,9 @@
 - 读 CSV [7.2](Part01/07_data/7.2_CSV与表格取值/01_CSV与表格取值.md)，Excel 工作表 [7.6.1](Part01/07_data/7.6_写表与Excel回读/01_写表与Excel回读.md)。采样时刻相差一千倍 [7.3](Part01/07_data/7.3_核对采样计划/01_核对采样计划.md)。缺帧、故障码和合法零 [7.4](Part01/07_data/7.4_找到缺帧、空字段与异常码/01_找到缺帧、空字段与异常码.md)。写表后复读 [7.6](Part01/07_data/7.6_写表与Excel回读/01_写表与Excel回读.md)。
 - 缺一帧能否断言从未报警 [M.1](Part01/M_alarm/M.1_先判断证据是否完整/01_预判首报.md)。连续两次增量需要几帧 [M.3](Part01/M_alarm/M.3_从连续超限改到连续增量/01_增量判据.md)。
 - 求根 `solve`、`fzero` [P08.04](Part02/README.md#p0804-解代数方程) → [P11.02](Part02/README.md#p1102-一元求根的可靠性)。极限 [P09.02](Part02/README.md#p0902-极限连续性与离散变化率)。数值差分 `diff` [P09.02](Part02/README.md#p0902-极限连续性与离散变化率)。符号求导 `diff` [P09.03](Part02/README.md#p0903-一阶高阶和隐函数求导)。偏导和梯度 [P09.14](Part02/README.md#p0914-偏导数梯度与多元极值)。泰勒展开 [P09.11](Part02/README.md#p0911-数列级数与泰勒展开)。
-- 不定积分和定积分 `int`、`integral` [P09.05](Part02/README.md#p0905-不定积分和定积分)。采样积分 `trapz`、`cumtrapz` [P09.07](Part02/README.md#p0907-积分策略与离散积分)。二重积分 `integral2` [P09.15](Part02/README.md#p0915-二重积分三重积分与换元)，三重积分 `integral3` [P09.15](Part02/README.md#p0915-二重积分三重积分与换元)。常微分方程 `ode45` [P09.09](Part02/README.md#p0909-常微分方程和初值问题)。
-- 线性方程组 [P10.01](Part02/README.md#p1001-矩阵与线性方程组)。行列式 `det` [P10.02](Part02/README.md#p1002-行列式)。秩 `rank` [P10.03](Part02/README.md#p1003-秩与零空间)。最小二乘与 QR [P10.05](Part02/README.md#p1005-正交投影qr-与最小二乘)。特征值、特征向量 `eig` 与奇异值分解 `svd` [P10.06](Part02/README.md#p1006-特征值特征向量与矩阵分解)。LU、条件数和伪逆 [P10.07](Part02/README.md#p1007-lu条件数与解的可靠性)。
-- 区间估计 [P12.04](Part02/README.md#p1204-抽样分布和区间估计)。插值与拟合 [P13](Part02/README.md#p13-插值查表与拟合)。约束、优化和选型 [P14](Part02/README.md#p14-优化与选型)。傅里叶变换 `fft` [P15.02](Part02/README.md#p1502-离散傅里叶变换)，拉普拉斯变换 [P15.05](Part02/README.md#p1505-拉普拉斯变换与逆变换)。
+- 不定积分和定积分 `int`、`integral` [P09.05](Part02/README.md#p0905-不定积分和定积分)。采样积分 `trapz`、`cumtrapz` [P09.07](Part02/README.md#p0907-积分策略与离散积分)。二重积分 [`integral2`](Part02/README.md#二重积分-integral2)，三重积分 [`integral3`](Part02/README.md#三重积分-integral3)。常微分方程 `ode45` [P09.09](Part02/README.md#p0909-常微分方程和初值问题)。
+- 线性方程组 [P10.01](Part02/README.md#p1001-矩阵与线性方程组)。行列式 `det` [P10.02](Part02/README.md#p1002-行列式)。秩 `rank` [P10.03](Part02/README.md#p1003-秩与零空间)。最小二乘与 QR [P10.05](Part02/README.md#p1005-正交投影qr-与最小二乘)。特征值、特征向量 [`eig`](Part02/README.md#特征值与特征向量-eig) 与奇异值分解 [`svd`](Part02/README.md#奇异值分解-svd)。LU、条件数和伪逆 [P10.07](Part02/README.md#p1007-lu条件数与解的可靠性)。
+- 区间估计 [P12.04](Part02/README.md#p1204-抽样分布和区间估计)。[一维插值](Part02/README.md#p1301-一维插值)、[曲线拟合](Part02/README.md#p1302-曲线拟合)与[二维查表](Part02/README.md#p1303-二维查表与适用范围)。[约束选型](Part02/README.md#p1403-约束核查与专用求解)。[连续傅里叶变换](Part02/README.md#p1506-连续傅里叶变换与逆变换)、离散傅里叶变换 `fft` [P15.02](Part02/README.md#p1502-离散傅里叶变换)，拉普拉斯变换 [P15.05](Part02/README.md#p1505-拉普拉斯变换与逆变换)。
 - 电阻负载 [P16](Part03/README.md#p16-电阻网络-接上电压表还准吗)，过冲 [P19](Part03/README.md#p19-rlc-响应-过冲和衰减从哪里来)，ADC 标定 [P20](Part03/README.md#p20-adc-采样与标定-一个码代表多少电压) → [P21](Part03/README.md#p21-传感器标定-换一台设备还能用吗)，电池容量及功耗验收 [P22](Part03/README.md#p22-电池容量与功耗验收-缺测后还能作结论吗)，滤波延迟 [P24](Part03/README.md#p24-数字滤波-降低噪声要付出多少延迟)，PID 饱和 [P25](Part03/README.md#p25-pid-控制-执行器饱和后能否恢复)，C 移植 [P27](Part03/README.md#p27-迁移到嵌入式-c-怎样判定两端一致)。工程反查按[要判断的现象](Part03/README.md)选项目。项目列出数学先修和验收证据，数学各章列出对应项目。
 
 ## 按函数名查
@@ -105,7 +122,57 @@
 - [`writetable`](Part01/07_data/7.6_写表与Excel回读/01_写表与Excel回读.md)　7.6 写表与 Excel 回读
 - [`xor`](Part01/02_statements/2.7_逐项逻辑与整组判断/01_逐项或.md)　2.7.1 逐项或
 
-数学计算的函数见[第二篇](Part02/README.md)。`diff` 有[采样差分](Part02/README.md#p0902-极限连续性与离散变化率)和[符号求导](Part02/README.md#p0903-一阶高阶和隐函数求导)两条路线。
+## 数学函数与计算方法
+
+以下链接指向第二篇的分节规划。标 S 的方法需要 Symbolic Math Toolbox。`diff` 要按输入区分相邻差与符号导数。
+
+| 函数 | 用法 | 分节 |
+| --- | --- | --- |
+| [`cond`、`rcond`、`lsqminnorm`、`pinv`](Part02/README.md#条件数与最小范数解) | 条件数与最小范数解 | P10.07 |
+| [`cumsum`](Part02/README.md#p0911-数列级数与泰勒展开) | 部分和 | P09.11 |
+| [`det`](Part02/README.md#p1002-行列式) | 行列式 | P10.02 |
+| [`diff`](Part02/README.md#p0902-极限连续性与离散变化率) | 采样差分 | P09.02 |
+| [`diff`](Part02/README.md#p0903-一阶高阶和隐函数求导) | 符号求导（S） | P09.03 |
+| [`dot`、`cross`、`norm`](Part02/README.md#p0912-空间向量与几何) | 空间向量 | P09.12 |
+| [`dsolve`](Part02/README.md#p0909-常微分方程和初值问题) | 解析解（S） | P09.09 |
+| [`eig`](Part02/README.md#特征值与特征向量-eig) | 特征对 | P10.06 |
+| [`eps`](Part02/README.md#p1101-舍入与相消) | 浮点间距 | P11.01 |
+| [`expand`、`factor`、`simplify`](Part02/README.md#p0802-精确量与化简) | 展开、因式分解与化简（S） | P08.02 |
+| [`expm`](Part02/README.md#系统模态与矩阵指数-expm) | 矩阵指数 | P10.06 |
+| [`fft`、`ifft`](Part02/README.md#p1502-离散傅里叶变换) | 离散变换与复原 | P15.02 |
+| [`filter`](Part02/README.md#p1504-离散状态与差分方程) | 分块滤波与状态 | P15.04 |
+| [`fminbnd`、`fminsearch`](Part02/README.md#p1402-有界与无约束搜索) | 有界或无约束搜索 | P14.02 |
+| [`fourier`、`ifourier`](Part02/README.md#p1506-连续傅里叶变换与逆变换) | 连续傅里叶变换（S） | P15.06 |
+| [`fplot`](Part02/README.md#p0901-函数与定义域) | 函数与定义域 | P09.01 |
+| [`fzero`](Part02/README.md#p0804-解代数方程) | 数值求根 | P08.04 |
+| [`fzero`](Part02/README.md#p1102-一元求根的可靠性) | 收敛检查 | P11.02 |
+| [`int`](Part02/README.md#p0905-不定积分和定积分) | 原函数与定积分（S） | P09.05 |
+| [`integral`](Part02/README.md#p0905-不定积分和定积分) | 函数的数值积分 | P09.05 |
+| [`integral2`](Part02/README.md#二重积分-integral2) | 二重积分 | P09.15 |
+| [`integral3`](Part02/README.md#三重积分-integral3) | 三重积分 | P09.15 |
+| [`interp1`、`pchip`](Part02/README.md#p1301-一维插值) | 一维插值 | P13.01 |
+| [`interp2`](Part02/README.md#p1303-二维查表与适用范围) | 二维查表 | P13.03 |
+| [`laplace`、`ilaplace`](Part02/README.md#p1505-拉普拉斯变换与逆变换) | 拉普拉斯变换（S） | P15.05 |
+| [`limit`](Part02/README.md#p0902-极限连续性与离散变化率) | 左右极限（S） | P09.02 |
+| [`lu`](Part02/README.md#主元选择与-lu-分解) | 带置换的分解 | P10.07 |
+| [`matlabFunction`](Part02/README.md#p0805-公式转数值程序) | 转成数值函数（S） | P08.05 |
+| [`meshgrid`、`gradient`](Part02/README.md#p0914-偏导数梯度与多元极值) | 网格与数值梯度 | P09.14 |
+| [`ode45`](Part02/README.md#p0909-常微分方程和初值问题) | 数值初值问题 | P09.09 |
+| [`ode45`、`ode15s`](Part02/README.md#p1104-微分方程容差与刚性) | 容差、事件和刚性 | P11.04 |
+| [`plot`、`polarplot`](Part02/README.md#p0910-参数曲线与极坐标) | 参数曲线与极坐标 | P09.10 |
+| [`plot3`](Part02/README.md#p0913-轨迹与速度) | 空间轨迹 | P09.13 |
+| [`polyfit`、`polyval`](Part02/README.md#p1302-曲线拟合) | 曲线拟合 | P13.02 |
+| [`qr`](Part02/README.md#正交投影与-qr-分解) | 正交分解 | P10.05 |
+| [`quiver`](Part02/README.md#p0916-向量场环流与通量) | 向量场 | P09.16 |
+| [`rank`、`orth`、`null`](Part02/README.md#p1003-秩与零空间) | 秩与基 | P10.03 |
+| [`rng`、`rand`、`randn`](Part02/README.md#p1202-分布与模拟) | 模拟与重复实验 | P12.02 |
+| [`rref`、`A\b`、`inv`](Part02/README.md#p1001-矩阵与线性方程组) | 方程组与逆矩阵 | P10.01 |
+| [`solve`、`vpasolve`](Part02/README.md#p0804-解代数方程) | 符号方程（S） | P08.04 |
+| [`subs`、`vpa`、`double`](Part02/README.md#p0803-变量替换与精度) | 代换、精度与数值转换（符号输入，S） | P08.03 |
+| [`svd`](Part02/README.md#奇异值分解-svd) | 奇异值分解 | P10.06 |
+| [`syms`](Part02/README.md#p0801-三类输入) | 定义符号量（S） | P08.01 |
+| [`taylor`](Part02/README.md#p0911-数列级数与泰勒展开) | 泰勒展开（S） | P09.11 |
+| [`trapz`、`cumtrapz`](Part02/README.md#p0907-积分策略与离散积分) | 总量与累计序列 | P09.07 |
 
 ## 带着问题查例题
 
