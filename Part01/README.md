@@ -31,7 +31,7 @@
 | 🔴 | [第 2 章　变量、表达式与数据类型](02_basics/README.md) | 返回的 3 是数值还是位置？ | [14 节程序](02_basics/examples/values.m) | [分节日志](02_basics/assets/values_log.txt) |
 | 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) · [3.6](03_logic/examples/choose_path.m) · [3.7](03_logic/examples/branch_order.m) · [3.8](03_logic/examples/select_range.m) · [章末](03_logic/examples/time_window.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) · [3.6](03_logic/assets/choice_log.txt) · [3.7](03_logic/assets/order_log.txt) · [3.8](03_logic/assets/switch_log.txt) · [章末](03_logic/assets/chapter3_log.txt) |
 | 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) · [4.2](04_math/examples/roots_logs.m) · [4.3](04_math/examples/trig_angles.m) · [4.4](04_math/examples/complex_numbers.m) · [4.5](04_math/examples/element_ops.m) · [4.6](04_math/examples/result_checks.m) · [4.7](04_math/examples/rounding.m) · [4.8](04_math/examples/rc_response.m) · [章末](04_math/examples/math_review.m) | [4.1](04_math/assets/formula_log.txt) · [4.2](04_math/assets/roots_log.txt) · [4.3](04_math/assets/trig_log.txt) · [4.4](04_math/assets/complex_log.txt) · [4.5](04_math/assets/element_log.txt) · [4.6](04_math/assets/result_log.txt) · [4.7](04_math/assets/rounding_log.txt) · [4.8](04_math/assets/rc_response_log.txt) · [章末](04_math/assets/math_review_log.txt) |
-| 🔴 | [第 5 章　数组、索引与矩阵运算](05_arrays/README.md) | 哪些行已经写过？筛选或重排后，怎样查回每笔读数的来源？ | [5.1](05_arrays/examples/build_arrays.m) · [5.2](05_arrays/examples/index_arrays.m) · [5.3](05_arrays/examples/mask_arrays.m) · [5.4](05_arrays/examples/arrange_arrays.m) | [5.1](05_arrays/assets/build_arrays_log.txt) · [5.2](05_arrays/assets/index_arrays_log.txt) · [5.3](05_arrays/assets/mask_arrays_log.txt) · [5.4](05_arrays/assets/arrange_arrays_log.txt) |
+| 🔴 | [第 5 章　数组、索引与矩阵运算](05_arrays/README.md) | 哪些行已经写过？筛选或重排后，怎样查回每笔读数的来源？ | [5.1](05_arrays/examples/build_arrays.m) · [5.2](05_arrays/examples/index_arrays.m) · [5.3](05_arrays/examples/mask_arrays.m) · [5.4](05_arrays/examples/arrange_arrays.m) · [5.5](05_arrays/examples/compute_arrays.m) | [5.1](05_arrays/assets/build_arrays_log.txt) · [5.2](05_arrays/assets/index_arrays_log.txt) · [5.3](05_arrays/assets/mask_arrays_log.txt) · [5.4](05_arrays/assets/arrange_arrays_log.txt) · [5.5](05_arrays/assets/compute_arrays_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [原第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [原第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
@@ -137,7 +137,7 @@
 
 ## 5 数组、索引与矩阵运算
 
-[第 5 章目录](05_arrays/README.md) · [5.1 构造与预分配](05_arrays/README.md#5.1_构造与预分配) · [5.2 位置下标、线性下标与赋值](05_arrays/README.md#5.2_位置下标、线性下标与赋值) · [5.3 逻辑索引与原位置](05_arrays/README.md#5.3_逻辑索引与原位置) · [5.4 拼接、转置与重排](05_arrays/README.md#5.4_拼接、转置与重排) · [5.5～5.7 提纲](第5章分节提纲.md#55-兼容尺寸隐式扩展与矩阵乘除幂)
+[第 5 章目录](05_arrays/README.md) · [5.1 构造与预分配](05_arrays/README.md#5.1_构造与预分配) · [5.2 位置下标、线性下标与赋值](05_arrays/README.md#5.2_位置下标、线性下标与赋值) · [5.3 逻辑索引与原位置](05_arrays/README.md#5.3_逻辑索引与原位置) · [5.4 拼接、转置与重排](05_arrays/README.md#5.4_拼接、转置与重排) · [5.5 兼容尺寸、隐式扩展与矩阵乘除幂](05_arrays/README.md#5.5_兼容尺寸、隐式扩展与矩阵乘除幂) · [5.6～5.7 提纲](第5章分节提纲.md#56-按维统计峰值与原帧回查)
 
 - [5.1.1 方括号与行列](05_arrays/5.1_构造与预分配/01_方括号与行列.md) · [5.1.2 尺寸与空数组](05_arrays/5.1_构造与预分配/02_尺寸与空数组.md) · [5.1.3 冒号与 `linspace`](05_arrays/5.1_构造与预分配/03_冒号与linspace.md)
 - [5.1.4 按尺寸和类型创建数组](05_arrays/5.1_构造与预分配/04_按尺寸和类型创建数组.md) · [5.1.5 预分配与写入记录](05_arrays/5.1_构造与预分配/05_预分配与写入记录.md)
@@ -154,6 +154,10 @@
 - [5.4.1 方括号与横纵拼接](05_arrays/5.4_拼接、转置与重排/01_方括号与横纵拼接.md) · [5.4.2 `cat` 与多维数组](05_arrays/5.4_拼接、转置与重排/02_cat与多维数组.md) · [5.4.3 转置与共轭转置](05_arrays/5.4_拼接、转置与重排/03_转置与共轭转置.md)
 - [5.4.4 `reshape` 与列序](05_arrays/5.4_拼接、转置与重排/04_reshape与列序.md) · [5.4.5 `permute` 与维度次序](05_arrays/5.4_拼接、转置与重排/05_permute与维度次序.md)
 - [5.4 小结与练习](05_arrays/5.4_拼接、转置与重排/06_小结与练习.md) · [复算程序](05_arrays/examples/arrange_arrays.m) · [实测日志](05_arrays/assets/arrange_arrays_log.txt)
+
+- [5.5.1 兼容尺寸与隐式扩展](05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/01_兼容尺寸与隐式扩展.md) · [5.5.2 矩阵乘法与逐元素乘法](05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/02_矩阵乘法与逐元素乘法.md) · [5.5.3 矩阵左除与逐元素左除](05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/03_矩阵左除与逐元素左除.md)
+- [5.5.4 矩阵右除与逐元素右除](05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/04_矩阵右除与逐元素右除.md) · [5.5.5 矩阵幂与逐元素幂](05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/05_矩阵幂与逐元素幂.md)
+- [5.5 小结与练习](05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/06_小结与练习.md) · [复算程序](05_arrays/examples/compute_arrays.m) · [实测日志](05_arrays/assets/compute_arrays_log.txt)
 
 以下保留原版课文与节号，供复习查阅。
 

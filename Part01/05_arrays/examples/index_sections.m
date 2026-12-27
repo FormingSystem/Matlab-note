@@ -4,7 +4,7 @@ function [parts,labels] = index_sections(filename)
     if nargin==0
         filename = 'index_arrays.m';
     end
-    assert(any(strcmp(filename,{'index_arrays.m','mask_arrays.m','arrange_arrays.m'})),'请选择本章提供的清单脚本。')
+    assert(any(strcmp(filename,{'index_arrays.m','mask_arrays.m','arrange_arrays.m','compute_arrays.m'})),'请选择本章提供的清单脚本。')
     source = fullfile(fileparts(mfilename('fullpath')),filename);
     script = fileread(source,'Encoding','UTF-8');
     [titles,blocks] = regexp(script,'(?m)^%% [^\r\n]*\r?\n','match','split');
