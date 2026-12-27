@@ -1,0 +1,147 @@
+第 3 章　章末复习与编程练习
+MATLAB R2026b (win64)
+
+【01】R1 逐项还是两两比较
+pairs =
+  2×3 logical 数组
+   1   0   1
+   0   0   1
+test =
+  1×3 logical 数组
+   1   1   1
+known =
+  1×3 logical 数组
+   1   0   1
+
+【02】R2 至少一项与恰好一项
+either =
+  logical
+   1
+one =
+  logical
+   0
+check =
+  logical
+   0
+
+【03】R3 右边会不会取首项
+keep =
+  logical
+   0
+stop =
+  logical
+   1
+
+【04】R4 按列判断和按行判断
+byColumn =
+  1×3 logical 数组
+   1   1   1
+byRow =
+  2×1 logical 数组
+   0
+   1
+whole =
+  logical
+   0
+
+【05】R5 选中分支后还写几次
+s =
+    10
+
+【06】D1 连写比较为何失效
+wrong =
+  1×4 logical 数组
+   1   1   1   1
+right =
+  1×4 logical 数组
+   0   1   1   0
+
+【07】D2 两项是否出自同一帧
+wrong =
+  logical
+   1
+same =
+  1×2 logical 数组
+   0   0
+right =
+  logical
+   0
+
+【08】D3 第二轮漏写假路径
+traceFlag =
+     1     1     0
+
+【09】D4 谁先接住端点
+levels =
+     1     2
+
+【10】P1 哪些时刻落在窗内
+inside =
+  1×5 logical 数组
+   0   1   1   0   0
+hasPoint =
+  logical
+   1
+
+【11】P2 这批记录怎样处理
+state =
+    -1
+
+【12】P3 在窗内达到门限了吗
+hit =
+  1×5 logical 数组
+   0   0   0   0   0
+alarm =
+  logical
+   0
+
+【变式】
+R1 lo=1.5 → pairs=[1 0 1]，尺寸 1×3
+R1 lo=2 → pairs=[0 0 1]，尺寸 1×3
+R2 a=0，b=0 → either=0，one=0，xor=0
+R2 a=0，b=1 → either=1，one=1，xor=1
+R2 a=1，b=0 → either=1，one=1，xor=1
+R2 a=1，b=1 → either=1，one=0，xor=0
+R3 x=[] → keep=0，stop=1，&&、|| 的右项求值次数=[0 0]
+R3 x=2 → keep=0，stop=1，&&、|| 的右项求值次数=[1 1]
+R3 x=3 → keep=1，stop=0，&&、|| 的右项求值次数=[1 1]
+R3 x=NaN → keep=0，stop=0，&&、|| 的右项求值次数=[1 1]
+R4 A=[0 0 1] > 0 → byColumn=[0 0 1]，byRow=0（1×1），whole=0
+R4 A=false(0,3) → byColumn=[0 0 0]，byRow=空逻辑列（0×1），whole=1
+R5 cmd="L"，x=3 → 离开 switch 时 s=0，最后 s=10
+R5 cmd="L"，x=4 → 离开 switch 时 s=1，最后 s=11
+R5 cmd="low"，x=4 → 离开 switch 时 s=1，最后 s=11
+R5 cmd="l"，x=4 → 离开 switch 时 s=-1，最后 s=9
+R5 独立 case 前移，组内仍含 "L" → 最后 s=12
+D1 n=[0 1 3 4] → wrong=[1 1 1 1]，right=[0 1 1 0]
+D2 a=[1 0]，b=[0 1] → wrong=1，same=[0 0]，right=0
+D2 a=[1 0]，b=[1 0] → wrong=1，same=[1 0]，right=1
+D3 独立重算 x=7 → alarmFlag=0（logical）
+D3 先输入 8，再输入 7 → traceFlag=[1 1 0]
+D3 独立重算 x=8 → alarmFlag=1（logical）
+D3 先输入 8，再输入 8 → traceFlag=[1 1 1]
+D3 只输入 7，读取 alarmFlag
+MATLAB:UndefinedFunction
+函数或变量 'alarmFlag' 无法识别。
+D4 temp=49.9 → levels=[0 0]
+D4 temp=50 → levels=[1 1]
+D4 temp=50.1 → levels=[1 1]
+D4 temp=69.9 → levels=[1 1]
+D4 temp=70 → levels=[1 2]
+D4 temp=70.1 → levels=[1 2]
+P1/P2 t=[]（0×0）→ inside=[]，hasPoint=0，state=-2
+P1/P2 t=[NaN NaN]（1×2）→ inside=[0 0]，hasPoint=0，state=-1
+P1/P2 t=[1 5 NaN]（1×3）→ inside=[0 0 0]，hasPoint=0，state=0
+P1/P2 t=[1 2 3.5 5 NaN]（1×5）→ inside=[0 1 1 0 0]，hasPoint=1，state=1
+P1/P2 t=[1.99 2 2.01 4.99 5 5.01]（1×6）→ inside=[0 1 1 1 0 0]，hasPoint=1，state=1
+P1/P2 t=[5 4 1]（1×3）→ inside=[0 1 0]，hasPoint=1，state=1
+P1/P2 t=2（1×1）→ inside=1，hasPoint=1，state=1
+P1/P2 t=5（1×1）→ inside=0，hasPoint=0，state=0
+P3 t=[1 2 3.5 5 NaN]，v=[3.2 2.8 NaN 3.1 4] → hit=[0 0 0 0 0]，alarm=0
+P3 t=[1 2 3.5 5 NaN]，v=[3.2 3 NaN 3.1 4] → hit=[0 1 0 0 0]，alarm=1
+P3 t=[1 2 3.5 5 NaN]，v=[3.2 2.8 3 3.1 4] → hit=[0 0 1 0 0]，alarm=1
+P3 t=[]，v=[] → hit=[]，alarm=0
+P3 t=2，v=3 → hit=1，alarm=1
+P3 t=NaN，v=4 → hit=0，alarm=0
+CHAPTER3_SEQUENCE_OK scripts=9 sections=96
+CHAPTER3_OK sections=12

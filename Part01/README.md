@@ -21,7 +21,7 @@
 | 🔴 | [导论　认识 MATLAB，完成第一次计算](00_intro/README.md) | 改了读数，为什么保存的温差还没变？ | [程序](00_intro/examples/first_reading.m) | [日志](00_intro/assets/first_reading.txt) |
 | 🔴 | [第 1 章　使用 MATLAB 桌面](01_desktop/README.md) | 明明保存了文件，为什么工作区里的数还没变？ | [程序](01_desktop/examples/p01_lab.m) | [日志](01_desktop/examples/p01_lab.txt) |
 | 🔴 | [第 2 章　变量、表达式与数据类型](02_basics/README.md) | 返回的 3 是数值还是位置？ | [14 节程序](02_basics/examples/values.m) | [分节日志](02_basics/assets/values_log.txt) |
-| 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) · [3.6](03_logic/examples/choose_path.m) · [3.7](03_logic/examples/branch_order.m) · [3.8](03_logic/examples/select_range.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) · [3.6](03_logic/assets/choice_log.txt) · [3.7](03_logic/assets/order_log.txt) · [3.8](03_logic/assets/switch_log.txt) |
+| 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) · [3.6](03_logic/examples/choose_path.m) · [3.7](03_logic/examples/branch_order.m) · [3.8](03_logic/examples/select_range.m) · [章末](03_logic/examples/time_window.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) · [3.6](03_logic/assets/choice_log.txt) · [3.7](03_logic/assets/order_log.txt) · [3.8](03_logic/assets/switch_log.txt) · [章末](03_logic/assets/chapter3_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
@@ -61,7 +61,7 @@
 
 ## 3 关系运算、逻辑运算与选择结构
 
-[章目录](03_logic/README.md) · [例 3.1～3.13](../CASES.md#第-3-章-关系运算逻辑运算与选择结构) · [章末复习与编程练习（提纲）](第3章分节提纲.md#章末复习与编程练习)
+[章目录](03_logic/README.md) · [例 3.1～3.13](../CASES.md#第-3-章-关系运算逻辑运算与选择结构) · [章末复习与编程练习](03_logic/README.md#章末复习与编程练习)
 
 - [3.1.1 关系表达式与 `logical`](03_logic/3.1_关系运算符与逻辑值/01_关系表达式.md)
 - [3.1.2 六种比较与端点](03_logic/3.1_关系运算符与逻辑值/02_六种比较.md)
@@ -97,6 +97,11 @@
 - [3.8.2 未匹配路径，可选的 `otherwise` 与旧值](03_logic/3.8_switch语句/02_未匹配路径.md)
 - [3.8.3 选择语句的取舍，按量程名匹配与按区间判断](03_logic/3.8_switch语句/03_选择语句的取舍.md)
 - [3.8 小结与练习](03_logic/3.8_switch语句/04_小结与练习.md)
+- [本章小结](03_logic/章末_小结与练习/01_本章小结.md) · [复习与改错](03_logic/章末_小结与练习/02_复习与改错.md) · [编程练习](03_logic/章末_小结与练习/03_编程练习.md)
+  - [P1 哪些时刻落在窗内](03_logic/章末_小结与练习/03_编程练习.md#p1-哪些时刻落在窗内) · [P2 这批记录怎样处理](03_logic/章末_小结与练习/03_编程练习.md#p2-这批记录怎样处理) · [P3 在窗内达到门限了吗](03_logic/章末_小结与练习/03_编程练习.md#p3-在窗内达到门限了吗)
+  - [复习题解答](03_logic/章末_小结与练习/04_复习题解答.md) · [改错题解答](03_logic/章末_小结与练习/05_改错题解答.md) · [编程练习解答](03_logic/章末_小结与练习/06_编程练习解答.md)
+
+按新编次序，下一章是[第 4 章　数学函数与公式计算（提纲）](新编目录.md#第-4-章-数学函数与公式计算)。下方保留原版课文，供复习查阅。
 
 ## 原第 3 章 数学表达式、内置函数与公式验证
 

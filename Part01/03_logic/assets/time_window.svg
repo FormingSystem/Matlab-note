@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">窗内有采样，电压也曾达到 3 V，为什么没有报警？</title>
+  <desc id="desc">时间窗从 2 毫秒开始，到 5 毫秒之前结束。第 2、3 列在窗内，只有第 1、4、5 列的电压比较结果为真。第 5 列时刻未知。没有一列同时满足两个条件，hit 五项全为 0，alarm 为逻辑 0。</desc>
+  <rect width="1920" height="1080" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="76" y="89" font-size="56" font-weight="bold">窗内有采样，电压也曾达到 3 V，为什么没有报警？</text>
+    <g font-size="38">
+      <text x="78" y="164" fill="#00675f" font-weight="bold">时间窗 [2, 5) ms　含 2，不含 5</text>
+      <text x="1844" y="164" text-anchor="end">第 5 列的时刻为 NaN，无法标在时间轴上。</text>
+    </g>
+
+    <!-- 以毫秒为单位，刻度位置 x = 150 + 240 t。 -->
+    <g text-anchor="middle" font-size="36">
+      <g stroke="#183552" stroke-width="5" fill="none">
+        <path d="M150 291 H1674"/>
+        <path d="M150 277 V305 M390 277 V305 M630 277 V305 M870 277 V305 M1110 277 V305 M1350 277 V305 M1590 277 V305"/>
+      </g>
+      <path d="M1704 291 L1665 275 V307 Z"/>
+      <text x="1783" y="304" font-size="41" font-style="italic">t<tspan font-style="normal">&#160;(ms)</tspan></text>
+      <path d="M630 291 H1350" stroke="#00796d" stroke-width="14"/>
+      <path d="M870 277 V305 M1110 277 V305" stroke="#00796d" stroke-width="5"/>
+      <path d="M390 251 V280 M630 251 V276 M990 251 V280 M1350 251 V276" stroke="#648095" stroke-width="3"/>
+      <circle cx="390" cy="291" r="11"/>
+      <circle cx="630" cy="291" r="18" fill="#00796d"/>
+      <circle cx="990" cy="291" r="13" fill="#00796d" stroke="#ffffff" stroke-width="4"/>
+      <circle cx="1350" cy="291" r="16" fill="#ffffff" stroke="#00796d" stroke-width="6"/>
+      <g font-weight="bold">
+        <text x="390" y="238">第 1 列</text>
+        <text x="630" y="238" fill="#00675f">第 2 列</text>
+        <text x="990" y="238" fill="#00675f">第 3 列</text>
+        <text x="1350" y="238">第 4 列</text>
+      </g>
+      <g font-family="Consolas, Courier New, monospace" font-size="40">
+        <text x="150" y="359">0</text>
+        <text x="390" y="359">1</text>
+        <text x="630" y="359" fill="#00675f" font-weight="bold">2</text>
+        <text x="870" y="359">3</text>
+        <text x="990" y="359" fill="#00675f" font-weight="bold">3.5</text>
+        <text x="1110" y="359">4</text>
+        <text x="1350" y="359" font-weight="bold">5</text>
+        <text x="1590" y="359">6</text>
+      </g>
+    </g>
+
+    <!-- 下表按原始列号排布，每列上下对应同一次采样。 -->
+    <rect x="76" y="408" width="1768" height="79" fill="#eaf0f6"/>
+    <rect x="964" y="657" width="440" height="85" fill="#d8f2ec"/>
+    <path d="M744 742 H964 V827 H744 Z M1404 742 H1844 V827 H1404 Z" fill="#ffebd8"/>
+    <rect x="76" y="827" width="1768" height="85" fill="#eef4fa"/>
+    <g fill="none" stroke="#bdccda" stroke-width="2">
+      <path d="M76 487 H1844 M76 572 H1844 M76 657 H1844 M76 742 H1844 M76 827 H1844 M76 912 H1844"/>
+      <path d="M744 408 V912 M964 408 V912 M1184 408 V912 M1404 408 V912 M1624 408 V912"/>
+    </g>
+    <g font-size="36" font-weight="bold">
+      <text x="103" y="461">同一列对应同一次采样</text>
+      <g text-anchor="middle">
+        <text x="854" y="461">第 1 列</text>
+        <text x="1074" y="461">第 2 列</text>
+        <text x="1294" y="461">第 3 列</text>
+        <text x="1514" y="461">第 4 列</text>
+        <text x="1734" y="461">第 5 列</text>
+      </g>
+    </g>
+    <g font-size="36">
+      <text x="310" y="542">采样时刻 (ms)</text>
+      <text x="310" y="627">电压 (V)</text>
+    </g>
+    <g font-family="Consolas, Courier New, monospace">
+      <g font-size="42" font-weight="bold">
+        <text x="103" y="543">t</text>
+        <text x="103" y="628">v</text>
+        <text x="103" y="713" fill="#00675f">inside</text>
+        <text x="103" y="798" fill="#964009">high</text>
+        <text x="103" y="883">hit</text>
+      </g>
+      <g font-size="36">
+        <text x="310" y="713">(t &gt;= 2) &amp; (t &lt; 5)</text>
+        <text x="310" y="798">v &gt;= 3</text>
+        <text x="310" y="883">inside &amp; high</text>
+      </g>
+      <g font-size="43" text-anchor="middle">
+        <text x="854" y="543">1</text>
+        <text x="1074" y="543">2</text>
+        <text x="1294" y="543">3.5</text>
+        <text x="1514" y="543">5</text>
+        <text x="1734" y="543">NaN</text>
+        <text x="854" y="628">3.2</text>
+        <text x="1074" y="628">2.8</text>
+        <text x="1294" y="628">NaN</text>
+        <text x="1514" y="628">3.1</text>
+        <text x="1734" y="628">4</text>
+        <text x="854" y="713">0</text>
+        <text x="1074" y="713" fill="#00675f" font-weight="bold">1</text>
+        <text x="1294" y="713" fill="#00675f" font-weight="bold">1</text>
+        <text x="1514" y="713">0</text>
+        <text x="1734" y="713">0</text>
+        <text x="854" y="798" fill="#964009" font-weight="bold">1</text>
+        <text x="1074" y="798">0</text>
+        <text x="1294" y="798">0</text>
+        <text x="1514" y="798" fill="#964009" font-weight="bold">1</text>
+        <text x="1734" y="798" fill="#964009" font-weight="bold">1</text>
+        <g font-weight="bold">
+          <text x="854" y="883">0</text>
+          <text x="1074" y="883">0</text>
+          <text x="1294" y="883">0</text>
+          <text x="1514" y="883">0</text>
+          <text x="1734" y="883">0</text>
+        </g>
+      </g>
+    </g>
+    <rect x="76" y="950" width="1768" height="98" rx="10" fill="#153557"/>
+    <g fill="#ffffff">
+      <text x="105" y="1013" font-size="38">没有一列同时满足两个条件，hit 五项全为 0。</text>
+      <text x="1080" y="1013" font-size="42" font-family="Consolas, Courier New, monospace">alarm = any(hit)</text>
+      <text x="1520" y="1013" font-size="39" font-weight="bold">结果为逻辑 0</text>
+    </g>
+  </g>
+</svg>
