@@ -50,11 +50,34 @@ def code_block_issue(token):
     return None
 
 
+def table_code_issues(lines, tokens):
+    """按原行检查。裸竖线会拆列，转义符在部分编辑器里会混入代码。"""
+    for i, token in enumerate(tokens):
+        if token.type == "table_open":
+            start, end = token.map
+            rows = lines[start:end]
+        elif token.type == "paragraph_open":
+            # 表头被竖线拆成多列时，整张表可能只解析为一个段落。
+            rows = tokens[i + 1].content.splitlines()
+            if len(rows) < 2 or "|" not in rows[1] or not re.fullmatch(
+                    r"\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?", rows[1].strip()):
+                continue
+            start = token.map[0]
+        else:
+            continue
+        for number, row in enumerate(rows, start + 1):
+            if "`" in row and "|" in row:
+                parts = MARKDOWN.parseInline(row)[0].children
+                if any(part.type == "code_inline" and "|" in part.content for part in parts):
+                    yield f"{number} — 含竖线的行内代码请移到表格外"
+
+
 def read_document(path):
     text = path.read_text(encoding="utf-8-sig")
     lines = text.splitlines()
     tokens = MARKDOWN.parse(text)
-    headings, ids, links, issues = set(), [], [], []
+    headings, ids, links = set(), [], []
+    issues = list(table_code_issues(lines, tokens))
     for i, token in enumerate(tokens):
         if token.type in {"fence", "code_block"}:
             if message := code_block_issue(token):

@@ -129,6 +129,24 @@ class repository_test(unittest.TestCase):
         self.page("AGENTS.md", "| 图 |\n| --- |\n| ![图](missing.svg) |")
         self.check("missing.svg")
 
+    def test_table_operator_in_body(self):
+        for op in ("|", "||", r"\|", r"\|\|"):
+            with self.subTest(op=op):
+                self.page("AGENTS.md", f"| 条件 | 结果 |\n| --- | --- |\n| [`A {op} B`](README.md) | 真 |")
+                self.check("AGENTS.md:5 — 含竖线的行内代码请移到表格外")
+
+    def test_raw_pipe_prevents_parsing_table_header(self):
+        self.page("AGENTS.md", "输入 | `A | B`\n--- | ---:\n0 | 1")
+        self.check("AGENTS.md:3 — 含竖线的行内代码请移到表格外")
+
+    def test_operators_outside_tables_and_left_division(self):
+        self.page("AGENTS.md", "\n\n".join([
+            "逐元素或 `A | B`，短路或 `A || B`。",
+            "~~~text\n| 条件 | 结果 |\n| --- | --- |\n| `A || B` | 真 |\n~~~",
+            "| 运算 | 写法 |\n| --- | --- |\n| 左除 | `A\\B`、`A.\\B` |",
+        ]))
+        self.check()
+
     def test_png_pixel_dimensions(self):
         # 只构造读取像素宽高所需的文件头。
         header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
