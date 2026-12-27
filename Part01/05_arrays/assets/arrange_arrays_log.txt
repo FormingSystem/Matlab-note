@@ -1,0 +1,250 @@
+5.4　拼接、转置与重排
+MATLAB R2026b (win64)
+
+【01】同一对列向量的两种拼法
+H =
+    11    12
+    21    22
+    31    32
+V =
+    11
+    21
+    31
+    12
+    22
+    32
+试错　[A B(1:2)]
+MATLAB:catenate:dimensionMismatch
+要串联的数组的维度不一致。
+
+【02】先对帧号，再并排
+wrong =
+    21     1     9
+    24     2     8
+    28     3     7
+paired =
+  logical
+   1
+out =
+    21     1     7
+    24     2     8
+    28     3     9
+
+【03】分块边界和整行宽度
+M =
+     1     2     5
+     3     4     6
+     7     8     9
+same =
+  logical
+   1
+试错　[A;C]
+MATLAB:catenate:dimensionMismatch
+要串联的数组的维度不一致。
+
+【04】行、列和页
+shapes =
+     6     2     1
+     3     4     1
+     3     2     2
+same =
+  logical
+   1
+page2 =
+   111   112
+   121   122
+   131   132
+pair =
+    21   121
+试错　cat(3,A,B(1:2,:))
+MATLAB:catenate:dimensionMismatch
+要串联的数组的维度不一致。
+
+【05】空输入和末尾的单例维
+B =
+     1     2
+emptySize =
+     0     3
+pages =
+     1
+dims =
+     1     2     1     2
+last =
+    12
+
+【06】读一列与交换行列
+part =
+    12
+    22
+B =
+    11    21
+    12    22
+    13    23
+row =
+    12    22
+same =
+  logical
+   1
+
+【07】非实数的两个转置
+parts =
+     1     2    -2
+     3    -4     4
+value =
+   3.0000 + 4.0000i
+same =
+  logical
+   1
+back =
+  logical
+   1
+
+【08】只转一页与逐页转置
+B =
+     4
+     5
+     6
+dims =
+     1     3     2
+试错　A.'
+MATLAB:transpose:NDArray
+TRANSPOSE 不支持 N 维数组。请使用 PAGETRANSPOSE/PAGECTRANSPOSE 转置页，或使用 PERMUTE 重新排列 N 维数组的维度。
+
+【09】同为三行两列
+B =
+    11    22
+    21    13
+    12    23
+C =
+    11    21
+    12    22
+    13    23
+trace =
+    12    12    12
+same =
+  logical
+   1
+试错　reshape(A,4,2)
+MATLAB:getReshapeDims:notSameNumel
+元素数不能更改。请使用 [] 作为大小输入之一，以自动计算该维度的适当大小。
+
+【10】留出一个待推断的维度
+dims =
+     2     3     2
+page2 =
+     7     9    11
+     8    10    12
+target =
+     2
+试错　reshape(A,target)
+MATLAB:getReshapeDims:sizeVector
+大小向量必须包含至少两个元素。
+试错　reshape(A,5,[])
+MATLAB:getReshapeDims:notDivisible
+已知维度的乘积 5 不能整除元素总数 12。
+
+【11】按帧交织还是按通道分段
+F =
+    11    12
+    21    22
+    31    32
+G =
+    11    22
+    12    31
+    21    32
+both =
+  logical
+   1
+check =
+    21    12
+
+【12】把批次放到第一维
+dims =
+     2     3     2
+page2 =
+     4     5     6
+    10    11    12
+trace =
+     5     5
+other =
+     9
+试错　permute(A,[3 1 1])
+MATLAB:permute:repeatedIndex
+ORDER 不能包含重复的 permutation 索引。
+
+【13】交换等长的两维
+sameSize =
+  logical
+   1
+check =
+     5     8     5
+page1 =
+     1     2     3
+     4     5     6
+
+【14】如何撤销维度置换
+q =
+     2     3     1
+dims =
+     2     2     3
+checks =
+  1×2 logical 数组
+   1   1
+试错　permute(A,[2 1])
+MATLAB:permute:tooFewIndices
+对于 N 维数组，ORDER 必须包含至少 N 个元素。
+
+【15】R1 增加一帧
+wrong =
+     2     8     4
+     3     9     7
+right =
+     2     8
+     3     9
+     4     7
+试错　[A;B]
+MATLAB:catenate:dimensionMismatch
+要串联的数组的维度不一致。
+
+【16】R2 消失的负号
+test =
+     3    -3
+    -1     1
+again =
+  logical
+   1
+ok =
+  logical
+   1
+
+【17】P1 每帧三路
+T =
+     4     7     0
+     2     8     3
+tail =
+     5
+check =
+  logical
+   1
+
+【18】P2 从两批记录查回一格
+dims =
+     2     2     3
+frame2 =
+     4     2
+     8     0
+point =
+     8
+ok =
+  logical
+   1
+
+帧号对照　乙的首行帧号改为 29　paired = 0　out 为 0 × 3
+往返对照　A = [1 2 2 3]　F = [1 2;2 3]　mixed = [1 2 2 3]　相同 = 1
+往返对照　A = [1 2 8 3]　F = [1 2;8 3]　mixed = [1 8 2 3]　相同 = 0
+P1　收到 4 项　T 为 1 × 3　tail = 2　ok = 0　check = 0
+P1　收到 2 项　T 为 0 × 3　tail = [4 7]　ok = 0　check = 0
+P1　续收后　T = [4 7 0;2 8 3]　余项数 = 0　check = 1
+P2　X(3,1,2) = 8　Y(1,2,3) = 8　restored(3,1,2) = 8　ok = 1
+P2　X(3,1,2) = 81　Y(1,2,3) = 81　restored(3,1,2) = 81　ok = 1
+ARRANGE_ARRAYS_OK sections=18

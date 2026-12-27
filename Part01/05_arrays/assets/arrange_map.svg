@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">两个结果都是 3 行 2 列，数值 12 在哪一格？</title>
+  <desc id="desc">A = [11 12 13;21 22 23]。按列数，第 3 项是 A(1,2) 的 12。B = reshape(A,3,2) 得到 [11 22;21 13;12 23]，12 仍是第 3 项，位于 B(3,1)。C = A.' 得到 [11 21;12 22;13 23]，原来的第 1 行变成第 1 列，12 位于 C(2,1)，按列数是第 2 项。</desc>
+  <rect width="1920" height="1080" fill="#fafcfd"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#173653">
+    <text x="960" y="88" font-size="57" font-weight="700">两个结果都是 3 行 2 列，数值 12 在哪一格？</text>
+    <text x="960" y="162" font-size="40">圈内是各数组的线性下标。底色表示这一格来自 A 的哪一行。</text>
+    <path d="M735 216V823 M1320 216V823" fill="none" stroke="#d4e0e9" stroke-width="3"/>
+
+    <!-- A 的两行分别用蓝、绿底色，圈内下标沿各列自上而下递增。 -->
+    <g id="original">
+      <text x="380" y="255" font-family="Consolas, monospace" font-size="48" font-weight="700">A = [11 12 13;21 22 23]</text>
+      <text x="380" y="322" font-size="42">先数完一列，再数下一列</text>
+      <g font-size="38">
+        <text x="237" y="462">第 1 列</text><text x="421" y="462">第 2 列</text><text x="605" y="462">第 3 列</text>
+        <text x="85" y="569" fill="#124e7b">第 1 行</text><text x="85" y="713" fill="#00645a">第 2 行</text>
+      </g>
+      <g fill="#dfedfc">
+        <rect x="154" y="504" width="166" height="104" rx="12"/>
+        <rect x="338" y="504" width="166" height="104" rx="12" stroke="#b6520b" stroke-width="7"/>
+        <rect x="522" y="504" width="166" height="104" rx="12"/>
+      </g>
+      <g fill="#daf3ed">
+        <rect x="154" y="648" width="166" height="104" rx="12"/>
+        <rect x="338" y="648" width="166" height="104" rx="12"/>
+        <rect x="522" y="648" width="166" height="104" rx="12"/>
+      </g>
+      <g fill="#49667f">
+        <circle cx="199" cy="556" r="31"/><circle cx="383" cy="556" r="31"/><circle cx="567" cy="556" r="31"/>
+        <circle cx="199" cy="700" r="31"/><circle cx="383" cy="700" r="31"/><circle cx="567" cy="700" r="31"/>
+        <path d="M195 615h8v12h10l-14 16-14-16h10z M379 615h8v12h10l-14 16-14-16h10z M563 615h8v12h10l-14 16-14-16h10z"/>
+      </g>
+      <g id="a-indices" font-family="Consolas, monospace" font-size="44" font-weight="700" fill="white">
+        <text x="199" y="571">1</text><text x="383" y="571">3</text><text x="567" y="571">5</text>
+        <text x="199" y="715">2</text><text x="383" y="715">4</text><text x="567" y="715">6</text>
+      </g>
+      <g id="a-values" font-family="Consolas, monospace" font-size="57" font-weight="700">
+        <g fill="#124e7b">
+          <text x="272" y="576">11</text><text x="456" y="576">12</text><text x="640" y="576">13</text>
+        </g>
+        <g fill="#00645a">
+          <text x="272" y="720">21</text><text x="456" y="720">22</text><text x="640" y="720">23</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- B 与 A 的线性下标逐项对应。 -->
+    <g id="reshape">
+      <text x="1028" y="255" font-family="Consolas, monospace" font-size="48" font-weight="700">B = reshape(A,3,2)</text>
+      <text x="1028" y="322" font-size="42">按列读出，再按列填入</text>
+      <g font-size="38">
+        <text x="993" y="390">第 1 列</text><text x="1185" y="390">第 2 列</text>
+        <text x="830" y="497">第 1 行</text><text x="830" y="641">第 2 行</text><text x="830" y="785">第 3 行</text>
+      </g>
+      <g fill="#dfedfc">
+        <rect x="910" y="432" width="166" height="104" rx="12"/>
+        <rect x="1102" y="576" width="166" height="104" rx="12"/>
+        <rect x="910" y="720" width="166" height="104" rx="12" stroke="#b6520b" stroke-width="7"/>
+      </g>
+      <g fill="#daf3ed">
+        <rect x="1102" y="432" width="166" height="104" rx="12"/>
+        <rect x="910" y="576" width="166" height="104" rx="12"/>
+        <rect x="1102" y="720" width="166" height="104" rx="12"/>
+      </g>
+      <g fill="#49667f">
+        <circle cx="955" cy="484" r="31"/><circle cx="1147" cy="484" r="31"/>
+        <circle cx="955" cy="628" r="31"/><circle cx="1147" cy="628" r="31"/>
+        <circle cx="955" cy="772" r="31"/><circle cx="1147" cy="772" r="31"/>
+        <path d="M951 542h8v12h10l-14 16-14-16h10z M1143 542h8v12h10l-14 16-14-16h10z M951 686h8v12h10l-14 16-14-16h10z M1143 686h8v12h10l-14 16-14-16h10z"/>
+      </g>
+      <g id="b-indices" font-family="Consolas, monospace" font-size="44" font-weight="700" fill="white">
+        <text x="955" y="499">1</text><text x="1147" y="499">4</text>
+        <text x="955" y="643">2</text><text x="1147" y="643">5</text>
+        <text x="955" y="787">3</text><text x="1147" y="787">6</text>
+      </g>
+      <g id="b-values" font-family="Consolas, monospace" font-size="57" font-weight="700">
+        <text x="1028" y="504" fill="#124e7b">11</text><text x="1220" y="504" fill="#00645a">22</text>
+        <text x="1028" y="648" fill="#00645a">21</text><text x="1220" y="648" fill="#124e7b">13</text>
+        <text x="1028" y="792" fill="#124e7b">12</text><text x="1220" y="792" fill="#00645a">23</text>
+      </g>
+    </g>
+
+    <!-- C 直接由 A 转置。圆圈标出 C 自身的线性下标。 -->
+    <g id="transpose">
+      <text x="1610" y="255" font-family="Consolas, monospace" font-size="52" font-weight="700">C = A.'</text>
+      <text x="1610" y="322" font-size="42">行号和列号互换</text>
+      <g font-size="38">
+        <text x="1575" y="390">第 1 列</text><text x="1767" y="390">第 2 列</text>
+        <text x="1412" y="497">第 1 行</text><text x="1412" y="641">第 2 行</text><text x="1412" y="785">第 3 行</text>
+      </g>
+      <g fill="#dfedfc">
+        <rect x="1492" y="432" width="166" height="104" rx="12"/>
+        <rect x="1492" y="576" width="166" height="104" rx="12" stroke="#b6520b" stroke-width="7"/>
+        <rect x="1492" y="720" width="166" height="104" rx="12"/>
+      </g>
+      <g fill="#daf3ed">
+        <rect x="1684" y="432" width="166" height="104" rx="12"/>
+        <rect x="1684" y="576" width="166" height="104" rx="12"/>
+        <rect x="1684" y="720" width="166" height="104" rx="12"/>
+      </g>
+      <g fill="#49667f">
+        <circle cx="1537" cy="484" r="31"/><circle cx="1729" cy="484" r="31"/>
+        <circle cx="1537" cy="628" r="31"/><circle cx="1729" cy="628" r="31"/>
+        <circle cx="1537" cy="772" r="31"/><circle cx="1729" cy="772" r="31"/>
+        <path d="M1533 542h8v12h10l-14 16-14-16h10z M1725 542h8v12h10l-14 16-14-16h10z M1533 686h8v12h10l-14 16-14-16h10z M1725 686h8v12h10l-14 16-14-16h10z"/>
+      </g>
+      <g id="c-indices" font-family="Consolas, monospace" font-size="44" font-weight="700" fill="white">
+        <text x="1537" y="499">1</text><text x="1729" y="499">4</text>
+        <text x="1537" y="643">2</text><text x="1729" y="643">5</text>
+        <text x="1537" y="787">3</text><text x="1729" y="787">6</text>
+      </g>
+      <g id="c-values" font-family="Consolas, monospace" font-size="57" font-weight="700">
+        <text x="1610" y="504" fill="#124e7b">11</text><text x="1802" y="504" fill="#00645a">21</text>
+        <text x="1610" y="648" fill="#124e7b">12</text><text x="1802" y="648" fill="#00645a">22</text>
+        <text x="1610" y="792" fill="#124e7b">13</text><text x="1802" y="792" fill="#00645a">23</text>
+      </g>
+    </g>
+
+    <g id="trace" fill="white">
+      <rect x="44" y="878" width="672" height="158" rx="14" fill="#49667f"/>
+      <rect x="754" y="878" width="548" height="158" rx="14" fill="#124e7b"/>
+      <rect x="1338" y="878" width="544" height="158" rx="14" fill="#00645a"/>
+      <g font-family="Consolas, monospace" font-size="52" font-weight="700">
+        <text x="380" y="942">A(1,2)</text>
+        <text x="1028" y="942">B(3,1)</text>
+        <text x="1610" y="942">C(2,1)</text>
+      </g>
+      <g font-size="40">
+        <text x="380" y="1007">12 的线性下标是 3</text>
+        <text x="1028" y="1007">线性下标仍是 3</text>
+        <text x="1610" y="1007">线性下标变为 2</text>
+      </g>
+    </g>
+  </g>
+</svg>

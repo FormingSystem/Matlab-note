@@ -27,6 +27,9 @@ function count = check_array_lab(openLab,source,folder)
         [~,result,errors] = index_run(parts{n});
         plain = regexprep(strtrim(result),'<a href="matlab:[^>]*>|</a>','');
         assert(strcmp(out.Text,plain))
+        % 当前固定字号下，两栏各可完整显示 13 行。长行和页脚仍需对照导出图。
+        assert(numel(splitlines(expected))<=13 && numel(splitlines(plain))<=13, ...
+            '%s 超出图窗可显示的行数，请选取关键回显。',labels{n})
         showHint = ~isempty(errors) && nnz(expected == newline) < 9;
         assert(strcmp(code.Text,expected) && strcmp(hint.Visible,'on')==showHint)
         for k = 1:numel(errors)
