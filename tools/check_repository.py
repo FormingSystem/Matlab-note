@@ -17,7 +17,7 @@ from markdown_it import MarkdownIt
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 DOC_ID = re.compile(r"<!--\s*id:\s*([\w.-]+)\s*-->")
-TOPIC = re.compile(r"((?:review/)?P\d{2}_[^/]+|Part\d{2}/\d{2}_[^/]+)/")
+TOPIC = re.compile(r"((?:review/)?P\d{2}_[^/]+|Part\d{2}/(?:\d{2}|M|P\d{2})_[^/]+)/")
 QUESTION = re.compile(r"(?:review/)?P\d{2}_[^/]+/(Q\d{2})_[^/]+/")
 
 

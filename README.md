@@ -1,37 +1,33 @@
 # MATLAB 从基础操作到数学计算与工程建模
 
-[开始阅读](Part01/00_intro/README.md)　·　[第一篇分节目录与进度](Part01/README.md)　·　[全书目录](CONTENTS.md)　·　[按任务和函数查](#按任务和函数查)　·　[复习资料](review/README.md)
+[第一次计算](Part01/00_intro/README.md)　·　[全书目录与索引](CONTENTS.md)　·　[按问题找例题](CASES.md)　·　[复习资料](review/README.md)
 
-MATLAB 是 MathWorks 开发的数学计算与编程环境。本书从一行算式开始，学习怎样把纸面公式写成程序，把仪器记录变成可核对的数据，再用留出的观测检验一个工程模型。
+MATLAB 是 MathWorks 开发的数学计算与编程环境。在同一个窗口里，你可以先算一个温差，把连续的读数画成曲线，再用没参加计算的另一笔测量检验预测。本书从命令行的一次计算开始，逐步把问题写成可以复算的程序。
 
-## 第一篇 MATLAB 基础入门
+## 第一篇　MATLAB 基础入门
 
-如果已经会用 C 编写采集程序，最值得留意的是 MATLAB 中一条语句可以处理一整组数。若第一次接触编程，可以先看完整窗口中输入和结果的位置。第一篇只用基础 MATLAB，模拟数据随书提供，无需开发板。每章的清单、操作实拍、运行记录和练习解答都可独立阅读。
+[从导论读起](Part01/00_intro/README.md) · [全部节次、阅读进度与实验记录](Part01/README.md)
 
-| 学习阶段 | 正文 | 做完能解释什么 |
+| 学习顺序 | 从哪里开始 | 要回答的问题 |
 | --- | --- | --- |
-| 认识工具 | [导论](Part01/00_intro/README.md) · [1 使用桌面](Part01/01_desktop/README.md) | 改了读数怎样重算，程序和结果分别存在哪里 |
-| 读写公式 | [2 语句与数值](Part01/02_statements/README.md) · [3 公式与函数](Part01/03_formulas/README.md) | 为什么计算顺序、类型和括号都会改变结果 |
-| 写出算法 | [4 数组与矩阵](Part01/04_arrays/README.md) · [5 程序设计四课](Part01/05_programming/README.md) | 怎样按时间追踪样本、写成函数并调试 |
-| 检验数据 | [6 数据可视化](Part01/06_graphics/README.md) · [7 文件与结果](Part01/07_data/README.md) | 图上哪些点来自测量，怎样从原文件发现缺帧 |
-| 综合实验 | [从采样记录判断首次报警](Part01/08_model/README.md) | 改动一个样本或一条规则，报警结论怎样改变 |
+| 认识 MATLAB | [导论](Part01/00_intro/README.md) · [1 使用桌面](Part01/01_desktop/README.md) | 工作区还留着旧值，怎样重新计算？ |
+| 学会写语句 | [2 语句、数据与逻辑判断](Part01/02_statements/README.md) | 半毫米在哪里丢了？哪个读数可以交给下一步？ |
+| 把公式交给程序 | [3 表达式与函数](Part01/03_formulas/README.md) · [4 数组与矩阵](Part01/04_arrays/README.md) | 一次代入多组数据，哪些量应当一一对应？ |
+| 写程序处理记录 | [5 分支、循环、函数与调试](Part01/05_programming/README.md) · [6 数据可视化](Part01/06_graphics/README.md) · [7 文件与复核](Part01/07_data/README.md) | 能在图上找到异常，再查回原始记录吗？ |
+| 用记录检验结论 | [M 首次报警能否确定](Part01/M_alarm/README.md) | 若缺一帧，首次报警的时间还可信吗？ |
 
-[阅读进度和配套实验](Part01/README.md)　·　[第一版入门讲义](review/first_edition/README.md)　·　[旧版 12 个专题与 19 道题](review/README.md)
+从 C/C++ 转来，可以顺着[比较与第一次选择](Part01/02_statements/2.5_比较、真假和第一次选择/01_相等、不等与赋值.md)、[标量逻辑与短路](Part01/02_statements/2.6_标量逻辑与短路求值/01_短路或.md)、[逐项逻辑与整组判断](Part01/02_statements/2.7_逐项逻辑与整组判断/01_逐项或.md)读。也可以直接查 [`&&`](Part01/02_statements/2.6_标量逻辑与短路求值/02_短路与.md)、[`||`](Part01/02_statements/2.6_标量逻辑与短路求值/01_短路或.md)、[`!` 在 MATLAB 中怎样写](Part01/02_statements/2.6_标量逻辑与短路求值/04_逻辑非和不等.md)。
 
-## 后续两篇　数学计算与工程建模
+## 第二篇与第三篇　从计算到建模
 
-下表为后续两篇的写作路线。第一篇只用简单公式练语法。第二篇再从数学题的已知条件出发选 MATLAB 方法，第三篇把方法组合成可以独立验证的模型。
+后两篇列出详细学习计划。先按手里的输入查 MATLAB 方法，再按需要验证的工程判断选项目。
 
-| 规划范围 | 从哪里查 | 计算任务 |
-| --- | --- | --- |
-| 第二篇 P08–P09 | [符号与数值](CONTENTS.md#p08符号计算与数值计算) · [斯图尔特上册](CONTENTS.md#p09微积分计算--函数到微分方程) · [下册](CONTENTS.md#p09微积分计算--级数到向量场) | 极限、求导、积分、微分方程、级数与向量场 |
-| 第二篇 P10 | [利昂主线](CONTENTS.md#p10线性代数计算--利昂主线) · [雷等章节对照](CONTENTS.md#从雷等的章节反查) | 线性方程组、特征值、矩阵分解与可靠性 |
-| 第二篇 P11–P15 | [数值、统计与变换](CONTENTS.md#第二篇数学计算) | 误差、概率、插值、拟合、优化与频域分析 |
-| 第三篇 P16–P27 | [电路与工程建模](CONTENTS.md#第三篇电路与测量建模) | 从节点电压、RC、ADC 和辨识走到嵌入式 C 对照 |
+- [第二篇　数学计算](Part02/README.md)　从函数和采样数据到微积分、线性代数、统计、拟合、优化与变换。[按三部数学教材反查](BOOKS.md)。
+- [第三篇　电路与测量建模](Part03/README.md)　从节点电压、充放电和 ADC 标定到参数辨识与嵌入式 C 验证。
 
 ## 按任务和函数查
 
-[全部问题索引](CONTENTS.md#带着问题查例题)　·　[`size`](Part01/01_desktop/11_查帮助与调用函数.md#151-传名字还是传数据)　·　[`double`](Part01/02_statements/08_类型与精度.md)　·　[`exp`](Part01/03_formulas/25_电容充电与仪器读数.md#37-综合算例电容充电)　·　[`max`](Part01/04_arrays/04_按维统计.md)　·　[`break`](Part01/05_programming/02_循环.md)　·　[`plot`](Part01/06_graphics/01_折线与多列数据.md#62-三行两列能画几条线)　·　[`readtable`](Part01/07_data/01_读写矩阵与表.md#72-同一份文件两种读法)
+[语法与符号](CONTENTS.md#我想找一个符号) · [任务索引](CONTENTS.md#我想让-matlab-做一件事) · [函数名](CONTENTS.md#按函数名查) · [早期入门讲义](review/first_edition/README.md) · [旧题复习](review/README.md)
 
 ## Windows 批量检查
 

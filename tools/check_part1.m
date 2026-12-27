@@ -16,13 +16,13 @@ function check_part1(mode)
     cases = {
         '00_intro',        'cooling_log.txt',  @cooling_check,    '导论　温差与降温预测',    'COOLING_OK'
         '01_desktop',      'run_log.txt',      @desktop_check,    'P01　命令窗口与脚本',    'P01_OK'
-        '02_statements',   'run_log.txt',      @type_check,       '第 2 章　语句、变量与数值',  'P02_OK'
+        '02_statements',   'run_log.txt',      @type_check,       '第 2 章　语句、数据与逻辑判断',  'P02_OK'
         '03_formulas',     'run_log.txt',      @expression_check, 'P03　数学表达式',        'P03_OK'
         '04_arrays',       'run_log.txt',      @array_check,      'P04　数组、矩阵与索引',  'P04_OK'
         '05_programming',  'run_log.txt',      @program_check,    'P05　程序设计与调试',    'P05_OK'
         '06_graphics',     'run_log.txt',      @graphics_check,   'P06　二维绘图与三维曲面','P06_OK'
         '07_data',         'run_log.txt',      @data_check,       'P07　数据文件的读写与处理','P07_OK'
-        '08_model',        'handoff_log.txt',  @handoff_check,    '综合练习　三份记录的首报','HANDOFF_OK'
+        'M_alarm',        'handoff_log.txt',  @handoff_check,    '综合练习　三份记录的首报','HANDOFF_OK'
     };
     firstLog = first_reading_check(root);
     disp('FIRST_READING_OK')
@@ -54,7 +54,17 @@ function check_part1(mode)
             version('-release'),computer('arch'),script,strtrim(body));
         fprintf('LAB_OK %s\n',script)
     end
+    % 每项在独立工作区运行。复习材料与本章顺读日志分开。
+    frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
+    assert(contains(frameLog,'LOGIC27_OK'))
+    reviewLog = evalc('review_logic');
+    assert(~contains([frameLog reviewLog],{fileparts(root),tempdir},'IgnoreCase',true))
+    disp('LOGIC27_OK')
     if mode == "write-logs"
+        write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
+            clean_log('2.7　逐项逻辑与整组判断',frameLog))
+        write_log(fullfile(fileparts(root),'review','logic_cases','run_log.txt'), ...
+            clean_log('复习　报警、逐项判断与短路求值',reviewLog))
         for k = 1:numel(logs)
             folder = fullfile(root,cases{k,1},'assets');
             if ~isfolder(folder)
@@ -68,9 +78,16 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+1)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+3)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
+end
+
+function text = clean_log(title,body)
+    body = regexprep(body,'<a href="matlab:[^>]*>|</a>','');
+    body = regexprep(body,'[ \t\r]+\n','\n');
+    text = sprintf('%s\nMATLAB R%s (%s)\n\n%s\n', ...
+        title,version('-release'),computer('arch'),strtrim(body));
 end
 
 function result = run_lab(script)
@@ -1638,192 +1655,11 @@ function logic_check(root)
 
     short_circuit_check(root)
 
-    disp('【补充阅读　原编号 2.5.3–12】')
-    disp('【2.5.3　只有温度达到阈值】')
-    disp('>> temp = 80;')
-    temp = 80;
-    disp('>> amps = 2;')
-    amps = 2;
-    disp('>> hot = temp >= 80;')
-    hot = temp >= 80;
-    disp('>> high = amps >= 3;')
-    high = amps >= 3;
-    disp('>> alarm = hot | high')
-    alarm = hot | high
-    disp('>> both = hot & high')
-    both = hot & high
-    disp('>> quiet = ~alarm')
-    quiet = ~alarm
-    assert(hot && ~high && alarm && ~both && ~quiet)
+    disp('【2.7　逐帧标志、归约和操作符选择】')
+    disp('>> frame_flags')
+    disp('完整分节复算与错误对照见同目录 frame_flags.txt。')
 
-    disp('【2.5.3　两项同时达到阈值】')
-    disp('>> temp = 80;')
-    temp = 80;
-    disp('>> amps = 3;')
-    amps = 3;
-    disp('>> hot = temp >= 80;')
-    hot = temp >= 80;
-    disp('>> high = amps >= 3;')
-    high = amps >= 3;
-    disp('>> alarm = hot | high')
-    alarm = hot | high
-    disp('>> both = hot & high')
-    both = hot & high
-    disp('>> one = xor(hot,high)')
-    one = xor(hot,high)
-    assert(hot && high && alarm && both && ~one)
-
-    disp('【2.5.4　只否定第一项，或否定整个条件】')
-    disp('>> A = true;')
-    A = true;
-    disp('>> B = false;')
-    B = false;
-    disp('>> left = ~A & B')
-    left = ~A & B
-    disp('>> group = ~(A & B)')
-    group = ~(A & B)
-    disp('>> outside = ~A | ~B')
-    outside = ~A | ~B
-    assert(~left && group && outside == group)
-
-    disp('【2.5.4　先做与，还是先做或】')
-    disp('>> A = true;')
-    A = true;
-    disp('>> B = false;')
-    B = false;
-    disp('>> C = false;')
-    C = false;
-    disp('>> plain = A | B & C')
-    plain = A | B & C
-    disp('>> first = A | (B & C)')
-    first = A | (B & C)
-    disp('>> other = (A | B) & C')
-    other = (A | B) & C
-    assert(plain && plain == first && ~other)
-
-    disp('【2.5.5　把连写不等式的第一步单列出来】')
-    disp('>> x = [-1 0 255 300];')
-    x = [-1 0 255 300];
-    disp('>> lowerOK = 0 <= x')
-    lowerOK = 0 <= x
-    disp('>> chained = 0 <= x <= 255')
-    chained = 0 <= x <= 255
-    disp('>> inRange = (0 <= x) & (x <= 255)')
-    inRange = (0 <= x) & (x <= 255)
-    assert(isequal(lowerOK,[0 1 1 1]) && isequal(chained,lowerOK <= 255))
-    assert(all(chained) && isequal(inRange,[0 1 1 0]))
-
-    disp('【2.5.5　逐项核对范围和整数条件】')
-    disp('>> x = [-1 0 2.5 255 256];')
-    x = [-1 0 2.5 255 256];
-    disp('>> inRange = (x >= 0) & (x <= 255)')
-    inRange = (x >= 0) & (x <= 255)
-    disp('>> whole = x == fix(x)')
-    whole = x == fix(x)
-    disp('>> valid = inRange & whole')
-    valid = inRange & whole
-    assert(isequal(inRange,[0 1 1 1 0]) && isequal(whole,[1 1 0 1 1]))
-    assert(islogical(valid) && isequal(valid,[0 1 0 1 0]))
-
-    disp('【2.5.6　至少一项符合和每项都符合】')
-    disp('>> x = [-1 0 2.5 255 256];')
-    x = [-1 0 2.5 255 256];
-    disp('>> valid = (x >= 0) & (x <= 255) & (x == fix(x));')
-    valid = (x >= 0) & (x <= 255) & (x == fix(x));
-    disp('>> some = any(valid)')
-    some = any(valid)
-    disp('>> every = all(valid)')
-    every = all(valid)
-    disp('>> reject = any(~valid)')
-    reject = any(~valid)
-    assert(isscalar(some) && some && ~every && reject == ~every)
-
-    disp('【2.5.6　不同帧分别满足上下界】')
-    disp('>> x = [-1 256];')
-    x = [-1 256];
-    disp('>> lo = x >= 0;')
-    lo = x >= 0;
-    disp('>> hi = x <= 255;')
-    hi = x <= 255;
-    disp('>> separate = any(lo) & any(hi)')
-    separate = any(lo) & any(hi)
-    disp('>> together = any(lo & hi)')
-    together = any(lo & hi)
-    assert(isequal(lo,[0 1]) && isequal(hi,[1 0]) && separate && ~together)
-
-    disp('【2.5.7　空包中用单个与号读取首项】')
-    disp('>> v = [];')
-    v = [];
-    disp('>> hit = true;')
-    hit = true;
-    disp('>> hit = ~isempty(v) & (v(1) >= 3)')
-    try
-        hit = ~isempty(v) & (v(1) >= 3)
-        error('logic:ExpectedIndexError','本例应在读取空包首项时报错')
-    catch ME
-        assert(strcmp(ME.identifier,'MATLAB:badsubscript'))
-        disp(ME.message)
-    end
-    assert(isempty(v) && hit)
-
-    disp('【2.5.7　核对旧结果，再用单个或号读取首项】')
-    disp('>> hit')
-    hit
-    disp('>> retry = isempty(v) | (v(1) < 3)')
-    try
-        retry = isempty(v) | (v(1) < 3)
-        error('logic:ExpectedIndexError','本例应在读取空包首项时报错')
-    catch ME
-        assert(strcmp(ME.identifier,'MATLAB:badsubscript'))
-        disp(ME.message)
-    end
-    assert(isempty(v) && hit)
-
-    disp('【2.5.7　空包时跳过右边的比较】')
-    disp('>> v = [];')
-    v = [];
-    disp('>> isempty(v)')
-    isempty(v)
-    disp('>> hit = ~isempty(v) && (v(1) >= 3)')
-    hit = ~isempty(v) && (v(1) >= 3)
-    disp('>> retry = isempty(v) || (v(1) < 3)')
-    retry = isempty(v) || (v(1) < 3)
-    assert(~hit && retry)
-
-    disp('【2.5.7　收到数据时执行右边的比较】')
-    disp('>> v = [3 1];')
-    v = [3 1];
-    disp('>> isempty(v)')
-    isempty(v)
-    disp('>> hit = ~isempty(v) && (v(1) >= 3)')
-    hit = ~isempty(v) && (v(1) >= 3)
-    disp('>> retry = isempty(v) || (v(1) < 3)')
-    retry = isempty(v) || (v(1) < 3)
-    assert(hit && ~retry)
-
-    disp('【2.5.8　把一排判断交给短路与】')
-    disp('>> v = [3 1];')
-    v = [3 1];
-    disp('>> ok = (v >= 0) && (v <= 255)')
-    try
-        ok = (v >= 0) && (v <= 255)
-        error('logic:ExpectedScalarError','本例应拒绝向量操作数')
-    catch ME
-        assert(contains(ME.message,'&&') && contains(ME.message,'||'))
-        disp(ME.message)
-    end
-    assert(~isscalar(v >= 0))
-
-    disp('【2.5.8　先逐项判断，再检查整包】')
-    disp('>> v = [3 1];')
-    v = [3 1];
-    disp('>> ok = (v >= 0) & (v <= 255)')
-    ok = (v >= 0) & (v <= 255)
-    disp('>> allOK = all(ok)')
-    allOK = all(ok)
-    assert(islogical(ok) && isequal(ok,[1 1]) && allOK)
-
-    disp('【2.5.9　两种引号，分别查类型、大小和文本长度】')
+    disp('【2.8.1　两种引号，分别查类型、大小和文本长度】')
     disp('>> chars = ''12'';')
     chars = '12';
     disp('>> s = "12";')
@@ -1841,7 +1677,7 @@ function logic_check(root)
     assert(ischar(chars) && isequal(size(chars),[1 2]) && isstring(s) && isscalar(s))
     assert(isequal(ans,[2 2]))
 
-    disp('【2.5.9　字符编码和读数，交换字符顺序再核对】')
+    disp('【2.8.1　字符编码和读数，交换字符顺序再核对】')
     disp('>> chars = ''12'';')
     chars = '12';
     disp('>> codes = double(chars)')
@@ -1857,7 +1693,7 @@ function logic_check(root)
     assert(isequal(codes,[49 50]) && reading == 12 && next == 13)
     assert(isequal(double('21'),[50 49]) && ans == 21)
 
-    disp('【2.5.9　只留一个数字，比较转换结果】')
+    disp('【2.8.1　只留一个数字，比较转换结果】')
     disp('>> s = "3";')
     s = "3";
     disp('>> double(''3'')')
@@ -1873,7 +1709,7 @@ function logic_check(root)
     assert(double('3') == 51 && double(s) == 3 && double("0") == 0)
     assert(str2double('3') == 3 && ans == 3)
 
-    disp('【2.5.10　扣去半格后再转为字节】')
+    disp('【2.8.2　扣去半格后再转为字节】')
     disp('>> s = "3";')
     s = "3";
     disp('>> corrected = str2double(s) - 0.5')
@@ -1889,7 +1725,7 @@ function logic_check(root)
     stored = uint8(corrected)
     assert(corrected == -0.5 && isa(stored,'uint8') && stored == 0)
 
-    disp('【2.5.10　通道标签的前导零】')
+    disp('【2.8.2　通道标签的前导零】')
     disp('>> tag = "03";')
     tag = "03";
     disp('>> sameText = tag == "3"')
@@ -1900,7 +1736,7 @@ function logic_check(root)
     tag
     assert(~sameText && sameValue && tag == "03")
 
-    disp('【2.5.10　读数解析失败】')
+    disp('【2.8.2　读数解析失败】')
     disp('>> field = "ERR";')
     field = "ERR";
     disp('>> reading = str2double(field)')
@@ -1911,7 +1747,7 @@ function logic_check(root)
     equal = reading == NaN
     assert(isnan(reading) && bad && ~equal && field == "ERR")
 
-    disp('【2.5.11　读程序，两项条件是否落在同一帧】')
+    disp('【2.8.3　读程序，两项条件是否落在同一帧】')
     disp('>> x = [-1 1.5 256];')
     x = [-1 1.5 256];
     disp('>> r = (x >= 0) & (x <= 255);')
@@ -1927,7 +1763,7 @@ function logic_check(root)
     assert(isequal(r,[0 1 0]) && isequal(w,[1 0 1]))
     assert(a && ~b && c)
 
-    disp('【2.5.12　写程序，保留原码、有效标志和通道标签】')
+    disp('【2.8.4　写程序，保留原码、有效标志和通道标签】')
     disp('>> channel = "03";')
     channel = "03";
     disp('>> raw = [str2double("-1") str2double("0") str2double("3")]')
@@ -2477,6 +2313,195 @@ function packet_action_check(root)
     end
 end
 
+function review_logic
+    format compact
+    format short
+    disp('【复习　只有温度达到阈值】')
+    disp('>> temp = 80;')
+    temp = 80;
+    disp('>> amps = 2;')
+    amps = 2;
+    disp('>> hot = temp >= 80;')
+    hot = temp >= 80;
+    disp('>> high = amps >= 3;')
+    high = amps >= 3;
+    disp('>> alarm = hot | high')
+    alarm = hot | high
+    disp('>> both = hot & high')
+    both = hot & high
+    disp('>> quiet = ~alarm')
+    quiet = ~alarm
+    assert(hot && ~high && alarm && ~both && ~quiet)
+
+    disp('【复习　两项同时达到阈值】')
+    disp('>> temp = 80;')
+    temp = 80;
+    disp('>> amps = 3;')
+    amps = 3;
+    disp('>> hot = temp >= 80;')
+    hot = temp >= 80;
+    disp('>> high = amps >= 3;')
+    high = amps >= 3;
+    disp('>> alarm = hot | high')
+    alarm = hot | high
+    disp('>> both = hot & high')
+    both = hot & high
+    disp('>> one = xor(hot,high)')
+    one = xor(hot,high)
+    assert(hot && high && alarm && both && ~one)
+
+    disp('【复习　只否定第一项，或否定整个条件】')
+    disp('>> A = true;')
+    A = true;
+    disp('>> B = false;')
+    B = false;
+    disp('>> left = ~A & B')
+    left = ~A & B
+    disp('>> group = ~(A & B)')
+    group = ~(A & B)
+    disp('>> outside = ~A | ~B')
+    outside = ~A | ~B
+    assert(~left && group && outside == group)
+
+    disp('【复习　先做与，还是先做或】')
+    disp('>> A = true;')
+    A = true;
+    disp('>> B = false;')
+    B = false;
+    disp('>> C = false;')
+    C = false;
+    disp('>> plain = A | B & C')
+    plain = A | B & C
+    disp('>> first = A | (B & C)')
+    first = A | (B & C)
+    disp('>> other = (A | B) & C')
+    other = (A | B) & C
+    assert(plain && plain == first && ~other)
+
+    disp('【复习　把连写不等式的第一步单列出来】')
+    disp('>> x = [-1 0 255 300];')
+    x = [-1 0 255 300];
+    disp('>> lowerOK = 0 <= x')
+    lowerOK = 0 <= x
+    disp('>> chained = 0 <= x <= 255')
+    chained = 0 <= x <= 255
+    disp('>> inRange = (0 <= x) & (x <= 255)')
+    inRange = (0 <= x) & (x <= 255)
+    assert(isequal(lowerOK,[0 1 1 1]) && isequal(chained,lowerOK <= 255))
+    assert(all(chained) && isequal(inRange,[0 1 1 0]))
+
+    disp('【复习　逐项核对范围和整数条件】')
+    disp('>> x = [-1 0 2.5 255 256];')
+    x = [-1 0 2.5 255 256];
+    disp('>> inRange = (x >= 0) & (x <= 255)')
+    inRange = (x >= 0) & (x <= 255)
+    disp('>> whole = x == fix(x)')
+    whole = x == fix(x)
+    disp('>> valid = inRange & whole')
+    valid = inRange & whole
+    assert(isequal(inRange,[0 1 1 1 0]) && isequal(whole,[1 1 0 1 1]))
+    assert(islogical(valid) && isequal(valid,[0 1 0 1 0]))
+
+    disp('【复习　至少一项符合和每项都符合】')
+    disp('>> x = [-1 0 2.5 255 256];')
+    x = [-1 0 2.5 255 256];
+    disp('>> valid = (x >= 0) & (x <= 255) & (x == fix(x));')
+    valid = (x >= 0) & (x <= 255) & (x == fix(x));
+    disp('>> some = any(valid)')
+    some = any(valid)
+    disp('>> every = all(valid)')
+    every = all(valid)
+    disp('>> reject = any(~valid)')
+    reject = any(~valid)
+    assert(isscalar(some) && some && ~every && reject == ~every)
+
+    disp('【复习　不同帧分别满足上下界】')
+    disp('>> x = [-1 256];')
+    x = [-1 256];
+    disp('>> lo = x >= 0;')
+    lo = x >= 0;
+    disp('>> hi = x <= 255;')
+    hi = x <= 255;
+    disp('>> separate = any(lo) & any(hi)')
+    separate = any(lo) & any(hi)
+    disp('>> together = any(lo & hi)')
+    together = any(lo & hi)
+    assert(isequal(lo,[0 1]) && isequal(hi,[1 0]) && separate && ~together)
+
+    disp('【复习　空包中用单个与号读取首项】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> hit = true;')
+    hit = true;
+    disp('>> hit = ~isempty(v) & (v(1) >= 3)')
+    try
+        hit = ~isempty(v) & (v(1) >= 3)
+        error('logic:ExpectedIndexError','本例应在读取空包首项时报错')
+    catch ME
+        assert(strcmp(ME.identifier,'MATLAB:badsubscript'))
+        disp(ME.message)
+    end
+    assert(isempty(v) && hit)
+
+    disp('【复习　核对旧结果，再用单个或号读取首项】')
+    disp('>> hit')
+    hit
+    disp('>> retry = isempty(v) | (v(1) < 3)')
+    try
+        retry = isempty(v) | (v(1) < 3)
+        error('logic:ExpectedIndexError','本例应在读取空包首项时报错')
+    catch ME
+        assert(strcmp(ME.identifier,'MATLAB:badsubscript'))
+        disp(ME.message)
+    end
+    assert(isempty(v) && hit)
+
+    disp('【复习　空包时跳过右边的比较】')
+    disp('>> v = [];')
+    v = [];
+    disp('>> isempty(v)')
+    isempty(v)
+    disp('>> hit = ~isempty(v) && (v(1) >= 3)')
+    hit = ~isempty(v) && (v(1) >= 3)
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(~hit && retry)
+
+    disp('【复习　收到数据时执行右边的比较】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> isempty(v)')
+    isempty(v)
+    disp('>> hit = ~isempty(v) && (v(1) >= 3)')
+    hit = ~isempty(v) && (v(1) >= 3)
+    disp('>> retry = isempty(v) || (v(1) < 3)')
+    retry = isempty(v) || (v(1) < 3)
+    assert(hit && ~retry)
+
+    disp('【复习　把一排判断交给短路与】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> ok = (v >= 0) && (v <= 255)')
+    try
+        ok = (v >= 0) && (v <= 255)
+        error('logic:ExpectedScalarError','本例应拒绝向量操作数')
+    catch ME
+        assert(contains(ME.message,'&&') && contains(ME.message,'||'))
+        disp(ME.message)
+    end
+    assert(~isscalar(v >= 0))
+
+    disp('【复习　先逐项判断，再检查整包】')
+    disp('>> v = [3 1];')
+    v = [3 1];
+    disp('>> ok = (v >= 0) & (v <= 255)')
+    ok = (v >= 0) & (v <= 255)
+    disp('>> allOK = all(ok)')
+    allOK = all(ok)
+    assert(islogical(ok) && isequal(ok,[1 1]) && allOK)
+
+end
+
 function archive_check
     % 两个空目录模拟重开前后的不同位置。回到原目录后只清理本次的文件。
     original = pwd;
@@ -2486,8 +2511,7 @@ function archive_check
     cleanup = onCleanup(@() close_archive(original,savedDir,otherDir)); %#ok<NASGU>
     cd(savedDir)
     format short
-    disp('【补充阅读　原编号 2.6.1–8】')
-    disp('【2.6.1　封存前核对类型、尺寸和名称】')
+    disp('【2.9.1　封存前核对类型、尺寸和名称】')
     disp('>> raw = [-1 0 3];')
     raw = [-1 0 3];
     disp('>> valid = (raw >= 0) & (raw <= 255) & (raw == fix(raw));')
@@ -2504,14 +2528,14 @@ function archive_check
     assert(islogical(valid) && isequal(valid,[0 1 1]))
     assert(isstring(port) && isscalar(port) && port == "03" && port == channel)
 
-    disp('【2.6.2　确认目标文件尚不存在】')
+    disp('【2.9.2　确认目标文件尚不存在】')
     disp('>> file = fullfile(pwd,''ruler03.mat'');')
     file = fullfile(pwd,'ruler03.mat');
     disp('>> isfile(file)')
     isfile(file)
     assert(~isfile(file) && strcmp(file,fullfile(savedDir,'ruler03.mat')))
 
-    disp('【2.6.2　只保存原码、有效标志和通道】')
+    disp('【2.9.2　只保存原码、有效标志和通道】')
     disp('>> save(file,''raw'',''valid'',''port'')')
     save(file,'raw','valid','port')
     disp('>> isfile(file)')
@@ -2520,7 +2544,7 @@ function archive_check
     whos('-file',file)
     assert(isequal(sort(who('-file',file)),{'port';'raw';'valid'}))
 
-    disp('【2.6.2　修改工作区原码，再查盘上的记录】')
+    disp('【2.9.2　修改工作区原码，再查盘上的记录】')
     disp('>> raw = 99;')
     raw = 99;
     disp('>> whos raw')
@@ -2532,7 +2556,7 @@ function archive_check
     % 实际重开由桌面实验验证，批处理在此移除上一组的输入。
     clear file raw valid port channel
     cd(otherDir)
-    disp('【2.6.3　模拟重开，当前文件夹里还找不到记录】')
+    disp('【2.9.3　模拟重开，当前文件夹里还找不到记录】')
     disp('>> exist(''file'',''var'')')
     exist('file','var')
     disp('>> exist(''raw'',''var'')')
@@ -2542,14 +2566,14 @@ function archive_check
     assert(~exist('file','var') && ~exist('raw','var') && ~isfile('ruler03.mat'))
 
     cd(savedDir)
-    disp('【2.6.3　回到保存目录，重新确定路径】')
+    disp('【2.9.3　回到保存目录，重新确定路径】')
     disp('>> file = fullfile(pwd,''ruler03.mat'');')
     file = fullfile(pwd,'ruler03.mat');
     disp('>> isfile(file)')
     isfile(file)
     assert(isfile(file) && strcmp(file,fullfile(savedDir,'ruler03.mat')))
 
-    disp('【2.6.3　只读原码，保留工作区里的 99】')
+    disp('【2.9.3　只读原码，保留工作区里的 99】')
     disp('>> whos(''-file'',file)')
     whos('-file',file)
     disp('>> raw = 99;')
@@ -2563,7 +2587,7 @@ function archive_check
     assert(isequal(fieldnames(rec),{'raw'}) && isequal(rec.raw,[-1 0 3]))
     assert(isa(rec.raw,'int16') && isa(raw,'double') && raw == 99)
 
-    disp('【2.6.3　查找没有读入的通道字段】')
+    disp('【2.9.3　查找没有读入的通道字段】')
     disp('>> rec.port')
     try
         rec.port
@@ -2574,7 +2598,7 @@ function archive_check
     end
     assert(~isfield(rec,'port'))
 
-    disp('【2.6.3　再次赋值后只剩通道字段】')
+    disp('【2.9.3　再次赋值后只剩通道字段】')
     disp('>> rec = load(file,''port'');')
     rec = load(file,'port');
     disp('>> rec.port')
@@ -2589,7 +2613,7 @@ function archive_check
     end
     assert(isequal(fieldnames(rec),{'port'}) && rec.port == "03")
 
-    disp('【2.6.3　读回全部字段，核对原码和有效标志】')
+    disp('【2.9.3　读回全部字段，核对原码和有效标志】')
     disp('>> rec = load(file);')
     rec = load(file);
     disp('>> rec.raw')
@@ -2603,7 +2627,7 @@ function archive_check
     assert(isequal(rec.raw,[-1 0 3]) && raw == 99)
     assert(islogical(rec.valid) && isequal(rec.valid,[0 1 1]) && rec.port == "03")
 
-    disp('【2.6.4　不接输出时覆盖同名原码】')
+    disp('【2.9.4　不接输出时覆盖同名原码】')
     disp('>> raw = 99;')
     raw = 99;
     disp('>> port = "09";')
@@ -2618,7 +2642,7 @@ function archive_check
     whos raw
     assert(isa(raw,'int16') && isequal(raw,rec.raw) && port == "09")
 
-    disp('【2.6.4　清除指定变量后从文件恢复三项】')
+    disp('【2.9.4　清除指定变量后从文件恢复三项】')
     disp('>> clear raw valid port')
     clear raw valid port
     disp('>> isfile(file)')
@@ -2633,7 +2657,7 @@ function archive_check
     assert(islogical(valid) && isequal(valid,rec.valid))
     assert(isstring(port) && isscalar(port) && port == "03")
 
-    disp('【2.6.5　从完全相同的两份临时记录开始】')
+    disp('【2.9.5　从完全相同的两份临时记录开始】')
     disp('>> raw = int16([-1 0 3]);')
     raw = int16([-1 0 3]);
     disp('>> valid = (raw >= 0) & (raw <= 255);')
@@ -2654,7 +2678,7 @@ function archive_check
     whos('-file',b)
     assert(~strcmp(a,b) && isequal(load(a),load(b)))
 
-    disp('【2.6.5　重写第一份，给第二份追加通道】')
+    disp('【2.9.5　重写第一份，给第二份追加通道】')
     disp('>> port = "03";')
     port = "03";
     disp('>> save(a,''port'')')
@@ -2669,7 +2693,7 @@ function archive_check
     assert(isequal(fieldnames(onlyPort),{'port'}) && onlyPort.port == "03")
     assert(isequal(load(b),rec))
 
-    disp('【2.6.6　只更新原码，检查留下的两个变量】')
+    disp('【2.9.6　只更新原码，检查留下的两个变量】')
     disp('>> raw = int16([4 -1 0]);')
     raw = int16([4 -1 0]);
     disp('>> save(b,''raw'',''-append'')')
@@ -2685,7 +2709,7 @@ function archive_check
     assert(isa(snap.raw,'int16') && isequal(snap.raw,[4 -1 0]))
     assert(isequal(snap.valid,[0 1 1]) && snap.port == "03")
 
-    disp('【2.6.6　有效项总数相同，位置不同】')
+    disp('【2.9.6　有效项总数相同，位置不同】')
     disp('>> again = (snap.raw >= 0) & (snap.raw <= 255)')
     again = (snap.raw >= 0) & (snap.raw <= 255)
     disp('>> differs = snap.valid ~= again')
@@ -2695,7 +2719,7 @@ function archive_check
     assert(isequal(again,[1 0 1]) && sum(again) == sum(snap.valid))
     assert(isequal(differs,[1 1 0]) && ~consistent)
 
-    disp('【2.6.6　把一致的三项另存为新文件】')
+    disp('【2.9.6　把一致的三项另存为新文件】')
     disp('>> raw = snap.raw;')
     raw = snap.raw;
     disp('>> valid = again;')
@@ -2718,7 +2742,7 @@ function archive_check
     assert(isequal(fixed.raw,[4 -1 0]) && isequal(fixed.valid,[1 0 1]))
     assert(fixed.port == "03" && isequal(load(b),snap))
 
-    disp('【2.6.7　读程序，旧字段和更新后的文件】')
+    disp('【2.9.7　读程序，旧字段和更新后的文件】')
     disp('>> f = [tempname ''.mat''];')
     f = [tempname '.mat'];
     disp('>> raw = int16([0 6 -1]);')
@@ -2748,7 +2772,7 @@ function archive_check
     assert(isequal(old.raw,[0 6 -1]) && isa(latest.raw,'double') && latest.raw == 12)
     assert(latest.port == "05" && raw == 12)
 
-    disp('【2.6.8　写程序，保留新值并读回三项】')
+    disp('【2.9.8　写程序，保留新值并读回三项】')
     disp('>> dst = [tempname ''.mat''];')
     dst = [tempname '.mat'];
     disp('>> raw = int16([8 0 -1]);')
@@ -2776,7 +2800,7 @@ function archive_check
     assert(isequal(r.raw,[8 0 -1]) && islogical(r.valid) && isequal(r.valid,[1 1 0]))
     assert(isstring(r.port) && isscalar(r.port) && r.port == "08")
 
-    disp('【2.6.8　核对盘上类型、尺寸和三个值】')
+    disp('【2.9.8　核对盘上类型、尺寸和三个值】')
     disp('>> whos(''-file'',dst)')
     whos('-file',dst)
     disp('>> flags = (r.raw >= 0) & (r.raw <= 255);')
@@ -3030,7 +3054,7 @@ function type_check(root)
     logic_check(root)
     archive_check
     chapter_end_check
-    % 独立运行章末解答，前六节的复算脚本不会提前显示练习结果。
+    % 独立运行章末解答，课内复算脚本不会提前显示练习结果。
     practice = run_lab(fullfile(root,'02_statements','examples','p02_practice.m'));
     assert(contains(practice,'P02_PRACTICE_OK'))
     disp('【章末编程练习　从头运行三题】')
@@ -6824,7 +6848,7 @@ function data_check(root)
 end
 
 function handoff_check(root)
-    cd(fullfile(root,'08_model','examples'))
+    cd(fullfile(root,'M_alarm','examples'))
     names = {'raw.csv','missing.xlsx','changed.csv','alarms.png'};
     disp('【逐对判断，先对照甲、乙、丙首对读数，再运行文件版】')
     rows = {[0 5;1 -1;2 6],[0 5;2 6],[0 5;1 5;2 6],[0 4;1 5;2 5],[2 6]};

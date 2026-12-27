@@ -104,7 +104,7 @@ gap = abs(double(wrong)-(t1-t0))
 assert(isa(stored,'single') && stored == 3 && isa(wrong,'single') && wrong == 4)
 assert(isa(gap,'double') && gap == 1 && t1-t0 == 3)
 
-disp('【2.5.11　读程序，两项条件是否落在同一帧】')
+disp('【2.8.3　读程序，两项条件是否落在同一帧】')
 x = [-1 1.5 256];
 r = (x >= 0) & (x <= 255);
 w = x == fix(x);
@@ -114,7 +114,7 @@ c = ~any(r & w)
 assert(isequal(r,[0 1 0]) && isequal(w,[1 0 1]))
 assert(a && ~b && c)
 
-disp('【2.5.12　写程序，保留原码、有效标志和通道标签】')
+disp('【2.8.4　写程序，保留原码、有效标志和通道标签】')
 channel = "03";
 raw = [str2double("-1") str2double("0") str2double("3")]
 valid = (raw >= 0) & (raw <= 255) & (raw == fix(raw))
@@ -163,7 +163,7 @@ assert(isequal(delta,[0 0 2 4 4]))
 assert(eps(single(tick)) == 2 && eps(single(2^25)) == 4)
 assert(gap > 1e-9 && single(tick+1) == single(tick))
 
-disp('【2.5】判断整数范围，区分数字和文字')
+disp('【2.8】判断整数范围，区分数字和文字')
 x = [-1 0 255 300];
 chained = 0 <= x <= 255
 inRange = (0 <= x) & (x <= 255)
@@ -196,7 +196,7 @@ s = "0";
 uint8(str2double(s)-0.5)
 assert(uint8(str2double(s)-0.5) == 0)
 
-disp('【2.6.7　读程序，旧字段和更新后的文件】')
+disp('【2.9.7　读程序，旧字段和更新后的文件】')
 f = [tempname '.mat'];
 raw = int16([0 6 -1]);
 port = "05";
@@ -214,7 +214,7 @@ assert(isequal(old.raw,[0 6 -1]) && isa(latest.raw,'double') && latest.raw == 12
 assert(latest.port == "05" && raw == 12)
 delete(f)
 
-disp('【2.6.8　写程序，保留新值并读回三项】')
+disp('【2.9.8　写程序，保留新值并读回三项】')
 dst = [tempname '.mat'];
 raw = int16([8 0 -1]);
 valid = (raw >= 0) & (raw <= 255);
@@ -229,7 +229,7 @@ r.port
 assert(isa(raw,'double') && raw == 99 && isa(r.raw,'int16'))
 assert(isequal(r.raw,[8 0 -1]) && islogical(r.valid) && isequal(r.valid,[1 1 0]))
 assert(isstring(r.port) && isscalar(r.port) && r.port == "08")
-disp('【2.6.8　核对盘上类型、尺寸和三个值】')
+disp('【2.9.8　核对盘上类型、尺寸和三个值】')
 whos('-file',dst)
 flags = (r.raw >= 0) & (r.raw <= 255);
 all(flags == r.valid)
@@ -238,7 +238,7 @@ r.port == "08"
 assert(isequal(flags,r.valid) && all(r.raw == int16([8 0 -1])) && r.port == "08")
 delete(dst)
 
-disp('【2.6】读回文件中的三项，保留工作区里的新值')
+disp('【2.9】读回文件中的三项，保留工作区里的新值')
 raw = int16([-1 0 3]);
 valid = (raw >= 0) & (raw <= 255);
 port = "03";

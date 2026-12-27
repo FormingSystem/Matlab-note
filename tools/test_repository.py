@@ -48,6 +48,24 @@ class repository_test(unittest.TestCase):
         if expected:
             self.assertIn(expected, result.stderr)
 
+    def test_handoff_requires_its_own_progress_entry(self):
+        self.page("Part01/README.md", "[综合实验](M_alarm/README.md)")
+        self.page("Part01/M_alarm/README.md", "如何判断首次报警")
+        self.check("Part01/M_alarm/README.md — 首页缺少带进度的专题链接")
+
+    def test_nested_lessons_are_checked_for_reachability(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/README.md)")
+        self.page("Part01/README.md", "🔴 [综合实验](M_alarm/README.md)")
+        self.page("Part01/M_alarm/README.md", "综合实验")
+        self.page("Part01/M_alarm/M.1_证据/01_观察.md", "起点")
+        self.check("Part01/M_alarm/M.1_证据/01_观察.md — 从首页无法到达")
+        self.page("Part01/M_alarm/README.md", "[观察](M.1_证据/01_观察.md)")
+        self.check()
+
+    def test_math_topic_requires_a_listed_chapter(self):
+        self.page("Part02/P08_functions/README.md", "数值函数与符号计算")
+        self.check("Part02/P08_functions/README.md — 首页缺少带进度的专题链接")
+
     def test_chinese_path_anchor_and_code_fence(self):
         self.check()
 
