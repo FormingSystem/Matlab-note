@@ -31,7 +31,7 @@
 | 🔴 | [第 2 章　变量、表达式与数据类型](02_basics/README.md) | 返回的 3 是数值还是位置？ | [14 节程序](02_basics/examples/values.m) | [分节日志](02_basics/assets/values_log.txt) |
 | 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) · [3.6](03_logic/examples/choose_path.m) · [3.7](03_logic/examples/branch_order.m) · [3.8](03_logic/examples/select_range.m) · [章末](03_logic/examples/time_window.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) · [3.6](03_logic/assets/choice_log.txt) · [3.7](03_logic/assets/order_log.txt) · [3.8](03_logic/assets/switch_log.txt) · [章末](03_logic/assets/chapter3_log.txt) |
 | 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) · [4.2](04_math/examples/roots_logs.m) · [4.3](04_math/examples/trig_angles.m) · [4.4](04_math/examples/complex_numbers.m) · [4.5](04_math/examples/element_ops.m) · [4.6](04_math/examples/result_checks.m) · [4.7](04_math/examples/rounding.m) · [4.8](04_math/examples/rc_response.m) · [章末](04_math/examples/math_review.m) | [4.1](04_math/assets/formula_log.txt) · [4.2](04_math/assets/roots_log.txt) · [4.3](04_math/assets/trig_log.txt) · [4.4](04_math/assets/complex_log.txt) · [4.5](04_math/assets/element_log.txt) · [4.6](04_math/assets/result_log.txt) · [4.7](04_math/assets/rounding_log.txt) · [4.8](04_math/assets/rc_response_log.txt) · [章末](04_math/assets/math_review_log.txt) |
-| 🔴 | [第 5 章　数组、索引与矩阵运算](05_arrays/README.md) | 哪些行已经写过？去掉一帧后，怎样查回每笔读数的来源？ | [5.1](05_arrays/examples/build_arrays.m) · [5.2](05_arrays/examples/index_arrays.m) | [5.1](05_arrays/assets/build_arrays_log.txt) · [5.2](05_arrays/assets/index_arrays_log.txt) |
+| 🔴 | [第 5 章　数组、索引与矩阵运算](05_arrays/README.md) | 哪些行已经写过？去掉一帧后，怎样查回每笔读数的来源？ | [5.1](05_arrays/examples/build_arrays.m) · [5.2](05_arrays/examples/index_arrays.m) · [5.3](05_arrays/examples/mask_arrays.m) | [5.1](05_arrays/assets/build_arrays_log.txt) · [5.2](05_arrays/assets/index_arrays_log.txt) · [5.3](05_arrays/assets/mask_arrays_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [原第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [原第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
@@ -137,7 +137,7 @@
 
 ## 5 数组、索引与矩阵运算
 
-[第 5 章目录](05_arrays/README.md) · [5.1 构造与预分配](05_arrays/README.md#5.1_构造与预分配) · [5.2 位置下标、线性下标与赋值](05_arrays/README.md#5.2_位置下标、线性下标与赋值) · [5.3～5.7 提纲](第5章分节提纲.md#53-逻辑索引与原位置)
+[第 5 章目录](05_arrays/README.md) · [5.1 构造与预分配](05_arrays/README.md#5.1_构造与预分配) · [5.2 位置下标、线性下标与赋值](05_arrays/README.md#5.2_位置下标、线性下标与赋值) · [5.3 逻辑索引与原位置](05_arrays/README.md#5.3_逻辑索引与原位置) · [5.4～5.7 提纲](第5章分节提纲.md#54-拼接转置与重排)
 
 - [5.1.1 方括号与行列](05_arrays/5.1_构造与预分配/01_方括号与行列.md) · [5.1.2 尺寸与空数组](05_arrays/5.1_构造与预分配/02_尺寸与空数组.md) · [5.1.3 冒号与 `linspace`](05_arrays/5.1_构造与预分配/03_冒号与linspace.md)
 - [5.1.4 按尺寸和类型创建数组](05_arrays/5.1_构造与预分配/04_按尺寸和类型创建数组.md) · [5.1.5 预分配与写入记录](05_arrays/5.1_构造与预分配/05_预分配与写入记录.md)
@@ -146,6 +146,10 @@
 - [5.2.1 行列下标、冒号与 end](05_arrays/5.2_位置下标、线性下标与赋值/01_行列下标、冒号与end.md) · [5.2.2 线性下标与结果方向](05_arrays/5.2_位置下标、线性下标与赋值/02_线性下标与结果方向.md) · [5.2.3 成对选点与下标换算](05_arrays/5.2_位置下标、线性下标与赋值/03_成对选点与下标换算.md)
 - [5.2.4 下标赋值与重复目标](05_arrays/5.2_位置下标、线性下标与赋值/04_下标赋值与重复目标.md) · [5.2.5 越界、扩展与删除](05_arrays/5.2_位置下标、线性下标与赋值/05_越界、扩展与删除.md)
 - [5.2 小结与练习](05_arrays/5.2_位置下标、线性下标与赋值/06_小结与练习.md) · [复算程序](05_arrays/examples/index_arrays.m) · [实测日志](05_arrays/assets/index_arrays_log.txt)
+
+- [5.3.1 逻辑下标与逐格取值](05_arrays/5.3_逻辑索引与原位置/01_逻辑下标与逐格取值.md) · [5.3.2 按行和按列筛选](05_arrays/5.3_逻辑索引与原位置/02_按行和按列筛选.md) · [5.3.3 find 与原位置](05_arrays/5.3_逻辑索引与原位置/03_find与原位置.md)
+- [5.3.4 按条件赋值与写回](05_arrays/5.3_逻辑索引与原位置/04_按条件赋值与写回.md) · [5.3.5 例 5.1 标定前后的复核](05_arrays/5.3_逻辑索引与原位置/05_例5.1标定前后的复核.md)
+- [5.3 小结与练习](05_arrays/5.3_逻辑索引与原位置/06_小结与练习.md) · [复算程序](05_arrays/examples/mask_arrays.m) · [实测日志](05_arrays/assets/mask_arrays_log.txt)
 
 以下保留原版课文与节号，供复习查阅。
 
