@@ -24,7 +24,7 @@
 | 🔴 | [第 1 章　使用 MATLAB 桌面](01_desktop/README.md) | 明明保存了文件，为什么工作区里的数还没变？ | [程序](01_desktop/examples/p01_lab.m) | [日志](01_desktop/examples/p01_lab.txt) |
 | 🔴 | [第 2 章　变量、表达式与数据类型](02_basics/README.md) | 返回的 3 是数值还是位置？ | [14 节程序](02_basics/examples/values.m) | [分节日志](02_basics/assets/values_log.txt) |
 | 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) · [3.6](03_logic/examples/choose_path.m) · [3.7](03_logic/examples/branch_order.m) · [3.8](03_logic/examples/select_range.m) · [章末](03_logic/examples/time_window.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) · [3.6](03_logic/assets/choice_log.txt) · [3.7](03_logic/assets/order_log.txt) · [3.8](03_logic/assets/switch_log.txt) · [章末](03_logic/assets/chapter3_log.txt) |
-| 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) · [4.2](04_math/examples/roots_logs.m) · [4.3](04_math/examples/trig_angles.m) | [4.1](04_math/assets/formula_log.txt) · [4.2](04_math/assets/roots_log.txt) · [4.3](04_math/assets/trig_log.txt) |
+| 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) · [4.2](04_math/examples/roots_logs.m) · [4.3](04_math/examples/trig_angles.m) · [4.4](04_math/examples/complex_numbers.m) | [4.1](04_math/assets/formula_log.txt) · [4.2](04_math/assets/roots_log.txt) · [4.3](04_math/assets/trig_log.txt) · [4.4](04_math/assets/complex_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [原第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
@@ -106,7 +106,7 @@
 
 ## 4 数学函数与公式计算
 
-[第 4 章目录](04_math/README.md) · [4.1 公式转写](04_math/README.md#41-公式转写) · [例 4.1 分母少一对括号](04_math/4.1_公式转写/01_乘积与分式.md#例-41-分母少一对括号) · [4.2 根式、指数与对数](04_math/README.md#42-根式指数与对数) · [4.3 三角函数与方向角](04_math/README.md#43-三角函数与方向角) · [4.4～4.8 提纲](第4章分节提纲.md)
+[第 4 章目录](04_math/README.md) · [4.1 公式转写](04_math/README.md#41-公式转写) · [例 4.1 分母少一对括号](04_math/4.1_公式转写/01_乘积与分式.md#例-41-分母少一对括号) · [4.2 根式、指数与对数](04_math/README.md#42-根式指数与对数) · [4.3 三角函数与方向角](04_math/README.md#43-三角函数与方向角) · [4.4 复数与相角](04_math/README.md#44-复数与相角) · [4.5～4.8 提纲](第4章分节提纲.md#45-逐元素运算)
 
 - [4.1.1 乘积与分式](04_math/4.1_公式转写/01_乘积与分式.md) · [4.1.2 幂与根号](04_math/4.1_公式转写/02_幂与根号.md) · [4.1.3 函数调用与下标](04_math/4.1_公式转写/03_函数调用与下标.md)
 - [4.1.4 中间量与公式验算](04_math/4.1_公式转写/04_中间量与公式验算.md) · [4.1 小结与练习](04_math/4.1_公式转写/05_小结与练习.md) · [复算程序](04_math/examples/write_formula.m) · [实测日志](04_math/assets/formula_log.txt)
@@ -114,6 +114,8 @@
 - [4.2.4 对数反算](04_math/4.2_根式、指数与对数/04_对数反算.md) · [4.2.5 选读　电压比和功率比](04_math/4.2_根式、指数与对数/05_选读_电压比和功率比.md) · [4.2 小结与练习](04_math/4.2_根式、指数与对数/06_小结与练习.md) · [复算程序](04_math/examples/roots_logs.m) · [实测日志](04_math/assets/roots_log.txt)
 - [4.3.1 角度单位与换算](04_math/4.3_三角函数与方向角/01_角度单位与换算.md) · [4.3.2 正弦余弦与正切](04_math/4.3_三角函数与方向角/02_正弦余弦与正切.md) · [4.3.3 反三角函数与主值](04_math/4.3_三角函数与方向角/03_反三角函数与主值.md)
 - [4.3.4 由分量求方向角](04_math/4.3_三角函数与方向角/04_由分量求方向角.md) · [4.3.5 坐标与方向的相互换算](04_math/4.3_三角函数与方向角/05_坐标与方向的相互换算.md) · [4.3 小结与练习](04_math/4.3_三角函数与方向角/06_小结与练习.md) · [复算程序](04_math/examples/trig_angles.m) · [实测日志](04_math/assets/trig_log.txt)
+- [4.4.1 复数的写法与构造](04_math/4.4_复数与相角/01_复数的写法与构造.md) · [4.4.2 实部、虚部与共轭](04_math/4.4_复数与相角/02_实部虚部与共轭.md) · [4.4.3 复数的四则运算](04_math/4.4_复数与相角/03_复数的四则运算.md)
+- [4.4.4 模与相角](04_math/4.4_复数与相角/04_模与相角.md) · [4.4.5 由模和相角还原复数](04_math/4.4_复数与相角/05_由模和相角还原复数.md) · [4.4 小结与练习](04_math/4.4_复数与相角/06_小结与练习.md) · [复算程序](04_math/examples/complex_numbers.m) · [实测日志](04_math/assets/complex_log.txt)
 
 以下保留原版课文与节号，供复习查阅。
 
