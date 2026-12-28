@@ -90,26 +90,34 @@ class LessonSourceTests(unittest.TestCase):
                     expected = statements("\n".join(lines[start - 1:end]))
                     self.assertEqual(expected, statements(block[1]))
 
-    def test_graphics_results(self):
-        # 练习解答可再次使用同一清单。每次都要与本次编号的图和原始回显相符。
+    def test_object_results(self):
+        self.check_graphics_results("8.1", "objects81", "g81")
+
+    def test_plot_results(self):
+        self.check_graphics_results("8.2", "plot82", "g82")
+
+    def check_graphics_results(self, section, stem, prefix):
+        # 按源码节号查日志，逐次检验，包括解答中重用的清单。
         chapter = PART / "08_graphics"
-        log = (chapter / "assets" / "objects81.txt").read_text(encoding="utf-8")
-        expected = {}
-        for block in log.rstrip("\n").split("\n\n"):
-            if block.startswith("【"):
-                title, output = block.split("\n", 1)
-                expected[title[1:3]] = output
-        source = (chapter / "examples" / "objects81.m").read_text(encoding="utf-8")
-        self.assertEqual(SECTION.findall(source), list(expected))
+        log = (chapter / "assets" / f"{stem}.txt").read_text(encoding="utf-8")
+        source = (chapter / "examples" / f"{stem}.m").read_text(encoding="utf-8")
+        headers = re.findall(r"^%% (【(\d+)】[^\n]+)", source, re.M)
+        blocks = [block.partition("\n") for block in log.rstrip("\n").split("\n\n")
+                  if block.startswith("【")]
+        self.assertTrue(headers)
+        self.assertEqual([title for title, _ in headers], [row[0] for row in blocks])
+        expected = {number: row[2] for (_, number), row in zip(headers, blocks)}
         used = set()
-        for page in chapter.glob("8.1_*/*.md"):
+        for page in chapter.glob(f"{section}_*/*.md"):
             text = page.read_text(encoding="utf-8")
-            parts = re.split(r"\(\.\./examples/objects81\.m\)【(\d+)】", text)
+            parts = re.split(rf"\(\.\./examples/{stem}\.m\)【(\d+)】", text)
             for number, body in zip(parts[1::2], parts[2::2]):
                 with self.subTest(page=page.name, section=number):
                     used.add(number)
-                    self.assertRegex(body, rf"!\[[^\n]*\]\(\.\./assets/g81_{number}\.png\)")
-                    self.assertIn(f"[实测日志【{number}】](../assets/objects81.txt)", body)
+                    picture = f"{prefix}_{number}.png"
+                    self.assertTrue((chapter / "assets" / picture).is_file())
+                    self.assertRegex(body, rf"!\[[^\n]*\]\(\.\./assets/{re.escape(picture)}\)")
+                    self.assertIn(f"[实测日志【{number}】](../assets/{stem}.txt)", body)
                     echo = re.search(r"^```text\n(.*?)^```$", body, re.M | re.S)
                     self.assertIsNotNone(echo)
                     self.assertEqual(echo[1], expected[number] + "\n")

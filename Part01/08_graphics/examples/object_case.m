@@ -5,31 +5,10 @@ function [code,output,panels] = object_case(n,mode)
     if nargin < 2
         mode = 'run';
     end
-    assert(any(strcmp(mode,{'preview','run'})),'请选择 preview 或 run。')
-    file = fullfile(fileparts(mfilename('fullpath')),'objects81.m');
-    source = strrep(fileread(file,'Encoding','UTF-8'),sprintf('\r\n'),newline);
-    [labels,parts] = regexp(source,'(?m)^%% 【(\d+)】[^\n]+\n','tokens','split');
-    assert(numel(labels)==10 && isempty(parts{1}),'请检查 8.1 清单分节。')
-    validateattributes(n,{'numeric'},{'scalar','integer','>=',1,'<=',numel(labels)})
-    assert(strcmp(labels{n}{1},sprintf('%02d',n)),'请检查 8.1 清单编号。')
-    code = regexprep(parts{n+1},'\n+$','');
-    output = '';
-    panels = struct('x',{},'y',{},'width',{});
+    [code,output,panels] = graphics_case('objects81.m',n,mode,@runCase);
     if strcmp(mode,'preview')
-        return
+        panels = struct('x',{},'y',{},'width',{});
     end
-
-    previous = get(groot,'CurrentFigure');
-    visibility = 'remove';
-    if isfield(get(groot,'default'),'defaultFigureVisible')
-        visibility = get(groot,'DefaultFigureVisible');
-    end
-    fmt = format;
-    restoreState = onCleanup(@() restore(previous,visibility,fmt));
-    set(groot,'DefaultFigureVisible','off')
-    format short
-    format compact
-    [output,panels] = runCase(code);
 end
 
 function [output,panels] = runCase(code)
@@ -67,13 +46,5 @@ function discard(f,f2)
     end
     if ~isempty(f) && isgraphics(f,'figure')
         delete(f)
-    end
-end
-
-function restore(previous,visibility,fmt)
-    format(fmt)
-    set(groot,'DefaultFigureVisible',visibility)
-    if isempty(previous) || isgraphics(previous,'figure')
-        set(groot,'CurrentFigure',previous)
     end
 end
