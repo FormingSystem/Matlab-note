@@ -86,6 +86,8 @@ disp(nargin('countGroup'))
 
 手边已经有元胞数组 `C`。同一份数据，分别按一个整体、逐格展开、拼成行向量三种方式传入。
 
+在 `countGroup.m` 里，第 2 行 `n = zeros(1,nargin);` 决定结果长度。第 3 行先放编号，循环中第 5 行 `n(k+1) = numel(varargin{k});` 再数每一组的元素个数。
+
 **调用【23】**　元胞整体和展开
 
 ```matlab

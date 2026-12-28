@@ -35,6 +35,8 @@ offset = 5;
 z = corrected(9);
 ```
 
+对应的 `corrected.m` 在自己的函数工作区声明同一个全局量。
+
 ```matlab
 function y = corrected(x)
     global offset
@@ -123,6 +125,8 @@ disp(ismember( ...
 按列读第一行。`1` 表示初次声明时为空，`0` 表示本处清除后已查不到变量，第三列 `0` 表示助手重新声明后读到的值非空，第四列就是 5。**本处找不到变量，仍可能保留着全局值。**
 
 ### 3)\_连全局值一起清除
+
+`globalTrial73.m` 第 5 行仍写 `bookZero73 = 5;`。传入 `true` 后，第 7 行执行 `clear global bookZero73`。第 12 行调用 `peekZero73()`，助手重新声明这个名字，交回 `[empty bookZero73]`。若读到的是空数组，拼接后会少一个数。
 
 **调用【22】**　清除指定全局量
 

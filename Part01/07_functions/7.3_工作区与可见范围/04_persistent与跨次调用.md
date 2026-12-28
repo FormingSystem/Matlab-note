@@ -107,6 +107,8 @@ clear tick73
 
 ### 3)\_清掉函数
 
+`tick73.m` 第 2 行声明 `persistent count`，只在 `isempty(count)` 时置零。第 6、7 行执行 `count = count + 1;` 和 `n = count;`。现在两次调用之间清除的是函数。
+
 **调用【19】**　清除已返回的函数
 
 ```matlab
