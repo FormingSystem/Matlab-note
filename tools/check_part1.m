@@ -155,6 +155,9 @@ function check_part1(mode)
     jumpLog = run_lab(fullfile(root,'06_loops','examples','check_jump_loops.m'));
     assert(contains(jumpLog,'JUMP_LOOPS_OK sections=25'))
     disp('JUMP_LOOPS_OK sections=25')
+    stateLog = run_lab(fullfile(root,'06_loops','examples','check_state_loops.m'));
+    assert(contains(stateLog,'STATE_LOOPS_OK sections=25'))
+    disp('STATE_LOOPS_OK sections=25')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -169,7 +172,7 @@ function check_part1(mode)
     assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog reductionLog ...
             choiceLog orderLog switchLog chapter3Log formulaLog rootsLog trigLog complexLog elementLog ...
             resultLog roundingLog rcLog mathLog buildLog indexingLog maskLog arrangeLog computeLog summaryLog ...
-            recordLog arrayReviewLog forLog whileLog compareLog nestedLog jumpLog ...
+            recordLog arrayReviewLog forLog whileLog compareLog nestedLog jumpLog stateLog ...
             frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
@@ -177,6 +180,7 @@ function check_part1(mode)
     disp('OPERATORS45_OK')
     disp('STATS46_OK')
     disp('CHAPTER4_OK')
+    writtenCount = 0;
     if mode == "write-logs"
         write_log(fullfile(root,'02_basics','assets','values_log.txt'), ...
             clean_log('第 2 章　变量、表达式与数据类型',valuesLog))
@@ -242,6 +246,8 @@ function check_part1(mode)
             clean_log('6.4　嵌套循环',nestedLog))
         write_log(fullfile(root,'06_loops','assets','jump_loops_log.txt'), ...
             clean_log('6.5　break 与 continue',jumpLog))
+        write_log(fullfile(root,'06_loops','assets','state_loops_log.txt'), ...
+            clean_log('6.6　循环中的状态',stateLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -267,9 +273,15 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+39)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',writtenCount)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
+
+    function write_log(target,contents)
+        % 只统计本次成功写入的日志，新增清单不需要手改总数。
+        write_utf8_log(target,contents)
+        writtenCount = writtenCount + 1;
+    end
 end
 
 function text = clean_log(title,body)
@@ -7123,7 +7135,7 @@ function remove_outputs(folder,names)
     rmdir(folder)
 end
 
-function write_log(filename,body)
+function write_utf8_log(filename,body)
     [file,msg] = fopen(filename,'w','n','UTF-8');
     assert(file~=-1,'%s',msg)
     cleanup = onCleanup(@() fclose(file)); %#ok<NASGU>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">同一批读数，哪一笔让计数加一？</title>
+<desc id="desc">第 1、2、3、5、6 笔达标。其中第 2、3、6 笔与前一笔组成达标对。每段只在第二笔登记一次，因此第 2、6 笔各登记一段。首报只取第 2 笔。</desc>
+<rect width="1920" height="1080" fill="#ffffff"/>
+<g font-family="Microsoft YaHei" fill="#14344b">
+<text x="62" y="84" font-size="54" fill="#14344b" text-anchor="start" font-weight="bold">同一批读数，哪一笔让计数加一？</text>
+<text x="1850" y="80" font-size="38" fill="#225c70" text-anchor="end" font-weight="bold">达标条件　x(k) ≥ 3</text>
+<rect x="60" y="139" width="1800" height="90" rx="12" fill="#163850"/>
+<text x="99" y="198" font-size="39" fill="white" text-anchor="start" font-weight="bold">原下标  k</text>
+<text x="522" y="198" font-size="41" fill="white" text-anchor="middle" font-weight="bold">1</text>
+<text x="723" y="198" font-size="41" fill="white" text-anchor="middle" font-weight="bold">2</text>
+<text x="924" y="198" font-size="41" fill="white" text-anchor="middle" font-weight="bold">3</text>
+<text x="1125" y="198" font-size="41" fill="white" text-anchor="middle" font-weight="bold">4</text>
+<text x="1326" y="198" font-size="41" fill="white" text-anchor="middle" font-weight="bold">5</text>
+<text x="1527" y="198" font-size="41" fill="white" text-anchor="middle" font-weight="bold">6</text>
+<text x="1758" y="198" font-size="41" fill="white" text-anchor="middle" font-weight="bold">合计</text>
+<rect x="60" y="243" width="1800" height="100" rx="12" fill="#eff5fa"/>
+<text x="89" y="307" font-size="36" fill="#14344b" text-anchor="start" font-weight="bold">本笔读数</text>
+<text x="522" y="308" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">3</text>
+<text x="723" y="308" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">3</text>
+<text x="924" y="308" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">3</text>
+<rect x="1050" y="253" width="150" height="80" rx="12" fill="#fbe5ce"/>
+<text x="1125" y="308" font-size="43" fill="#973800" text-anchor="middle" font-weight="bold">2</text>
+<text x="1326" y="308" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">3</text>
+<text x="1527" y="308" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">3</text>
+<text x="1758" y="308" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">—</text>
+<rect x="60" y="354" width="1800" height="100" rx="12" fill="#e6f0f7"/>
+<text x="89" y="418" font-size="36" fill="#14344b" text-anchor="start" font-weight="bold">连续长度</text>
+<text x="522" y="419" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">1</text>
+<text x="723" y="419" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">2</text>
+<text x="924" y="419" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">3</text>
+<rect x="1050" y="364" width="150" height="80" rx="12" fill="#fbe5ce"/>
+<text x="1125" y="419" font-size="43" fill="#973800" text-anchor="middle" font-weight="bold">0</text>
+<text x="1326" y="419" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">1</text>
+<text x="1527" y="419" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">2</text>
+<text x="1758" y="419" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">—</text>
+<rect x="60" y="465" width="1800" height="100" rx="12" fill="#f1f5f9"/>
+<text x="89" y="529" font-size="36" fill="#14344b" text-anchor="start" font-weight="bold">达标笔数</text>
+<rect x="447" y="475" width="150" height="80" rx="12" fill="#006859"/>
+<text x="522" y="530" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<rect x="648" y="475" width="150" height="80" rx="12" fill="#006859"/>
+<text x="723" y="530" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<rect x="849" y="475" width="150" height="80" rx="12" fill="#006859"/>
+<text x="924" y="530" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<text x="1125" y="530" font-size="43" fill="#486076" text-anchor="middle" font-weight="bold">0</text>
+<rect x="1251" y="475" width="150" height="80" rx="12" fill="#006859"/>
+<text x="1326" y="530" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<rect x="1452" y="475" width="150" height="80" rx="12" fill="#006859"/>
+<text x="1527" y="530" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<text x="1758" y="530" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">5</text>
+<rect x="60" y="576" width="1800" height="100" rx="12" fill="#e9f0f6"/>
+<text x="89" y="640" font-size="36" fill="#14344b" text-anchor="start" font-weight="bold">相邻达标对数</text>
+<text x="522" y="641" font-size="43" fill="#486076" text-anchor="middle" font-weight="bold">0</text>
+<rect x="648" y="586" width="150" height="80" rx="12" fill="#006859"/>
+<text x="723" y="641" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<rect x="849" y="586" width="150" height="80" rx="12" fill="#006859"/>
+<text x="924" y="641" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<text x="1125" y="641" font-size="43" fill="#486076" text-anchor="middle" font-weight="bold">0</text>
+<text x="1326" y="641" font-size="43" fill="#486076" text-anchor="middle" font-weight="bold">0</text>
+<rect x="1452" y="586" width="150" height="80" rx="12" fill="#006859"/>
+<text x="1527" y="641" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<text x="1758" y="641" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">3</text>
+<rect x="60" y="687" width="1800" height="100" rx="12" fill="#f1f5f9"/>
+<text x="89" y="751" font-size="36" fill="#14344b" text-anchor="start" font-weight="bold">达标段数（≥ 2 笔）</text>
+<text x="522" y="752" font-size="43" fill="#486076" text-anchor="middle" font-weight="bold">0</text>
+<rect x="648" y="697" width="150" height="80" rx="12" fill="#006859"/>
+<text x="723" y="752" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<text x="924" y="752" font-size="43" fill="#486076" text-anchor="middle" font-weight="bold">0</text>
+<text x="1125" y="752" font-size="43" fill="#486076" text-anchor="middle" font-weight="bold">0</text>
+<text x="1326" y="752" font-size="43" fill="#486076" text-anchor="middle" font-weight="bold">0</text>
+<rect x="1452" y="697" width="150" height="80" rx="12" fill="#006859"/>
+<text x="1527" y="752" font-size="43" fill="white" text-anchor="middle" font-weight="bold">+1</text>
+<text x="1758" y="752" font-size="43" fill="#14344b" text-anchor="middle" font-weight="bold">2</text>
+<rect x="60" y="828" width="1800" height="196" rx="12" fill="#f2f7fa"/>
+<text x="95" y="894" font-size="38" fill="#006859" text-anchor="start" font-weight="bold">第 2 笔与第 6 笔</text>
+<text x="483" y="894" font-size="37" fill="#14344b" text-anchor="start" font-weight="normal">连续长度刚到 2，各登记一段。只查首次时，记下第 2 笔就能停。</text>
+<text x="95" y="974" font-size="38" fill="#973800" text-anchor="start" font-weight="bold">第 3 笔与第 4 笔</text>
+<text x="483" y="974" font-size="36" fill="#14344b" text-anchor="start" font-weight="normal">第 3 笔又添一对，仍在原来那一段。第 4 笔不达标，连续长度归零。</text>
+</g>
+</svg>
