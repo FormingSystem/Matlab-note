@@ -175,7 +175,7 @@
 
 ## 第 5 章 数组、索引与矩阵运算
 
-[章目录](Part01/05_arrays/README.md) · [5.1 小结与练习](Part01/05_arrays/5.1_构造与预分配/06_小结与练习.md) · [5.1 程序](Part01/05_arrays/examples/build_arrays.m) · [5.1 日志](Part01/05_arrays/assets/build_arrays_log.txt) · [5.2 小结与练习](Part01/05_arrays/5.2_位置下标、线性下标与赋值/06_小结与练习.md) · [5.2 程序](Part01/05_arrays/examples/index_arrays.m) · [5.2 日志](Part01/05_arrays/assets/index_arrays_log.txt) · [5.3 小结与练习](Part01/05_arrays/5.3_逻辑索引与原位置/06_小结与练习.md) · [5.3 程序](Part01/05_arrays/examples/mask_arrays.m) · [5.3 日志](Part01/05_arrays/assets/mask_arrays_log.txt) · [5.4 小结与练习](Part01/05_arrays/5.4_拼接、转置与重排/06_小结与练习.md) · [5.4 程序](Part01/05_arrays/examples/arrange_arrays.m) · [5.4 日志](Part01/05_arrays/assets/arrange_arrays_log.txt) · [5.5 小结与练习](Part01/05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/06_小结与练习.md) · [5.5 程序](Part01/05_arrays/examples/compute_arrays.m) · [5.5 日志](Part01/05_arrays/assets/compute_arrays_log.txt) · [5.6 小结与练习](Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md) · [5.6 程序](Part01/05_arrays/examples/summary_arrays.m) · [5.6 日志](Part01/05_arrays/assets/summary_arrays_log.txt)
+[章目录](Part01/05_arrays/README.md) · [5.1 小结与练习](Part01/05_arrays/5.1_构造与预分配/06_小结与练习.md) · [5.1 程序](Part01/05_arrays/examples/build_arrays.m) · [5.1 日志](Part01/05_arrays/assets/build_arrays_log.txt) · [5.2 小结与练习](Part01/05_arrays/5.2_位置下标、线性下标与赋值/06_小结与练习.md) · [5.2 程序](Part01/05_arrays/examples/index_arrays.m) · [5.2 日志](Part01/05_arrays/assets/index_arrays_log.txt) · [5.3 小结与练习](Part01/05_arrays/5.3_逻辑索引与原位置/06_小结与练习.md) · [5.3 程序](Part01/05_arrays/examples/mask_arrays.m) · [5.3 日志](Part01/05_arrays/assets/mask_arrays_log.txt) · [5.4 小结与练习](Part01/05_arrays/5.4_拼接、转置与重排/06_小结与练习.md) · [5.4 程序](Part01/05_arrays/examples/arrange_arrays.m) · [5.4 日志](Part01/05_arrays/assets/arrange_arrays_log.txt) · [5.5 小结与练习](Part01/05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/06_小结与练习.md) · [5.5 程序](Part01/05_arrays/examples/compute_arrays.m) · [5.5 日志](Part01/05_arrays/assets/compute_arrays_log.txt) · [5.6 小结与练习](Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md) · [5.6 程序](Part01/05_arrays/examples/summary_arrays.m) · [5.6 日志](Part01/05_arrays/assets/summary_arrays_log.txt) · [5.7 小结与练习](Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md) · [5.7 程序](Part01/05_arrays/examples/record_arrays.m) · [5.7 日志](Part01/05_arrays/assets/record_arrays_log.txt)
 
 | 手头的问题 | 先看哪一节 | 用什么来检验 |
 | --- | --- | --- |
@@ -231,6 +231,16 @@
 | 想求每行的最小值，为什么所有大于 2 的数都变成了 2？ | [5.6 复习题 R2](Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md#2%29_R2%20少写方括号) · [R2 解答](Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md#2%29_R2%20解答) | 比较 `min(A,2)` 和 `min(A,[],2)`，再看末行两个 5 选中了哪一列 |
 | 有未写的位置，也有已写的非有限值，怎样合并两批读数求均值？ | [5.6 编程练习 P1](Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md#1%29_P1%20两批数据怎样合算) · [P1 解答](Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md#3%29_P1%20解答) | 从 0、4、8 复算均值，再单独检查已写读数是否全都有限 |
 | 两列对调后，怎样找出通道 22 的全部并列峰值？ | [5.6 编程练习 P2](Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md#2%29_P2%20调换两路之后) · [P2 解答](Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md#4%29_P2%20解答) | 核对 31 号和 38 号两帧，再让整路没有有效读数，检查结果是否为 0 行 2 列 |
+| 两组峰帧不等长，怎样保留分界？ | [元胞数组的创建与预分配](Part01/05_arrays/5.7_元胞数组和结构体/01_元胞数组的创建与预分配.md) | 分别数外层格子和各组笔数，再区分未写与写入空值 |
+| `C(2)` 和 `C{2}` 的结果怎么用？ | [圆括号与花括号](Part01/05_arrays/5.7_元胞数组和结构体/02_圆括号与花括号.md) | 同一格分别读出 1 × 1 元胞、两个帧号和首项 31 |
+| 同样用 `max`，为什么一次得到两个数，另一次只有一个？ | [逗号分隔列表](Part01/05_arrays/5.7_元胞数组和结构体/03_逗号分隔列表.md) | 对照 `max(C{:})` 和 `max([C{:}])` 的实参数目 |
+| 有字段就一定有值吗？ | [结构体与字段](Part01/05_arrays/5.7_元胞数组和结构体/04_结构体与字段.md) | 先用 `isfield` 查名字，再用 `isempty` 查内容 |
+| 怎样避免把两个编号都写进每条记录？ | [结构体数组与成组记录](Part01/05_arrays/5.7_元胞数组和结构体/05_结构体数组与成组记录.md) | 核对字段长度和 `[S.id]`，另试等长异形的元胞 |
+| 例 5.2 只交换读数，为什么长度检查还会通过？ | [例 5.2 通道记录与峰帧](Part01/05_arrays/5.7_元胞数组和结构体/06_例5.2通道记录与峰帧.md) | 按编号核对单位和帧号，甲的峰帧应该是 31，错换会报 21 |
+| 清空和删除后第三格在哪里？ | [R1 题面](Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md#1%29_R1%20第三格去了哪里) · [R1 解答](Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md#1%29_R1%20解答) | 检查 9 的位置 |
+| 如何只建一条记录存放两批？ | [R2 题面](Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md#2%29_R2%20一份记录里的两批数据) · [R2 解答](Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md#2%29_R2%20解答) | 核对 `B.v{2}(end)` |
+| 怎样还原一批空读数的位置？ | [P1 题面](Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md#1%29_P1%20哪一批没有读数) · [P1 解答](Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md#3%29_P1%20解答) | 读数不变，改变空批次的位置 |
+| 命中空组和查无此号怎样分辨？ | [P2 题面](Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md#2%29_P2%20按编号交付峰帧) · [P2 解答](Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md#4%29_P2%20解答) | 查单位、命中次数和全部峰帧 |
 
 ## 原第 2 章复习
 
