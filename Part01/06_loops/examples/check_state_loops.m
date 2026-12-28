@@ -228,7 +228,7 @@ function check_groups(p)
         end
         fprintf('变式 23　x = %s　原式 %d　修正 %d\n',mat2str(x),a.pos,b.pos)
     end
-    for c = {[0 0 0 0],[1 -1 1 1],[0 2 1 1 1],[0 1.9 0],zeros(1,0)}
+    for c = {[0 0 0 0],[1 -1 1 1],[0 2 1 1 1],[0 1.9 0],[0 0 0 2 0 0 0],zeros(1,0)}
         x = c{1};
         a = loop_run(input_line(p{24},'x',x));
         low = x>=0 & x<2;

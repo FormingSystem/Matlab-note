@@ -165,7 +165,7 @@ end
 rounds = n
 shape = size(k)
 kept = sample
-%% 【19】R1　循环体中的两次读取
+%% 【19】R1　改写前后的 v
 s = 0;
 for v = [3 1 3]
     s = s + v;
