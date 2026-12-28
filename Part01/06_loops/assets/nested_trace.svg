@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"
+     role="img" aria-labelledby="title desc">
+  <title id="title">例 6.4　交换内外层，第二次读到哪个数？</title>
+  <desc id="desc">两行通道、三列采样帧。两段程序都用 A(r,c)，先写行号，再写列号。圆圈内的数字为访问次序。左图 05 逐帧读，每帧从上往下读两路，依次为 4、8、7、2、3、6 毫伏。右图 06 逐通道读，每路从左往右读三帧，依次为 4、7、3、8、2、6 毫伏。两段程序第一个读数相同，第二个分别为 8 和 7 毫伏。</desc>
+  <rect width="1920" height="1080" fill="#fafcfd"/>
+  <g font-family="Microsoft YaHei" fill="#173653"
+     font-size="40" text-anchor="middle">
+    <text x="53" y="82" text-anchor="start" font-size="52" font-weight="700">例 6.4　交换内外层，第二次读到哪个数？</text>
+    <circle cx="1176" cy="63" r="31" fill="#173653"/>
+    <text x="1176" y="77" fill="#fff" font-weight="700">1</text>
+    <text x="1221" y="78" text-anchor="start">访问次序</text>
+    <text x="1498" y="83" font-size="60" font-weight="700">4</text>
+    <text x="1545" y="78" text-anchor="start">读数（mV）</text>
+    <path d="M49 128H1871M960 165V912M49 952H1871" stroke="#c5d6e1" stroke-width="3"/>
+    <g id="listing-05" transform="translate(0 0)">
+      <text x="488" y="206" font-size="48" font-weight="700" fill="#124e7b">【05】逐帧读，每帧读两路</text>
+      <text x="488" y="270">外层 c 选帧，内层 r 从上往下走</text>
+      <g font-weight="700">
+        <text x="301" y="355">帧 1</text>
+        <text x="546" y="355">帧 2</text>
+        <text x="791" y="355">帧 3</text>
+        <text x="111" y="480">通道 1</text>
+        <text x="111" y="685">通道 2</text>
+      </g>
+      <g fill="#e0effe" stroke="#80b4da" stroke-width="3">
+        <rect x="199" y="394" width="204" height="340" rx="14"/>
+        <rect x="444" y="394" width="204" height="340" rx="14"/>
+        <rect x="689" y="394" width="204" height="340" rx="14"/>
+      </g>
+      <g fill="#124e7b">
+        <path d="M297 519h8v62h13l-17 29 -17 -29h13Z"/>
+        <path d="M542 519h8v62h13l-17 29 -17 -29h13Z"/>
+        <path d="M787 519h8v62h13l-17 29 -17 -29h13Z"/>
+        <circle cx="258" cy="461" r="32"/>
+        <circle cx="258" cy="666" r="32"/>
+        <circle cx="503" cy="461" r="32"/>
+        <circle cx="503" cy="666" r="32"/>
+        <circle cx="748" cy="461" r="32"/>
+        <circle cx="748" cy="666" r="32"/>
+      </g>
+      <g fill="#fff" font-size="40" font-weight="700">
+        <text x="258" y="475">1</text>
+        <text x="258" y="680">2</text>
+        <text x="503" y="475">3</text>
+        <text x="503" y="680">4</text>
+        <text x="748" y="475">5</text>
+        <text x="748" y="680">6</text>
+      </g>
+      <g font-family="Consolas" font-size="78" font-weight="700">
+        <text x="342" y="487">4</text>
+        <text x="342" y="692">8</text>
+        <text x="587" y="487">7</text>
+        <text x="587" y="692">2</text>
+        <text x="832" y="487">3</text>
+        <text x="832" y="692">6</text>
+      </g>
+      <text x="200" y="823">依次读到</text>
+      <text x="583" y="825" font-size="48" font-family="Consolas" font-weight="700"
+            xml:space="preserve" fill="#124e7b">4 8  7 2  3 6</text>
+      <text x="254" y="905">第 2 次显示</text>
+      <text x="591" y="906" font-size="48" font-family="Consolas"
+            font-weight="700" fill="#124e7b">[2 1 8]</text>
+    </g>
+    <g id="listing-06" transform="translate(944 0)">
+      <text x="488" y="206" font-size="48" font-weight="700" fill="#006358">【06】逐通道读，每路读三帧</text>
+      <text x="488" y="270">外层 r 选通道，内层 c 从左往右走</text>
+      <g font-weight="700">
+        <text x="301" y="355">帧 1</text>
+        <text x="546" y="355">帧 2</text>
+        <text x="791" y="355">帧 3</text>
+        <text x="111" y="480">通道 1</text>
+        <text x="111" y="685">通道 2</text>
+      </g>
+      <g fill="#dff5ef" stroke="#66bbaa" stroke-width="3">
+        <rect x="199" y="394" width="694" height="134" rx="14"/>
+        <rect x="199" y="599" width="694" height="134" rx="14"/>
+      </g>
+      <g fill="#006358">
+        <path d="M388 457h44v-12l28 16 -28 16v-12h-44Z"/>
+        <path d="M633 457h44v-12l28 16 -28 16v-12h-44Z"/>
+        <path d="M388 662h44v-12l28 16 -28 16v-12h-44Z"/>
+        <path d="M633 662h44v-12l28 16 -28 16v-12h-44Z"/>
+        <circle cx="258" cy="461" r="32"/>
+        <circle cx="503" cy="461" r="32"/>
+        <circle cx="748" cy="461" r="32"/>
+        <circle cx="258" cy="666" r="32"/>
+        <circle cx="503" cy="666" r="32"/>
+        <circle cx="748" cy="666" r="32"/>
+      </g>
+      <g fill="#fff" font-size="40" font-weight="700">
+        <text x="258" y="475">1</text>
+        <text x="503" y="475">2</text>
+        <text x="748" y="475">3</text>
+        <text x="258" y="680">4</text>
+        <text x="503" y="680">5</text>
+        <text x="748" y="680">6</text>
+      </g>
+      <g font-family="Consolas" font-size="78" font-weight="700">
+        <text x="342" y="487">4</text>
+        <text x="587" y="487">7</text>
+        <text x="832" y="487">3</text>
+        <text x="342" y="692">8</text>
+        <text x="587" y="692">2</text>
+        <text x="832" y="692">6</text>
+      </g>
+      <text x="200" y="823">依次读到</text>
+      <text x="583" y="825" font-size="48" font-family="Consolas" font-weight="700"
+            xml:space="preserve" fill="#006358">4 7 3  8 2 6</text>
+      <text x="254" y="905">第 2 次显示</text>
+      <text x="591" y="906" font-size="48" font-family="Consolas"
+            font-weight="700" fill="#006358">[1 2 7]</text>
+    </g>
+    <text x="960" y="1032" font-weight="700">两段程序都显示 [r c A(r,c)]，依次为通道号、帧号和读数。</text>
+  </g>
+</svg>

@@ -32,7 +32,7 @@
 | 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) · [3.6](03_logic/examples/choose_path.m) · [3.7](03_logic/examples/branch_order.m) · [3.8](03_logic/examples/select_range.m) · [章末](03_logic/examples/time_window.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) · [3.6](03_logic/assets/choice_log.txt) · [3.7](03_logic/assets/order_log.txt) · [3.8](03_logic/assets/switch_log.txt) · [章末](03_logic/assets/chapter3_log.txt) |
 | 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) · [4.2](04_math/examples/roots_logs.m) · [4.3](04_math/examples/trig_angles.m) · [4.4](04_math/examples/complex_numbers.m) · [4.5](04_math/examples/element_ops.m) · [4.6](04_math/examples/result_checks.m) · [4.7](04_math/examples/rounding.m) · [4.8](04_math/examples/rc_response.m) · [章末](04_math/examples/math_review.m) | [4.1](04_math/assets/formula_log.txt) · [4.2](04_math/assets/roots_log.txt) · [4.3](04_math/assets/trig_log.txt) · [4.4](04_math/assets/complex_log.txt) · [4.5](04_math/assets/element_log.txt) · [4.6](04_math/assets/result_log.txt) · [4.7](04_math/assets/rounding_log.txt) · [4.8](04_math/assets/rc_response_log.txt) · [章末](04_math/assets/math_review_log.txt) |
 | 🔴 | [第 5 章　数组、索引与矩阵运算](05_arrays/README.md) | 哪些行已经写过？筛选或重排后，怎样查回每笔读数的来源？ | [5.1](05_arrays/examples/build_arrays.m) · [5.2](05_arrays/examples/index_arrays.m) · [5.3](05_arrays/examples/mask_arrays.m) · [5.4](05_arrays/examples/arrange_arrays.m) · [5.5](05_arrays/examples/compute_arrays.m) · [5.6](05_arrays/examples/summary_arrays.m) · [5.7](05_arrays/examples/record_arrays.m) · [章末](05_arrays/examples/array_review.m) | [5.1](05_arrays/assets/build_arrays_log.txt) · [5.2](05_arrays/assets/index_arrays_log.txt) · [5.3](05_arrays/assets/mask_arrays_log.txt) · [5.4](05_arrays/assets/arrange_arrays_log.txt) · [5.5](05_arrays/assets/compute_arrays_log.txt) · [5.6](05_arrays/assets/summary_arrays_log.txt) · [5.7](05_arrays/assets/record_arrays_log.txt) · [章末](05_arrays/assets/array_review_log.txt) |
-| 🔴 | [第 6 章　循环语句与执行控制](06_loops/README.md) | 事先列出每轮用的值，还是每轮开始前判断？ | [6.1](06_loops/examples/for_loops.m) · [6.2](06_loops/examples/while_loops.m) · [6.3](06_loops/examples/compare_loops.m) | [6.1](06_loops/assets/for_loops_log.txt) · [6.2](06_loops/assets/while_loops_log.txt) · [6.3](06_loops/assets/compare_loops_log.txt) |
+| 🔴 | [第 6 章　循环语句与执行控制](06_loops/README.md) | 事先列出每轮用的值，还是每轮开始前判断？ | [6.1](06_loops/examples/for_loops.m) · [6.2](06_loops/examples/while_loops.m) · [6.3](06_loops/examples/compare_loops.m) · [6.4](06_loops/examples/nested_loops.m) | [6.1](06_loops/assets/for_loops_log.txt) · [6.2](06_loops/assets/while_loops_log.txt) · [6.3](06_loops/assets/compare_loops_log.txt) · [6.4](06_loops/assets/nested_loops_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [原第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [原第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
@@ -170,7 +170,7 @@
 
 ## 第 6 章 循环语句与执行控制
 
-[第 6 章目录](06_loops/README.md) · [6.1 for 语句](06_loops/README.md#6.1_for%20语句) · [6.2 while 语句](06_loops/README.md#6.2_while%20语句) · [6.3 两种循环的选择与改写](06_loops/README.md#6.3_两种循环的选择与改写) · [后续提纲](第6章分节提纲.md#64-嵌套循环)
+[第 6 章目录](06_loops/README.md) · [6.1 for 语句](06_loops/README.md#6.1_for%20语句) · [6.2 while 语句](06_loops/README.md#6.2_while%20语句) · [6.3 两种循环的选择与改写](06_loops/README.md#6.3_两种循环的选择与改写) · [6.4 嵌套循环](06_loops/README.md#6.4_嵌套循环) · [后续提纲](第6章分节提纲.md#65-break-与-continue)
 
 - [6.1.1 for 语句的格式与执行顺序](06_loops/6.1_for语句/01_for语句的格式与执行顺序.md)　【01～03】多行、单行、逗号和分号。跟着每一条赋值读到配对的 `end` 之后。
 - [6.1.2 冒号序列与步长](06_loops/6.1_for语句/02_冒号序列与步长.md)　【04～07】默认步长、倒序、零轮和一轮。换成指定值，分清轮号与读数。
@@ -228,6 +228,13 @@
 - [6.3.4 从 while 改写为 for](06_loops/6.3_两种循环的选择与改写/04_从while改写为for.md)　【13～16】保留每次写回和退出位置。上界变化后，为什么和相同，轮数却不同？
 - [6.3.5 按需扩容与停止条件](06_loops/6.3_两种循环的选择与改写/05_按需扩容与停止条件.md)　【17～20】够用就停、翻倍会超限、最多四次和固定四次。
 - [6.3.6 小结与练习](06_loops/6.3_两种循环的选择与改写/06_小结与练习.md)　【21～24】逆序取值、漏读反例、倒序写列和、限次扩容。
+
+- [6.4.1 嵌套循环的格式与执行顺序](06_loops/6.4_嵌套循环/01_嵌套循环的格式与执行顺序.md)　【01～04】两个 `end` 怎样配对？追踪内层前后、平排循环与同名变量。
+- [6.4.2 例 6.4 逐帧与逐通道取值](06_loops/6.4_嵌套循环/02_例6.4_逐帧与逐通道取值.md)　【05～08】两行三列的六次读取，交换循环头，按帧清零并写回。
+- [6.4.3 内层范围与执行次数](06_loops/6.4_嵌套循环/03_内层范围与执行次数.md)　【09～12】逐组求次数。没有到达内层、内层零轮和取得空列。
+- [6.4.4 while 嵌套与重新初始化](06_loops/6.4_嵌套循环/04_while嵌套与重新初始化.md)　【13～16】三种组合。先查边界，再读正数。哪一层负责重设行号？
+- [6.4.5 交换次序与写回位置](06_loops/6.4_嵌套循环/05_交换次序与写回位置.md)　【17～20】按坐标写回、按次序打包、把上一步的和带到下一格。
+- [6.4.6 小结与练习](06_loops/6.4_嵌套循环/06_小结与练习.md)　【21～24】四种组合与 `end` 两义。变界追踪、漏读改错、分路计数与两两配对。
 
 ## 原第 6 章 数据可视化
 

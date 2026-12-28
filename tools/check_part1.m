@@ -149,6 +149,9 @@ function check_part1(mode)
     compareLog = run_lab(fullfile(root,'06_loops','examples','check_compare_loops.m'));
     assert(contains(compareLog,'COMPARE_LOOPS_OK sections=24'))
     disp('COMPARE_LOOPS_OK sections=24')
+    nestedLog = run_lab(fullfile(root,'06_loops','examples','check_nested_loops.m'));
+    assert(contains(nestedLog,'NESTED_LOOPS_OK sections=24'))
+    disp('NESTED_LOOPS_OK sections=24')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -163,7 +166,8 @@ function check_part1(mode)
     assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog reductionLog ...
             choiceLog orderLog switchLog chapter3Log formulaLog rootsLog trigLog complexLog elementLog ...
             resultLog roundingLog rcLog mathLog buildLog indexingLog maskLog arrangeLog computeLog summaryLog ...
-            recordLog arrayReviewLog forLog whileLog compareLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
+            recordLog arrayReviewLog forLog whileLog compareLog nestedLog ...
+            frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
@@ -231,6 +235,8 @@ function check_part1(mode)
             clean_log('6.2　while 语句',whileLog))
         write_log(fullfile(root,'06_loops','assets','compare_loops_log.txt'), ...
             clean_log('6.3　两种循环的选择与改写',compareLog))
+        write_log(fullfile(root,'06_loops','assets','nested_loops_log.txt'), ...
+            clean_log('6.4　嵌套循环',nestedLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -256,7 +262,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+37)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+38)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end

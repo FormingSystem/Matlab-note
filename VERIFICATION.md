@@ -253,7 +253,29 @@ review_lab(9)
 
 6.3 运行 [check_compare_loops](Part01/06_loops/examples/check_compare_loops.m) 和 [check_compare_lab](Part01/06_loops/examples/check_compare_lab.m)，对应 `COMPARE_LOOPS_OK sections=24` 和 `COMPARE_LAB_OK sections=24`。在 [6.3 日志](Part01/06_loops/assets/compare_loops_log.txt) 里对照【01、02】退出后的 5 和 7、【09】清零前后的取列差异、【11、12】小数步长以及【15、16】同和不同轮。抽查[清单 23 的图窗](Part01/06_loops/assets/c63_23.png)左侧最后一行和右侧两行列和、输出尺寸及下一列号。
 
-三节共用[练习图窗](Part01/06_loops/examples/loop_lab.m)和[图窗检查](Part01/06_loops/examples/check_loop_lab.m)。共享逻辑变更后，重跑三节的六个入口。桌面分别运行 `for_lab`、`while_lab` 和 `compare_lab`，确认标题、文件名、下拉列表和结果对应同一节。
+6.4 运行 [check_nested_loops](Part01/06_loops/examples/check_nested_loops.m) 和 [check_nested_lab](Part01/06_loops/examples/check_nested_lab.m)，分别确认 `NESTED_LOOPS_OK sections=24` 和 `NESTED_LAB_OK sections=24`。对照 [6.4 日志](Part01/06_loops/assets/nested_loops_log.txt)，查看【11、12】的零次访问与行号状态、【13、14】的实际执行次数与报告笔数、【19、20】的原始读数和写回值。对照[清单 16 图窗](Part01/06_loops/assets/n64_16.png)，三条 `end` 和末行 `disp(count)` 都应可见。
+
+在 Windows 使用 Calibre 随附的 Qt 6 `QSvgRenderer` 检查[例 6.4 图](Part01/06_loops/assets/nested_trace.svg)时，若中文比正文细、标题未加粗，先检查 `font-family`。在该渲染器中，逗号分隔的候选字体列表可能无法匹配预期字体。用同一图对照列表和已安装的单一 `Microsoft YaHei`，数字单列 `Consolas`。用下面的 PowerShell 命令在仓库根目录复验。此项只供装有 Calibre 的维护者排查图形显示。教材与例程不依赖 Calibre。
+
+```powershell
+New-Item -ItemType Directory -Force .cache/nested-font | Out-Null
+$renderSvg = @'
+from qt.core import QApplication, QImage, QPainter, QSvgRenderer
+app = QApplication.instance() or QApplication([])
+svg = QSvgRenderer("Part01/06_loops/assets/nested_trace.svg")
+img = QImage(960, 540, QImage.Format.Format_ARGB32)
+img.fill(0xffffffff)
+painter = QPainter(img)
+svg.render(painter)
+painter.end()
+print(svg.isValid(), img.save(".cache/nested-font/preview.png"))
+'@
+calibre-debug -c $renderSvg
+```
+
+应输出 `True True`。打开 `preview.png`，在 960 像素宽度下应能分辨标题字重、圆圈里的访问序号和旁边的读数，两张表第二次读取分别是 8 和 7。再打开原 SVG 检查完整图幅。
+
+四节共用[练习图窗](Part01/06_loops/examples/loop_lab.m)和[图窗检查](Part01/06_loops/examples/check_loop_lab.m)。共享逻辑变更后，重跑四节的八个入口。桌面分别运行 `for_lab`、`while_lab`、`compare_lab` 和 `nested_lab`，确认标题、文件名、下拉列表和结果对应同一节。
 
 在 Windows R2026b 上调用 `while_lab(1)` 若遇“请检查清单分节”，查看 [loop_sections](Part01/06_loops/examples/loop_sections.m) 读到的脚本开头。分节器要求首个标题前只有空白，普通文件注释也会被当成未编号的程序。将说明写在图窗入口文件，让清单从 `%% 【01】` 和清单名开始。重新运行 `check_while_lab` 和 `check_for_lab`，应分别通过 24 和 22 段，首段无多出的程序行。
 
@@ -281,7 +303,7 @@ git diff --check
 
 Windows 中文 MATLAB R2026b 批处理的数值和英文标记正常，但通过 PowerShell 捕获的中文可能出现乱码。先对照命令行窗口和 UTF-8 文件中的同一段输出，区分控制台解码与脚本本身的问题。试算时在隔离目录内用 `evalc` 收集固定清单的回显，再按 [write_log](tools/check_part1.m) 的写法用 `fopen` 指定 `UTF-8`，通过 `fprintf` 写入并关闭文件。不要从乱码文本反推原字。
 
-复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认全部 54 份日志写入成功。
+复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认全部 55 份日志写入成功。
 
 ### 表格中的运算符
 
