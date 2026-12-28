@@ -1,0 +1,86 @@
+function check_storage_lab(folder)
+% 逐节核对选择与运行回调。指定尚不存在的目录时，另存运行后的完整图窗。
+% SPDX-License-Identifier: Apache-2.0
+    arguments
+        folder (1,:) char = ''
+    end
+    if ~isempty(folder)
+        assert(~isfolder(folder) && ~isfile(folder),'请指定尚未使用的导出目录。')
+        mkdir(folder)
+    end
+    before = findall(groot,'Type','figure');
+    [blocks,outputs] = check_records91();
+    fig = storage_lab(1,'off');
+    cleanup = onCleanup(@() delete(fig));
+    pick = findobj(fig,'Tag','section');
+    button = findobj(fig,'Tag','run');
+    source = findobj(fig,'Tag','source');
+    out = findobj(fig,'Tag','output');
+    status = findobj(fig,'Tag','status');
+    note = findobj(fig,'Tag','check');
+    prompt = note.Text;
+    assert(isequal(pick.Items(:),{blocks.label}.') && pick.Value==1)
+    assert(strcmp(button.Text,'2　运行本例') && source.FontSize==30 && out.FontSize==30)
+    assert(isempty(out.Text) && strcmp(source.Text,blocks(1).code))
+    for k = 1:numel(blocks)
+        item = blocks(k);
+        pick.Value = k;
+        pick.ValueChangedFcn(pick,[]);
+        assert(startsWith(pick.Items{k},sprintf('【%02d】',k)))
+        assert(strcmp(source.Text,item.code) && strcmp(status.Text,'等待运行'))
+        assert(isempty(out.Text) && strcmp(note.Text,prompt))
+        checkText(item.label,'源码',source.Text,15,52)
+        checkText(item.label,'回显',outputs{k},7,32)
+        assert(~isempty(item.note) && strlength(item.note)<=64,'%s 请核对读图说明长度。',item.label)
+        % 连续运行同一节，不能沿用上一次的文件状态、旧字段或回显。
+        for run = 1:2
+            button.ButtonPushedFcn(button,[]);
+            assert(strcmp(status.Text,'已运行') && strcmp(note.Text,item.note))
+            assert(strcmp(source.Text,item.code) && strcmp(out.Text,outputs{k}), ...
+                '%s 第 %d 次执行的清单或回显不符。',item.label,run)
+        end
+        if ~isempty(folder)
+            saveWindow(fig,fullfile(folder,sprintf('rec91_%02d.png',k)))
+        end
+    end
+    clear cleanup
+    after = findall(groot,'Type','figure');
+    assert(numel(after)==numel(before) && all(isgraphics(before,'figure')))
+    fprintf('STORAGE_LAB_OK sections=%d\n',numel(blocks))
+end
+
+function checkText(name,kind,body,height,width)
+    lines = splitlines(body);
+    assert(numel(lines)<=height,'%s 的%s超过 %d 行。',name,kind,height)
+    for k = 1:numel(lines)
+        line = lines{k};
+        assert(numel(line)+nnz(double(line)>255)<=width, ...
+            '%s 的%s第 %d 行超过 %d 个半角字符。',name,kind,k,width)
+    end
+end
+
+function saveWindow(fig,file)
+    for attempt = 1:3
+        drawnow
+        exportapp(fig,file)
+        rgb = imread(file);
+        [h,w,~] = size(rgb);
+        % 高 DPI 下先查标题条两端、橙色按钮和三个正文区，避免保存缩在角落的图窗。
+        edge = double(rgb(round(0.06*h),round([0.01 0.99]*w),:));
+        if any(abs(edge-reshape([18 49 73],1,1,3))>=16,'all'), continue, end
+        button = double(rgb(round(0.06*h),round(0.8*w),:));
+        if any(abs(button-reshape([183 71 9],1,1,3))>=22,'all'), continue, end
+        ink = max(rgb,[],3)<145;
+        if ~any(ink(round(0.26*h):round(0.91*h),round(0.03*w):round(0.59*w)),'all') || ...
+           ~any(ink(round(0.26*h):round(0.59*h),round(0.63*w):round(0.97*w)),'all') || ...
+           ~any(ink(round(0.75*h):round(0.95*h),round(0.63*w):round(0.97*w)),'all')
+            continue
+        end
+        assert(9*w==16*h && w>=1920,'原图为 %d × %d，请先检查屏幕缩放比例。',w,h)
+        if w>1920
+            imwrite(imresize(rgb,[1080 1920]),file)
+        end
+        return
+    end
+    error('标题栏、按钮或内容导出不完整，请检查 %s。',file)
+end

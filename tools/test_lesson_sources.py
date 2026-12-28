@@ -35,7 +35,7 @@ def lesson_listings(chapter):
 
 class LessonSourceTests(unittest.TestCase):
     def test_numbered_sections(self):
-        for chapter in sorted(PART.glob("0[2-8]_*")):
+        for chapter in sorted(PART.glob("0[2-9]_*")):
             if not chapter.is_dir():
                 continue
             found = lesson_listings(chapter)
@@ -72,7 +72,7 @@ class LessonSourceTests(unittest.TestCase):
         label = re.compile(
             r"\[(\w+\.m) 第 (\d+)～(\d+) 行\]\(\.\./examples/(\w+\.m)\)(?:【(\d+)】)?$", re.M
         )
-        for lesson in PART.glob("0[2-8]_*/*/*.md"):
+        for lesson in PART.glob("0[2-9]_*/*/*.md"):
             text = lesson.read_text(encoding="utf-8")
             for ref in label.finditer(text):
                 with self.subTest(page=lesson.name, label=ref[0]):
@@ -89,6 +89,28 @@ class LessonSourceTests(unittest.TestCase):
                     self.assertIsNotNone(block)
                     expected = statements("\n".join(lines[start - 1:end]))
                     self.assertEqual(expected, statements(block[1]))
+
+    def test_record_examples(self):
+        chapter = PART / "09_data"
+        log = (chapter / "assets/records91.txt").read_text(encoding="utf-8")
+        parts = re.split(r"^【(\d+)】[^\n]*\n", log, flags=re.M)
+        self.assertEqual(parts[1::2], [f"{k:02d}" for k in range(1, 20)])
+        pages = sorted(chapter.glob("9.1_*/*.md"))
+        self.assertEqual(len(pages), 5)
+        book = "\n".join(page.read_text(encoding="utf-8") for page in pages)
+        code = (chapter / "examples/records91.m").read_text(encoding="utf-8")
+        chunks = SECTION.split(code)
+        self.assertEqual(chunks[1::2], parts[1::2])
+        for num, source, output in zip(parts[1::2], chunks[2::2], parts[2::2]):
+            with self.subTest(number=num):
+                tag = f"](../examples/records91.m)【{num}】"
+                self.assertEqual(book.count(tag), 1)
+                section = book.split(tag)[1].split("](../examples/records91.m)【")[0]
+                self.assertEqual(LISTING.search(section)[1].strip(), source.strip())
+                self.assertIn(f"](../assets/rec91_{num}.png)", section)
+                self.assertIn(f"[实测日志【{num}】](../assets/records91.txt)", section)
+                self.assertEqual(re.search(r"^```text\n(.*?)^```", section, re.M | re.S)[1].strip(),
+                                 output.strip())
 
     def test_object_results(self):
         self.check_graphics_results("8.1", "objects81", "g81")

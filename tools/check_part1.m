@@ -235,7 +235,13 @@ function check_part1(mode)
     deliveryFile = fullfile(root,'08_graphics','assets','delivery8.txt');
     labelsLog = check_labels86();
     labelsFile = fullfile(root,'08_graphics','assets','labels86.txt');
+    cd(fullfile(root,'09_data','examples'))
+    [~,~,matRecordLog] = check_records91();
+    recordFile = fullfile(root,'09_data','assets','records91.txt');
     if mode == "check"
+        published = fileread(recordFile,'Encoding','UTF-8');
+        assert(strcmp(strrep(published,sprintf('\r\n'),newline),matRecordLog), ...
+            '9.1 的回显与随书日志不一致。')
         published = fileread(objectsFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),objectsLog), ...
             '8.1 的回显与随书日志不一致。')
@@ -263,6 +269,7 @@ function check_part1(mode)
     end
     writtenCount = 0;
     if mode == "write-logs"
+        write_log(recordFile,matRecordLog)
         write_log(objectsFile,objectsLog)
         write_log(plotFile,plotLog)
         write_log(layersFile,layersLog)
@@ -382,7 +389,7 @@ function check_part1(mode)
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
         fprintf('MATLAB_LOGS_WRITTEN count=%d\n',writtenCount)
     end
-    disp('MATLAB_PART1_OK chapters=8 handoff=1')
+    disp('MATLAB_PART1_OK chapters=9 handoff=1')
 
     function write_log(target,contents)
         % 只统计本次成功写入的日志，新增清单不需要手改总数。
