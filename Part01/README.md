@@ -2,9 +2,9 @@
 
 [全书目录](../CONTENTS.md)　·　[从导论读起](00_intro/README.md)　·　[按计算任务找方法](../CASES.md)　·　[复习区](../review/README.md)
 
-**按章跳转**　[导论](00_intro/README.md) · [1 桌面](01_desktop/README.md) · [2 变量与表达式](02_basics/README.md) · [3 逻辑与选择](03_logic/README.md) · [4 数学函数与公式](04_math/README.md) · [5 数组、索引与矩阵运算](05_arrays/README.md) · [6 循环语句与执行控制](06_loops/README.md)
+**按章跳转**　[导论](00_intro/README.md) · [1 桌面](01_desktop/README.md) · [2 变量与表达式](02_basics/README.md) · [3 逻辑与选择](03_logic/README.md) · [4 数学函数与公式](04_math/README.md) · [5 数组、索引与矩阵运算](05_arrays/README.md) · [6 循环语句与执行控制](06_loops/README.md) · [7 函数定义、作用域与调试](07_functions/README.md)
 
-**后续专题**　[原第 6 章绘图](06_graphics/README.md) · [数据文件](07_data/README.md) · [综合实验](M_alarm/README.md) · [新编提纲](新编目录.md)
+**后续专题**　[原第 6 章绘图](06_graphics/README.md) · [原第 7 章数据文件](07_data/README.md) · [综合实验](M_alarm/README.md) · [新编提纲](新编目录.md)
 
 **原章复习**　[原第 2 章 语句与逻辑](02_statements/README.md) · [原第 3 章 公式与函数](03_formulas/README.md) · [原第 4 章 数组与矩阵](04_arrays/README.md) · [原第 5 章 编程与调试](05_programming/README.md)
 
@@ -16,7 +16,7 @@
 
 全篇使用基础 MATLAB，操作图来自 Windows 中文版 R2026b。下载并解压本书，保持每章 `examples` 里的程序和数据放在一起。第一次使用软件，先在[导论](00_intro/README.md)里敲一行算式，再按[第 1 章](01_desktop/README.md)学习怎样调出旧命令、核对工作区和运行文件。读到程序清单，可以直接看紧随其后的回显，再沿着符号的作用范围倒回去读。图中的按钮和结果都在完整窗口中，可在阅读器中打开原图查看细节。
 
-导论用命令行逐行复算。学会运行文件后，进入相应的 `examples` 文件夹，打开表中的脚本，单击 **运行**。章内的复算脚本把相关小实验放在一起，附有自动核对语句。正文从短清单讲起，不要求初读时就能解释脚本中的全部检查语句。运行记录保留了中文说明、输入条件或关键数值。图形的输出另在正文列出。
+导论用命令行逐行复算。学会运行文件后，进入相应的 `examples` 文件夹，打开表中的脚本，单击 **运行**。第 7 章要分清调用脚本和函数文件。给需要输入的函数传值时，在命令窗口写[带实参的调用](07_functions/7.1_函数定义行、函数文件与调用/01_函数定义行与第一次调用.md)。章内的复算脚本把相关小实验放在一起，附有自动核对语句。正文从短清单讲起，不要求初读时就能解释脚本中的全部检查语句。运行记录保留了中文说明、输入条件或关键数值。图形的输出另在正文列出。
 
 命令窗口记录把输入和结果放在一起。看到 `>>` 或调试时的 `K>>`，只输入提示符右边的命令，下面的数值由 MATLAB 显示。没有提示符的程序清单可以直接复制，随后的回显供核对。
 
@@ -33,11 +33,12 @@
 | 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) · [4.2](04_math/examples/roots_logs.m) · [4.3](04_math/examples/trig_angles.m) · [4.4](04_math/examples/complex_numbers.m) · [4.5](04_math/examples/element_ops.m) · [4.6](04_math/examples/result_checks.m) · [4.7](04_math/examples/rounding.m) · [4.8](04_math/examples/rc_response.m) · [章末](04_math/examples/math_review.m) | [4.1](04_math/assets/formula_log.txt) · [4.2](04_math/assets/roots_log.txt) · [4.3](04_math/assets/trig_log.txt) · [4.4](04_math/assets/complex_log.txt) · [4.5](04_math/assets/element_log.txt) · [4.6](04_math/assets/result_log.txt) · [4.7](04_math/assets/rounding_log.txt) · [4.8](04_math/assets/rc_response_log.txt) · [章末](04_math/assets/math_review_log.txt) |
 | 🔴 | [第 5 章　数组、索引与矩阵运算](05_arrays/README.md) | 哪些行已经写过？筛选或重排后，怎样查回每笔读数的来源？ | [5.1](05_arrays/examples/build_arrays.m) · [5.2](05_arrays/examples/index_arrays.m) · [5.3](05_arrays/examples/mask_arrays.m) · [5.4](05_arrays/examples/arrange_arrays.m) · [5.5](05_arrays/examples/compute_arrays.m) · [5.6](05_arrays/examples/summary_arrays.m) · [5.7](05_arrays/examples/record_arrays.m) · [章末](05_arrays/examples/array_review.m) | [5.1](05_arrays/assets/build_arrays_log.txt) · [5.2](05_arrays/assets/index_arrays_log.txt) · [5.3](05_arrays/assets/mask_arrays_log.txt) · [5.4](05_arrays/assets/arrange_arrays_log.txt) · [5.5](05_arrays/assets/compute_arrays_log.txt) · [5.6](05_arrays/assets/summary_arrays_log.txt) · [5.7](05_arrays/assets/record_arrays_log.txt) · [章末](05_arrays/assets/array_review_log.txt) |
 | 🔴 | [第 6 章　循环语句与执行控制](06_loops/README.md) | 事先列出每轮用的值，还是每轮开始前判断？ | [6.1](06_loops/examples/for_loops.m) · [6.2](06_loops/examples/while_loops.m) · [6.3](06_loops/examples/compare_loops.m) · [6.4](06_loops/examples/nested_loops.m) · [6.5](06_loops/examples/jump_loops.m) · [6.6](06_loops/examples/state_loops.m) · [章末](06_loops/examples/loop_review.m) | [6.1](06_loops/assets/for_loops_log.txt) · [6.2](06_loops/assets/while_loops_log.txt) · [6.3](06_loops/assets/compare_loops_log.txt) · [6.4](06_loops/assets/nested_loops_log.txt) · [6.5](06_loops/assets/jump_loops_log.txt) · [6.6](06_loops/assets/state_loops_log.txt) · [章末](06_loops/assets/loop_review_log.txt) |
+| 🔴 | [第 7 章　函数定义、作用域与调试](07_functions/README.md) | 怎样把整张采样表传给函数，取回首报的帧号和通道号？ | [7.1](07_functions/examples/function_calls.m) | [7.1](07_functions/assets/function_calls_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [原第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [原第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
 | 🔴 | [原第 6 章　数据可视化](06_graphics/README.md) | 两个测量点之间，图上画出的数是谁算的？ | [程序](06_graphics/examples/p06_lab.m) | [日志](06_graphics/examples/p06_lab.txt) |
-| 🔴 | [第 7 章　从文件到可复核的结果](07_data/README.md) | 文件里少一行和少一个值，会影响哪些计算？ | [程序](07_data/examples/p07_lab.m) | [日志](07_data/examples/p07_lab.txt) |
+| 🔴 | [原第 7 章　从文件到可复核的结果](07_data/README.md) | 文件里少一行和少一个值，会影响哪些计算？ | [程序](07_data/examples/p07_lab.m) | [日志](07_data/examples/p07_lab.txt) |
 | 🔴 | [综合实验　首次报警能否确定](M_alarm/README.md) | 曲线上的有效点相同，报警结论也相同吗？ | [程序](M_alarm/examples/p08_lab.m) | [日志](M_alarm/examples/p08_lab.txt) |
 | 🔴 | [复习 · 原第 2 章　语句、数据与逻辑判断](02_statements/README.md) | 电子尺的半毫米在哪一步丢掉了？ | [程序](02_statements/examples/p02_lab.m) | [日志](02_statements/examples/p02_lab.txt) |
 
@@ -215,6 +216,19 @@
 - [6.6.6 小结与练习](06_loops/6.6_循环中的状态/06_小结与练习.md)　【22～25】按目的查写法。追踪扣减顺序、改正首次定位、查连续低读数、按通道统计达标段数。
 - [第 6 章末](06_loops/README.md#章末复习与编程练习)　[本章小结](06_loops/章末_小结与练习/01_本章小结.md) · [复习与改错](06_loops/章末_小结与练习/02_复习与改错.md) · [编程练习](06_loops/章末_小结与练习/03_编程练习.md) · [复习题解答](06_loops/章末_小结与练习/04_复习题解答.md) · [改错题解答](06_loops/章末_小结与练习/05_改错题解答.md) · [编程练习解答](06_loops/章末_小结与练习/06_编程练习解答.md)
 
+## 第 7 章 函数定义、作用域与调试
+
+[第 7 章目录](07_functions/README.md) · [7.1 函数定义行、函数文件与调用](07_functions/README.md#7.1_函数定义行、函数文件与调用) · [分节提纲](第7章分节提纲.md) · [函数题例](../CASES.md#第-7-章-函数定义作用域与调试)
+
+- [7.1.1 函数定义行与第一次调用](07_functions/7.1_函数定义行、函数文件与调用/01_函数定义行与第一次调用.md)
+- [7.1.2 输入表与输出表](07_functions/7.1_函数定义行、函数文件与调用/02_输入表与输出表.md)
+- [7.1.3 调用表达式与数组](07_functions/7.1_函数定义行、函数文件与调用/03_调用表达式与数组.md)
+- [7.1.4 找到并检查函数文件](07_functions/7.1_函数定义行、函数文件与调用/04_找到并检查函数文件.md)
+- [7.1.5 例 7.1 把全表首报写成函数](07_functions/7.1_函数定义行、函数文件与调用/05_例7.1_把全表首报写成函数.md)
+- [7.1.6 小结与练习](07_functions/7.1_函数定义行、函数文件与调用/06_小结与练习.md)
+
+[调用清单](07_functions/examples/function_calls.m) · [练习图窗](07_functions/examples/function_lab.m) · [实测日志](07_functions/assets/function_calls_log.txt)
+
 以下保留原版课文与节号，供复习查阅。
 
 ## 原第 3 章 数学表达式、内置函数与公式验证
@@ -261,7 +275,7 @@
 - [6.6 导出与排版](06_graphics/6.6_导出与排版/01_导出与排版.md)
 - [小结与练习](06_graphics/章末_小结与练习/01_小结与练习.md)
 
-## 7 从文件到可复核的结果
+## 原第 7 章 从文件到可复核的结果
 
 - [7.1 文件和原始记录](07_data/7.1_文件和原始记录/01_文件和原始记录.md)
 - [7.2 CSV 与表格取值](07_data/7.2_CSV与表格取值/01_CSV与表格取值.md)

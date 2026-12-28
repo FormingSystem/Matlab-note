@@ -289,6 +289,19 @@ calibre-debug -c $renderSvg
 
 Windows 中文 R2026b 的 `evalc` 有时会把命令行里的类型帮助链接一同取出。纯文本控件若在 `double` 或 `logical` 旁显示 `<a href=` 或 `</a>`，先对照【05】【13】【21】的命令行与图窗。检查[回显处理](Part01/06_loops/examples/loop_run.m)，只剥去帮助链接的标记，保留类型名和矩阵第一行的前导空格。不可对整段回显用 `strtrim`。把一个尚不存在的隔离目录传给 `check_for_lab`，重新导出全窗，核对【05】保留空行向量的 `double`，另两张保留 `logical`，三张都没有链接源码。另在桌面运行 `for_lab(5)`，单击 **运行本例**，改选【13】和【21】，每次确认旧结果已清空再运行。程序回调和导出结果不计入桌面实点。
 
+### 函数文件与调用的复验
+
+在隔离副本的 `Part01/07_functions/examples` 运行以下两项。前一项核对[调用清单](Part01/07_functions/examples/function_calls.m)，后一项逐例触发[图窗](Part01/07_functions/examples/function_lab.m)的切换与运行回调。
+
+```matlab
+check_function_calls
+check_function_lab
+```
+
+应分别看到 `FUNCTION_CALLS_OK sections=27` 和 `FUNCTION_LAB_OK sections=27`。整份运行保留 `%!` 注释，只执行 23 段正常调用。[分段复算](Part01/07_functions/examples/check_function_calls.m)还单独执行【06、15、16、20】的试错行，检查诊断标识、出错前的显示和留在调用处的变量。用 `check_part1('write-logs')` 重生成 [7.1 日志](Part01/07_functions/assets/function_calls_log.txt)，核对变式 12 的内维不符、变式 18 的跨包报警和变式 25 的非方阵乘方。
+
+在 Windows 中文 MATLAB R2026b 中，若【13】的帮助文字超宽，先在命令窗口查 `evalc('help squareReading')` 的内容。捕获的函数名可能带 `<strong>` 和 `</strong>`，纯文本控件会逐字显示标签。[回显处理](Part01/07_functions/examples/function_run.m)保留中间的名字，仅去掉这对格式标签，保留缩进和空行。再跑 [check_function_lab](Part01/07_functions/examples/check_function_lab.m)，检查没有残留标签、每行不超 39 个半角字符的宽度。打开 `function_lab(13)`，单击 **运行本例**，与[完整结果图](Part01/07_functions/assets/f71_13.png)对照，帮助行应完整，空一行后显示 1。自动回调和整窗导出不能代替桌面实点。
+
 ### 章节目录与标题
 
 从仓库根目录执行。首条命令只列出需要同步的文档，存在差异时以非零状态退出。修改标题后先查看这份清单，确认范围再执行第二条。第三条命令也会检查章目录能否直达每页课文。
@@ -311,7 +324,7 @@ git diff --check
 
 Windows 中文 MATLAB R2026b 批处理的数值和英文标记正常，但通过 PowerShell 捕获的中文可能出现乱码。先对照命令行窗口和 UTF-8 文件中的同一段输出，区分控制台解码与脚本本身的问题。试算时在隔离目录内用 `evalc` 收集固定清单的回显，再按 [write_log](tools/check_part1.m) 的写法用 `fopen` 指定 `UTF-8`，通过 `fprintf` 写入并关闭文件。不要从乱码文本反推原字。
 
-复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认 `MATLAB_LOGS_WRITTEN count=58`。计数按本次成功写入的日志累加，核对时逐文件比较副本和书中记录。
+复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认 `MATLAB_LOGS_WRITTEN count=59`。计数按本次成功写入的日志累加，核对时逐文件比较副本和书中记录。
 
 ### 表格中的运算符
 
