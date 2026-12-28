@@ -618,6 +618,27 @@ rmpath(p)
 
 [图窗检查](../Part01/09_data/examples/check_export_lab.m)逐段切换并复跑，输出 `EXPORT_LAB_OK sections=27`，导出 27 幅 1920 × 1080 图窗。对照[实测日志](../Part01/09_data/assets/exports96.txt)，留心【08】的 `END` 是否紧接等号，【23】的第二项是否为 0。另从[第一课](../Part01/09_data/9.6_格式化输出、写回与回读/01_fprintf与sprintf.md)打开桌面图窗，切换【08】【12】【15】【20】【23】【27】，确认旧结果清空后单击 **运行本例**。保留文件的附加示例只在没有 `run96` 的练习目录试，第二次应在写入之前停止。
 
+### 第 9 章章末复验
+
+从隔离副本的 `tools` 目录启动基础 MATLAB R2026b。保留整个 `Part01/09_data/examples`，确认没有同名的 `proof97` 文件或文件夹。
+
+```matlab
+here = pwd;
+p = fullfile(fileparts(here),'Part01','09_data','examples');
+addpath(p)
+check_review97
+check_review_data_lab('proof97')
+assert(strcmp(pwd,here))
+rmpath(p)
+check_part1
+```
+
+[清单复算](../Part01/09_data/examples/check_review97.m)和[图窗复验](../Part01/09_data/examples/check_review_data_lab.m)应分别给出 `REVIEW97_OK sections=18` 和 `REVIEW_DATA_LAB_OK sections=18`，导出 18 幅 1920 × 1080 完整图窗。`check_part1` 对照[随书日志](../Part01/09_data/assets/review97.txt)。另从当前文件夹 `Part01/09_data/examples` 输入 `review_data_lab(9)`，切换【09】【10】【15】【18】，先看上次输出是否清空，再单击 **运行本例**。保持【09】两份文件的全部内容和【18】两个窗口的结果可见。
+
+- Windows MATLAB R2026b 的 `readlines` 不接受 `TrailingEmptyLineRule`。若出现无效参数名，检查 `help readlines`。本例只核对非空行，按[改错题 D4](../Part01/09_data/章末_小结与练习/05_改错题解答.md#%284%29_D4%20两批数据的表头)使用 `'EmptyLineRule','skip'`。重跑【10】应见一个表头、三条记录和 `1 1`。在两个批次之间另加空行，确认仍读出四条非空行。禁止空行的任务须单独检查原文。
+- [P4](../Part01/09_data/章末_小结与练习/06_编程练习解答.md#%284%29_P4%20两种判据下的首报)的【17】应得 `NaN NaN 1 NaN`。【18】假定设备内部每秒有效，分别代入中间码 4 和 5，首报只能是未报或第 1 秒。检查题面和答案是否都交代这一假定。
+- [题目索引](../index/CASES.md#第-9-章末练习)逐题验证两种入口。运行下文回归命令，核对 24 个目标、正文中两份 CSV 和 `pair97.m` 全文、清单行号、回显及图片引用。
+
 ### 章节目录与标题
 
 “查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。

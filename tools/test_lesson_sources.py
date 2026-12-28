@@ -137,6 +137,43 @@ class LessonSourceTests(unittest.TestCase):
             expected = (base / "examples" / name).read_text(encoding="utf-8").strip()
             self.assertIn(f"```{lang}\n{expected}\n```", page)
 
+    def test_data_review(self):
+        self.check_data_examples("章末", "review97", "d9r", 18, 6)
+        self.check_data_line_numbers("章末", "review97.m", 18)
+        chapter = PART / "09_data"
+        for name, lang, pages in (
+            ("codes97.csv", "text", ("02", "05")),
+            ("probe97.csv", "text", ("03", "06")),
+            ("pair97.m", "matlab", ("06",)),
+        ):
+            source = (chapter / "examples" / name).read_text(encoding="utf-8").removesuffix("\n")
+            for number in pages:
+                with self.subTest(file=name, page=number):
+                    page = next(chapter.glob(f"章末_*/{number}_*.md"))
+                    self.assertIn(f"```{lang}\n{source}\n```", page.read_text(encoding="utf-8"))
+
+    def test_data_review_index(self):
+        # 编程题的题面和解答有同名锚点，须同时核对文件、题号和标题。
+        cases = (PART.parent / "index/CASES.md").read_text(encoding="utf-8")
+        section = cases.split("### 第 9 章末练习\n", 1)[1].split("\n##", 1)[0]
+        links = re.findall(r"\[([RDP]\d+ (?:题面|解答))\]\(([^)]+)\)", section)
+        expected = []
+        for number, role, groups in (
+            ("02", "题面", "RD"), ("03", "题面", "P"),
+            ("04", "解答", "R"), ("05", "解答", "D"), ("06", "解答", "P"),
+        ):
+            page = next(PART.glob(f"09_data/章末_*/{number}_*.md"))
+            text = page.read_text(encoding="utf-8")
+            for group in groups:
+                for n in range(1, 5):
+                    label = f"{group}{n}"
+                    heading = re.search(rf"^##+ (.+?\\_{label} .+)$", text, re.M)
+                    self.assertIsNotNone(heading, f"{page.name} 缺少 {label} 标题")
+                    anchor = heading[1].replace(r"\_", "_")
+                    target = f"../{page.relative_to(PART.parent).as_posix()}#{anchor}"
+                    expected.append((f"{label} {role}", target))
+        self.assertCountEqual([(label, unquote(url)) for label, url in links], expected)
+
     def check_data_line_numbers(self, unit, script, count):
         chapter = PART / "09_data"
         lines = (chapter / "examples" / script).read_text(encoding="utf-8").splitlines()
