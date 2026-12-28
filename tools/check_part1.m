@@ -375,6 +375,7 @@ function log = first_reading_check(root)
 end
 
 function opening_exercises
+    script_storage_check
     disp('【辨错　外壳温度改为 56，单位 °C】')
     temp = 56
     room = 20
@@ -413,6 +414,30 @@ function opening_exercises
     assert(offset==-25)
     offset = measured - nominal
     assert(offset==10)
+end
+
+function script_storage_check
+    % 让文件写入与运行分开。两个函数工作区分别代表原有结果和空白起点。
+    disp('【保存与执行　批处理写入脚本，再用独立工作区读取、运行】')
+    file = [tempname '.m'];
+    disp('>> 80 - 20')
+    80 - 20
+    assert(ans==60)
+    writelines("50 - 20",file)
+    cleanup = onCleanup(@() delete(file)); %#ok<NASGU>
+    assert(ans==60)
+    fprintf('保存脚本后，原工作区的 ans = %d\n',ans)
+    read_then_run(file)
+end
+
+function read_then_run(file)
+    assert(~exist('ans','var'))
+    line = strtrim(fileread(file));
+    assert(strcmp(line,'50 - 20') && ~exist('ans','var'))
+    fprintf('新工作区只读到脚本文字 %s，尚无 ans\n',line)
+    disp('运行这份脚本')
+    run(file)
+    assert(ans==30)
 end
 
 function cooling_check(root)
