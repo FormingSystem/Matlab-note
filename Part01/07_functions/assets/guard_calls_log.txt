@@ -1,0 +1,143 @@
+7.7　输入检查与最小复现
+MATLAB R2026b (win64)
+
+逐段运行。未处理的错误只列标识，保留出错前的显示。【16】在示例中处理了错误。
+
+【01】默认值与给定值
+     8
+    12
+
+【02】空数组占了一个位置
+MATLAB:validation:IncompatibleSize
+
+【03】零能通过尺寸检查吗
+MATLAB:validators:mustBePositive
+
+【04】实参先出错
+MATLAB:badsubscript
+
+【05】一个数变成两个数
+     7     7
+     1     2
+
+【06】谁的类型发生了变化
+single
+double
+     2     5
+
+【07】字符变成数字
+    65    66
+
+【08】长度无法调整
+MATLAB:validation:IncompatibleSize
+
+【09】有限与实数
+   0
+MATLAB:validators:mustBeFinite
+
+【10】只要求行还不够
+     7
+     1     0
+     1     2     3
+
+【11】保留方向检查
+MATLAB:validators:mustBeRow
+
+【12】第一项就没有通过
+MATLAB:validators:mustBeA
+
+【13】原样要求两项
+     2     5
+MATLAB:incorrectSize
+
+【14】断言和旧结果
+     3
+Time:Order
+
+【15】找到第一个越界码
+     2
+ADC:Range
+
+【16】只处理预期错误
+     2
+ADC:Range
+第 2 笔码值为 8。
+    42
+
+【17】其他错误仍向外传
+MATLAB:expectedFinite
+
+【18】在原包中确认首错
+     1     1     0    -1
+Time:Step
+
+【19】只留下原来的两帧
+     0
+Time:Step
+
+【20】同名错误换了一对帧
+     0
+Time:Step
+
+【21】删去一帧或移动终点
+     0
+     1
+     2
+Time:Step
+
+【22】修第一处后再跑原包
+     1     1     1    -2
+Time:Step
+
+【23】只改第一个实参
+     3
+MATLAB:validators:mustBeA
+
+【24】端点相等或颠倒
+     0
+Move:Order
+
+【25】逐端检查位置
+     4
+MATLAB:expectedScalar
+
+【26】整数相减也可能有限
+   0
+MATLAB:invalidType
+
+【27】两个有限位置之差
+   1
+Move:Diff
+
+【28】毫秒数被当成秒数
+        1000
+     1
+
+【29】换一种增益
+     0
+     3
+MATLAB:validation:IncompatibleSize
+
+【30】不能从返回值还原输入
+     6     6
+     6     6
+
+【31】原样验两次读数
+    -2
+    3.3000
+ADC:Voltage
+
+【32】迁移到新的重复时刻
+     2
+Time:Step
+
+整份运行跳过 24 行试错语句。【14】分段失败后和整份运行结束时 r 都是 3。
+R2　double [2 5]，double [65 66]
+R2　只保留尺寸时为 single [2 5]，两组加回验证均报 MATLAB:validators:mustBeA
+D1　只改尺寸 MATLAB:incorrectSize，只改类型 MATLAB:invalidType
+非负检查　1i >= 0 为真。加实数检查后 []、1i、[0 -1] 报 ADC:Input，[0 3 7] 和 Inf 通过。
+原包　第 3、4 帧时间有误。
+改第一处后　第 4、5 帧时间有误。
+两处都改后　5 帧
+首端返回 NaN 时只调用一次，端点逆序时不调用。相邻边界与练习复验通过。
+GUARD_CALLS_OK sections=32
