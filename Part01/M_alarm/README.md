@@ -13,7 +13,9 @@
 
 这次给你三份原始记录。实验将从同一张时间表出发，先独立写出一段判定程序，再把它用在文件上，最后改掉报警条件，观察原来的程序在哪一步失效。
 
-本实验是教学模拟，使用基础 MATLAB R2026b。将本节 `examples` 目录设为当前文件夹。在命令窗口输入 `which alarm_handoff -all` 和 `which p08_lab -all`，核对首个路径是否分别指向本节的 `examples/alarm_handoff.m` 和 `examples/p08_lab.m`。如果指向另一份同名文件，先核对地址栏、当前文件列表和文件名再运行。第一组输入由 [alarm_handoff.m](examples/alarm_handoff.m) 建立并读回，不需要自己准备 Excel 文件。第二组输入直接写在 [p08_lab.m](examples/p08_lab.m) 中。完整记录分别见[电流门限日志](assets/handoff_log.txt)与[相邻增量日志](examples/p08_lab.txt)。
+本实验是教学模拟，使用基础 MATLAB R2026b。将本节 `examples` 目录设为当前文件夹。在命令窗口输入 `which alarm_handoff -all` 和 `which p08_lab -all`，核对首个路径是否分别指向本节的 `examples/alarm_handoff.m` 和 `examples/p08_lab.m`。如果指向另一份同名文件，先核对地址栏、当前文件列表和文件名再运行。第一组输入由 [alarm_handoff.m](examples/alarm_handoff.m) 建立并读回，不需要自己准备 Excel 文件。第二组输入直接写在 [p08_lab.m](examples/p08_lab.m) 中。
+
+`alarm_handoff.m` 第 12～16 行从 `time_s = (0:2)';` 和 `code = [5;-1;6];` 建表。甲保留故障，乙少了中间一行，丙把中间码改为 5。`p08_lab.m` 第 29 行换用 `raw = [0 1;1 -1;2 3;3 5;4 7];`。前者查电流是否连续达到门限，后者查相邻电流的增量。完整记录分别见[电流门限日志](assets/handoff_log.txt)与[相邻增量日志](examples/p08_lab.txt)。
 
 | 课程 | 直接查阅 | 可以带着什么问题读 |
 | --- | --- | --- |
