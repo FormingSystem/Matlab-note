@@ -182,13 +182,19 @@ class LessonSourceTests(unittest.TestCase):
                 self.check_data_line_numbers("P08.01", name + ".m", count, chapter=chapter)
 
     def test_math_algebra_examples(self):
+        self.check_math_listings("P08.02", "algebra802", "hole802.m", "04")
+
+    def test_math_precision_examples(self):
+        self.check_math_listings("P08.03", "precision803", "pairs803.m", "03")
+
+    def check_math_listings(self, unit, name, figure, page_number):
         chapter = PART.parent / "Part02" / "08_functions"
-        self.check_data_examples("P08.02", "algebra802", "algebra802", 19, 7, chapter=chapter)
-        self.check_data_line_numbers("P08.02", "algebra802.m", 19, chapter=chapter)
-        graph = (chapter / "examples/hole802.m").read_text(encoding="utf-8")
-        page = next(chapter.glob("P08.02_*/04_*.md")).read_text(encoding="utf-8")
+        self.check_data_examples(unit, name, name, 19, 7, chapter=chapter)
+        self.check_data_line_numbers(unit, name + ".m", 19, chapter=chapter)
+        graph = (chapter / "examples" / figure).read_text(encoding="utf-8")
+        page = next(chapter.glob(f"{unit}_*/{page_number}_*.md")).read_text(encoding="utf-8")
         excerpt = "\n".join(graph.splitlines()[6:12])
-        self.assertIn("hole802.m 第 7～12 行", page)
+        self.assertIn(f"{figure} 第 7～12 行", page)
         self.assertIn(f"```matlab\n{excerpt}\n```", page)
 
     def test_math_input_answers(self):
@@ -196,6 +202,9 @@ class LessonSourceTests(unittest.TestCase):
 
     def test_math_algebra_answers(self):
         self.check_math_answers("P08.02", "精确量与化简", "67", ("R1", "D1", "P1", "P2", "P3"))
+
+    def test_math_precision_answers(self):
+        self.check_math_answers("P08.03", "变量替换与精度", "67", ("R1", "D1", "P1", "P2", "P3"))
 
     def check_math_answers(self, unit, title, pages, tags):
         chapter = PART.parent / "Part02" / "08_functions"

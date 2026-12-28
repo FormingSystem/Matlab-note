@@ -717,6 +717,28 @@ delete(F)
 
 图窗回调检查和桌面实点分开记录。桌面运行 `algebra802_lab(1)`，选编号、单击 **运行本例**，确认换题时旧回显消失，重复运行结果一致。若符号假设不为空，先核对 `assumptions`，换独立会话再测，不要替读者清除已有条件。
 
+### 变量替换与精度的复验
+
+在带 Symbolic Math Toolbox 的 Windows MATLAB R2026b 独立会话中，使用隔离副本的 `Part02/08_functions/examples`。保留第一篇第 9 章清单工具。运行[单节与整份检查](../Part02/08_functions/examples/check_precision803.m)或以下[图窗检查](../Part02/08_functions/examples/check_precision803_lab.m)。导出目录 `proof803` 需要尚不存在。V11 依赖 R2026a 增加的 `BoostPrecision` 选项。
+
+```matlab
+before = path;
+initial = digits;
+assert(isempty(assumptions))
+check_precision803_lab('proof803')
+assert(strcmp(path,before) && digits == initial)
+assert(isempty(assumptions))
+F = pairs803();
+p = findobj(F,'Tag','power');
+assert(isequal(p.XData,1:3) && isequal(p.YData,[8 6 20]))
+assert(strcmp(p.LineStyle,'none'))
+delete(F)
+```
+
+应见 `PRECISION803_LAB_OK sections=19` 和 `PRECISION803_CASES_OK`。复算 V03 的值序、V04 的中间式和 V07 的帧号重排。另从六种帧序逐一复算三帧，核对列向量和逐项数值。对照[实测日志](../Part02/08_functions/assets/precision803.txt)及[配对结果图](../Part02/08_functions/assets/pairs803.png)，正确第 2 帧为 6 mW，跨帧误配为 12 mW。19 幅教学图窗与结果图均须为 1920 × 1080。V09、V18 最后的 1 只能证明正常返回时恢复。图窗检查还在内存副本的 `try` 中主动抛出测试错误，外层捕获并检查错误标识与原精度。V17 检查清单实际留下的 `D`，必须是取值为 `[1;2;2]` 的 3 × 1 符号列向量。桌面另用 `precision803_lab(7)`，单击 **运行本例**，再切换 V09，检查旧回显清空后重新运行。
+
+**同一行在命令窗口成功、进入函数却失败。** 在 R2026b 的干净会话中，命令窗口执行 `syms u i` 能建立字母。将该句放入单独的函数中调用，会报 `symbolic:sym:SymsCannotOvershadow`。`i` 与内置函数同名，函数工作区里的 `syms` 不能覆盖它。保留数值数组 `I`，将电流符号和对应的替换目标一同改成 `c`。用 [pairs803.m](../Part02/08_functions/examples/pairs803.m) 和上面的图窗入口复验，须得到三帧功率且没有异常。清除工作区数值不能消除内置名称冲突。
+
 ### 章节目录与标题
 
 “查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。
