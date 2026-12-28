@@ -101,6 +101,25 @@ class LessonSourceTests(unittest.TestCase):
     def test_import_examples(self):
         self.check_data_examples("9.3", "imports93", "imp93", 22, 6)
 
+    def test_sampling_times(self):
+        self.check_data_examples("9.4", "timing94", "tm94", 25, 6)
+
+    def test_sampling_line_numbers(self):
+        chapter = PART / "09_data"
+        lines = (chapter / "examples/timing94.m").read_text(encoding="utf-8").splitlines()
+        links = re.compile(r"\[timing94\.m 第 (\d+)～(\d+) 行\]\(\.\./examples/timing94\.m\)【(\d+)】")
+        numbers = []
+        for page in sorted(chapter.glob("9.4_*/*.md")):
+            text = page.read_text(encoding="utf-8")
+            for match in links.finditer(text):
+                start, end, number = match.groups()
+                numbers.append(int(number))
+                with self.subTest(page=page.name, number=number):
+                    self.assertTrue(lines[int(start) - 2].startswith(f"%% 【{number}】"))
+                    shown = LISTING.search(text, match.end())[1].rstrip("\n")
+                    self.assertEqual(shown, "\n".join(lines[int(start) - 1:int(end)]))
+        self.assertEqual(numbers, list(range(1, 26)))
+
     def test_import_inputs(self):
         chapter = PART / "09_data"
         examples = chapter / "examples"
