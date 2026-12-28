@@ -35,7 +35,7 @@ def lesson_listings(chapter):
 
 class LessonSourceTests(unittest.TestCase):
     def test_numbered_sections(self):
-        for chapter in sorted(PART.glob("0[2-7]_*")):
+        for chapter in sorted(PART.glob("0[2-8]_*")):
             if not chapter.is_dir():
                 continue
             found = lesson_listings(chapter)
@@ -70,9 +70,9 @@ class LessonSourceTests(unittest.TestCase):
     def test_source_line_ranges(self):
         # 单独置于清单前的来源行。正文中引用检查程序的行号只做人工核对。
         label = re.compile(
-            r"\[(\w+\.m) 第 (\d+)～(\d+) 行\]\(\.\./examples/(\w+\.m)\)$", re.M
+            r"\[(\w+\.m) 第 (\d+)～(\d+) 行\]\(\.\./examples/(\w+\.m)\)(?:【(\d+)】)?$", re.M
         )
-        for lesson in PART.glob("0[2-6]_*/*/*.md"):
+        for lesson in PART.glob("0[2-8]_*/*/*.md"):
             text = lesson.read_text(encoding="utf-8")
             for ref in label.finditer(text):
                 with self.subTest(page=lesson.name, label=ref[0]):
@@ -81,10 +81,39 @@ class LessonSourceTests(unittest.TestCase):
                     lines = path.read_text(encoding="utf-8").splitlines()
                     start, end = int(ref[2]), int(ref[3])
                     self.assertTrue(1 <= start <= end <= len(lines))
+                    if ref[5]:
+                        self.assertGreater(start, 1)
+                        self.assertTrue(lines[start - 2].startswith(f"%% 【{ref[5]}】"),
+                                        "来源行号与清单编号不一致")
                     block = LISTING.search(text, ref.end())
                     self.assertIsNotNone(block)
                     expected = statements("\n".join(lines[start - 1:end]))
                     self.assertEqual(expected, statements(block[1]))
+
+    def test_graphics_results(self):
+        # 练习解答可再次使用同一清单。每次都要与本次编号的图和原始回显相符。
+        chapter = PART / "08_graphics"
+        log = (chapter / "assets" / "objects81.txt").read_text(encoding="utf-8")
+        expected = {}
+        for block in log.rstrip("\n").split("\n\n"):
+            if block.startswith("【"):
+                title, output = block.split("\n", 1)
+                expected[title[1:3]] = output
+        source = (chapter / "examples" / "objects81.m").read_text(encoding="utf-8")
+        self.assertEqual(SECTION.findall(source), list(expected))
+        used = set()
+        for page in chapter.glob("8.1_*/*.md"):
+            text = page.read_text(encoding="utf-8")
+            parts = re.split(r"\(\.\./examples/objects81\.m\)【(\d+)】", text)
+            for number, body in zip(parts[1::2], parts[2::2]):
+                with self.subTest(page=page.name, section=number):
+                    used.add(number)
+                    self.assertRegex(body, rf"!\[[^\n]*\]\(\.\./assets/g81_{number}\.png\)")
+                    self.assertIn(f"[实测日志【{number}】](../assets/objects81.txt)", body)
+                    echo = re.search(r"^```text\n(.*?)^```$", body, re.M | re.S)
+                    self.assertIsNotNone(echo)
+                    self.assertEqual(echo[1], expected[number] + "\n")
+        self.assertEqual(set(expected), used)
 
     def test_desktop_inputs(self):
         chapter = PART / "01_desktop"

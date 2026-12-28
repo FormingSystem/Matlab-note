@@ -18,7 +18,7 @@ OUTLINE = "Part01/大纲.md"
 BOOK_FOLDERS = {
     int(folder[:2]): f"Part01/{folder}" for folder in (
         "00_intro", "01_desktop", "02_basics", "03_logic",
-        "04_math", "05_arrays", "06_loops", "07_functions",
+        "04_math", "05_arrays", "06_loops", "07_functions", "08_graphics",
     )
 }
 BOOK_CHAPTER = re.compile(r"^Part01/P([0-9]{2})_([^/]+)\.md$")

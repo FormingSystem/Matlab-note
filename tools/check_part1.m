@@ -217,8 +217,18 @@ function check_part1(mode)
     disp('OPERATORS45_OK')
     disp('STATS46_OK')
     disp('CHAPTER4_OK')
+    % 把已完成的图形课与第一版的绘图复习实验分开核对。
+    cd(fullfile(root,'08_graphics','examples'))
+    objectsLog = check_objects81();
+    objectsFile = fullfile(root,'08_graphics','assets','objects81.txt');
+    if mode == "check"
+        published = fileread(objectsFile,'Encoding','UTF-8');
+        assert(strcmp(strrep(published,sprintf('\r\n'),newline),objectsLog), ...
+            '8.1 的回显与随书日志不一致。')
+    end
     writtenCount = 0;
     if mode == "write-logs"
+        write_log(objectsFile,objectsLog)
         write_log(fullfile(root,'02_basics','assets','values_log.txt'), ...
             clean_log('第 2 章　变量、表达式与数据类型',valuesLog))
         write_log(fullfile(root,'03_logic','assets','relations_log.txt'), ...
