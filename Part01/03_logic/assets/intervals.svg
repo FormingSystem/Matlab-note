@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">四种区间的端点与比较符号</title>
+  <desc id="desc">四条数轴上，0 和 3 之间的所有实数都满足条件。实心点表示包含端点，比较符号带等号。空心点表示不含端点，比较符号不带等号。从上到下，闭区间包含 0 和 3，开区间两个都不含，左闭右开区间只含左端点 0，左开右闭区间只含右端点 3。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 38px; fill: #183148 }
+    .heading { font-size: 50px; font-weight: bold }
+    .interval { font-family: Cambria, "Times New Roman", serif; font-size: 58px }
+    .name { font-size: 41px; font-weight: bold }
+    .code { font-family: Consolas, "Liberation Mono", monospace; font-size: 46px }
+    .op { font-weight: bold; fill: #006d67 }
+    .ticks { font-family: Arial, sans-serif; font-size: 40px; text-anchor: middle }
+    .variable { font-family: Cambria, "Times New Roman", serif; font-style: italic; font-size: 50px }
+    .axis { fill: none; stroke: #41576b; stroke-width: 4 }
+    .range { stroke: #006d67; stroke-width: 15 }
+    .closed { fill: #006d67 }
+    .open { fill: white; stroke: #006d67; stroke-width: 7 }
+  </style>
+  <defs>
+    <!-- 四行共用同一把标尺。数值 x 在图中的横坐标为 935 + 190x。 -->
+    <g id="scale">
+      <path class="axis" d="M660 0H1790 M745 -14V14 M1125 -14V14 M1315 -14V14 M1695 -14V14"/>
+      <path d="M1772 -14L1806 0L1772 14Z" fill="#41576b"/>
+      <path class="range" d="M935 0H1505"/>
+      <text class="ticks" x="745" y="72">−1</text>
+      <text class="ticks" x="935" y="72">0</text>
+      <text class="ticks" x="1125" y="72">1</text>
+      <text class="ticks" x="1315" y="72">2</text>
+      <text class="ticks" x="1505" y="72">3</text>
+      <text class="ticks" x="1695" y="72">4</text>
+      <text class="variable" x="1830" y="12">x</text>
+    </g>
+  </defs>
+
+  <rect width="1920" height="1080" fill="white"/>
+  <text class="heading" x="68" y="84">四种区间的端点与比较符号</text>
+  <path class="range" d="M982 69H1062"/>
+  <text x="1086" y="82">区间</text>
+  <circle class="closed" cx="1280" cy="69" r="21"/>
+  <text x="1324" y="82">包含端点</text>
+  <circle class="open" cx="1652" cy="69" r="17.5"/>
+  <text x="1696" y="82">不含端点</text>
+  <path d="M68 130H1852 M68 954H1852" stroke="#95a9b7" stroke-width="3"/>
+  <path d="M68 336H1852 M68 542H1852 M68 748H1852" stroke="#d1dce6" stroke-width="2"/>
+
+  <g id="closed" transform="translate(0 210)">
+    <text class="interval" x="68" y="0">[0, 3]</text>
+    <text class="name" x="255" y="-2">闭区间</text>
+    <text class="code" x="68" y="78">(x <tspan class="op">&gt;=</tspan> 0) &amp; (x <tspan class="op">&lt;=</tspan> 3)</text>
+    <use xlink:href="#scale"/>
+    <circle class="closed" cx="935" cy="0" r="21"/>
+    <circle class="closed" cx="1505" cy="0" r="21"/>
+  </g>
+  <g id="openEnds" transform="translate(0 416)">
+    <text class="interval" x="68" y="0">(0, 3)</text>
+    <text class="name" x="255" y="-2">开区间</text>
+    <text class="code" x="68" y="78">(x <tspan class="op">&gt;</tspan> 0) &amp; (x <tspan class="op">&lt;</tspan> 3)</text>
+    <use xlink:href="#scale"/>
+    <circle class="open" cx="935" cy="0" r="17.5"/>
+    <circle class="open" cx="1505" cy="0" r="17.5"/>
+  </g>
+  <g id="leftClosed" transform="translate(0 622)">
+    <text class="interval" x="68" y="0">[0, 3)</text>
+    <text class="name" x="255" y="-2">左闭右开区间</text>
+    <text class="code" x="68" y="78">(x <tspan class="op">&gt;=</tspan> 0) &amp; (x <tspan class="op">&lt;</tspan> 3)</text>
+    <use xlink:href="#scale"/>
+    <circle class="closed" cx="935" cy="0" r="21"/>
+    <circle class="open" cx="1505" cy="0" r="17.5"/>
+  </g>
+  <g id="rightClosed" transform="translate(0 828)">
+    <text class="interval" x="68" y="0">(0, 3]</text>
+    <text class="name" x="255" y="-2">左开右闭区间</text>
+    <text class="code" x="68" y="78">(x <tspan class="op">&gt;</tspan> 0) &amp; (x <tspan class="op">&lt;=</tspan> 3)</text>
+    <use xlink:href="#scale"/>
+    <circle class="open" cx="935" cy="0" r="17.5"/>
+    <circle class="closed" cx="1505" cy="0" r="21"/>
+  </g>
+
+  <text class="code" x="68" y="1031">x = [-1 0 1 2 3 4]</text>
+  <text x="660" y="1030">程序只检查这 6 个数。刻度之间的 1.5 也在四个区间内。</text>
+</svg>

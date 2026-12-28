@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">只有读取命令检查读数范围</title>
+<desc id="desc">四组输入逐行追踪。read 在区间内得 1、越界得 −1。reset 和未知命令 READ 均不执行内层判断，分别得 0 和 −2。</desc>
+<rect width="1920" height="1080" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#152e48">
+<text x="77" y="102" font-size="58" fill="#183552" font-weight="bold">同一个越界读数，为什么会有三个结果？</text>
+<text x="80" y="182" font-size="36" fill="#183552">清单【11】    从左至右追踪每次运行。最后三行只改变命令名。</text>
+<text x="100" y="296" font-size="39" fill="#183552" font-weight="bold">输入 cmd, raw</text>
+<text x="542" y="296" font-size="39" fill="#183552" font-weight="bold">外层 switch</text>
+<text x="1040" y="296" font-size="39" fill="#183552" font-weight="bold">内层 if</text>
+<text x="1610" y="296" font-size="39" fill="#183552" font-weight="bold">输出 status</text>
+<rect x="76" y="336" width="354" height="116" rx="12" fill="#e5f5f0"/>
+<rect x="513" y="336" width="406" height="116" rx="12" fill="#e5f5f0"/>
+<rect x="1002" y="336" width="476" height="116" rx="12" fill="#e5f5f0"/>
+<rect x="1561" y="336" width="280" height="116" rx="12" fill="#e5f5f0"/>
+<path d="M437 394h54" fill="none" stroke="#0c675e" stroke-width="5"/><path d="M484 381l21 13 -21 13Z" fill="#0c675e"/>
+<path d="M926 394h54" fill="none" stroke="#0c675e" stroke-width="5"/><path d="M973 381l21 13 -21 13Z" fill="#0c675e"/>
+<path d="M1485 394h54" fill="none" stroke="#0c675e" stroke-width="5"/><path d="M1532 381l21 13 -21 13Z" fill="#0c675e"/>
+<text x="100" y="409" font-size="42" fill="#0c675e" font-weight="bold" font-family="Consolas, Courier New, monospace">&quot;read&quot;, 1000</text>
+<text x="550" y="409" font-size="43" fill="#0c675e" font-weight="bold" font-family="Consolas, Courier New, monospace">case &quot;read&quot;</text>
+<text x="1040" y="408" font-size="41" fill="#0c675e" font-weight="bold">真，恰好等于上限</text>
+<text x="1670" y="410" font-size="52" fill="#0c675e" font-weight="bold">1</text>
+<rect x="76" y="483" width="354" height="116" rx="12" fill="#fff1e5"/>
+<rect x="513" y="483" width="406" height="116" rx="12" fill="#fff1e5"/>
+<rect x="1002" y="483" width="476" height="116" rx="12" fill="#fff1e5"/>
+<rect x="1561" y="483" width="280" height="116" rx="12" fill="#fff1e5"/>
+<path d="M437 541h54" fill="none" stroke="#963e18" stroke-width="5"/><path d="M484 528l21 13 -21 13Z" fill="#963e18"/>
+<path d="M926 541h54" fill="none" stroke="#963e18" stroke-width="5"/><path d="M973 528l21 13 -21 13Z" fill="#963e18"/>
+<path d="M1485 541h54" fill="none" stroke="#963e18" stroke-width="5"/><path d="M1532 528l21 13 -21 13Z" fill="#963e18"/>
+<text x="100" y="556" font-size="42" fill="#963e18" font-weight="bold" font-family="Consolas, Courier New, monospace">&quot;read&quot;, 1001</text>
+<text x="550" y="556" font-size="43" fill="#963e18" font-weight="bold" font-family="Consolas, Courier New, monospace">case &quot;read&quot;</text>
+<text x="1040" y="555" font-size="41" fill="#963e18" font-weight="bold">假，超过上限</text>
+<text x="1670" y="557" font-size="52" fill="#963e18" font-weight="bold">−1</text>
+<rect x="76" y="630" width="354" height="116" rx="12" fill="#e9f2fd"/>
+<rect x="513" y="630" width="406" height="116" rx="12" fill="#e9f2fd"/>
+<rect x="1002" y="630" width="476" height="116" rx="12" fill="#e9f2fd"/>
+<rect x="1561" y="630" width="280" height="116" rx="12" fill="#e9f2fd"/>
+<path d="M437 688h54" fill="none" stroke="#234e85" stroke-width="5"/><path d="M484 675l21 13 -21 13Z" fill="#234e85"/>
+<path d="M926 688h54" fill="none" stroke="#234e85" stroke-width="5"/><path d="M973 675l21 13 -21 13Z" fill="#234e85"/>
+<path d="M1485 688h54" fill="none" stroke="#234e85" stroke-width="5"/><path d="M1532 675l21 13 -21 13Z" fill="#234e85"/>
+<text x="100" y="703" font-size="42" fill="#234e85" font-weight="bold" font-family="Consolas, Courier New, monospace">&quot;reset&quot;, 1001</text>
+<text x="550" y="703" font-size="43" fill="#234e85" font-weight="bold" font-family="Consolas, Courier New, monospace">case &quot;reset&quot;</text>
+<text x="1040" y="702" font-size="41" fill="#234e85" font-weight="bold">未求值</text>
+<text x="1670" y="704" font-size="52" fill="#234e85" font-weight="bold">0</text>
+<rect x="76" y="777" width="354" height="116" rx="12" fill="#f4eef8"/>
+<rect x="513" y="777" width="406" height="116" rx="12" fill="#f4eef8"/>
+<rect x="1002" y="777" width="476" height="116" rx="12" fill="#f4eef8"/>
+<rect x="1561" y="777" width="280" height="116" rx="12" fill="#f4eef8"/>
+<path d="M437 835h54" fill="none" stroke="#67417b" stroke-width="5"/><path d="M484 822l21 13 -21 13Z" fill="#67417b"/>
+<path d="M926 835h54" fill="none" stroke="#67417b" stroke-width="5"/><path d="M973 822l21 13 -21 13Z" fill="#67417b"/>
+<path d="M1485 835h54" fill="none" stroke="#67417b" stroke-width="5"/><path d="M1532 822l21 13 -21 13Z" fill="#67417b"/>
+<text x="100" y="850" font-size="42" fill="#67417b" font-weight="bold" font-family="Consolas, Courier New, monospace">&quot;READ&quot;, 1001</text>
+<text x="550" y="850" font-size="43" fill="#67417b" font-weight="bold" font-family="Consolas, Courier New, monospace">otherwise</text>
+<text x="1040" y="849" font-size="41" fill="#67417b" font-weight="bold">未求值</text>
+<text x="1670" y="851" font-size="52" fill="#67417b" font-weight="bold">−2</text>
+<rect x="76" y="939" width="1765" height="95" rx="12" fill="#153557"/>
+<text x="112" y="1002" font-size="36" fill="white">进入 read 分支后，才检查 0 ≤ raw ≤ 1000。命令未匹配时，执行的是外层 otherwise。</text>
+</g>
+</svg>

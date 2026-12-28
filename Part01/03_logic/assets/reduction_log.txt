@@ -1,0 +1,216 @@
+3.5　逐项判断与整组判断
+MATLAB R2026b (win64)
+
+【01】一组温度的三种答案
+high =
+  1×6 logical 数组
+   0   0   1   1   0   0
+some =
+  logical
+   1
+every =
+  logical
+   0
+
+【02】直接检查数值与先比较
+direct =
+  1×2 logical 数组
+   1   1
+positive =
+  1×2 logical 数组
+   1   0
+raw =
+  1×3 logical 数组
+   0   1   0
+tested =
+  1×2 logical 数组
+   0   0
+
+【03】空输入与非空要求
+empty =
+  logical
+   1
+some =
+  logical
+   0
+every =
+  logical
+   1
+accepted =
+  logical
+   0
+
+【04】沿第 1 维合并行
+M =
+  2×3 logical 数组
+   1   0   0
+   1   1   0
+byDefault =
+  1×3 logical 数组
+   1   1   0
+someFrame =
+  1×3 logical 数组
+   1   1   0
+everyFrame =
+  1×3 logical 数组
+   1   0   0
+
+【05】沿第 2 维合并列
+someChannel =
+  2×1 logical 数组
+   1
+   1
+everyChannel =
+  2×1 logical 数组
+   0
+   0
+shape =
+     2     1
+
+【06】所有元素合成一组
+v =
+  6×1 logical 数组
+   1
+   1
+   0
+   1
+   0
+   0
+one =
+  1×3 logical 数组
+   1   1   1
+each =
+  1×3 logical 数组
+   0   0   0
+
+【07】只剩一帧
+byDefault =
+  logical
+   1
+byChannel =
+  1×3 logical 数组
+   1   0   0
+byFrame =
+  logical
+   1
+
+【08】空组和没有组
+one =
+  1×3 logical 数组
+   0   0   0
+each =
+  1×3 logical 数组
+   1   1   1
+noGroups =
+     1     0
+whole =
+  1×2 logical 数组
+   0   1
+
+【09】例 3.8　各有一项
+pairs =
+  2×3 logical 数组
+   0   1   0
+   1   0   0
+same =
+  logical
+   0
+apart =
+  logical
+   1
+
+【10】例 3.8　改动第二项
+pairs =
+  2×3 logical 数组
+   0   1   0
+   1   1   1
+same =
+  logical
+   1
+apart =
+  logical
+   1
+
+【11】把一列和一行配对
+pairMap =
+  2×2 logical 数组
+   0   0
+   1   0
+crossed =
+  logical
+   1
+aligned =
+  logical
+   0
+
+【12】每帧有一路与固定一路
+perFrame =
+  2×1 logical 数组
+   1
+   1
+perChannel =
+  1×3 logical 数组
+   0   0   0
+covered =
+  logical
+   1
+fixed =
+  logical
+   0
+
+【空输入】各栏给出 any 和 all 共同的输出尺寸
+输入 → 默认，第 1 维，第 2 维，全部元素
+0×3 → [1 3]，[1 3]，[0 1]，[1 1]
+3×0 → [1 0]，[1 0]，[3 1]，[1 1]
+0×0 → [1 1]，[1 0]，[0 1]，[1 1]
+【数值】x → [any(x) all(x) isempty(x) all(x > 0)]
+NaN → [0 1 0 0]
+0 → [0 0 0 0]
+[NaN 0] → [0 0 0 0]
+[NaN 3] → [1 1 0 0]
+[-2 3] → [1 1 0 0]
+[2 3] → [1 1 0 1]
+【同一位置】v → [any(lo & hi)  any(lo) && any(hi)]
+[0;256] → [1 1]
+[256;256] → [0 0]
+[-1;-1] → [0 0]
+【练习】
+R1 [~any(A) ~all(A) any(~A) all(~A)] = [0 1 1 0]
+R2 all(M)=0 (1×1)，all(M,1)=[0 1 0] (1×3)，all(M,2)=0 (1×1)
+P1
+seen =
+  logical
+   1
+pass =
+  logical
+   0
+P2
+channel =
+  1×2 logical 数组
+   1   1
+frame =
+  3×1 logical 数组
+   0
+   0
+   1
+silent =
+  3×1 logical 数组
+   0
+   1
+   0
+P3
+both =
+  2×2 logical 数组
+   0   0
+   0   1
+perFrame =
+  2×1 logical 数组
+   0
+   1
+every =
+  logical
+   0
+wrong =
+  logical
+   1
+REDUCTION_OK sections=12

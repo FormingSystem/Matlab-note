@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"
+     viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">例 3.9　单路选择的两条路径</title>
+  <desc id="desc">每次先令 y 为 0、z 为 9。n 为 1 时，n 大于 0，按顺序执行块内两句，先算出 y 为 2，再用新的 y 算出 z 为 4。n 为 0 时，条件为假，跳过整块，y 和 z 保持初值。两条路径都从配对的 end 之后继续，用当前 z 加 1 得到 q。两次的结果 [y z q] 分别为 [2 4 5] 和 [0 9 10]。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 38px; fill: #183148 }
+    .title { font-size: 50px; font-weight: bold }
+    .label { font-weight: bold }
+    .code { font-family: Consolas, "Liberation Mono", monospace; font-size: 43px }
+    .yes { fill: #006d61 }
+    .no { fill: #174c8a }
+    .line { fill: none; stroke-width: 7; stroke-linejoin: round }
+  </style>
+  <rect width="1920" height="1080" fill="white"/>
+  <text class="title" x="64" y="86">例 3.9　单路选择的两条路径</text>
+  <text x="1856" y="84" text-anchor="end">条件为假时，哪些语句仍会执行？</text>
+  <path d="M64 132H1856" stroke="#95a9b7" stroke-width="3"/>
+
+  <g id="start" text-anchor="middle">
+    <rect x="64" y="226" width="202" height="240" rx="14" fill="#f0f4f7" stroke="#839bac" stroke-width="3"/>
+    <text class="label" x="165" y="289">赋初值</text>
+    <text class="code" x="165" y="363">y = 0;</text>
+    <text class="code" x="165" y="428">z = 9;</text>
+    <path class="line" d="M268 346H315" stroke="#183148"/>
+    <path d="M307 330L334 346L307 362Z" fill="#183148"/>
+    <path d="M337 346L511 206L685 346L511 486Z" fill="#f0f4f7" stroke="#526f85" stroke-width="4"/>
+    <text class="code label" x="511" y="359">if n &gt; 0</text>
+  </g>
+
+  <g id="true-path" text-anchor="middle">
+    <text class="yes label" x="745" y="319">真</text>
+    <path class="line" d="M688 346H787 M1371 346H1433" stroke="#006d61"/>
+    <path class="yes" d="M779 330L806 346L779 362Z M1425 330L1452 346L1425 362Z"/>
+    <rect x="808" y="205" width="562" height="282" rx="14" fill="#e1f4ef" stroke="#258479" stroke-width="4"/>
+    <text class="yes label" x="1089" y="269">块内依次执行两句</text>
+    <text class="code" x="954" y="359">y = n + 1;</text>
+    <path class="line" d="M1089 346H1123" stroke="#006d61"/>
+    <path class="yes" d="M1115 330L1142 346L1115 362Z"/>
+    <text class="code" x="1254" y="359">z = 2*y;</text>
+    <text class="yes" x="1089" y="442">第二句用刚算出的 y</text>
+  </g>
+
+  <g id="false-path" text-anchor="middle">
+    <path class="line" d="M511 489V592Q511 618 537 618H1439Q1465 618 1465 592V380"
+          stroke="#174c8a" stroke-dasharray="20 12"/>
+    <path class="no" d="M1449 386L1465 359L1481 386Z"/>
+    <text class="no label" x="571" y="562">假</text>
+    <text class="no label" x="1027" y="587">跳过整块，y 和 z 保持初值</text>
+  </g>
+
+  <g id="after-if" text-anchor="middle">
+    <text class="code label" x="1465" y="302">end</text>
+    <circle cx="1465" cy="346" r="13" fill="#183148"/>
+    <path class="line" d="M1465 346H1544" stroke="#183148"/>
+    <path d="M1536 330L1563 346L1536 362Z" fill="#183148"/>
+    <rect x="1565" y="226" width="291" height="240" rx="14" fill="#f0f4f7" stroke="#839bac" stroke-width="3"/>
+    <text class="label" x="1710" y="289">块外</text>
+    <text class="code" x="1710" y="359">q = z + 1;</text>
+    <text x="1710" y="428">两路都执行</text>
+  </g>
+
+  <g id="trace" text-anchor="middle">
+    <path d="M64 698H1856 M64 965H1856" stroke="#95a9b7" stroke-width="3"/>
+    <rect x="64" y="787" width="1792" height="89" fill="#eef8f5"/>
+    <rect x="64" y="876" width="1792" height="87" fill="#eff5fd"/>
+    <text class="label" x="165" y="757">输入</text>
+    <text class="code label" x="511" y="757">n &gt; 0</text>
+    <text class="label" x="898" y="757">计算 q 前的值</text>
+    <text class="label" x="1302" y="757">块外计算 q</text>
+    <text class="code label" x="1710" y="757">[y z q]</text>
+    <text class="code" x="165" y="846">n = 1</text>
+    <text class="yes label" x="511" y="846">真</text>
+    <text class="code" x="898" y="846">y = 2, z = 4</text>
+    <text class="code" x="1302" y="846">4 + 1 = 5</text>
+    <text class="code yes label" x="1710" y="846">[2 4 5]</text>
+    <text class="code" x="165" y="933">n = 0</text>
+    <text class="no label" x="511" y="933">假</text>
+    <text class="code" x="898" y="933">y = 0, z = 9</text>
+    <text class="code" x="1302" y="933">9 + 1 = 10</text>
+    <text class="code no label" x="1710" y="933">[0 9 10]</text>
+  </g>
+  <text x="64" y="1042">先计算 <tspan class="code">positive = n &gt; 0</tspan>，再写 <tspan class="code">if positive</tspan>，同一个 n 仍走原来的路径。</text>
+</svg>

@@ -1,0 +1,131 @@
+3.8　switch 语句
+MATLAB R2026b (win64)
+
+【01】按量程名选择满量程电压
+scaleV =
+     2
+
+【02】两个候选值都等于 2
+hits =
+     1
+
+【03】后一个候选是否求值
+out =
+    20
+
+【04】相邻的两个分支
+out =
+     0
+
+【05】两个值共用一组语句
+out =
+     7
+
+【06】拼写不匹配
+scaleV =
+   NaN
+
+【07】省去默认分支后读到旧值
+after =
+     1
+scaleV =
+     2
+
+【08】改用数值模式码
+scaleV =
+   NaN
+
+【09】把比较结果当成候选值
+valid =
+     0
+
+【10】直接判断读数所在的范围
+valid =
+     1
+
+【11】只在读取命令下检查读数
+status =
+    -1
+
+【12】切换量程并换算电压
+voltageV =
+    2.5000
+
+【变式】
+【01】band="low" → scaleV=2
+【01】band="high" → scaleV=10
+【01】band="HIGH" → scaleV=NaN
+【02】交换整块 → hits=10
+【02】先查 3 再查 2 → 选择表达式求值 1 次，hits=10
+【03】key=3，求值 a(2)
+MATLAB:badsubscript
+索引超过数组元素的数量。索引不能超过 1。
+key=1 → 【04】out=0，【05】out=7
+key=2 → 【04】out=7，【05】out=7
+key=3 → 【04】out=-1，【05】out=-1
+【05】误写 case [1 2]，key=1 → out=-1
+【05】误写 case [1 2]，key=2 → out=-1
+【05】case {"low","L"}，key="low" → out=7
+【05】case {"low","L"}，key="L" → out=7
+【05】case {"low","L"}，key="l" → out=-1
+【07】无旧值，after=1，读取 scaleV
+MATLAB:UndefinedFunction
+函数或变量 'scaleV' 无法识别。
+【07】连续运行 "low"、"HIGH" → scaleV 依次为 2、2
+【08】modeID=1 → scaleV=2
+【08】modeID=2 → scaleV=10
+【08】modeID=9 → scaleV=NaN
+raw=-1 → 【09】候选值=0，valid=0；【10】valid=0
+raw=0 → 【09】候选值=1，valid=0；【10】valid=1
+raw=1 → 【09】候选值=1，valid=1；【10】valid=1
+raw=250 → 【09】候选值=1，valid=0；【10】valid=1
+raw=1000 → 【09】候选值=1，valid=0；【10】valid=1
+raw=1001 → 【09】候选值=0，valid=0；【10】valid=0
+raw=NaN → 【09】候选值=0，valid=0；【10】valid=0
+【11】cmd="read"，raw=0 → 内层条件求值 1 次，status=1
+【11】cmd="read"，raw=1000 → 内层条件求值 1 次，status=1
+【11】cmd="read"，raw=1001 → 内层条件求值 1 次，status=-1
+【11】cmd="reset"，raw=1001 → 内层条件求值 0 次，status=0
+【11】cmd="READ"，raw=1001 → 内层条件求值 0 次，status=-2
+【12】band="low"，raw=-1 → scaleV=2，voltageV=NaN
+【12】band="low"，raw=0 → scaleV=2，voltageV=0
+【12】band="low"，raw=250 → scaleV=2，voltageV=0.5
+【12】band="low"，raw=1000 → scaleV=2，voltageV=2
+【12】band="low"，raw=1001 → scaleV=2，voltageV=NaN
+【12】band="high"，raw=-1 → scaleV=10，voltageV=NaN
+【12】band="high"，raw=0 → scaleV=10，voltageV=0
+【12】band="high"，raw=250 → scaleV=10，voltageV=2.5
+【12】band="high"，raw=1000 → scaleV=10，voltageV=10
+【12】band="high"，raw=1001 → scaleV=10，voltageV=NaN
+【12】band="HIGH"，raw=-1 → scaleV=NaN，voltageV=NaN
+【12】band="HIGH"，raw=0 → scaleV=NaN，voltageV=NaN
+【12】band="HIGH"，raw=250 → scaleV=NaN，voltageV=NaN
+【12】band="HIGH"，raw=1000 → scaleV=NaN，voltageV=NaN
+【12】band="HIGH"，raw=1001 → scaleV=NaN，voltageV=NaN
+【12】高档，uint8(250) 直接换算得到 0，先转 double 得到 2.5 V
+【P2 类型对照】uint8(2) 乘 1000，乘后转 double 得 255，乘前转得 2000 mV
+【练习】
+R1
+id=3 → 块内结束时 s=2，最终 s=3
+id=2 → 块内结束时 s=-1，最终 s=0
+id=1 → 块内结束时 s=2，最终 s=3
+R2
+unit="mV"，原 factor=1 → factor=1，value=2
+unit="mV"，原 factor=1000 → factor=1000，value=2000
+P1
+modeID=1 → periodMs=20
+modeID=2 → periodMs=50
+modeID=4 → periodMs=20
+modeID=9 → periodMs=NaN
+P2
+unit="V"，reading=2 → factor=1000，value=2000
+unit="mV"，reading=2 → factor=1，value=2
+unit="mv"，reading=2 → factor=NaN，value=NaN
+P3
+cmd="set"，level=-1 → result=-1
+cmd="set"，level=0 → result=0
+cmd="set"，level=100 → result=100
+cmd="set"，level=101 → result=-1
+cmd="off"，level=101 → result=0
+cmd="SET"，level=101 → result=-2
+SWITCH_OK sections=12

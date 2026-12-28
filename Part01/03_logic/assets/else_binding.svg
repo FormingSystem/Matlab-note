@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">第一个 end 移过 else，改变了哪一层的假分支</title>
+<desc id="desc">左右代码输入同为 [0 4]，初值都是 9。左侧内层 if 的假分支写入 2。右侧内层先结束，else 属于外层，在当前输入下不执行，保留 9。</desc>
+<rect width="1920" height="1080" fill="#fff"/>
+<path d="M960 44 V1036" stroke="#c8d4de" stroke-width="3"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#152e48">
+<text x="43" y="76" font-size="41" fill="#00695c" font-weight="bold">【10】先遇到 else，再结束内层</text>
+<rect x="64" y="111" width="831" height="82" rx="11" fill="#f0f4f7"/>
+<text x="108" y="168" font-size="42" fill="#183552" font-family="Consolas, Courier New, monospace">v = [0 4];     code = 9;</text>
+<path d="M134 261 H105 v474 h29" fill="none" stroke="#18558d" stroke-width="6" stroke-linejoin="round"/>
+<path d="M231 340 H202 v316 h29" fill="none" stroke="#00695c" stroke-width="6" stroke-linejoin="round"/>
+<path d="M202 498 h29" fill="none" stroke="#00695c" stroke-width="6"/>
+<text x="157" y="276" font-size="43" fill="#18558d" font-family="Consolas, Courier New, monospace">if ~isempty(v)</text>
+<text x="254" y="355" font-size="43" fill="#00695c" font-family="Consolas, Courier New, monospace">if v(1) &gt; 0</text>
+<text x="351" y="434" font-size="43" fill="#192e42" font-family="Consolas, Courier New, monospace">code = 1;</text>
+<rect x="242" y="464" width="147" height="68" rx="11" fill="#d9f3ed"/>
+<text x="432" y="511" font-size="36" fill="#00695c" font-weight="bold">属于内层</text>
+<text x="254" y="513" font-size="43" fill="#00695c" font-weight="bold" font-family="Consolas, Courier New, monospace">else</text>
+<text x="351" y="592" font-size="43" fill="#192e42" font-family="Consolas, Courier New, monospace">code = 2;</text>
+<text x="420" y="668" font-size="34" fill="#00695c">内层结束</text>
+<text x="254" y="671" font-size="43" fill="#00695c" font-weight="bold" font-family="Consolas, Courier New, monospace">end</text>
+<text x="323" y="747" font-size="34" fill="#18558d">外层结束</text>
+<text x="157" y="750" font-size="43" fill="#18558d" font-weight="bold" font-family="Consolas, Courier New, monospace">end</text>
+<rect x="64" y="816" width="831" height="207" rx="11" fill="#eaf8f5"/>
+<text x="102" y="881" font-size="36" fill="#183552">非空，首项为 0，执行内层假分支。</text>
+<text x="102" y="969" font-size="42" fill="#00695c" font-weight="bold">写入 2，最终 code = 2</text>
+<text x="1003" y="76" font-size="41" fill="#18558d" font-weight="bold">【11】先结束内层，再遇到 else</text>
+<rect x="1024" y="111" width="831" height="82" rx="11" fill="#f0f4f7"/>
+<text x="1068" y="168" font-size="42" fill="#183552" font-family="Consolas, Courier New, monospace">v = [0 4];     code = 9;</text>
+<path d="M1094 261 H1065 v474 h29" fill="none" stroke="#18558d" stroke-width="6" stroke-linejoin="round"/>
+<path d="M1065 577 h29" fill="none" stroke="#18558d" stroke-width="6"/>
+<path d="M1191 340 H1162 v158 h29" fill="none" stroke="#00695c" stroke-width="6" stroke-linejoin="round"/>
+<text x="1117" y="276" font-size="43" fill="#18558d" font-family="Consolas, Courier New, monospace">if ~isempty(v)</text>
+<text x="1214" y="355" font-size="43" fill="#00695c" font-family="Consolas, Courier New, monospace">if v(1) &gt; 0</text>
+<text x="1311" y="434" font-size="43" fill="#192e42" font-family="Consolas, Courier New, monospace">code = 1;</text>
+<text x="1380" y="510" font-size="34" fill="#00695c">内层结束</text>
+<text x="1214" y="513" font-size="43" fill="#00695c" font-weight="bold" font-family="Consolas, Courier New, monospace">end</text>
+<rect x="1105" y="543" width="147" height="68" rx="11" fill="#e1edfc"/>
+<text x="1295" y="590" font-size="36" fill="#18558d" font-weight="bold">属于外层</text>
+<text x="1117" y="592" font-size="43" fill="#18558d" font-weight="bold" font-family="Consolas, Courier New, monospace">else</text>
+<text x="1214" y="671" font-size="43" fill="#192e42" font-family="Consolas, Courier New, monospace">code = 2;</text>
+<text x="1283" y="747" font-size="34" fill="#18558d">外层结束</text>
+<text x="1117" y="750" font-size="43" fill="#18558d" font-weight="bold" font-family="Consolas, Courier New, monospace">end</text>
+<rect x="1024" y="816" width="831" height="207" rx="11" fill="#edf4fc"/>
+<text x="1062" y="881" font-size="36" fill="#183552">非空，外层假分支不会执行。</text>
+<text x="1062" y="969" font-size="42" fill="#18558d" font-weight="bold">保留初值，最终 code = 9</text>
+</g>
+</svg>

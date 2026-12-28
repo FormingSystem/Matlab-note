@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"
+     viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">any 和 all 沿哪一维判断</title>
+  <desc id="desc">矩阵 M 的两行是两帧，三列是甲、乙、丙三个通道。1 表示报警。第 1 帧为 1、0、0，第 2 帧为 1、1、0。向下沿第 1 维合并两行，每个通道得到一个判断。any 的行向量为 1、1、0，all 为 1、0、0。向右沿第 2 维合并三列，每帧得到一个判断。any 的列向量为 1、1，all 为 0、0。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 38px; fill: #183148 }
+    .heading { font-size: 50px; font-weight: bold }
+    .name { font-size: 42px; font-weight: bold }
+    .code, .num { font-family: Consolas, "Liberation Mono", monospace; font-size: 46px }
+    .num { font-size: 66px; font-weight: bold; text-anchor: middle }
+    .cols { fill: #006d67 }
+    .rows { fill: #174c8a }
+    .bracket { fill: none; stroke-width: 6; stroke-linecap: square }
+  </style>
+  <rect width="1920" height="1080" fill="white"/>
+  <text class="heading" x="68" y="83">any 和 all 沿哪一维判断</text>
+  <text class="code" x="1852" y="83" text-anchor="end">M = [1 0 0; 1 1 0] &gt; 0</text>
+  <path d="M68 130H1852 M68 954H1852" stroke="#95a9b7" stroke-width="3"/>
+
+  <!-- 三个通道的中心与下方结果对齐，两帧的中心与右侧结果对齐。 -->
+  <g id="input" text-anchor="middle">
+    <text class="name" x="211" y="209">逻辑矩阵 M</text>
+    <text x="211" y="269">2 × 3</text>
+    <text x="468" y="265">甲</text>
+    <text x="668" y="265">乙</text>
+    <text x="868" y="265">丙</text>
+    <text x="211" y="382">第 1 帧</text>
+    <text x="211" y="506">第 2 帧</text>
+    <rect x="368" y="306" width="600" height="248" fill="#f0f4f7"/>
+    <path d="M568 306V554 M768 306V554 M368 430H968" stroke="#c6d4de" stroke-width="3"/>
+    <path class="bracket" d="M395 306H368V554H395 M941 306H968V554H941" stroke="#183148"/>
+    <g>
+      <text class="num" x="468" y="388">1</text>
+      <text class="num" x="668" y="388">0</text>
+      <text class="num" x="868" y="388">0</text>
+      <text class="num" x="468" y="512">1</text>
+      <text class="num" x="668" y="512">1</text>
+      <text class="num" x="868" y="512">0</text>
+    </g>
+  </g>
+
+  <g id="dim1">
+    <text class="name cols" x="68" y="615">沿第 1 维合并行</text>
+    <text x="68" y="675">每列留一项</text>
+    <path d="M468 568V651 M668 568V651 M868 568V651" stroke="#006d67" stroke-width="7"/>
+    <path class="cols" d="M449 646H487L468 677Z M649 646H687L668 677Z M849 646H887L868 677Z"/>
+    <g fill="#e1f4ef">
+      <rect x="378" y="691" width="180" height="232" rx="16"/>
+      <rect x="578" y="691" width="180" height="232" rx="16"/>
+      <rect x="778" y="691" width="180" height="232" rx="16"/>
+    </g>
+    <path class="bracket" stroke="#006d67" d="M395 707H368V791H395 M941 707H968V791H941
+                                               M395 823H368V907H395 M941 823H968V907H941"/>
+    <text class="code cols" x="68" y="764">any(M,1)</text>
+    <text class="num cols" x="468" y="769">1</text>
+    <text class="num cols" x="668" y="769">1</text>
+    <text class="num cols" x="868" y="769">0</text>
+    <text class="code cols" x="68" y="880">all(M,1)</text>
+    <text class="num cols" x="468" y="885">1</text>
+    <text class="num cols" x="668" y="885">0</text>
+    <text class="num cols" x="868" y="885">0</text>
+    <text class="cols" x="998" y="762">1 × 3</text>
+    <text class="cols" x="998" y="878">1 × 3</text>
+  </g>
+
+  <g id="dim2" text-anchor="middle">
+    <text class="name rows" x="1504" y="205">沿第 2 维合并列，每行留一项</text>
+    <path d="M990 368H1120 M990 492H1120" stroke="#174c8a" stroke-width="7"/>
+    <path class="rows" d="M1115 349V387L1146 368Z M1115 473V511L1146 492Z"/>
+    <g fill="#e8f1fc">
+      <rect x="1164" y="313" width="680" height="110" rx="16"/>
+      <rect x="1164" y="437" width="680" height="110" rx="16"/>
+    </g>
+    <path class="bracket" stroke="#174c8a" d="M1283 306H1256V554H1283 M1385 306H1412V554H1385
+                                               M1623 306H1596V554H1623 M1725 306H1752V554H1725"/>
+    <text class="code rows" x="1334" y="270">any(M,2)</text>
+    <text class="num rows" x="1334" y="388">1</text>
+    <text class="num rows" x="1334" y="512">1</text>
+    <text class="code rows" x="1674" y="270">all(M,2)</text>
+    <text class="num rows" x="1674" y="388">0</text>
+    <text class="num rows" x="1674" y="512">0</text>
+    <text class="rows" x="1334" y="616">2 × 1</text>
+    <text class="rows" x="1674" y="616">2 × 1</text>
+  </g>
+
+  <g id="reading">
+    <path d="M1164 668H1844" stroke="#d1dce6" stroke-width="3"/>
+    <text x="1194" y="748">输入中，1 表示报警，0 表示未报警。</text>
+    <text class="code" x="1194" y="820">any</text>
+    <text x="1316" y="820">组内至少有一个 1</text>
+    <text class="code" x="1194" y="892">all</text>
+    <text x="1316" y="892">组内每一项都是 1</text>
+    <text x="68" y="1030">沿乙通道向下看，两帧中有一帧报警，所以 <tspan class="code">any(M,1)</tspan> 的第 2 项为 1，<tspan class="code">all(M,1)</tspan> 的第 2 项为 0。</text>
+  </g>
+</svg>

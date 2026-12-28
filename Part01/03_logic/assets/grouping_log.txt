@@ -1,0 +1,182 @@
+3.4　组合条件与运算优先级
+MATLAB R2026b (win64)
+
+【01】去掉比较两侧的括号
+marked =
+  1×2 logical 数组
+   1   0
+plain =
+  1×2 logical 数组
+   1   0
+
+【02】非的操作数
+a =
+     1
+b =
+  logical
+   0
+typeA =
+    'double'
+typeB =
+    'logical'
+
+【03】否定范围与同级比较
+wrong =
+  1×2 logical 数组
+   0   0
+below =
+  1×2 logical 数组
+   1   0
+left =
+  logical
+   1
+right =
+  logical
+   0
+
+【04】先分组，再看右项
+plain =
+  logical
+   0
+grouped =
+  logical
+   1
+skipped =
+  logical
+   0
+
+【05】哪种请求需要许可
+oneMode =
+  logical
+   1
+bothModes =
+  logical
+   0
+
+【06】区间的四种端点
+closed =
+  1×6 logical 数组
+   0   1   1   1   1   0
+openEnds =
+  1×6 logical 数组
+   0   0   1   1   0   0
+leftClosed =
+  1×6 logical 数组
+   0   1   1   1   0   0
+rightClosed =
+  1×6 logical 数组
+   0   0   1   1   1   0
+
+【07】例 3.7　为什么 256 会通过
+first =
+  logical
+   1
+chained =
+  logical
+   1
+inside =
+  logical
+   0
+
+【08】例 3.7　检查原值是否为整数
+towardZero =
+    -2     2
+inRange =
+  1×6 logical 数组
+   0   1   1   1   0   0
+whole =
+  1×6 logical 数组
+   1   1   0   1   1   0
+valid =
+  1×6 logical 数组
+   0   1   0   1   0   0
+
+【09】例 3.7　未通过和已知越界
+notInRange =
+  1×6 logical 数组
+   1   0   0   0   1   1
+outside =
+  1×6 logical 数组
+   1   0   0   0   1   0
+missing =
+  1×6 logical 数组
+   0   0   0   0   0   1
+rejected =
+  1×6 logical 数组
+   1   0   1   0   1   1
+
+【错误】v = []; r = (false && true) | (v(1) > 0)
+MATLAB:badsubscript
+索引超出数组范围。
+
+【对照】v = 1，直接访问首项
+plain =
+  logical
+   0
+grouped =
+  logical
+   1
+【计数】v = 1，用 readFirst 读取首项
+false && true | (readFirst(v) > 0) → 0，读取 0 次
+(false && true) | (readFirst(v) > 0) → 1，读取 1 次
+
+【对照】v = 0，直接访问首项
+plain =
+  logical
+   0
+grouped =
+  logical
+   0
+【计数】v = 0，用 readFirst 读取首项
+false && true | (readFirst(v) > 0) → 0，读取 0 次
+(false && true) | (readFirst(v) > 0) → 0，读取 1 次
+
+【许可】[manual timed permit] → [oneMode bothModes]
+[0 0 0] → [0 0]
+[0 0 1] → [0 0]
+[0 1 0] → [0 0]
+[0 1 1] → [1 1]
+[1 0 0] → [1 0]
+[1 0 1] → [1 1]
+[1 1 0] → [1 0]
+[1 1 1] → [1 1]
+【边界】先取整再查范围会误收哪些值
+x =
+   -0.5000  255.5000       NaN      -Inf       Inf
+rounded =
+     0   255   NaN  -Inf   Inf
+afterFix =
+  1×5 logical 数组
+   1   1   0   0   0
+whole =
+  1×5 logical 数组
+   0   0   0   1   1
+valid =
+  1×5 logical 数组
+   0   0   0   0   0
+【练习】分组、区间与首项访问
+R1 x=0 → a=3 (double)，b=0 (logical)
+R1 x=1 → a=2 (double)，b=0 (logical)
+R2 u=1 (logical)，w=0 (logical)
+P1
+low =
+  1×6 logical 数组
+   0   1   0   0   0   0
+high =
+  1×6 logical 数组
+   0   0   1   1   0   0
+P2
+valid =
+  1×7 logical 数组
+   0   1   0   1   1   0   0
+outside =
+  1×7 logical 数组
+   1   0   0   0   0   1   0
+P3
+enabled=0，v=[] → ok=0
+enabled=0，v=2 → ok=0
+enabled=0，v=3 → ok=0
+enabled=1，v=[] → ok=0
+enabled=1，v=2 → ok=0
+enabled=1，v=3 → ok=1
+GROUPING_OK sections=9
