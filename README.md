@@ -1,0 +1,65 @@
+# MATLAB 从基础操作到数学计算与工程建模
+
+[第一次计算](Part01/00_intro/README.md)　·　[全书目录与索引](index/CONTENTS.md)　·　[按问题找例题](index/CASES.md)　·　[复习资料](review/README.md)
+
+MATLAB 是 MathWorks 开发的数学计算与编程环境。在同一个窗口里，你可以先算一个温差，把连续的读数画成曲线，再用没参加计算的另一笔测量检验预测。本书从命令行的一次计算开始，逐步把问题写成可以复算的程序。
+
+## 第一篇　MATLAB 基础入门
+
+[从导论读起](Part01/00_intro/README.md) · [章节进度与实验记录](Part01/README.md) · [按节查课文与练习](index/LESSONS.md)
+
+| 学习顺序 | 读完可以做什么 |
+| --- | --- |
+| [导论　认识 MATLAB](Part01/00_intro/README.md) | 从一条算式开始，了解计算、编程和建模的关系 |
+| [第 1 章　使用桌面](Part01/01_desktop/README.md) | 在命令窗口试算，保存脚本，查看工作区 |
+| [第 2 章　变量、表达式与数据类型](Part01/02_basics/README.md) | 看懂赋值、运算顺序和数据类型对结果的影响 |
+| [第 3 章　关系运算、逻辑运算与选择结构](Part01/03_logic/README.md) | 比较读数，组合条件，用 `if` 和 `switch` 选择分支 |
+| [第 4 章　数学函数与公式计算](Part01/04_math/README.md) | 把纸上的公式写成 MATLAB 表达式，核对单位与误差 |
+| [第 5 章　数组、索引与矩阵运算](Part01/05_arrays/README.md) | 按行列取数，分清逐元素计算与矩阵运算 |
+| [第 6 章　循环语句与执行控制](Part01/06_loops/README.md) | 用 `for` 和 `while` 逐帧处理记录，检查循环何时结束 |
+| [第 7 章　函数定义、作用域与调试](Part01/07_functions/README.md) | 把多路采样表拆成时间和电流，查出各路第一次越限的时刻 |
+
+[第 7 章末十二题](index/CASES.md#第-7-章末练习) · [综合实验　首次报警能否确定](Part01/M_alarm/README.md) · [后续章节提纲](Part01/新编目录.md)
+
+## 第二篇与第三篇　从计算到建模
+
+后两篇列出详细学习计划。先按手里的输入查 MATLAB 方法，再按需要验证的工程判断选项目。
+
+- [第二篇　数学计算](Part02/README.md)　从函数和采样数据到微积分、线性代数、统计、拟合、优化与变换。[按三部数学教材反查](index/BOOKS.md)。
+- [第三篇　电路与测量建模](Part03/README.md)　从节点电压、充放电和 ADC 标定到参数辨识与嵌入式 C 验证。
+
+## 按任务和函数查
+
+[语法与符号](index/CONTENTS.md#我想找一个符号) · [任务索引](index/CONTENTS.md#我想让-matlab-做一件事) · [函数名](index/CONTENTS.md#按函数名查) · [早期入门讲义](review/first_edition/README.md) · [旧题复习](review/README.md)
+
+## Windows 批量检查
+
+已能在命令窗口运行示例时可以跳过。需要从 PowerShell 检查环境时，在仓库内执行以下命令。
+
+```powershell
+$root = git rev-parse --show-toplevel
+if ($LASTEXITCODE -ne 0) { throw '请先进入 MATLAB 笔记仓库' }
+$matlab = (Get-Command matlab.exe -ErrorAction Stop).Source
+& $matlab -wait -sd "$root/review/P00_start" -batch "check_environment"
+if ($LASTEXITCODE -ne 0) { throw "MATLAB 检查失败，退出码 $LASTEXITCODE" }
+```
+
+看到 `MATLAB_NOTE_OK result=[5; 11]` 并正常退出，说明本次基础运算通过。其他终端、故障定位和验证范围见 [MATLAB 运行环境](review/P00_start/README.md)。
+
+## 笔记和代码怎样复用
+
+| 材料 | 适用许可 |
+| --- | --- |
+| 原创笔记、说明文字和自绘教学图 | [CC BY 4.0 全文](LICENSES/CC-BY-4.0.txt) · [署名与修改说明](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) |
+| 原创示例、函数、测试与维护脚本，包括笔记中嵌入的原创代码 | [Apache License 2.0 全文](LICENSE) · [发布者原文](https://www.apache.org/licenses/LICENSE-2.0) |
+
+复用笔记时，请保留作者和来源，附上许可链接并标明改动。可以用文章标题、原作者、[本仓库](https://github.com/FormingSystem/Matlab-note) 中对应版本的文件链接和许可名称标注来源。混合文档按上表分别处理文字与代码。
+
+教学操作图取自 Windows 上的 MATLAB R2026b 中文桌面。图中隐去了账号和本机路径，框线与箭头用于定位操作。MATLAB 界面与商标归其权利人所有，原界面不在自绘教学图的许可范围内。
+
+第三方代码、数据、图表和引文保留各自来源与授权。引用资料时注明版本和出处，未确认再分发权限的原件不入库。本仓库是个人学习记录，与 MathWorks 官方文档和产品授权相互独立。
+
+[维护约定与检查命令](AGENTS.md)
+
+<!-- id: repository.readme -->
+<!-- id: atlas.maps.knowledge_review -->
