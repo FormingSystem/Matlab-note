@@ -181,12 +181,28 @@ class LessonSourceTests(unittest.TestCase):
                 self.check_data_examples("P08.01", name, name, count, 5, chapter=chapter)
                 self.check_data_line_numbers("P08.01", name + ".m", count, chapter=chapter)
 
-    def test_math_input_answers(self):
+    def test_math_algebra_examples(self):
         chapter = PART.parent / "Part02" / "08_functions"
-        question, answer = sorted(chapter.glob("P08.01_*/0[45]_*.md"))
+        self.check_data_examples("P08.02", "algebra802", "algebra802", 19, 7, chapter=chapter)
+        self.check_data_line_numbers("P08.02", "algebra802.m", 19, chapter=chapter)
+        graph = (chapter / "examples/hole802.m").read_text(encoding="utf-8")
+        page = next(chapter.glob("P08.02_*/04_*.md")).read_text(encoding="utf-8")
+        excerpt = "\n".join(graph.splitlines()[6:12])
+        self.assertIn("hole802.m 第 7～12 行", page)
+        self.assertIn(f"```matlab\n{excerpt}\n```", page)
+
+    def test_math_input_answers(self):
+        self.check_math_answers("P08.01", "三类输入", "45", ("R1", "D1", "P1", "S1"))
+
+    def test_math_algebra_answers(self):
+        self.check_math_answers("P08.02", "精确量与化简", "67", ("R1", "D1", "P1", "P2", "P3"))
+
+    def check_math_answers(self, unit, title, pages, tags):
+        chapter = PART.parent / "Part02" / "08_functions"
+        question, answer = sorted(chapter.glob(f"{unit}_*/0[{pages}]_*.md"))
         cases = (PART.parent / "index" / "CASES.md").read_text(encoding="utf-8")
-        index = cases.split("## 第二篇 P08.01 三类输入")[1].split("\n## ")[0]
-        for tag in ("R1", "D1", "P1", "S1"):
+        index = cases.split(f"## 第二篇 {unit} {title}")[1].split("\n## ")[0]
+        for tag in tags:
             for src, target, label, entry in (
                 (question, answer, f"查看 {tag} 解答", "解答"),
                 (answer, question, f"回到 {tag}", "题面"),

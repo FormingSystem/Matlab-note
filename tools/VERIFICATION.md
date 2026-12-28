@@ -693,6 +693,30 @@ assert(strcmp(before,path))
 
 应见 `SYMBOLS801_LAB_OK sections=6`。图 S04 先保留未定的系数，捕获转换错误后只显示标识末段，再给定系数重算。图 S05 的两行分数相同，末两次判断分别为 0 和 1。核对两条路线各自的脚本、图窗、日志，基础检验不调用符号清单。两组导出图都应为 1920 × 1080。桌面操作另从[第二篇 P08](../Part02/P08_数值函数与符号计算.md)的两种入口逐项选择，确认左侧文件名与图号一致后单击 **运行本例**。
 
+### 精确量与化简的复验
+
+沿用上一节的隔离副本和示例目录，在装有 Symbolic Math Toolbox 的独立会话中，不接收输出地运行[清单检查](../Part02/08_functions/examples/check_algebra802.m)。下面的[图窗检查](../Part02/08_functions/examples/check_algebra802_lab.m)也会调用清单检查。`proof802` 应为尚不存在的目录。省略该参数可只核验而不导出。
+
+```matlab
+before = path;
+assert(isempty(assumptions))
+check_algebra802_lab('proof802')
+assert(isempty(assumptions) && strcmp(before,path))
+F = hole802();
+left = findobj(F,'Tag','slopeLeft');
+right = findobj(F,'Tag','slopeRight');
+p = findobj(F,'Tag','checks');
+gap = findobj(F,'Tag','hole');
+assert(all(left.XData < 1) && all(right.XData > 1))
+assert(isequal(p.XData,[0 2]) && isequal(p.YData,[1 3]))
+assert(isequal([gap.XData gap.YData],[1 2]))
+delete(F)
+```
+
+应见 `ALGEBRA802_LAB_OK sections=19` 和 `ALGEBRA802_CASES_OK`。逐段复算和整份运行都须与[日志](../Part02/08_functions/assets/algebra802.txt)一致。跨版本若因打印顺序而失败，先核对多项式乘回差、常数和重数，不能只改预期文本。A01 列的是输入和原分子、原分母。A11 输出第三列才是斜率。核对[两点斜率图](../Part02/08_functions/assets/hole802.png)的空心圆和实心点。A14 负输入分别得到 −2 和 2，末行应为 1。共 19 幅完整教学图窗和一幅结果图，每幅 1920 × 1080。
+
+图窗回调检查和桌面实点分开记录。桌面运行 `algebra802_lab(1)`，选编号、单击 **运行本例**，确认换题时旧回显消失，重复运行结果一致。若符号假设不为空，先核对 `assumptions`，换独立会话再测，不要替读者清除已有条件。
+
 ### 章节目录与标题
 
 “查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。
