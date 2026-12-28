@@ -63,13 +63,34 @@ streak
 
 ## 函数怎样把结果带回来
 
-要反复试不同的采集记录，最好把计算过程固定下来，每次只换输入。打开 [first_alarm.m](first_alarm.m)，第一行声明了这样一个函数。
+`review/P08_functions/` 中的 [first_alarm.m](first_alarm.m)（全文） 接收时刻和原始码两列。先读文件，不要在命令窗口输入函数定义。留意两次写入 `count = 0` 各在什么时候发生。
 
 ```matlab
 function [alarmTime, streak] = first_alarm(t, c)
+%FIRST_ALARM 连续两帧码值至少为 3，记录首次触发时刻和逐帧计数。
+% 基础 MATLAB R2026b。两列均为 N×1 double，t 的单位是秒，-1 为故障码。
+% SPDX-License-Identifier: Apache-2.0
+    validateattributes(t, {'double'}, {'column','nonempty','real','finite','increasing'});
+    validateattributes(c, {'double'}, {'size',size(t),'real','finite','integer','>=',-1});
+
+    alarmTime = NaN;         % 还没有触发，不能用 0 秒表示
+    count = 0;               % 读第一帧前，连续达标帧数为 0
+    streak = zeros(size(c));
+    for k = 1:numel(c)
+        if c(k) >= 3
+            count = count + 1;
+        else
+            count = 0;       % 低码和故障都会打断连续性
+        end
+        streak(k) = count;
+        if count == 2 && isnan(alarmTime)
+            alarmTime = t(k);
+        end
+    end
+end
 ```
 
-这行写在函数文件里。文件名和主函数名相同。圆括号里按顺序接收时刻列和码值列，左边方括号约定先返回报警时刻，再返回逐帧计数。在命令窗口调用时去掉 `function`，可以另取名字接收返回值。
+第 1 行是函数声明。文件名和主函数名相同。圆括号里按顺序接收时刻列和码值列，左边方括号约定先返回报警时刻，再返回逐帧计数。在命令窗口调用时去掉 `function`，可以另取名字接收返回值。
 
 把 MATLAB 当前文件夹切到 `review/P08_functions/`，直接运行下面的整段命令。这个函数需要两个输入，单独输入 `first_alarm` 会缺少参数。
 
@@ -97,7 +118,26 @@ end
 
 ## 断点停在清零之前还是之后
 
-想亲眼看见故障打断计数，先在当前文件夹中双击 `first_alarm.m`。找到 `else` 下面的 `count = 0;`，单击第 15 行的行号，确认行号处出现红色断点标记。此处是 **断点**，每次程序准备执行这一行都会暂停。
+断点所在的 `review/P08_functions/` 下的 [first_alarm.m](first_alarm.m)（第 8–21 行） 如下。入口将 `count` 置零，循环在每帧上先判门限，再记计数和首报。这几行只看，不单独运行。
+
+```matlab
+alarmTime = NaN;         % 还没有触发，不能用 0 秒表示
+count = 0;               % 读第一帧前，连续达标帧数为 0
+streak = zeros(size(c));
+for k = 1:numel(c)
+    if c(k) >= 3
+        count = count + 1;
+    else
+        count = 0;       % 低码和故障都会打断连续性
+    end
+    streak(k) = count;
+    if count == 2 && isnan(alarmTime)
+        alarmTime = t(k);
+    end
+end
+```
+
+仍以 `review/P08_functions/` 为当前文件夹。想亲眼看见故障打断计数，先双击 `first_alarm.m`。找到 `else` 下面的 `count = 0;`，单击第 15 行的行号，确认行号处出现红色断点标记。此处是 **断点**，每次程序准备执行这一行都会暂停。
 
 1. 在命令窗口只运行下面这次原始帧回放。首次停住时，提示符变成 `K>>`，此时 `k=1`。码值 1 也走清零分支。
 
@@ -159,6 +199,25 @@ end
 首帧没有上一个下标，左边的 `k > 1` 为假，右边就不会读 `t(0)`。这组整数秒数据得到 `[0;1;0;1;1]`，没有报警。若追加 6 秒、码值 4 的一帧，5 秒的 7 是新一段的第 1 帧，6 秒正好触发。若间隔不符就把当前帧整个丢掉，这个追加测试会让错误暴露出来。
 
 ## 换一包数据，计数放在哪里
+
+当前文件夹为 `review/P08_functions/`。先看 [first_alarm.m](first_alarm.m)（第 8–21 行）。这里摘出决定返回值的语句。每次调用都有独立的 `count` 和 `alarmTime`。
+
+```matlab
+alarmTime = NaN;         % 还没有触发，不能用 0 秒表示
+count = 0;               % 读第一帧前，连续达标帧数为 0
+streak = zeros(size(c));
+for k = 1:numel(c)
+    if c(k) >= 3
+        count = count + 1;
+    else
+        count = 0;       % 低码和故障都会打断连续性
+    end
+    streak(k) = count;
+    if count == 2 && isnan(alarmTime)
+        alarmTime = t(k);
+    end
+end
+```
 
 回到最初只按帧判断的需求。假设接收缓冲区一次只能交出四帧。第一包到 3 秒为止，包尾恰好有一个达标的 5。第二包只有 5 秒的 7。把两个包分别交给函数，预测一下还能不能报警。
 

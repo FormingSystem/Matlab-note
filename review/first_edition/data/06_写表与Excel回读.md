@@ -47,6 +47,74 @@ isequal(again,A)
 
 ## (2)\_一份原表、一份有效表和一份异常表
 
+`review/first_edition/data/examples/` 内的 [frames.csv](examples/frames.csv) 第一列是秒，第二列是原始码。以下是文件原文，只读，不在命令窗口输入。
+
+```text
+time_s,code
+0,1
+1,3
+2,-1
+3,5
+5,7
+```
+
+同目录的 [serial.txt](examples/serial.txt) 按毫秒记时，起点相同，没有表头。
+
+```text
+0;1
+1000;3
+2000;-1
+3000;5
+5000;7
+```
+
+先读 [examples/clean_frames.m](examples/clean_frames.m)（第 1、7–8、12–15、17–22 行）。时间须在 0 到 5 秒之间，按整数秒严格递增，−1 是故障码。用所有行找缺帧，只把有效码换算为毫安。这里是文件内容，命令窗口只输入调用。
+
+```matlab
+function [valid,bad_s,missing_s] = clean_frames(T)
+t = T.time_s;
+c = T.code;
+assert(all(diff(t)>0),'frames:Order','时间戳重复或倒序，请核对原始帧')
+assert(isa(c,'double') && isreal(c) && iscolumn(c) && ...
+    all(c==-1 | (isfinite(c) & c==fix(c) & c>=1 & c<=7)), ...
+    'frames:Code','只接受故障码 -1 或 1 至 7 的整数码')
+ok = c ~= -1;
+bad_s = t(~ok);
+missing_s = setdiff((0:5)',t);
+valid = T(ok,:);
+valid.current_mA = 0.5*(valid.code-1);
+end
+```
+
+[examples/recover_log.m](examples/recover_log.m)（第 1、4–9、12–17、20–30 行） 在函数内按文件所在目录取表。先对照两份原始记录，再把原表写到 `records.xlsx`、有效表写到 `valid.csv`，故障和缺帧另写到 `issues.csv`。`out` 是本次新建的临时目录。
+
+```matlab
+function [valid,out] = recover_log()
+folder = fileparts(mfilename('fullpath'));
+T = readtable(fullfile(folder,'frames.csv'));
+[valid,bad_s,missing_s] = clean_frames(T);
+S = readmatrix(fullfile(folder,'serial.txt'),'Delimiter',';','NumHeaderLines',0);
+assert(isequal(size(S),size(T)) && isequal([S(:,1)/1000 S(:,2)],T{:,:}), ...
+    '串口记录和原表的时间或码值不一致')
+out = tempname;
+mkdir(out)
+book = fullfile(out,'records.xlsx');
+writetable(T,book,'Sheet','Raw')
+fromExcel = readtable(book,'Sheet','Raw');
+assert(isequal(fromExcel,T),'重读 Excel 与原表不符')
+csv = fullfile(out,'valid.csv');
+writetable(valid,csv)
+back = readtable(csv);
+assert(isequal(back,valid),'重读后的表头、行序或数据不符')
+issues = table([bad_s;missing_s], ...
+    [repmat("invalid",numel(bad_s),1);repmat("missing",numel(missing_s),1)], ...
+    'VariableNames',{'time_s','reason'});
+writetable(issues,fullfile(out,'issues.csv'))
+fprintf('原表 %d 行，有效 %d 行，无效 %d 行，缺帧 %d 个。\n', ...
+    height(T),height(valid),numel(bad_s),numel(missing_s))
+fprintf('重读一致。输出目录 %s\n',out)
+```
+
 打开 [recover_log.m](examples/recover_log.m)，从首行看出它有两个输出。在配套的 `examples` 文件夹内，回到命令窗口调用函数。
 
 ```matlab

@@ -49,6 +49,15 @@ M =             T = 5×2 table
 
 ## (2)\_关键的区别在取出来以后
 
+以 `review/first_edition/data/examples/` 为当前文件夹。`frames.csv` 的表头是 `time_s,code`，五行的时刻列为 `[0;1;2;3;5]` 秒，码列为 `[1;3;-1;5;7]`。计划从 0 秒到 5 秒，每秒一帧。
+
+若工作区中还没有这两项，先在命令窗口恢复数值矩阵和表。
+
+```matlab
+M = readmatrix('frames.csv','NumHeaderLines',1);
+T = readtable('frames.csv');
+```
+
 在工作区双击 `T`，对照第 3 行。回到命令窗口，依次输入下面的四个表达式。
 
 ```matlab

@@ -70,6 +70,31 @@ pass = peak <= limit
 
 ## 运行验收程序
 
+`review/P11_model/` 里的 [verify_current.m](verify_current.m)（第 5–8、13–20、24–26、37–38、41–43 行） 使用下面两行独立记录。函数在内部固定参数和验收限值。`EDGE` 单独改用 `edgeRef`，并没有替换原报告的 `ref`。
+
+```matlab
+theta = [0.5; -0.5];        % 2×1，增益（A/码）和偏置（A）
+limit = 0.25;               % 最大绝对误差的上限，单位 A，含等号
+c = [2; 4];                 % 2×1，预定按这个顺序检查两个码值
+ref = [0.5; 1.25];          % 2×1，独立参考读数，单位 A
+pred = [c ones(size(c))]*theta;
+err = pred - ref;           % 验收误差取预测减参考，单位 A
+[peak, row] = max(abs(err));
+pass = peak <= limit;       % 直接比较计算值，打印精度不参与判定
+for j = 1:2
+    fprintf('V1 row=%d c=%d pred=%.17g A ref=%.17g A err=%.17g A\n', ...
+        j, c(j), pred(j), ref(j), err(j));
+end
+span = [1 5];
+plot(span, [limit limit], '--', span, [-limit -limit], '--', ...
+    c, err, 'o', 'LineWidth', 1.8, 'MarkerSize', 9);
+fprintf('P11_OK maxAbs=%.17g A row=%d limit=%.17g A pass=%d\n', ...
+    peak, row, limit, pass);
+edgeRef = [0.5; 1.25 - eps(1.25)];
+edgePeak = max(abs(pred - edgeRef));
+fprintf('EDGE maxAbs=%.17g A pass=%d\n', edgePeak, edgePeak <= limit);
+```
+
 将 MATLAB 当前文件夹切到 `review/P11_model/`，打开 [verify_current.m](verify_current.m) 运行，或者在命令窗口输入 `verify_current`。它从固定的 V1 和两条独立记录开始，无需把上一章的变量留在工作区。
 
 ```text

@@ -100,6 +100,23 @@ ratios = I ./ c
 
 ## 运行标定程序
 
+先读 `review/P10_linear/` 中 [fit_current.m](fit_current.m)（第 4–7、9–12、17–18、26–27 行） 的标定和绘图语句。函数自己创建 `c`、`I`，左除依次返回增益、偏置，`peak` 对所有标定残差的绝对值取最大值。
+
+```matlab
+c = [1; 3; 5; 7];           % 4×1，已移除故障帧，单位为码
+I = [0; 1; 2; 3];           % 4×1，同一行的参考电流，单位 A
+X = [c ones(size(c))];      % 4×2，第一列乘增益，第二列乘偏置
+assert(rank(X) == 2, '请检查是否记录了不同的码值。');
+theta = X \ I;              % 2×1，增益 a（A/码）和偏置 b（A）
+pred = X*theta;             % 4×1，回代得到各行的预测电流
+residual = I - pred;        % 标定残差取参考减预测，单位 A
+peak = max(abs(residual));
+figure('Name', 'P10 电流标定', 'NumberTitle', 'off');
+plot(c, pred, '-', c, I, 'o', 'LineWidth', 1.8, 'MarkerSize', 9);
+fprintf('P10_OK a=%.6g A/code b=%.6g A peakResidual=%.3g A\n', ...
+    theta(1), theta(2), peak);
+```
+
 打开程序时先留意 `assert(rank(X) == 2, ...)` 这一行。这里 `rank` 检查两列能提供几个独立的方向。算出 2，增益和偏置才能分别确定。稍后用[全部记录都在同一码值的反例](#重复测量能补足方程吗)检查少一个方向时会发生什么。
 
 把 MATLAB 当前文件夹切到 `review/P10_linear/`，打开 [fit_current.m](fit_current.m) 运行，或者在命令窗口输入 `fit_current`。函数在自己的工作区建立这四对记录，不需要先运行前面的代码。

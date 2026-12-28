@@ -123,6 +123,32 @@ byIndex = trapz(iRef)
 
 ## 少了一个有效读数还能相信哪个数
 
+先看 `review/P09_calculus/` 内的 [plot_charge.m](plot_charge.m)（全文）。前两列给出四个时刻及其参考电流，红叉由 `tGap` 和 `iGap` 定位，不是第五个实测点。这是脚本，整份运行会改写工作区同名变量。
+
+```matlab
+% 基础 MATLAB R2026b。两个 4×1 double 列分别给出时刻（秒）和参考电流（安培）。
+% SPDX-License-Identifier: Apache-2.0
+tv = [0;1;3;5];
+iRef = [0;1;2;3];
+
+% 只用两侧的参考点在 2 秒处插值，红叉表示推算值。
+tGap = 2;
+rate = (iRef(3) - iRef(2)) / (tv(3) - tv(2));
+iGap = iRef(2) + rate * (tGap - tv(2));
+figure
+area(tv,iRef,'FaceColor',[0.25 0.65 0.80],'FaceAlpha',0.35,'EdgeColor','none')
+hold on
+plot(tv,iRef,'-o','LineWidth',1.8,'MarkerSize',8)
+plot(tGap,iGap,'rx','MarkerSize',13,'LineWidth',2)
+hold off
+xlim([-0.25 5.25])
+ylim([-0.2 3.4])
+xlabel('时间 (s)')
+ylabel('参考电流 (A)')
+legend('电荷估计对应的面积','参考点与连线','2 秒处的插值','Location','northwest')
+grid on
+```
+
 把 MATLAB 当前文件夹切到 `review/P09_calculus/`，在命令窗口输入 `plot_charge` 运行[绘图脚本](plot_charge.m)。`area(tv,iRef)` 给折线和时间轴之间填色，`plot` 再叠上参考点、连线和红叉。用 `xlim`、`ylim` 给两端稍留空白，便于点选。
 
 ![图窗中圆圈标记参考点，单击红叉查看 2 秒处插值 1.5 安培的数据提示](assets/gap.png)
@@ -139,7 +165,23 @@ byIndex = trapz(iRef)
 
 最后一行只加第一、第三段，时长共 `1+2=3` 秒，电荷共 `0.5+5=5.5` C。3 秒到 5 秒虽然同样隔了 2 秒，原始表里却没有夹着已知的故障帧。单看 `dt` 无法作出这个区分，处理时还要留着原始帧号或故障位置。
 
-在同一文件夹输入 `charge_demo`，用[检查函数](charge_demo.m)复算三种处理。看到下行说明固定输入通过断言。这里的整数和半整数可用双精度精确表示，实测小数还应按[验算与误差](../P05_verification/README.md)另定容差。
+`review/P09_calculus/` 下的 [charge_demo.m](charge_demo.m)（第 5–11、18–19、21–22 行） 自己生成四个点。`total` 保留三段梯形的和，`covered` 和 `held` 分别用于对照不计中段与保持前值两种算法。函数内的 `tv` 和 `iRef` 与工作区的同名变量彼此独立。
+
+```matlab
+tv = [0;1;3;5];
+iRef = [0;1;2;3];
+dt = diff(tv);
+assert(all(dt > 0), '时刻必须严格递增。');
+rate = diff(iRef) ./ dt;
+dQ = (iRef(1:end-1) + iRef(2:end)) ./ 2 .* dt;
+total = trapz(tv, iRef);
+covered = dQ(1) + dQ(3);
+held = covered + iRef(2) * dt(2);
+fprintf('CHARGE_OK rate=%s dQ=%s total=%g C\n', ...
+    mat2str(rate), mat2str(dQ), total);
+```
+
+在 `review/P09_calculus/` 的命令窗口输入 `charge_demo`，用[检查函数](charge_demo.m)复算三种处理。看到下行说明固定输入通过断言。这里的整数和半整数可用双精度精确表示，实测小数还应按[验算与误差](../P05_verification/README.md)另定容差。
 
 ```text
 CHARGE_OK rate=[1;0.5;0.5] dQ=[0.5;3;5] total=8.5 C
