@@ -2,8 +2,6 @@ function [blocks,outputs,logText] = check_records91()
 % 一个输出只取清单。两个以上输出或不接收输出时复算每节及整份脚本。
 % SPDX-License-Identifier: Apache-2.0
     path = fullfile(fileparts(mfilename('fullpath')),'records91.m');
-    src = strrep(fileread(path,'Encoding','UTF-8'),sprintf('\r\n'),newline);
-    pieces = regexp(src,'(?m)^%% ','split');
     notes = {
         '第一行是结构体本身的尺寸。第二行依次是位置、毫秒数、甲路与乙路的毫安数。'
         '先读三种类型，再看前两项的行列数。数值 42 没有保存原来的字宽。'
@@ -25,15 +23,6 @@ function [blocks,outputs,logText] = check_records91()
         '新 a 与旧 b 都应能读回。只查第一项会漏掉文件被整体替换的问题。'
         '编号 0100 在第二个位置，读数确实为零。末行是编号 0099 的命中数。'
     };
-    assert(isempty(pieces{1}) && numel(pieces)==numel(notes)+1)
-    for i = 1:numel(notes)
-        rows = splitlines(strtrim(pieces{i+1}));
-        assert(startsWith(rows{1},sprintf('【%02d】',i)))
-        blocks(i) = struct('label',rows{1},'code',strjoin(rows(2:end),newline),'note',notes{i});
-    end
-    if nargout == 1
-        return
-    end
     expected = {
         '1 1 2 2 NaN 7'
         'char string double 1 4 1 1 42'
@@ -55,15 +44,9 @@ function [blocks,outputs,logText] = check_records91()
         '9 5'
         '0100 2 0 0'
     };
-    logText = sprintf('9.1 结构体与 MAT 文件存取\nMATLAB R%s，records91.m 分节实测\n',version('-release'));
-    for i = 1:numel(blocks)
-        outputs{i} = run_record_block(blocks(i).code);
-        assert(strcmp(regexprep(outputs{i},'\s+',' '),expected{i}), ...
-            '%s 回显异常：%s',blocks(i).label,outputs{i})
-        logText = [logText newline blocks(i).label newline outputs{i} newline]; %#ok<AGROW>
+    [blocks,outputs,logText] = check_data_sections(path,notes,expected, ...
+        '9.1 结构体与 MAT 文件存取',nargout~=1);
+    if nargout ~= 1
+        fprintf('RECORDS91_OK sections=%d\n',numel(blocks))
     end
-    complete = run_record_block(src);
-    assert(strcmp(regexprep(complete,'\s+',' '),strjoin(expected.',' ')), ...
-        '整份执行时的回显与分节不符。')
-    fprintf('RECORDS91_OK sections=%d\n',numel(blocks))
 end

@@ -237,8 +237,13 @@ function check_part1(mode)
     labelsFile = fullfile(root,'08_graphics','assets','labels86.txt');
     cd(fullfile(root,'09_data','examples'))
     [~,~,matRecordLog] = check_records91();
+    [~,~,tableIndexLog] = check_tables92();
+    tableIndexFile = fullfile(root,'09_data','assets','tables92.txt');
     recordFile = fullfile(root,'09_data','assets','records91.txt');
     if mode == "check"
+        published = fileread(tableIndexFile,'Encoding','UTF-8');
+        assert(strcmp(strrep(published,sprintf('\r\n'),newline),tableIndexLog), ...
+            '9.2 的回显与随书日志不一致。')
         published = fileread(recordFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),matRecordLog), ...
             '9.1 的回显与随书日志不一致。')
@@ -270,6 +275,7 @@ function check_part1(mode)
     writtenCount = 0;
     if mode == "write-logs"
         write_log(recordFile,matRecordLog)
+        write_log(tableIndexFile,tableIndexLog)
         write_log(objectsFile,objectsLog)
         write_log(plotFile,plotLog)
         write_log(layersFile,layersLog)

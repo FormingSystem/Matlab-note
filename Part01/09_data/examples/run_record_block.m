@@ -5,5 +5,8 @@ function raw = run_record_block(source)
     restoreFormat = onCleanup(@() format(oldFormat)); %#ok<NASGU>
     format short
     format loose
-    raw = strtrim(strrep(evalc(source),sprintf('\r\n'),newline));
+    raw = strrep(evalc(source),sprintf('\r\n'),newline);
+    % 保留每行的左侧缩进。对整段用 strtrim 会把矩阵首行单独拉向左边。
+    raw = regexprep(raw,'[ \t]+(?=\n|$)','');
+    raw = regexprep(raw,'^\n+|\n+$','');
 end
