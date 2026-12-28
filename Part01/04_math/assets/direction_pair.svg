@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">斜率相同，方向为什么相反？</title>
+  <desc id="desc">从原点指向 A(−4, 3) mm 和 B(4, −3) mm，两段位移长 5 mm，斜率都为 −3/4。atan2d(y,x) 先接收竖直分量，再接收水平分量。方向角分别约为 143.1301° 和 −36.8699°。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="66" y="93" font-size="53" font-weight="bold">斜率相同，方向为什么相反？</text>
+    <text x="1852" y="91" font-size="38" fill="#415e78" text-anchor="end">坐标单位为 mm，从正 x 轴量起，逆时针为正</text>
+    <path d="M68 139 L1852 139" fill="none" stroke="#b7ccda" stroke-width="3"/>
+    <path d="M1095 193 L1095 1014" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <!-- 纵横两轴均为每毫米 99 像素。角弧从正 x 轴出发，终点落在对应的射线上。 -->
+    <path d="M548 604 L152 604 L152 307 Z" fill="#fff1e8" opacity="0.82"/>
+    <path d="M152 307 L152 604" fill="none" stroke="#b24612" stroke-width="4" stroke-dasharray="13 10"/>
+    <path d="M152 307 L548 307" fill="none" stroke="#b24612" stroke-width="4" stroke-dasharray="13 10"/>
+    <path d="M548 604 L944 604 L944 901 Z" fill="#e7f6f3" opacity="0.82"/>
+    <path d="M944 901 L944 604" fill="none" stroke="#00756c" stroke-width="4" stroke-dasharray="13 10"/>
+    <path d="M944 901 L548 901" fill="none" stroke="#00756c" stroke-width="4" stroke-dasharray="13 10"/>
+    <path d="M55 604 L1033 604" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M1042 604 L1014 616 L1014 592 Z" fill="#25455f"/>
+    <path d="M548 1020 L548 188" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M548 179 L560 207 L536 207 Z" fill="#25455f"/>
+    <text x="1032" y="581" font-size="44" fill="#25455f" text-anchor="end" font-weight="bold">x</text>
+    <text x="573" y="208" font-size="44" fill="#25455f" font-weight="bold">y</text>
+    <circle cx="548" cy="604" r="8" fill="#25455f"/>
+    <text x="530" y="649" font-size="37" fill="#25455f" text-anchor="end">0</text>
+    <path d="M152 595 L152 613" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M251 595 L251 613" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M350 595 L350 613" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M449 595 L449 613" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M647 595 L647 613" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M746 595 L746 613" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M845 595 L845 613" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M944 595 L944 613" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M539 901 L557 901" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M539 802 L557 802" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M539 703 L557 703" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M539 505 L557 505" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M539 406 L557 406" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M539 307 L557 307" fill="none" stroke="#25455f" stroke-width="4"/>
+    <path d="M548 604 L152 307" fill="none" stroke="#b24612" stroke-width="7"/>
+    <path d="M152 307 L192 317 L172.8 342.6 Z" fill="#b24612"/>
+    <text x="152" y="656" font-size="38" fill="#b24612" text-anchor="middle" font-weight="bold">−4</text>
+    <text x="573" y="318" font-size="38" fill="#b24612" font-weight="bold">3</text>
+    <path d="M548 604 L944 901" fill="none" stroke="#00756c" stroke-width="7"/>
+    <path d="M944 901 L904 891 L923.2 865.4 Z" fill="#00756c"/>
+    <text x="944" y="581" font-size="38" fill="#00756c" text-anchor="middle" font-weight="bold">4</text>
+    <text x="523" y="912" font-size="38" fill="#00756c" text-anchor="end" font-weight="bold">−3</text>
+    <circle cx="548" cy="604" r="8" fill="#25455f"/>
+    <path d="M696 604 A148 148 0 0 0 442.643 500.058" stroke-width="6" fill="none" stroke="#b24612"/>
+    <path d="M429.6 515.2 L438.234 488.322 L454.903 502.68 Z" fill="#b24612"/>
+    <path d="M730 604 A182 182 0 0 1 704.698 696.574" stroke-width="6" fill="none" stroke="#00756c"/>
+    <path d="M693.6 713.2 L698.885 685.468 L717.183 697.681 Z" fill="#00756c"/>
+    <text x="391" y="382" font-size="38" fill="#b24612" text-anchor="middle" font-weight="bold">143.1301°</text>
+    <text x="826" y="701" font-size="38" fill="#00756c" text-anchor="middle" font-weight="bold">−36.8699°</text>
+    <text x="102" y="257" font-size="43" fill="#b24612" font-weight="bold">A (−4, 3)</text>
+    <text x="999" y="984" font-size="43" fill="#00756c" text-anchor="end" font-weight="bold">B (4, −3)</text>
+    <text x="1160" y="252" font-size="46" font-weight="bold">先传 y，再传 x</text>
+    <text x="1160" y="332" font-size="51" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace">atan2d(y,x)</text>
+    <text x="1160" y="435" font-size="43" fill="#b24612" font-weight="bold">指向 A，逆时针</text>
+    <text x="1160" y="519" font-size="43" font-family="Consolas, DejaVu Sans Mono, monospace">atan2d(3,-4)</text>
+    <text x="1540" y="519" font-size="43" fill="#b24612" font-weight="bold">≈ 143.1301°</text>
+    <text x="1160" y="586" font-size="39" fill="#415e78">斜率  3 / (−4) = −0.75</text>
+    <text x="1160" y="688" font-size="43" fill="#00756c" font-weight="bold">指向 B，顺时针</text>
+    <text x="1160" y="772" font-size="43" font-family="Consolas, DejaVu Sans Mono, monospace">atan2d(-3,4)</text>
+    <text x="1540" y="772" font-size="43" fill="#00756c" font-weight="bold">≈ −36.8699°</text>
+    <text x="1160" y="839" font-size="39" fill="#415e78">斜率  (−3) / 4 = −0.75</text>
+    <path d="M1160 621 L1845 621" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <path d="M1160 880 L1845 880" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <text x="1160" y="949" font-size="37" font-weight="bold">两段位移都长 5 mm，方向相差 180°。</text>
+    <text x="1160" y="1014" font-size="37" fill="#415e78">只知道斜率，无法区分这两个方向。</text>
+  </g>
+</svg>

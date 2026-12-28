@@ -1,0 +1,120 @@
+4.1　公式转写
+MATLAB R2026b (win64)
+
+【01】例 4.1　第一次代入
+q =
+     2
+other =
+     2
+
+【02】例 4.1　只改分母中的一项
+q =
+     1
+other =
+     4
+back =
+     4    16
+
+【03】连除和分母里的商
+chain =
+     2
+product =
+     2
+nested =
+     8
+
+【04】负号、底数与连续幂
+negative =
+    -4
+square =
+     4
+chain =
+    64
+tower =
+   512
+
+【05】整个商作底数，和作指数
+whole =
+    64
+denOnly =
+     1
+addLast =
+     6
+
+【06】根号横线的终点
+both =
+     5
+first =
+    19
+
+【07】乘积、变量名与位置
+product =
+    12
+joined =
+     9
+second =
+    11
+twice =
+     6
+
+【08】把内层结果交给外层
+sample =
+    -9
+magnitude =
+     9
+root =
+     3
+direct =
+     3
+
+【09】两笔电压的均方根
+squares =
+     1    49
+meanSquare =
+    25
+level =
+     5
+direct =
+     5
+
+【10】只重算最后一行够吗
+stale =
+     5
+meanSquare =
+    49
+before =
+     5
+level =
+     7
+check =
+    98
+
+【边界】先平方再开方会丢掉什么
+squared =
+     0
+viaRoot =
+     0
+magnitude =
+  1.0000e-200
+
+【R1】平方的底数
+p =
+    0.5000
+other =
+     1
+【R2】取值和开方的次序
+a =
+     3
+b =
+     9
+【P1】两点间的斜率
+slope =
+     2
+check =
+     8
+【P2】共用同一个分母
+first =
+    0.5000    0.5000
+second =
+    0.2000    0.4000
+FORMULA_OK sections=10

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">A(:) 怎样把三行两列排成一列？</title>
+  <desc id="desc">示例数组 A 的每行是一帧。沿甲通道从上向下依次读到 10、11、12 mV，再回到乙通道顶端，依次读到 24、28、31 mV。圆圈内是线性下标。第 4 项在第 1 行第 2 列，第 6 项在第 3 行第 2 列。</desc>
+  <rect width="1920" height="1080" fill="#fafcfd"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#173653">
+    <text x="960" y="89" font-size="57" font-weight="700">A(:) 怎样把三行两列排成一列？</text>
+    <text x="960" y="164" font-size="40">圈内是线性下标，右边的粗体数是读数（mV）。沿箭头从上到下读完一列，再换列。</text>
+
+    <!-- 每格的圆圈是位置，右边的数是该位置上的值。 -->
+    <g font-size="42" font-weight="700">
+      <text x="156" y="269" font-family="Consolas, monospace" font-size="52">A</text>
+      <text x="393" y="269" fill="#124e7b">第 1 列 · 甲</text>
+      <text x="837" y="269" fill="#00645a">第 2 列 · 乙</text>
+    </g>
+    <g font-size="40">
+      <text x="156" y="395">第 1 帧</text>
+      <text x="156" y="575">第 2 帧</text>
+      <text x="156" y="755">第 3 帧</text>
+    </g>
+    <g fill="#e0effa">
+      <rect x="263" y="316" width="260" height="128" rx="10"/>
+      <rect x="263" y="496" width="260" height="128" rx="10"/>
+      <rect x="263" y="676" width="260" height="128" rx="10"/>
+    </g>
+    <g fill="#daf3ed">
+      <rect x="707" y="316" width="260" height="128" rx="10"/>
+      <rect x="707" y="496" width="260" height="128" rx="10"/>
+      <rect x="707" y="676" width="260" height="128" rx="10"/>
+    </g>
+    <g fill="#124e7b">
+      <circle cx="334" cy="380" r="40"/>
+      <circle cx="334" cy="560" r="40"/>
+      <circle cx="334" cy="740" r="40"/>
+      <path d="M330 426h8v60h13l-17 26-17-26h13z M330 606h8v60h13l-17 26-17-26h13z"/>
+    </g>
+    <g fill="#00645a">
+      <circle cx="778" cy="380" r="40"/>
+      <circle cx="778" cy="560" r="40"/>
+      <circle cx="778" cy="740" r="40"/>
+      <path d="M774 426h8v60h13l-17 26-17-26h13z M774 606h8v60h13l-17 26-17-26h13z"/>
+    </g>
+    <g font-family="Consolas, monospace" font-size="48" fill="white" font-weight="700">
+      <text x="334" y="397">1</text><text x="778" y="397">4</text>
+      <text x="334" y="577">2</text><text x="778" y="577">5</text>
+      <text x="334" y="757">3</text><text x="778" y="757">6</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="66" font-weight="700">
+      <text x="458" y="402">10</text><text x="902" y="402">24</text>
+      <text x="458" y="582">11</text><text x="902" y="582">28</text>
+      <text x="458" y="762">12</text><text x="902" y="762">31</text>
+    </g>
+    <!-- 读完第一列，沿列间空白回到第二列的首行。 -->
+    <path d="M334 789v41q0 32 32 32h217q32 0 32-32V412q0-32 32-32h60" fill="none" stroke="#b6520b" stroke-width="9"/>
+    <path d="M700 362l30 18-30 18z M597 657l18-30 18 30z" fill="#b6520b"/>
+    <rect x="548" y="505" width="134" height="82" fill="#fafcfd"/>
+    <text x="615" y="560" font-size="40" font-weight="700" fill="#a14407">换列</text>
+
+    <!-- 右侧只有方括号内的六个值属于 A(:) 的结果。 -->
+    <path d="M1000 555h79v-14l28 19-28 19v-14h-79z" fill="#49667f"/>
+    <g font-size="40" font-weight="700">
+      <text x="1235" y="269">线性下标</text>
+      <text x="1427" y="269" font-family="Consolas, monospace" font-size="48">A(:)</text>
+      <text x="1680" y="269">原表中的位置</text>
+    </g>
+    <g fill="#124e7b">
+      <circle cx="1235" cy="356" r="34"/>
+      <circle cx="1235" cy="448" r="34"/>
+      <circle cx="1235" cy="540" r="34"/>
+    </g>
+    <g fill="#00645a">
+      <circle cx="1235" cy="632" r="34"/>
+      <circle cx="1235" cy="724" r="34"/>
+      <circle cx="1235" cy="816" r="34"/>
+    </g>
+    <g font-family="Consolas, monospace" font-size="42" fill="white" font-weight="700">
+      <text x="1235" y="371">1</text>
+      <text x="1235" y="463">2</text>
+      <text x="1235" y="555">3</text>
+      <text x="1235" y="647">4</text>
+      <text x="1235" y="739">5</text>
+      <text x="1235" y="831">6</text>
+    </g>
+    <path d="M1386 312h-32v548h32m82 0h32V312h-32" fill="none" stroke="#173653" stroke-width="6"/>
+    <g font-family="Consolas, monospace" font-size="56" font-weight="700">
+      <text x="1427" y="375">10</text>
+      <text x="1427" y="467">11</text>
+      <text x="1427" y="559">12</text>
+      <text x="1427" y="651">24</text>
+      <text x="1427" y="743">28</text>
+      <text x="1427" y="835">31</text>
+    </g>
+    <g font-family="Consolas, monospace" font-size="47">
+      <text x="1680" y="372">A(1,1)</text>
+      <text x="1680" y="464">A(2,1)</text>
+      <text x="1680" y="556">A(3,1)</text>
+      <text x="1680" y="648">A(1,2)</text>
+      <text x="1680" y="740">A(2,2)</text>
+      <text x="1680" y="832">A(3,2)</text>
+    </g>
+    <rect x="91" y="925" width="1738" height="106" rx="10" fill="#173653"/>
+    <text x="960" y="994" fill="white" font-size="42" font-weight="600">A(4) 和 A(1,2) 都读出 24 mV。　A(6) 和 A(3,2) 都读出 31 mV。</text>
+  </g>
+</svg>

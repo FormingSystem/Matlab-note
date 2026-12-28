@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">在正负两个中点比较四个取整函数</title>
+  <desc id="desc">横轴每格为 1。两个输入分别为 −2.5 和 2.5。向零取整 fix 得 −2 和 2。向下取整 floor 得 −3 和 2。向上取整 ceil 得 −2 和 3。就近取整 round 默认在正中间选择离零较远的整数，得 −3 和 3。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="66" y="93" text-anchor="start" font-size="52" font-weight="bold">恰在两个整数中间，各函数选哪一个？</text>
+    <text x="1852" y="91" font-size="43" text-anchor="end" fill="#28569b" font-weight="bold">选取 x 中的 −2.5 和 2.5</text>
+    <path d="M68 139 H1852" stroke="#b7ccda" stroke-width="3" fill="none"/>
+
+    <!-- 每格 248 px，原点在 960，两条虚线从输入一直对齐到各行圆点。 -->
+    <text x="340" y="215" text-anchor="middle" font-size="47" fill="#28569b" font-weight="bold">−2.5</text>
+    <path d="M340 237 V856" stroke="#28569b" stroke-width="3" fill="none" stroke-dasharray="10 13"/>
+    <text x="1580" y="215" text-anchor="middle" font-size="47" fill="#28569b" font-weight="bold">2.5</text>
+    <path d="M1580 237 V856" stroke="#28569b" stroke-width="3" fill="none" stroke-dasharray="10 13"/>
+    <path d="M106 260 H1780" stroke="#183552" stroke-width="4" fill="none"/>
+    <path d="M1803 260 l-29 -16 v32 Z" fill="#183552"/>
+    <text x="1846" y="275" text-anchor="middle" font-size="46" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">x</text>
+    <path d="M216 245 V277" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="216" y="326" text-anchor="middle" font-size="40">−3</text>
+    <path d="M216 350 V873" stroke="#ccdce9" stroke-width="3" fill="none"/>
+    <path d="M464 245 V277" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="464" y="326" text-anchor="middle" font-size="40">−2</text>
+    <path d="M464 350 V873" stroke="#ccdce9" stroke-width="3" fill="none"/>
+    <path d="M712 245 V277" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="712" y="326" text-anchor="middle" font-size="40">−1</text>
+    <path d="M960 245 V277" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="960" y="326" text-anchor="middle" font-size="40">0</text>
+    <path d="M1208 245 V277" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="1208" y="326" text-anchor="middle" font-size="40">1</text>
+    <path d="M1456 245 V277" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="1456" y="326" text-anchor="middle" font-size="40">2</text>
+    <path d="M1456 350 V873" stroke="#ccdce9" stroke-width="3" fill="none"/>
+    <path d="M1704 245 V277" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="1704" y="326" text-anchor="middle" font-size="40">3</text>
+    <path d="M1704 350 V873" stroke="#ccdce9" stroke-width="3" fill="none"/>
+    <circle cx="340" cy="260" r="14" fill="#28569b"/>
+    <circle cx="1580" cy="260" r="14" fill="#28569b"/>
+    <path d="M68 478 H1852" stroke="#d7e2ec" stroke-width="2" fill="none"/>
+    <path d="M68 614 H1852" stroke="#d7e2ec" stroke-width="2" fill="none"/>
+    <path d="M68 750 H1852" stroke="#d7e2ec" stroke-width="2" fill="none"/>
+
+    <g id="fix">
+    <text x="933" y="426" text-anchor="end" font-size="48" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">fix(x)</text>
+    <text x="1004" y="425" text-anchor="start" font-size="42">向零取整</text>
+    <path d="M340 410 H443" stroke="#00756c" stroke-width="9" fill="none"/>
+    <circle cx="340" cy="410" r="13" fill="#28569b"/>
+    <path d="M464 410 l-29 -16 v32 Z" fill="#00756c"/>
+    <text x="524" y="427" text-anchor="middle" font-size="49" fill="#00756c" font-weight="bold">−2</text>
+    <path d="M1580 410 H1477" stroke="#00756c" stroke-width="9" fill="none"/>
+    <circle cx="1580" cy="410" r="13" fill="#28569b"/>
+    <path d="M1456 410 l29 -16 v32 Z" fill="#00756c"/>
+    <text x="1396" y="427" text-anchor="middle" font-size="49" fill="#00756c" font-weight="bold">2</text>
+    </g>
+
+    <g id="floor">
+    <text x="933" y="562" text-anchor="end" font-size="48" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">floor(x)</text>
+    <text x="1004" y="561" text-anchor="start" font-size="42">向负无穷取整</text>
+    <path d="M340 546 H237" stroke="#00756c" stroke-width="9" fill="none"/>
+    <circle cx="340" cy="546" r="13" fill="#28569b"/>
+    <path d="M216 546 l29 -16 v32 Z" fill="#00756c"/>
+    <text x="156" y="563" text-anchor="middle" font-size="49" fill="#00756c" font-weight="bold">−3</text>
+    <path d="M1580 546 H1477" stroke="#00756c" stroke-width="9" fill="none"/>
+    <circle cx="1580" cy="546" r="13" fill="#28569b"/>
+    <path d="M1456 546 l29 -16 v32 Z" fill="#00756c"/>
+    <text x="1396" y="563" text-anchor="middle" font-size="49" fill="#00756c" font-weight="bold">2</text>
+    </g>
+
+    <g id="ceil">
+    <text x="933" y="698" text-anchor="end" font-size="48" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">ceil(x)</text>
+    <text x="1004" y="697" text-anchor="start" font-size="42">向正无穷取整</text>
+    <path d="M340 682 H443" stroke="#00756c" stroke-width="9" fill="none"/>
+    <circle cx="340" cy="682" r="13" fill="#28569b"/>
+    <path d="M464 682 l-29 -16 v32 Z" fill="#00756c"/>
+    <text x="524" y="699" text-anchor="middle" font-size="49" fill="#00756c" font-weight="bold">−2</text>
+    <path d="M1580 682 H1683" stroke="#00756c" stroke-width="9" fill="none"/>
+    <circle cx="1580" cy="682" r="13" fill="#28569b"/>
+    <path d="M1704 682 l-29 -16 v32 Z" fill="#00756c"/>
+    <text x="1764" y="699" text-anchor="middle" font-size="49" fill="#00756c" font-weight="bold">3</text>
+    </g>
+
+    <g id="round">
+    <text x="933" y="834" text-anchor="end" font-size="48" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold">round(x)</text>
+    <text x="1004" y="833" text-anchor="start" font-size="42">就近取整</text>
+    <path d="M340 818 H237" stroke="#00756c" stroke-width="9" fill="none"/>
+    <circle cx="340" cy="818" r="13" fill="#28569b"/>
+    <path d="M216 818 l29 -16 v32 Z" fill="#00756c"/>
+    <text x="156" y="835" text-anchor="middle" font-size="49" fill="#00756c" font-weight="bold">−3</text>
+    <path d="M1580 818 H1683" stroke="#00756c" stroke-width="9" fill="none"/>
+    <circle cx="1580" cy="818" r="13" fill="#28569b"/>
+    <path d="M1704 818 l-29 -16 v32 Z" fill="#00756c"/>
+    <text x="1764" y="835" text-anchor="middle" font-size="49" fill="#00756c" font-weight="bold">3</text>
+    </g>
+    <path d="M68 916 H1852" stroke="#b7ccda" stroke-width="3" fill="none"/>
+    <text x="67" y="1008" text-anchor="start" font-size="42">圆点表示输入，箭头指向取整结果。</text>
+    <text x="1850" y="1008" text-anchor="end" font-size="42" fill="#28569b" font-weight="bold">遇到中点时，round 默认选离零较远的整数。</text>
+  </g>
+</svg>

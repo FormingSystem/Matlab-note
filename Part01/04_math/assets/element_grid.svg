@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">一列与一行逐元素相乘，六个积怎样排列？</title>
+  <desc id="desc">x = [2 4 7] 是行向量，g = [3; 5] 是列向量。计算 G = g .* x 时，按行号选 g 的元素，按列号选 x 的元素。G 的第一行是 6、12、21，第二行是 10、20、35。第 2 行第 3 列取 g(2) 的 5 和 x(3) 的 7，相乘得 35。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="66" y="93" font-size="53" font-weight="bold">一列与一行逐元素相乘，六个积怎样排列？</text>
+    <text x="1852" y="91" font-size="48" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="end">G = g .* x</text>
+    <path d="M68 139 H1852" stroke="#b7ccda" stroke-width="3"/>
+    <path d="M1230 187 V1006" stroke="#d3dfe8" stroke-width="3"/>
+
+    <!-- 列标题来自 x，行标题来自 g。浅色带标出两项输入所影响的列和行。 -->
+    <g font-family="Consolas, DejaVu Sans Mono, monospace" font-size="46" font-weight="bold" text-anchor="middle">
+      <text x="765" y="236" fill="#00756c">x = [2 4 7]</text>
+      <text x="198" y="341" fill="#b24612">g = [3; 5]</text>
+    </g>
+    <g fill="none" stroke-width="4">
+      <path d="M360 286 V265 H1170 V286" stroke="#00756c"/>
+      <path d="M62 421 H41 V861 H62" stroke="#b24612"/>
+    </g>
+    <rect x="900" y="290" width="270" height="351" rx="12" fill="#e5f4f2"/>
+    <rect x="65" y="641" width="835" height="220" rx="12" fill="#fff1e8"/>
+    <rect x="900" y="641" width="270" height="220" fill="#e6efff"/>
+    <g font-family="Consolas, DejaVu Sans Mono, monospace" font-size="41" text-anchor="middle">
+      <g fill="#00756c">
+        <text x="495" y="344">x(1) = 2</text>
+        <text x="765" y="344">x(2) = 4</text>
+        <text x="1035" y="344" font-weight="bold">x(3) = 7</text>
+      </g>
+      <g fill="#b24612">
+        <text x="185" y="546">g(1) = 3</text>
+        <text x="185" y="766" font-weight="bold">g(2) = 5</text>
+      </g>
+    </g>
+    <g fill="#00756c">
+      <path d="M492 365 h6 v24 h10 l-13 24 -13 -24 h10 Z M762 365 h6 v24 h10 l-13 24 -13 -24 h10 Z M1032 365 h6 v24 h10 l-13 24 -13 -24 h10 Z"/>
+    </g>
+    <g fill="#b24612">
+      <path d="M290 528 h38 v-10 l24 13 -24 13 v-10 h-38 Z M290 748 h38 v-10 l24 13 -24 13 v-10 h-38 Z"/>
+    </g>
+    <path d="M360 421 H1170 V861 H360 Z M630 421 V861 M900 421 V861 M360 641 H1170" fill="none" stroke="#a1bacc" stroke-width="4"/>
+    <rect x="900" y="641" width="270" height="220" fill="none" stroke="#28569b" stroke-width="7"/>
+    <g text-anchor="middle" font-size="43">
+      <text x="495" y="505">3 × 2</text>
+      <text x="765" y="505">3 × 4</text>
+      <text x="1035" y="505">3 × 7</text>
+      <text x="495" y="725">5 × 2</text>
+      <text x="765" y="725">5 × 4</text>
+      <text x="1035" y="725" font-weight="bold" fill="#28569b">5 × 7</text>
+      <g font-size="62" font-weight="bold">
+        <text x="495" y="593">6</text>
+        <text x="765" y="593">12</text>
+        <text x="1035" y="593">21</text>
+        <text x="495" y="813">10</text>
+        <text x="765" y="813">20</text>
+        <text x="1035" y="813" fill="#28569b">35</text>
+      </g>
+    </g>
+    <text x="71" y="973" font-size="40">结果 G</text>
+    <text x="765" y="974" text-anchor="middle" font-size="49" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace">[6 12 21; 10 20 35]</text>
+
+    <text x="1281" y="237" font-size="43" font-weight="bold">先看两个输入的尺寸</text>
+    <g font-size="40">
+      <text x="1281" y="318" fill="#b24612">g 是 2 × 1，给出两行。</text>
+      <text x="1281" y="393" fill="#00756c">x 是 1 × 3，给出三列。</text>
+      <text x="1281" y="468">G 的尺寸是 2 × 3。</text>
+    </g>
+    <path d="M1281 521 H1852" stroke="#d3dfe8" stroke-width="3"/>
+    <text x="1281" y="608" font-size="44" font-weight="bold" fill="#28569b">再找 G(2,3)</text>
+    <g font-size="40">
+      <text x="1281" y="695" fill="#b24612">第 2 行取 g(2)，值为 5。</text>
+      <text x="1281" y="774" fill="#00756c">第 3 列取 x(3)，值为 7。</text>
+    </g>
+    <text x="1281" y="868" font-size="45" font-family="Consolas, DejaVu Sans Mono, monospace">g(2) * x(3)</text>
+    <text x="1281" y="977" font-size="56" font-weight="bold" fill="#28569b">5 × 7 = 35</text>
+  </g>
+</svg>

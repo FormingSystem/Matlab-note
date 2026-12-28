@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">取共轭和取负号，点分别移到哪里？</title>
+  <desc id="desc">复平面中，实轴向右，虚轴向上。原数 z 对应点 (−4, 3)。共轭点 (−4, −3) 与它关于实轴对称，负数对应的点 (4, −3) 与它关于原点对称。三个点到原点的距离都是 5。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="66" y="93" font-size="53" font-weight="bold">取共轭和取负号，点分别移到哪里？</text>
+    <text x="1852" y="91" font-size="38" fill="#415e78" text-anchor="end">横轴读实部，纵轴读虚部</text>
+    <path d="M68 139 H1852" fill="none" stroke="#b7ccda" stroke-width="3"/>
+    <path d="M1095 193 V1014" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <!-- 复数 a + bi 对应 (548 + 96a, 600 − 96b)。 -->
+    <path d="M548 600 H164 V312 Z" fill="#e5f4f2"/>
+    <path d="M548 600 H164 V888 Z" fill="#fff1e8"/>
+    <path d="M548 600 H932 V888 Z" fill="#eaf0fb"/>
+    <g fill="none" stroke-width="4" stroke-dasharray="12 9">
+      <path d="M548 312 H164 V600" stroke="#00756c"/>
+      <path d="M164 600 V888 H548" stroke="#b24612"/>
+      <path d="M548 888 H932 V600" stroke="#28569b"/>
+    </g>
+    <g stroke="#25455f" fill="none" stroke-width="4">
+      <path d="M55 600 H1033 M548 1020 V188"/>
+      <path d="M164 590 v20 M260 592 v16 M356 592 v16 M452 592 v16 M644 592 v16 M740 592 v16 M836 592 v16 M932 590 v20"/>
+      <path d="M538 312 h20 M540 408 h16 M540 504 h16 M540 696 h16 M540 792 h16 M538 888 h20"/>
+    </g>
+    <g fill="#25455f" font-size="38">
+      <path d="M1042 600 l-28 12 v-24 Z M548 179 l12 28 h-24 Z"/>
+      <text x="1032" y="577" font-size="44" text-anchor="end" font-weight="bold">Re</text>
+      <text x="573" y="208" font-size="44" font-weight="bold">Im</text>
+      <text x="143" y="647" text-anchor="end">−4</text>
+      <text x="948" y="647">4</text>
+      <text x="570" y="325">3</text>
+      <text x="570" y="935">−3</text>
+      <text x="570" y="580">0</text>
+    </g>
+    <g fill="none" stroke-width="7">
+      <path d="M548 600 L164 312" stroke="#00756c"/>
+      <path d="M548 600 L164 888" stroke="#b24612"/>
+      <path d="M548 600 L932 888" stroke="#28569b"/>
+    </g>
+    <circle cx="548" cy="600" r="8" fill="#25455f"/>
+    <g stroke="#fff" stroke-width="4">
+      <circle cx="164" cy="312" r="15" fill="#00756c"/>
+      <path d="M164 867 l21 21 -21 21 -21 -21 Z" fill="#b24612"/>
+      <rect x="918" y="874" width="28" height="28" fill="#28569b"/>
+    </g>
+    <g font-size="43" font-weight="bold">
+      <text x="87" y="263" fill="#00756c">z = −4 + 3i</text>
+      <text x="69" y="968" fill="#b24612">conj(z) = −4 − 3i</text>
+      <text x="987" y="968" fill="#28569b" text-anchor="end">−z = 4 − 3i</text>
+    </g>
+    <g stroke="#fff" stroke-width="4">
+      <circle cx="1176" cy="233" r="15" fill="#00756c"/>
+      <path d="M1176 426 l21 21 -21 21 -21 -21 Z" fill="#b24612"/>
+      <rect x="1162" y="660" width="28" height="28" fill="#28569b"/>
+    </g>
+    <g font-size="44" font-weight="bold">
+      <text x="1218" y="248" fill="#00756c">原数在左上方</text>
+      <text x="1218" y="462" fill="#b24612">取共轭，关于实轴对称</text>
+      <text x="1218" y="689" fill="#28569b">取负号，关于原点对称</text>
+    </g>
+    <g font-family="Consolas, DejaVu Sans Mono, monospace" font-size="46">
+      <text x="1160" y="322">z = complex(-4,3)</text>
+      <text x="1160" y="536">conj(z)</text>
+      <text x="1160" y="764">-z</text>
+    </g>
+    <g font-size="40">
+      <text x="1160" y="386">从原点向左 4，再向上 3。</text>
+      <text x="1160" y="601">实部仍为 −4，虚部变为 −3。</text>
+      <text x="1160" y="829">实部变为 4，虚部变为 −3。</text>
+    </g>
+    <path d="M1160 878 H1845" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <text x="1160" y="949" font-size="41" font-weight="bold">三点到原点的距离都是 5。</text>
+    <text x="1160" y="1015" font-size="38" fill="#415e78">要分清下面两点，查实部的符号。</text>
+  </g>
+</svg>

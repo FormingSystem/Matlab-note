@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">按列找到的第一项，来自最早达标的那一帧吗？</title>
+  <desc id="desc">四帧电压按时间顺序分行，甲、乙两路分列。原表 A = [0 8; 7 2; 3 9; 6 1]，单位 mV。标记 M = A &gt;= 6 得 [0 1; 1 0; 0 1; 1 0]。按列读取，find(M) 返回线性下标 [2; 4; 5; 7]，A(M) 返回读数 [7; 6; 8; 9]。第一项是第 2 帧甲通道的 7 mV。按时间看，早在第 1 帧，乙通道就已达到 8 mV。</desc>
+  <rect width="1920" height="1080" fill="#fafcfd"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#173653">
+    <text x="960" y="88" font-size="57" font-weight="700">按列找到的第一项，来自最早达标的那一帧吗？</text>
+    <text x="960" y="162" font-size="40">每行是一帧，按时间从上到下排列。圈内是线性下标，读数达到或超过 6 mV 的格子标为 1。</text>
+
+    <!-- 原表的行表示时间，列表示通道，圆圈不属于 A 的数值。 -->
+    <g id="samples">
+      <text x="303" y="253" font-size="46" font-weight="700">原表 A（mV）</text>
+      <g font-size="40" font-weight="700">
+        <text x="107" y="333">帧号</text>
+        <text x="275" y="333" fill="#124e7b">甲</text>
+        <text x="470" y="333" fill="#00645a">乙</text>
+      </g>
+      <g font-family="Consolas, monospace" font-size="47">
+        <text x="107" y="430">1</text>
+        <text x="107" y="548">2</text>
+        <text x="107" y="666">3</text>
+        <text x="107" y="784">4</text>
+      </g>
+      <g fill="#eef2f5">
+        <rect x="185" y="370" width="180" height="88" rx="10"/>
+        <rect x="185" y="606" width="180" height="88" rx="10"/>
+        <rect x="380" y="488" width="180" height="88" rx="10"/>
+        <rect x="380" y="724" width="180" height="88" rx="10"/>
+      </g>
+      <g fill="#dfedfc">
+        <rect x="185" y="488" width="180" height="88" rx="10"/>
+        <rect x="185" y="724" width="180" height="88" rx="10"/>
+      </g>
+      <g fill="#daf3ed">
+        <rect x="380" y="370" width="180" height="88" rx="10"/>
+        <rect x="380" y="606" width="180" height="88" rx="10"/>
+      </g>
+      <g fill="#566a7b">
+        <circle cx="234" cy="414" r="32"/>
+        <circle cx="234" cy="650" r="32"/>
+        <circle cx="429" cy="532" r="32"/>
+        <circle cx="429" cy="768" r="32"/>
+      </g>
+      <g fill="#124e7b">
+        <circle cx="234" cy="532" r="32"/>
+        <circle cx="234" cy="768" r="32"/>
+      </g>
+      <g fill="#00645a">
+        <circle cx="429" cy="414" r="32"/>
+        <circle cx="429" cy="650" r="32"/>
+      </g>
+      <g id="linear-indices" font-family="Consolas, monospace" font-size="44" font-weight="700" fill="white">
+        <text x="234" y="429">1</text><text x="429" y="429">5</text>
+        <text x="234" y="547">2</text><text x="429" y="547">6</text>
+        <text x="234" y="665">3</text><text x="429" y="665">7</text>
+        <text x="234" y="783">4</text><text x="429" y="783">8</text>
+      </g>
+      <g id="voltage" font-family="Consolas, monospace" font-size="58" font-weight="700" fill="#566a7b">
+        <text x="313" y="434">0</text><text x="508" y="434" fill="#00645a">8</text>
+        <text x="313" y="552" fill="#124e7b">7</text><text x="508" y="552">2</text>
+        <text x="313" y="670">3</text><text x="508" y="670" fill="#00645a">9</text>
+        <text x="313" y="788" fill="#124e7b">6</text><text x="508" y="788">1</text>
+      </g>
+    </g>
+
+    <!-- 先逐格比较，再沿列方向读取真值对应的下标。 -->
+    <path d="M585 588h45v-13l28 18-28 18v-13h-45z" fill="#49667f"/>
+    <g id="logical-mask">
+      <text x="895" y="253" font-family="Consolas, monospace" font-size="51" font-weight="700">M = A &gt;= 6</text>
+      <g font-size="40" font-weight="700">
+        <text x="759" y="333" fill="#124e7b">先读甲</text>
+        <text x="1031" y="333" fill="#00645a">再读乙</text>
+      </g>
+      <g fill="#eef2f5">
+        <rect x="687" y="373" width="144" height="82" rx="10"/>
+        <rect x="687" y="609" width="144" height="82" rx="10"/>
+        <rect x="959" y="491" width="144" height="82" rx="10"/>
+        <rect x="959" y="727" width="144" height="82" rx="10"/>
+      </g>
+      <g fill="#124e7b">
+        <rect x="687" y="491" width="144" height="82" rx="10"/>
+        <rect x="687" y="727" width="144" height="82" rx="10"/>
+        <path d="M755 459h8v10h10l-14 18-14-18h10z M755 577h8v10h10l-14 18-14-18h10z M755 695h8v10h10l-14 18-14-18h10z"/>
+      </g>
+      <g fill="#00645a">
+        <rect x="959" y="373" width="144" height="82" rx="10"/>
+        <rect x="959" y="609" width="144" height="82" rx="10"/>
+        <path d="M1027 459h8v10h10l-14 18-14-18h10z M1027 577h8v10h10l-14 18-14-18h10z M1027 695h8v10h10l-14 18-14-18h10z"/>
+      </g>
+      <g id="flags" font-family="Consolas, monospace" font-size="56" font-weight="700" fill="white">
+        <text x="759" y="433" fill="#566a7b">0</text><text x="1031" y="433">1</text>
+        <text x="759" y="551">1</text><text x="1031" y="551" fill="#566a7b">0</text>
+        <text x="759" y="669" fill="#566a7b">0</text><text x="1031" y="669">1</text>
+        <text x="759" y="787">1</text><text x="1031" y="787" fill="#566a7b">0</text>
+      </g>
+      <path d="M759 816v8q0 24 24 24h88q24 0 24-24V650 M895 579V438q0-24 24-24h11" fill="none" stroke="#b6520b" stroke-width="8"/>
+      <path d="M926 398l26 16-26 16z M879 738l16-25 16 25z" fill="#b6520b"/>
+      <text x="895" y="628" font-size="39" font-weight="700" fill="#a14407">换列</text>
+    </g>
+
+    <!-- 位置和数值各自形成一个列向量，最右列只用于反查。 -->
+    <path d="M1130 588h45v-13l28 18-28 18v-13h-45z" fill="#49667f"/>
+    <g id="matches">
+      <g font-family="Consolas, monospace" font-size="46" font-weight="700">
+        <text x="1307" y="253">k = find(M)</text>
+        <text x="1536" y="253">A(M)</text>
+      </g>
+      <text x="1744" y="253" font-size="44" font-weight="700">原位置</text>
+      <g font-size="38">
+        <text x="1320" y="333">线性下标</text>
+        <text x="1536" y="333">读数（mV）</text>
+        <text x="1744" y="333">帧与通道</text>
+      </g>
+      <rect x="1232" y="362" width="630" height="222" rx="12" fill="#dfedfc"/>
+      <rect x="1232" y="598" width="630" height="222" rx="12" fill="#daf3ed"/>
+      <path d="M1257 473h580 M1257 709h580" fill="none" stroke="#ffffff" stroke-width="4"/>
+      <g fill="#124e7b">
+        <circle cx="1320" cy="414" r="35"/>
+        <circle cx="1320" cy="532" r="35"/>
+      </g>
+      <g fill="#00645a">
+        <circle cx="1320" cy="650" r="35"/>
+        <circle cx="1320" cy="768" r="35"/>
+      </g>
+      <g id="k" font-family="Consolas, monospace" font-size="48" font-weight="700" fill="white">
+        <text x="1320" y="430">2</text>
+        <text x="1320" y="548">4</text>
+        <text x="1320" y="666">5</text>
+        <text x="1320" y="784">7</text>
+      </g>
+      <path d="M1503 381h-18v420h18 M1569 381h18v420h-18" fill="none" stroke="#173653" stroke-width="6"/>
+      <g id="selected-voltage" font-family="Consolas, monospace" font-size="58" font-weight="700">
+        <text x="1536" y="434">7</text>
+        <text x="1536" y="552">6</text>
+        <text x="1536" y="670">8</text>
+        <text x="1536" y="788">9</text>
+      </g>
+      <g id="source" font-size="39" font-weight="700">
+        <text x="1744" y="428" fill="#124e7b">第 2 帧·甲</text>
+        <text x="1744" y="546" fill="#124e7b">第 4 帧·甲</text>
+        <text x="1744" y="664" fill="#00645a">第 1 帧·乙</text>
+        <text x="1744" y="782" fill="#00645a">第 3 帧·乙</text>
+      </g>
+    </g>
+
+    <g id="two-orders" fill="white">
+      <rect x="58" y="886" width="884" height="151" rx="14" fill="#124e7b"/>
+      <rect x="978" y="886" width="884" height="151" rx="14" fill="#00645a"/>
+      <g font-size="43" font-weight="700">
+        <text x="500" y="947">按列查找，第一项的下标是 2</text>
+        <text x="1420" y="947">按时间查找，最早达标的是第 1 帧</text>
+      </g>
+      <g font-size="40">
+        <text x="500" y="1009">第 2 帧的甲通道，A(2,1) = 7 mV</text>
+        <text x="1420" y="1009">第 1 帧的乙通道，A(1,2) = 8 mV</text>
+      </g>
+    </g>
+  </g>
+</svg>

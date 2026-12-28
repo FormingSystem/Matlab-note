@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">同一个元素能让两项检查都为真吗？</title>
+  <desc id="desc">对 z = [2 -Inf NaN complex(Inf,NaN)] 按元素检查。isfinite(z) 得 [1 0 0 0]，isinf(z) 得 [0 1 0 1]，isnan(z) 得 [0 0 1 1]。第 4 项的实部为 Inf，虚部为 NaN，所以后两项检查在同一位置都返回真。每行的 1 和 0 是逻辑标记，原数保留在 z 中。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="66" y="93" font-size="53" font-weight="bold">同一个元素能让两项检查都为真吗？</text>
+    <text x="1852" y="91" font-size="44" font-family="Consolas, DejaVu Sans Mono, monospace" font-weight="bold" text-anchor="end">z = [2 -Inf NaN complex(Inf,NaN)]</text>
+    <path d="M68 139 H1852" stroke="#b7ccda" stroke-width="3"/>
+
+    <!-- 每列沿用同一输入位置。前两行列出分量，末三行只给出逻辑值。 -->
+    <rect x="1542" y="171" width="242" height="706" rx="10" fill="#e6efff"/>
+    <g font-size="40" font-weight="bold">
+      <text x="80" y="228">函数调用</text>
+      <text x="407" y="228">逐元素操作</text>
+      <g font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="middle" font-size="45">
+        <text x="937" y="228">z(1)</text>
+        <text x="1179" y="228">z(2)</text>
+        <text x="1421" y="228">z(3)</text>
+        <text x="1663" y="228" fill="#28569b">z(4)</text>
+      </g>
+    </g>
+    <path d="M68 264 H1784 M68 877 H1784" stroke="#a1bacc" stroke-width="3"/>
+    <path d="M68 486 H1784" stroke="#829fb6" stroke-width="4"/>
+    <path d="M816 264 V877 M1058 264 V877 M1300 264 V877 M1542 264 V877 M1784 264 V877 M816 375 H1784 M816 616 H1784 M816 746 H1784" fill="none" stroke="#cddde8" stroke-width="2"/>
+    <g font-family="Consolas, DejaVu Sans Mono, monospace" font-size="46" font-weight="bold">
+      <text x="80" y="336">real(z)</text>
+      <text x="80" y="447">imag(z)</text>
+      <text x="80" y="568">isfinite(z)</text>
+      <text x="80" y="698">isinf(z)</text>
+      <text x="80" y="828">isnan(z)</text>
+    </g>
+    <g font-size="38">
+      <text x="407" y="333">取实部</text>
+      <text x="407" y="444">取虚部</text>
+      <text x="407" y="565">两个分量都有限？</text>
+      <text x="407" y="695">有 Inf 或 -Inf？</text>
+      <text x="407" y="825">有 NaN？</text>
+    </g>
+    <g font-family="Consolas, DejaVu Sans Mono, monospace" text-anchor="middle">
+      <g font-size="49">
+        <text x="937" y="336">2</text>
+        <text x="1179" y="336">-Inf</text>
+        <text x="1421" y="336">NaN</text>
+        <text x="1663" y="336" font-weight="bold" fill="#28569b">Inf</text>
+        <text x="937" y="447">0</text>
+        <text x="1179" y="447">0</text>
+        <text x="1421" y="447">0</text>
+        <text x="1663" y="447" font-weight="bold" fill="#28569b">NaN</text>
+      </g>
+      <g fill="#00756c">
+        <circle cx="937" cy="551" r="44"/>
+        <circle cx="1179" cy="681" r="44"/>
+        <circle cx="1663" cy="681" r="44"/>
+        <circle cx="1421" cy="811" r="44"/>
+        <circle cx="1663" cy="811" r="44"/>
+      </g>
+      <g font-size="56" font-weight="bold">
+        <text x="937" y="570" fill="#fff">1</text>
+        <text x="1179" y="570">0</text>
+        <text x="1421" y="570">0</text>
+        <text x="1663" y="570">0</text>
+        <text x="937" y="700">0</text>
+        <text x="1179" y="700" fill="#fff">1</text>
+        <text x="1421" y="700">0</text>
+        <text x="1663" y="700" fill="#fff">1</text>
+        <text x="937" y="830">0</text>
+        <text x="1179" y="830">0</text>
+        <text x="1421" y="830" fill="#fff">1</text>
+        <text x="1663" y="830" fill="#fff">1</text>
+      </g>
+    </g>
+    <path d="M1729 681 H1826 V811 H1729" fill="none" stroke="#28569b" stroke-width="6"/>
+    <text x="78" y="948" font-size="41" font-weight="bold" fill="#28569b">z(4) 的实部是 Inf，虚部是 NaN，所以 isinf 和 isnan 在第 4 列都标 1。</text>
+    <text x="78" y="1020" font-size="39">最后三行是逻辑标记。1 表示真，0 表示假。原数仍保存在 z 中。</text>
+  </g>
+</svg>

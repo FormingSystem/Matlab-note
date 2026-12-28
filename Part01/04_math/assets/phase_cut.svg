@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">两点这么近，相角为什么差了近一圈？</title>
+  <desc id="desc">z1 = −4 + 0.1i 与 z2 = −4 − 0.1i 分居负实轴上下，主相角分别约为 178.5679° 和 −178.5679°。从 z1 转到 z2，主值直接相减约为 −357.1358°，逆时针沿短弧只需转约 2.8642°。两次位置不足以判定实际转向和圈数。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183552">
+    <text x="66" y="93" font-size="53" font-weight="bold">两点这么近，相角为什么差了近一圈？</text>
+    <text x="1852" y="91" font-size="38" fill="#415e78" text-anchor="end">从正实轴量起，逆时针为正</text>
+    <path d="M68 139 H1852" fill="none" stroke="#b7ccda" stroke-width="3"/>
+    <path d="M1095 193 V1014" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <!-- 两轴每单位 150 像素。两点间距 30 像素。主值弧半径 230，短弧箭头外移至半径 658。 -->
+    <path d="M748 592 H978 A230 230 0 0 0 518.072 586.252 Z" fill="#e5f4f2"/>
+    <path d="M748 592 H978 A230 230 0 0 1 518.072 597.748 Z" fill="#fff1e8"/>
+    <path d="M148 577 L748 592" stroke="#00756c" stroke-width="3" fill="none"/>
+    <path d="M148 607 L748 592" stroke="#b24612" stroke-width="3" fill="none"/>
+    <path d="M978 592 A230 230 0 0 0 518.072 586.252" fill="none" stroke="#00756c" stroke-width="6"/>
+    <path d="M978 592 A230 230 0 0 1 518.072 597.748" fill="none" stroke="#b24612" stroke-width="6"/>
+    <path d="M585.365 429.365 l29 -12 -17 -17 Z" fill="#00756c"/>
+    <path d="M585.365 754.635 l29 12 -17 17 Z" fill="#b24612"/>
+    <g fill="none" stroke="#25455f" stroke-width="4">
+      <path d="M50 592 H1032 M748 1019 V188"/>
+      <path d="M148 588 v8 M298 588 v8 M448 588 v8 M898 583 v18"/>
+      <path d="M739 292 h18 M739 442 h18 M739 742 h18 M739 892 h18"/>
+    </g>
+    <g fill="#25455f" font-size="38">
+      <path d="M1042 592 l-28 12 v-24 Z M748 179 l12 28 h-24 Z"/>
+      <text x="1040" y="538" text-anchor="end" font-size="44" font-weight="bold">Re</text>
+      <text x="773" y="208" font-size="44" font-weight="bold">Im</text>
+      <circle cx="748" cy="592" r="8"/>
+      <text x="768" y="640">0</text>
+      <text x="898" y="640" text-anchor="middle">1</text>
+      <text x="769" y="454">1</text>
+      <text x="769" y="756">−1</text>
+      <text x="141" y="673" text-anchor="middle">−4</text>
+      <text x="370" y="540" text-anchor="middle" fill="#415e78">负实轴</text>
+    </g>
+    <path d="M148 577 L240 485 V374" fill="none" stroke="#00756c" stroke-width="4"/>
+    <path d="M148 607 L240 699 V810" fill="none" stroke="#b24612" stroke-width="4"/>
+    <circle cx="148" cy="577" r="10" fill="#00756c" stroke="#fff" stroke-width="2"/>
+    <path d="M148 595 l12 12 -12 12 -12 -12 Z" fill="#b24612" stroke="#fff" stroke-width="2"/>
+    <path d="M90.206 575.555 A658 658 0 0 0 90.206 608.445" fill="none" stroke="#28569b" stroke-width="5"/>
+    <path d="M90.206 610 l-11 -19 h22 Z" fill="#28569b"/>
+    <g font-size="44" font-weight="bold">
+      <text x="76" y="255" fill="#00756c">z1 = −4 + 0.1i</text>
+      <text x="76" y="338" fill="#00756c">主值约为 178.5679°</text>
+      <text x="76" y="878" fill="#b24612">z2 = −4 − 0.1i</text>
+      <text x="76" y="961" fill="#b24612">主值约为 −178.5679°</text>
+    </g>
+    <g font-size="36" font-weight="bold">
+      <text x="815" y="511" fill="#00756c">逆时针</text>
+      <text x="815" y="703" fill="#b24612">顺时针</text>
+    </g>
+    <text x="1155" y="243" font-size="44" font-weight="bold">先读两个方向的主值</text>
+    <text x="1155" y="321" font-size="40" font-family="Consolas, DejaVu Sans Mono, monospace">d1 = rad2deg(angle(z1))</text>
+    <text x="1155" y="389" font-size="40" font-family="Consolas, DejaVu Sans Mono, monospace">d2 = rad2deg(angle(z2))</text>
+    <path d="M1155 433 H1845" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <text x="1155" y="507" font-size="43" font-weight="bold">用第二个主值减去第一个</text>
+    <text x="1155" y="581" font-size="45">d2 − d1 ≈ −357.1358°</text>
+    <text x="1155" y="660" font-size="43" font-weight="bold" fill="#28569b">从 z1 逆时针沿短弧转到 z2</text>
+    <text x="1155" y="736" font-size="45" fill="#28569b">d2 − d1 + 360° ≈ 2.8642°</text>
+    <text x="1155" y="809" font-size="38">蓝色短箭头标出跨过负实轴的方向。</text>
+    <path d="M1155 855 H1845" fill="none" stroke="#d3dfe8" stroke-width="3"/>
+    <text x="1155" y="928" font-size="40" font-weight="bold">只凭这两次位置读数，</text>
+    <text x="1155" y="1001" font-size="40" font-weight="bold">无法确定实际转向和圈数。</text>
+  </g>
+</svg>

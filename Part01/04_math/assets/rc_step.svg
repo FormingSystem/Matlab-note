@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">理想串联 RC 电路与电容充电曲线</title>
+  <desc id="desc">电源由 0 V 跳至 3.3 V 后经 1 kΩ 电阻给初压为 0 V 的 10 μF 电容充电。电容上正下负。横轴为从跳变开始的时间，纵轴为电容电压。10 ms 后电容电压约为 2.0860 V，随后逐渐趋近 3.3 V。</desc>
+  <rect width="1920" height="1080" fill="#fff"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="66" y="94" font-size="52" fill="#183552" text-anchor="start" font-weight="bold">电源跳变后，电容电压怎样上升？</text>
+    <text x="1852" y="92" font-size="43" fill="#21599E" text-anchor="end" font-weight="bold">时间常数  τ = RC = 10 ms</text>
+    <path d="M68 139 H1852" stroke="#BCD0E0" stroke-width="3" fill="none"/>
+    <!-- 电源的正端通过电阻连接电容上端；两条开路测量引线引自电容两端。 -->
+    <text x="66" y="222" font-size="42" fill="#183552" text-anchor="start" font-weight="bold">理想电源在 t = 0 时跳变</text>
+    <text x="66" y="289" font-size="40" fill="#21599E" text-anchor="start">0 V → 3.3 V，此后保持不变</text>
+    <path d="M137 522 V408 H229 M389 408 H480 V562 M480 596 V748 H137 V640" stroke="#183552" stroke-width="6" fill="none"/>
+    <path d="M229 383 H389 V433 H229 Z" stroke="#183552" stroke-width="6" fill="none"/>
+    <text x="309" y="359" font-size="39" fill="#183552" text-anchor="middle">R = 1 kΩ</text>
+    <circle cx="137" cy="581" r="59" stroke="#183552" stroke-width="6" fill="#fff"/>
+    <path d="M117 557 H157 M137 537 V577 M117 606 H157" stroke="#183552" stroke-width="5" fill="none"/>
+    <text x="222" y="595" font-size="40" fill="#183552" text-anchor="start">3.3 V</text>
+    <path d="M414 562 H546 M414 596 H546" stroke="#21599E" stroke-width="8" fill="none"/>
+    <text x="406" y="681" font-size="38" fill="#21599E" text-anchor="end">C = 10 μF</text>
+    <path d="M480 466 H625 M480 696 H625" stroke="#006E69" stroke-width="4" fill="none"/>
+    <circle cx="480" cy="466" r="8" stroke="none" stroke-width="0" fill="#183552"/>
+    <circle cx="480" cy="696" r="8" stroke="none" stroke-width="0" fill="#183552"/>
+    <circle cx="625" cy="466" r="10" stroke="#006E69" stroke-width="5" fill="#fff"/>
+    <circle cx="625" cy="696" r="10" stroke="#006E69" stroke-width="5" fill="#fff"/>
+    <path d="M607 511 h36 M625 493 v36 M607 650 h36" stroke="#006E69" stroke-width="5" fill="none"/>
+    <text x="625" y="594" font-size="38" fill="#006E69" text-anchor="middle" font-weight="bold">电压</text>
+    <path d="M311 748 V785 M266 785 H356 M281 800 H341 M296 815 H326" stroke="#183552" stroke-width="5" fill="none"/>
+    <circle cx="311" cy="748" r="8" stroke="none" stroke-width="0" fill="#183552"/>
+    <text x="382" y="813" font-size="38" fill="#183552" text-anchor="start">0 V</text>
+    <text x="66" y="905" font-size="41" fill="#183552" text-anchor="start">电容初压为 0 V。</text>
+    <text x="66" y="971" font-size="41" fill="#006E69" text-anchor="start">读数取上端电位减下端电位。</text>
+    <path d="M740 190 V994" stroke="#BCD0E0" stroke-width="3" fill="none"/>
+    <!-- t 以 ms 计，v = 3.3(1 − exp(−t/10))。横坐标 891 + 16t，纵坐标 865 − 165v。 -->
+    <path d="M1051 320.5 V865" stroke="#DAE6EE" stroke-width="3" fill="none"/>
+    <path d="M1211 320.5 V865" stroke="#DAE6EE" stroke-width="3" fill="none"/>
+    <path d="M1371 320.5 V865" stroke="#DAE6EE" stroke-width="3" fill="none"/>
+    <path d="M1531 320.5 V865" stroke="#DAE6EE" stroke-width="3" fill="none"/>
+    <path d="M1691 320.5 V865" stroke="#DAE6EE" stroke-width="3" fill="none"/>
+    <path d="M891 700 H1691" stroke="#DAE6EE" stroke-width="3" fill="none"/>
+    <path d="M891 535 H1691" stroke="#DAE6EE" stroke-width="3" fill="none"/>
+    <path d="M891 370 H1691" stroke="#DAE6EE" stroke-width="3" fill="none"/>
+    <path d="M891 320.5 H1531" stroke="#006E69" stroke-width="4" fill="none" stroke-dasharray="15 10"/>
+    <text x="1529" y="292" font-size="40" fill="#006E69" text-anchor="end" font-weight="bold">稳态电压 3.3 V</text>
+    <path d="M891 230 V865 H1737" stroke="#183552" stroke-width="5" fill="none"/>
+    <path d="M891 211 l-14 28 h28 Z M1756 865 l-28 -14 v28 Z" stroke="none" stroke-width="0" fill="#183552"/>
+    <text x="915" y="223" font-size="40" fill="#183552" text-anchor="start">电容电压 (V)</text>
+    <text x="1766" y="876" font-size="40" fill="#183552" text-anchor="start">t (ms)</text>
+    <path d="M880 700 h11" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="868" y="713" font-size="39" fill="#183552" text-anchor="end">1</text>
+    <path d="M880 535 h11" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="868" y="548" font-size="39" fill="#183552" text-anchor="end">2</text>
+    <path d="M880 370 h11" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="868" y="383" font-size="39" fill="#183552" text-anchor="end">3</text>
+    <text x="865" y="917" font-size="39" fill="#183552" text-anchor="end">0</text>
+    <path d="M1051 865 v11" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="1051" y="921" font-size="39" fill="#AA451C" text-anchor="middle" font-weight="bold">10</text>
+    <path d="M1211 865 v11" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="1211" y="921" font-size="39" fill="#183552" text-anchor="middle">20</text>
+    <path d="M1371 865 v11" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="1371" y="921" font-size="39" fill="#183552" text-anchor="middle">30</text>
+    <path d="M1531 865 v11" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="1531" y="921" font-size="39" fill="#183552" text-anchor="middle">40</text>
+    <path d="M1691 865 v11" stroke="#183552" stroke-width="4" fill="none"/>
+    <text x="1691" y="921" font-size="39" fill="#183552" text-anchor="middle">50</text>
+    <path d="M1051 520.81 V865" stroke="#AA451C" stroke-width="4" fill="none" stroke-dasharray="11 10"/>
+    <path d="M891 865 L895 851.556 L899 838.444 L903 825.656 L907 813.184 L911 801.02 L915 789.155 L919 777.584 L923 766.299 L927 755.292 L931 744.557 L935 734.087 L939 723.876 L943 713.916 L947 704.203 L951 694.729 L955 685.489 L959 676.478 L963 667.689 L967 659.116 L971 650.756 L975 642.602 L979 634.649 L983 626.893 L987 619.328 L991 611.95 L995 604.754 L999 597.736 L1003 590.891 L1007 584.215 L1011 577.704 L1015 571.353 L1019 565.16 L1023 559.119 L1027 553.227 L1031 547.481 L1035 541.877 L1039 536.411 L1043 531.08 L1047 525.881 L1051 520.81 L1055 515.865 L1059 511.041 L1063 506.337 L1067 501.748 L1071 497.273 L1075 492.909 L1079 488.652 L1083 484.5 L1087 480.451 L1091 476.502 L1095 472.65 L1099 468.894 L1103 465.23 L1107 461.656 L1111 458.171 L1115 454.772 L1119 451.457 L1123 448.224 L1127 445.07 L1131 441.994 L1135 438.995 L1139 436.069 L1143 433.216 L1147 430.433 L1151 427.718 L1155 425.071 L1159 422.489 L1163 419.971 L1167 417.515 L1171 415.12 L1175 412.784 L1179 410.505 L1183 408.283 L1187 406.116 L1191 404.002 L1195 401.94 L1199 399.929 L1203 397.968 L1207 396.056 L1211 394.19 L1215 392.371 L1219 390.596 L1223 388.865 L1227 387.178 L1231 385.531 L1235 383.926 L1239 382.36 L1243 380.832 L1247 379.343 L1251 377.89 L1255 376.473 L1259 375.091 L1263 373.743 L1267 372.429 L1271 371.146 L1275 369.896 L1279 368.676 L1283 367.487 L1287 366.327 L1291 365.195 L1295 364.092 L1299 363.015 L1303 361.966 L1307 360.942 L1311 359.943 L1315 358.97 L1319 358.02 L1323 357.093 L1327 356.19 L1331 355.309 L1335 354.449 L1339 353.611 L1343 352.794 L1347 351.996 L1351 351.219 L1355 350.46 L1359 349.72 L1363 348.999 L1367 348.295 L1371 347.609 L1375 346.94 L1379 346.287 L1383 345.65 L1387 345.029 L1391 344.424 L1395 343.833 L1399 343.257 L1403 342.695 L1407 342.147 L1411 341.613 L1415 341.091 L1419 340.583 L1423 340.087 L1427 339.603 L1431 339.132 L1435 338.672 L1439 338.223 L1443 337.785 L1447 337.359 L1451 336.942 L1455 336.537 L1459 336.141 L1463 335.754 L1467 335.378 L1471 335.01 L1475 334.652 L1479 334.303 L1483 333.962 L1487 333.63 L1491 333.305 L1495 332.989 L1499 332.681 L1503 332.38 L1507 332.087 L1511 331.801 L1515 331.522 L1519 331.25 L1523 330.984 L1527 330.725 L1531 330.473 L1535 330.227 L1539 329.986 L1543 329.752 L1547 329.524 L1551 329.301 L1555 329.084 L1559 328.872 L1563 328.665 L1567 328.463 L1571 328.267 L1575 328.075 L1579 327.888 L1583 327.706 L1587 327.528 L1591 327.354 L1595 327.185 L1599 327.02 L1603 326.859 L1607 326.702 L1611 326.549 L1615 326.4 L1619 326.254 L1623 326.112 L1627 325.973 L1631 325.838 L1635 325.706 L1639 325.578 L1643 325.452 L1647 325.33 L1651 325.211 L1655 325.095 L1659 324.981 L1663 324.87 L1667 324.763 L1671 324.657 L1675 324.555 L1679 324.455 L1683 324.357 L1687 324.262 L1691 324.169" stroke="#21599E" stroke-width="8" fill="none" stroke-linejoin="round"/>
+    <circle cx="1051" cy="520.81" r="13" stroke="#fff" stroke-width="4" fill="#AA451C"/>
+    <path d="M1068 529.81 L1123 606 H1164" stroke="#AA451C" stroke-width="4" fill="none"/>
+    <rect x="1169" y="551" width="485" height="180" fill="white"/>
+    <text x="1182" y="621" font-size="41" fill="#AA451C" text-anchor="start" font-weight="bold">10 ms 时约为 2.0860 V</text>
+    <text x="1182" y="696" font-size="39" fill="#183552" text-anchor="start">约为稳态电压的 63.2%</text>
+    <text x="1317" y="1000" font-size="39" fill="#45647C" text-anchor="middle">50 ms 时约为 3.2778 V，仍低于 3.3 V</text>
+  </g>
+</svg>

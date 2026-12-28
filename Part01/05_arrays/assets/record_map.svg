@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">同样选第 2 格，圆括号和花括号各取出什么？</title>
+  <desc id="desc">C = {38, [31 38]}; 甲通道的峰帧号为 38，乙通道的峰帧号为 31 和 38。实线框表示元胞。上路用 C(2) 取出第 2 格，得到 1 × 1 的元胞数组，这一格里保存着 [31 38]。下路用 C{2} 取出该格的内容，得到 1 × 2 的 double 行向量 [31 38]。再用 (1) 取这个向量的第一个数，C{2}(1) 得到 double 标量 31。若改取向量的第 2 项，C{2}(2) 得到 38。</desc>
+  <rect width="1920" height="1080" fill="#fafcfd"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#173653">
+    <text x="960" y="78" font-size="56" font-weight="700">同样选第 2 格，圆括号和花括号各取出什么？</text>
+    <text x="960" y="156" font-size="40"><tspan font-family="Consolas, monospace" font-weight="700" font-size="48">C = {38, [31 38]};</tspan>　每格保存一路的全部峰帧号。</text>
+    <path d="M44 196H1876" stroke="#d4e0e9" stroke-width="3"/>
+
+    <g id="source">
+      <g font-size="41" font-weight="700">
+        <text x="203" y="385" fill="#526373">第 1 格　甲</text>
+        <text x="511" y="385" fill="#124e7b">第 2 格　乙</text>
+      </g>
+      <rect x="50" y="427" width="614" height="228" rx="12" fill="#ebeff3" stroke="#8b9bac" stroke-width="4"/>
+      <rect x="357" y="427" width="307" height="228" rx="12" fill="#dfedfc" stroke="#175784" stroke-width="6"/>
+      <g font-family="Consolas, monospace" font-size="64" font-weight="700">
+        <text x="203" y="562" fill="#526373">38</text>
+        <text x="511" y="562" fill="#00645a">[31 38]</text>
+      </g>
+      <text x="357" y="735" font-size="44" font-weight="700">1 × 2 cell</text>
+    </g>
+
+    <g id="cell-indexing" fill="#124e7b">
+      <path d="M667 541H714Q739 541 739 516V374Q739 349 764 349H991" fill="none" stroke="#175784" stroke-width="7"/>
+      <path d="M984 333L1019 349L984 365Z"/>
+      <text x="875" y="299" font-family="Consolas, monospace" font-size="61" font-weight="700">C(2)</text>
+      <text x="875" y="422" font-size="39">取出这一格</text>
+      <rect x="1050" y="235" width="307" height="228" rx="12" fill="#dfedfc" stroke="#175784" stroke-width="6"/>
+      <text x="1204" y="370" font-family="Consolas, monospace" font-size="64" font-weight="700" fill="#00645a">[31 38]</text>
+      <text x="1613" y="320" font-size="44" font-weight="700">1 × 1 cell</text>
+      <text x="1613" y="405" font-size="40">格里仍有两个帧号</text>
+    </g>
+
+    <g id="content-indexing" fill="#00645a">
+      <path d="M739 541V708Q739 733 764 733H991" fill="none" stroke="#007568" stroke-width="7"/>
+      <circle cx="739" cy="541" r="10" fill="#173653"/>
+      <path d="M984 717L1019 733L984 749Z"/>
+      <text x="875" y="683" font-family="Consolas, monospace" font-size="61" font-weight="700">C{2}</text>
+      <text x="875" y="806" font-size="39">取出格中内容</text>
+      <rect x="1107" y="683" width="84" height="100" rx="8" fill="#ffebc3"/>
+      <text x="1204" y="754" font-family="Consolas, monospace" font-size="64" font-weight="700">[<tspan fill="#964000">31</tspan> 38]</text>
+      <text x="1204" y="864" font-size="44" font-weight="700">1 × 2 double</text>
+    </g>
+
+    <g id="element-indexing" fill="#964000">
+      <path d="M1360 733H1613" stroke="#a54a00" stroke-width="7"/>
+      <path d="M1606 717L1641 733L1606 749Z"/>
+      <text x="1500" y="683" font-family="Consolas, monospace" font-size="61" font-weight="700"><tspan fill="#00645a">C{2}</tspan>(1)</text>
+      <text x="1500" y="806" font-size="39">取第 1 个数</text>
+      <rect x="1688" y="683" width="84" height="100" rx="8" fill="#ffebc3"/>
+      <text x="1730" y="754" font-family="Consolas, monospace" font-size="64" font-weight="700">31</text>
+      <text x="1730" y="864" font-size="44" font-weight="700">1 × 1 double</text>
+    </g>
+
+    <path d="M44 926H1876" stroke="#d4e0e9" stroke-width="3"/>
+    <text x="960" y="1014" font-size="40">保持第 2 格不变，改取其中的第 2 个数，<tspan font-family="Consolas, monospace" font-weight="700" font-size="48">C{2}(2)</tspan> 得到 <tspan font-family="Consolas, monospace" font-weight="700" font-size="48">38</tspan>。</text>
+  </g>
+</svg>

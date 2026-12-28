@@ -1,0 +1,322 @@
+5.3　逻辑索引与原位置
+MATLAB R2026b (win64)
+
+【01】从帧号选出读数
+M =
+  4×1 logical 数组
+   0
+   1
+   0
+   0
+kind =
+    'logical'
+value =
+     8
+
+【02】同样是 1，位置还是开关
+byNumber =
+     4     4
+byFlag =
+     4     0
+flags =
+  1×3 logical 数组
+   0   1   1
+试错　A([1 0 1])
+MATLAB:badsubscript
+数组索引必须为正整数或逻辑值。
+试错　logical(NaN)
+MATLAB:nologicalnan
+NaN 值无法转换为逻辑值。
+
+【03】逐格筛选与列序
+values =
+     7
+     6
+     8
+     9
+along =
+     7     8
+emptySize =
+     0     1
+
+【04】短标记和越界的真值
+short =
+     4
+longer =
+     0     9
+dims =
+     1     3
+     1     4
+试错　A([false false false true])
+MATLAB:badsubscript
+逻辑索引包含一个超出数组范围的 true 值。
+
+【05】一格、一行和一列
+one =
+     2
+row =
+     2     8
+col =
+     7
+     8
+     9
+     6
+both =
+     8
+
+【06】每帧是否有一路达到门槛
+rows =
+     0     8
+     3     9
+cols =
+     8
+     2
+     9
+     1
+block =
+     8
+     9
+none =
+     0     2
+
+【07】方向对了，维度选对了吗
+wrong =
+     7     2
+right =
+     8
+     2
+     9
+     1
+chosen =
+     3     9
+试错　A(:,1)>0 && A(:,2)>=8
+MATLAB:nonLogicalConditional
+短路 AND (&&)和 OR (||)运算符的操作数必须可转换为逻辑标量。请使用 ANY 或 ALL 函数将数组操作数简化为逻辑标量。对于按元素运算，请改用 AND (&)和 OR (|)运算符。
+
+【08】查非零还是查合格项
+nz =
+     2     3     4
+k =
+     1     4
+values =
+     0     5
+emptySize =
+     1     0
+
+【09】把行号和列号成对读回
+pairs =
+     2     2     1     7
+     4     4     1     6
+     5     1     2     8
+     7     3     2     9
+kind =
+    'logical'
+dims =
+     4     4
+
+【10】列序的首项与最早一帧
+head =
+     2
+tail =
+     5
+     7
+firstRow =
+     1
+missing =
+  logical
+   1
+试错　p(1)
+MATLAB:badsubscript
+索引超出数组范围。
+
+【11】筛选后查回帧号和时刻
+origin =
+     1
+     3
+     4
+report =
+     3     4    33     4     1     6
+     1     1    21     0     2     8
+     2     3    28     3     2     9
+
+【12】改了副本，原表会变吗
+still =
+     8
+     9
+B =
+     0     5
+     7     2
+     3     5
+     6     1
+after =
+     0
+     0
+
+【13】四格写入的两种次序
+B =
+     0    30
+    10     2
+     3    40
+    20     1
+C =
+    10    20
+     7     2
+    30    40
+     6     1
+试错　A(M) = [10 20 30]
+MATLAB:matrix:singleSubscriptNumelMismatch
+无法执行赋值，因为左侧和右侧的元素数目不同。
+试错　A(R,:) = 10:10:40
+MATLAB:subsassigndimmismatch
+无法执行赋值，因为左侧的大小为 2×2，右侧的大小为 1×4。
+
+【14】按原值分成两组
+B =
+     4     7     6
+C =
+     4     6     6
+current =
+     2     3
+
+【15】参考表能逐行对照吗
+shape =
+  logical
+   1
+same =
+  logical
+   1
+moved =
+     2
+     3
+wrongSize =
+     3     1
+
+【16】只标定已写行的乙通道
+report =
+     1    21     3     4
+     3    28     0     1
+     4    33     7     8
+unchanged =
+  logical
+   1
+idle =
+  logical
+   1
+
+【17】容差边界与整批判定
+err =
+         0
+    0.2500
+         0
+pass =
+  logical
+   1
+
+【18】超差、缺参考与空批次
+bad1 =
+     3
+bad2 =
+     4
+miss =
+  logical
+   1
+hasData =
+  logical
+   0
+
+【19】R1 位置还是开关
+x =
+    12    12    12
+y =
+    12     4     0
+z =
+     4     6
+试错　A([0 1 0 1])
+MATLAB:badsubscript
+数组索引必须为正整数或逻辑值。
+
+【20】R2 最后两格
+k =
+     4
+     6
+points =
+     1     2     1     5
+     3     2     1     7
+first =
+     1
+
+【21】P1 同一秒的两帧
+report =
+     4    51     5     1     6
+     3    48     2     2     8
+early =
+     3
+
+【22】P2 只改已写的行
+bad =
+     3
+values =
+     2
+     5
+     6
+pass =
+  logical
+   0
+
+单行对照　【11】帧 21，门槛 0 mV，原式 report = [i r F(r) t(r) c v]
+MATLAB:catenate:dimensionMismatch
+要串联的数组的维度不一致。
+单行对照　【11】帧 21，门槛 0 mV，坐标转列　报告 2 × 6
+origin =
+     1
+report =
+     1     1    21     0     1     0
+     1     1    21     0     2     8
+单行对照　【11】帧 21，门槛 6 mV，坐标转列　报告 1 × 6
+origin =
+     1
+report =
+     1     1    21     0     2     8
+单行对照　【11】帧 21，门槛 10 mV，坐标转列　报告 0 × 6
+origin =
+     1
+report =
+  空的 0×6 double 矩阵
+单行对照　【11】帧 28，门槛 0 mV，坐标转列　报告 2 × 6
+origin =
+     3
+report =
+     1     3    28     3     1     3
+     1     3    28     3     2     9
+例 5.1　整批复核
+paired =
+  logical
+   1
+B =
+     4     4
+     0     0
+     0     1
+     5     8
+bad =
+  空的 0×1 double 列向量
+pass =
+  logical
+   1
+参考缺行　paired = 0　bad = []　pass = 0
+帧序错位　paired = 0　bad = []　pass = 0
+超出容差　paired = 1　bad = 3　pass = 0
+参考缺失　paired = 1　bad = 4　pass = 0
+已写读数非有限　paired = 1　bad = 1　pass = 0
+没有已写行　paired = 1　bad = zeros(0,1)　pass = 0
+读数多一页　paired = 0　bad = []　pass = 0
+帧号多一页　paired = 0　bad = []　pass = 0
+写入标记多一页　paired = 0　bad = []　pass = 0
+参考帧号多一页　paired = 0　bad = []　pass = 0
+参考读数多一页　paired = 0　bad = []　pass = 0
+P1　门槛 6　最早 48　全部 [48;51]　报告 2 × 5
+P1　门槛 8　最早 48　全部 48　报告 1 × 5
+P1　门槛 9　最早 zeros(0,1)　全部 zeros(0,1)　报告 0 × 5
+P2　参考 5.25　bad = zeros(0,1)　pass = 1
+P2　全假，从头运行　乙列 [0;0;3;7]　kept = 1　pass = 0
+P2　全假，沿用旧表　乙列 [0;2;5;6]　kept = 0　pass = 0
+MASK_ARRAYS_OK sections=22
