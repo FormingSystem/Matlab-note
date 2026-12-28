@@ -12,7 +12,11 @@ function state = graphics_panels(view,panels,yname,label)
         else
             % 格号决定上下位置，不能按创建坐标轴的先后顺序排列。
             offset = 284*(2-p.Tile);
-            row = sprintf('第 %d 格　　 横轴　时间 (ms)　　 %d 条线',p.Tile,count);
+            if iscell(label)
+                row = label{p.Tile};
+            else
+                row = sprintf('第 %d 格　　 横轴　时间 (ms)　　 %d 条线',p.Tile,count);
+            end
             view.titleBox([982 363+offset 557 44],row)
             region = [118 66+offset 444 166];
         end
@@ -44,7 +48,10 @@ function state = graphics_panels(view,panels,yname,label)
         a.GridAlpha = 0.08;
         ylabel(a,yname)
         if isscalar(panels)
-            xlabel(a,'时间 (ms)')
+            % 保留原轴名，包括章末故意标错单位的例子。
+            xname = p.XLabel;
+            if isempty(xname), xname = '时间 (ms)'; end
+            xlabel(a,xname)
         end
         if ~isempty(p.Legend)
             % 只移动图例，不追加或重排图例项。

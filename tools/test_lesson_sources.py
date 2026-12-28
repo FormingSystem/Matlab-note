@@ -108,6 +108,26 @@ class LessonSourceTests(unittest.TestCase):
     def test_labels_results(self):
         self.check_graphics_results("8.6", "labels86", "g86")
 
+    def test_graphics_review_results(self):
+        self.check_graphics_results("章末", "review87", "g8r")
+
+    def test_delivery_results(self):
+        chapter = PART / "08_graphics"
+        log = (chapter / "assets" / "delivery8.txt").read_text(encoding="utf-8")
+        blocks = [block.partition("\n") for block in log.rstrip("\n").split("\n\n")
+                  if block.startswith("【")]
+        self.assertEqual([block[0] for block in blocks], ["【读图一】", "【读图二】", "【双图】"])
+        answers = chapter / "章末_小结与练习"
+        pages = [next(answers.glob(pattern)) for pattern in ("04_*.md", "06_*.md")]
+        echoes = []
+        for page in pages:
+            parts = page.read_text(encoding="utf-8").split("[实测日志](../assets/delivery8.txt)")
+            for result in parts[1:]:
+                echo = re.match(r"\s*```text\n(.*?)^```$", result, re.M | re.S)
+                self.assertIsNotNone(echo, page.name)
+                echoes.append(echo[1])
+        self.assertEqual(echoes, [block[2] + "\n" for block in blocks])
+
     def check_graphics_results(self, section, stem, prefix):
         # 按源码节号查日志，逐次检验，包括解答中重用的清单。
         chapter = PART / "08_graphics"

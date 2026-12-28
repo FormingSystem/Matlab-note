@@ -1,5 +1,5 @@
 function check_graphics_frame(folder,openLab,file,prefix,count,checkPanels)
-% 检查图形章多曲线与采样图窗的操作、对象及整窗导出。
+% 检查多曲线、采样与章末教学图窗的操作、对象及整窗导出。
 % SPDX-License-Identifier: Apache-2.0
     if ~isempty(folder)
         assert(~isfolder(folder) && ~isfile(folder),'请指定尚未使用的导出目录。')
@@ -25,14 +25,18 @@ function check_graphics_frame(folder,openLab,file,prefix,count,checkPanels)
         assert(isempty(out.Text) && strcmp(footer.Text,prompt))
         assert(isempty(findall(fig,'Tag','result')) && isempty(findall(fig,'Type','axes')))
         assert(isempty(findall(fig,'Type','legend')))
-        checkText(code,9)
-        checkText(response,4)
+        % 超过九行时，清单和回显共用十三行的显示区域。
+        extra = max(0,numel(splitlines(code))-9);
+        checkText(code,12)
+        checkText(response,4-extra)
+        assert(source.Position(4)==339+37*extra && out.Position(4)==154-37*extra)
+        assert(source.FontSize==29 && out.FontSize==29)
         button.ButtonPushedFcn(button,[]);
         if ismember(n,[6 9 12 16]), button.ButtonPushedFcn(button,[]); end
         assert(strcmp(source.Text,code) && strcmp(out.Text,response))
         assert(startsWith(footer.Text,'读图') && strcmp(status.Text,'已运行'))
         targets = findall(fig,'Type','axes');
-        checkDrawing(n,targets,panels)
+        checkDrawing(n,targets,panels,file)
         checkPanels(n,targets,panels)
         if ~isempty(folder)
             saveWindow(fig,fullfile(folder,sprintf('%s_%02d.png',prefix,n)),panels)
@@ -52,13 +56,15 @@ function checkText(block,rows)
     end
 end
 
-function checkDrawing(n,targets,panels)
+function checkDrawing(n,targets,panels,file)
     assert(numel(targets)==numel(panels))
     for p = panels(:).'
         a = targets([targets.UserData]==p.Tile);
         assert(isscalar(a) && isequal(a.XLim,p.XLim) && isequal(a.YLim,p.YLim))
         if isscalar(panels)
-            assert(strcmp(a.XLabel.String,'时间 (ms)'))
+            xname = p.XLabel;
+            if isempty(xname), xname = '时间 (ms)'; end
+            assert(strcmp(a.XLabel.String,xname))
         end
         lines = flipud(findobj(a,'Type','line'));
         assert(numel(lines)==numel(p.Curves))
@@ -71,8 +77,16 @@ function checkDrawing(n,targets,panels)
                 assert(isequaln(h.(key),c.(key)), ...
                     '清单 %02d 第 %d 格第 %d 条曲线的 %s 不符。',n,p.Tile,j,key)
             end
-            assert(h.LineWidth==1.8 && h.MarkerSize==10 && strcmp(h.MarkerFaceColor,'none'))
-            assert(c.LineWidth==0.5 && c.MarkerSize==6)
+            % 章末第 2 例保留指定的 2 磅线宽，重合处加大叉号。
+            width = 1.8;
+            markerSize = 10;
+            if strcmp(file,'review87.m')
+                if n==2, width = 2; end
+                if strcmp(c.Marker,'x'), markerSize = 18; end
+            end
+            assert(h.LineWidth==width && h.MarkerSize==markerSize && strcmp(h.MarkerFaceColor,'none'))
+            assert(c.LineWidth==0.5 || (width==2 && c.LineWidth==2))
+            assert(c.MarkerSize==6)
         end
         if isempty(p.Legend)
             assert(isempty(a.Legend))

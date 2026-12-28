@@ -229,6 +229,10 @@ function check_part1(mode)
     samplesFile = fullfile(root,'08_graphics','assets','samples84.txt');
     gridsLog = check_grids85();
     gridsFile = fullfile(root,'08_graphics','assets','grids85.txt');
+    reviewLog8 = check_review87();
+    reviewFile8 = fullfile(root,'08_graphics','assets','review87.txt');
+    deliveryLog = check_delivery8();
+    deliveryFile = fullfile(root,'08_graphics','assets','delivery8.txt');
     labelsLog = check_labels86();
     labelsFile = fullfile(root,'08_graphics','assets','labels86.txt');
     if mode == "check"
@@ -247,6 +251,12 @@ function check_part1(mode)
         published = fileread(gridsFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),gridsLog), ...
             '8.5 的回显与随书日志不一致。')
+        published = fileread(reviewFile8,'Encoding','UTF-8');
+        assert(strcmp(strrep(published,sprintf('\r\n'),newline),reviewLog8), ...
+            '第 8 章末清单与随书日志不一致。')
+        published = fileread(deliveryFile,'Encoding','UTF-8');
+        assert(strcmp(strrep(published,sprintf('\r\n'),newline),deliveryLog), ...
+            '第 8 章读图与双图导出的回显与随书日志不一致。')
         published = fileread(labelsFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),labelsLog), ...
             '8.6 的回显与随书日志不一致。')
@@ -259,6 +269,8 @@ function check_part1(mode)
         write_log(samplesFile,samplesLog)
         write_log(gridsFile,gridsLog)
         write_log(labelsFile,labelsLog)
+        write_log(reviewFile8,reviewLog8)
+        write_log(deliveryFile,deliveryLog)
         write_log(fullfile(root,'02_basics','assets','values_log.txt'), ...
             clean_log('第 2 章　变量、表达式与数据类型',valuesLog))
         write_log(fullfile(root,'03_logic','assets','relations_log.txt'), ...
@@ -370,7 +382,7 @@ function check_part1(mode)
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
         fprintf('MATLAB_LOGS_WRITTEN count=%d\n',writtenCount)
     end
-    disp('MATLAB_PART1_OK chapters=7 handoff=1')
+    disp('MATLAB_PART1_OK chapters=8 handoff=1')
 
     function write_log(target,contents)
         % 只统计本次成功写入的日志，新增清单不需要手改总数。

@@ -14,6 +14,8 @@ function [code,output,result] = graphics_case(file,n,mode,runCase)
             count = 18;
         case 'labels86.m'
             count = 23;
+        case 'review87.m'
+            count = 16;
         otherwise
             error('请选择本章提供的清单。')
     end
