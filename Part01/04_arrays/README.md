@@ -1,6 +1,6 @@
 # 第4章\_数组、索引与矩阵
 
-[第一篇目录](../README.md) · [上一章　公式与函数](../03_formulas/README.md) · [下一章　分支、循环、函数与调试](../05_programming/README.md)
+[第一篇目录](../大纲.md) · [上一章　公式与函数](../03_formulas/README.md) · [下一章　分支、循环、函数与调试](../05_programming/README.md)
 
 ## 本章目录
 

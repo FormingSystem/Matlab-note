@@ -2,6 +2,21 @@
 % SPDX-License-Identifier: Apache-2.0
 % 请在练习会话运行。disp 打印输入提示，assert 检查数值。
 % 按方向键选取命令、观察面板的步骤见正文，脚本只复算结果。
+disp('【1.1　找回温差公式，保留新的外壳读数】')
+disp('>> temp = 80')
+temp = 80
+disp('>> room = 20')
+room = 20
+disp('>> delta = temp - room')
+delta = temp - room
+assert(delta == 60)
+disp('>> temp = 50')
+temp = 50
+assert(temp == 50 && room == 20 && delta == 60)
+disp('>> delta = temp - room')
+delta = temp - room
+assert(temp == 50 && room == 20 && delta == 30)
+
 disp('【1.1　两次执行相同的加法】')
 disp('>> 1 + 2')
 1 + 2

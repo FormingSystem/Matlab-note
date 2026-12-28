@@ -1,0 +1,55 @@
+MATLAB R2026b　命令窗口实录　1.1.1
+
+【一次粘贴三行，另改外壳温度，再调出温差赋值】
+
+temp = 80
+room = 20
+delta = temp - room
+temp =
+    80
+room =
+    20
+delta =
+    60
+temp = 50
+temp =
+    50
+delta = temp - room
+delta =
+    30
+
+【逐行输入，另改外壳温度，再调出温差赋值】
+
+temp = 80
+temp =
+    80
+room = 20
+room =
+    20
+delta = temp - room
+delta =
+    60
+temp = 50
+temp =
+    50
+delta = temp - room
+delta =
+    30
+
+【换值题　一次粘贴三行，另改室温，再调出温差赋值】
+
+temp = 35
+room = 25
+delta = temp - room
+temp =
+    35
+room =
+    25
+delta =
+    10
+room = 40
+room =
+    40
+delta = temp - room
+delta =
+    -5

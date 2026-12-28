@@ -13,6 +13,15 @@ from markdown_it import MarkdownIt
 
 
 PARSER = MarkdownIt("commonmark").enable("table")
+# 新章与原版复习章会重号，只按完整资料目录认领章文件。
+OUTLINE = "Part01/大纲.md"
+BOOK_FOLDERS = {
+    int(folder[:2]): f"Part01/{folder}" for folder in (
+        "00_intro", "01_desktop", "02_basics", "03_logic",
+        "04_math", "05_arrays", "06_loops", "07_functions",
+    )
+}
+BOOK_CHAPTER = re.compile(r"^Part01/P([0-9]{2})_([^/]+)\.md$")
 CHAPTER = re.compile(r"^Part\d{2}/(\d{2}|M)_[^/]+/")
 UNIT = re.compile(r"^([0-9M]+\.\d+)_")
 PAGE_TOC = "**本页目录**"
@@ -67,6 +76,37 @@ def split_title(text, section):
     return text
 
 
+def chapter_page(name):
+    return name.endswith("/README.md") or bool(BOOK_CHAPTER.fullmatch(name))
+
+
+def managed_page(name):
+    return bool(CHAPTER.match(name) or BOOK_CHAPTER.fullmatch(name))
+
+
+def validate_book_title(name, match, headings):
+    """文件名省略题名里的空格和中文标点。章号、节号沿用书内十进制编号。"""
+    def compact(text):
+        return re.sub(r"[\s、，。；：！？（）《》“”‘’【】…—·]", "", text)
+
+    number = int(match[1])
+    prefix = f"第{number}章_"
+    title = headings[0][3]
+    if not title.startswith(prefix):
+        raise ValueError(f"{name} — 章标题应以 {prefix} 开头")
+    if not compact(match[2]) or compact(title[len(prefix):]) != compact(match[2]):
+        raise ValueError(f"{name} — 文件名与章标题不一致 {title}")
+    sections = set()
+    for _, _, _, text in headings[1:]:
+        if not (section := SECTION.match(text)):
+            continue
+        if not section[1].startswith(f"{number}."):
+            raise ValueError(f"{name} — 标题编号 {section[1]} 不属于第{number}章")
+        if section[1] in sections:
+            raise ValueError(f"{name} — 标题编号 {section[1]} 重复")
+        sections.add(section[1])
+
+
 def remove_toc(lines, tokens, name):
     # Typora 会显示 HTML 注释。使用独占段落的栏目名及紧随的链接列表定界。
     markers = [t.map[0] for t in tokens if t.type == "paragraph_open" and not t.level
@@ -114,7 +154,7 @@ def chapter_headings(name, lines, tokens):
                 depth = 2 + int(match[1].count(".") > 1 or match[2].startswith(("小结", "练习")))
             else:
                 depth = 3
-        elif level == 2 and name.endswith("/README.md") and not SECTION.match(text):
+        elif level == 2 and chapter_page(name) and not SECTION.match(text):
             # 序言、选读、章末等栏目不占用下一节的节号。
             title, depth = LOCAL.sub("", text), 3
         elif match := SECTION.match(text):
@@ -162,6 +202,8 @@ def prepare(name, source):
     headings = list(chapter_headings(name, lines, tokens))
     if not headings or headings[0][0] != 1 or sum(h[0] == 1 for h in headings) != 1:
         raise ValueError(f"{name} — 每页应有一个一级标题")
+    if match := BOOK_CHAPTER.fullmatch(name):
+        validate_book_title(name, match, headings)
     aliases = defaultdict(set)
     for _, previous, _, current in headings:
         for key in (previous, slug(previous), current):
@@ -169,7 +211,7 @@ def prepare(name, source):
                 aliases[key].add(current)
     if len({h[3] for h in headings}) != len(headings):
         raise ValueError(f"{name} — 编号后完整标题仍有重名，请补明对象")
-    chapter = name.endswith("/README.md")
+    chapter = chapter_page(name)
     toc = toc_entries(headings, chapter)
     if toc:
         first = next(t.map[1] for t in tokens if t.type == "heading_open")
@@ -223,7 +265,7 @@ def plan(documents):
     result = dict(documents)
     index = {}
     for name, source in documents.items():
-        if CHAPTER.match(name):
+        if managed_page(name):
             result[name], index[name] = prepare(name, source)
     for name, source in result.items():
         result[name] = synchronize(name, source, index)
@@ -255,7 +297,7 @@ def main():
     except ValueError as exc:
         print(exc, file=sys.stderr)
         return 1
-    print(f"章内文档 {sum(bool(CHAPTER.match(p)) for p in docs)}，"
+    print(f"章内文档 {sum(map(managed_page, docs))}，"
           f"{'已更新' if args.write else '待更新'} {len(changes)}")
     for name in sorted(changes):
         print(name)

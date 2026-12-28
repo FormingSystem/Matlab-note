@@ -51,6 +51,42 @@ class ChapterNavigationTest(unittest.TestCase):
         self.assertEqual(self.toc(pages[CHAPTER]), ["#4.1_公式转写", "#4.2_对数"])
         self.assertEqual(self.toc(pages[PAGE]), ["#(1)_先乘", "#(2)_再除"])
 
+    def test_zero_chapter_uses_chapter_toc_and_real_section_numbers(self):
+        book = "Part01/P00_认识MATLAB与第一次计算.md"
+        outline = "Part01/大纲.md"
+        pages = self.updated({
+            book: "# 第 0 章 认识 MATLAB 与第一次计算\n\n"
+                  "## 0.1 认识 MATLAB\n\n### 命令窗口\n\n## 0.2 第一次计算\n\n## 选读\n",
+            outline: "# 第一篇\n\n🔴 [导论](P00_认识MATLAB与第一次计算.md#02-第一次计算)\n",
+        })
+        self.assertIn(r"# 第0章\_认识 MATLAB 与第一次计算", pages[book])
+        self.assertIn("**本章目录**", pages[book])
+        self.assertEqual(self.toc(pages[book]), ["#0.1_认识 MATLAB", "#0.2_第一次计算", "#选读"])
+        self.assertEqual(destinations(pages[outline]), ["P00_认识MATLAB与第一次计算.md#0.2_第一次计算"])
+
+    def test_new_chapter_is_distinct_from_older_chapter_with_same_number(self):
+        book = "Part01/P04_指数对数与公式.md"
+        old = "Part01/04_arrays/README.md"
+        pages = self.updated({
+            book: "# 第4章 指数、对数与公式\n\n## 4.1 公式\n\n## 章末练习\n",
+            old: "# 原第4章 数组\n\n## 4.1 数组\n\n## 章末练习\n",
+            PAGE: "# 4.1.1 乘积\n\n[章目录](../../P04_指数对数与公式.md#41-公式)\n",
+        })
+        self.assertEqual(self.toc(pages[book]), ["#4.1_公式", "#章末练习"])
+        self.assertEqual(self.toc(pages[old]), ["#4.1_数组", "#章末练习"])
+        self.assertEqual(destinations(pages[PAGE]), ["../../P04_指数对数与公式.md#4.1_公式"])
+
+    def test_book_chapter_must_match_filename_and_section_number(self):
+        for source, message in [
+            ("# 第1章 计算", "章标题应以 第0章"),
+            ("# 导论 计算", "章标题应以 第0章"),
+            ("# 第0章 测量", "文件名与章标题不一致"),
+            ("# 第0章 计算\n\n## 1.1 开始", "不属于第0章"),
+            ("# 第0章 计算\n\n## 0.1 开始\n\n## 0.1 输入", "0.1 重复"),
+        ]:
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, message):
+                plan({"Part01/P00_计算.md": source + "\n"})
+
     def test_nested_counters_restart_under_each_parent(self):
         source = (
             "# 4.1.1 乘积\n\n## 数值\n\n### 标量\n\n#### 正数\n\n#### 负数\n\n"

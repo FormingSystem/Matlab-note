@@ -49,6 +49,94 @@ class repository_test(unittest.TestCase):
         if expected:
             self.assertIn(expected, result.stderr)
 
+    def book(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/大纲.md)")
+        self.page("Part01/大纲.md", "| 进度 | 章 |\n| --- | --- |\n| 🟡 | [导论](P00_计算.md) |")
+        self.page("Part01/P00_计算.md", "[大纲](大纲.md) · [练习](00_intro/0.1_计算/01_练习.md)", r"第0章\_计算")
+        self.page("Part01/00_intro/0.1_计算/01_练习.md", "[章目录](../../P00_计算.md)", r"0.1\_练习")
+
+    def test_flat_chapter_requires_outline_and_progress(self):
+        self.book()
+        self.check()
+        self.page("Part01/大纲.md", "[导论](P00_计算.md)")
+        self.check("P00_计算.md — 首页缺少带进度")
+        (self.root / "Part01/大纲.md").unlink()
+        self.check("缺少篇目录 Part01/大纲.md")
+
+    def test_flat_chapter_requires_a_direct_link_to_every_lesson(self):
+        self.book()
+        self.page("Part01/00_intro/0.1_计算/01_练习.md", "[下一课](02_读数.md)", r"0.1\_练习")
+        self.page("Part01/00_intro/0.1_计算/02_读数.md", "读数", r"0.1\_读数")
+        self.check("Part01/P00_计算.md — 章目录缺少直达课文 Part01/00_intro/0.1_计算/02_读数.md")
+
+    def test_outline_must_be_reachable_and_match_label_to_number(self):
+        self.book()
+        self.page("Part01/大纲.md", "🟢 [第 1 章　桌面](P00_计算.md)")
+        self.check("链接章号与目标不符")
+        self.page("Part01/大纲.md", "🟢 [P00 计算](P00_计算.md)")
+        self.page("README.md", f"🔴 [数组]({NOTE})")
+        self.check("Part01/大纲.md — 从首页无法到达")
+
+    def test_reader_can_return_to_chapter_and_outline_without_a_detour(self):
+        self.book()
+        self.page("Part01/00_intro/0.1_计算/01_练习.md", "[篇目录](../../大纲.md)", r"0.1\_练习")
+        self.check("缺少返回章文件 Part01/P00_计算.md")
+        self.page("Part01/00_intro/0.1_计算/01_练习.md", "[章](../../P00_计算.md) · [篇](../../大纲.md)", r"0.1\_练习")
+        self.page("Part01/P00_计算.md", "[练习](00_intro/0.1_计算/01_练习.md)", r"第0章\_计算")
+        self.check("P00_计算.md — 缺少返回 Part01/大纲.md")
+
+    def test_adjacent_chapters_require_both_directions(self):
+        self.book()
+        self.page("Part01/大纲.md", "🔴 [导论](P00_计算.md)\n\n🟡 [桌面](P01_桌面.md)\n\n🟢 [变量](P02_变量.md)")
+        self.page("Part01/P00_计算.md", "[篇](大纲.md) · [练习](00_intro/0.1_计算/01_练习.md) · "
+                  "[下一章](P01_桌面.md)", r"第0章\_计算")
+        self.page("Part01/P02_变量.md", "[篇](大纲.md) · [上一章](P01_桌面.md)", r"第2章\_变量")
+        middle = "Part01/P01_桌面.md"
+        self.page(middle, "[篇](大纲.md) · [上一章](P00_计算.md) · [下一章](P02_变量.md)", r"第1章\_桌面")
+        self.check()
+        self.page(middle, "[篇](大纲.md) · [下一章](P02_变量.md)", r"第1章\_桌面")
+        self.check("缺少直达上一章 Part01/P00_计算.md")
+        self.page(middle, "[篇](大纲.md) · [上一章](P00_计算.md)", r"第1章\_桌面")
+        self.check("缺少直达下一章 Part01/P02_变量.md")
+
+    def test_no_second_entry_or_loose_chapter_page(self):
+        self.book()
+        for path, message in [
+            ("Part01/README.md", "第一篇只保留"),
+            ("Part01/cooling.md", "第一篇只保留"),
+            ("Part01/草稿.txt", "第一篇只保留"),
+            ("Part01/00_intro/README.md", "章资料目录根下不放散页"),
+            ("Part01/00_intro/cooling.md", "章资料目录根下不放散页"),
+        ]:
+            with self.subTest(path=path):
+                self.page(path, "另一个入口")
+                self.check(f"{path} — {message}")
+                (self.root / path).unlink()
+
+    def test_missing_unknown_and_duplicate_chapter_number(self):
+        self.book()
+        self.page("Part01/P00_其他章.md", "重复", r"第0章\_其他章")
+        self.check("章号 P00 重复")
+        (self.root / "Part01/P00_其他章.md").unlink()
+        for name in ["P0_计算.md", "P99_计算.md"]:
+            self.page("Part01/" + name, "章号错误")
+            self.check("Pxx_章名.md 编号")
+            (self.root / "Part01" / name).unlink()
+        (self.root / "Part01/P00_计算.md").unlink()
+        self.check("00_intro — 缺少 Part01/P00_章名.md")
+
+    def test_old_chapter_with_same_number_keeps_own_catalog_and_progress(self):
+        self.book()
+        new, old = "P02_变量.md", "02_statements/README.md"
+        self.page("Part01/大纲.md", f"🔴 [导论](P00_计算.md)\n\n🟡 [变量]({new})\n\n🟢 [原章]({old})")
+        self.page("Part01/" + new, "[篇](大纲.md) · [变量](02_basics/2.1_变量/01_变量.md)", r"第2章\_变量")
+        self.page("Part01/02_basics/2.1_变量/01_变量.md", "[返回](../../P02_变量.md)", r"2.1\_变量")
+        self.page("Part01/" + old, "[语句](01_语句.md)", r"原第2章\_语句")
+        self.page("Part01/02_statements/01_语句.md", "语句")
+        self.check()
+        self.page("Part01/" + new, "[语句](02_statements/01_语句.md)", r"第2章\_变量")
+        self.check("P02_变量.md — 章目录缺少直达课文 Part01/02_basics/2.1_变量/01_变量.md")
+
     def test_chapter_requires_direct_entry_even_if_reachable(self):
         self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/README.md)")
         self.page("Part01/README.md", "🔴 [综合实验](M_alarm/README.md)")

@@ -74,7 +74,7 @@ def table_code_issues(lines, tokens):
                     yield f"{number} — 含竖线的行内代码请移到表格外"
 
 
-def read_document(path):
+def read_document(path, *, outline=False):
     text = path.read_text(encoding="utf-8-sig")
     lines = text.splitlines()
     tokens = MARKDOWN.parse(text)
@@ -93,7 +93,7 @@ def read_document(path):
             headings.add(re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-"))
         if token.type == "inline":
             row = token.map[0]
-            for part in token.children:
+            for k, part in enumerate(token.children):
                 if part.type in {"softbreak", "hardbreak"}:
                     row += 1
                 if part.type == "html_inline":
@@ -102,7 +102,29 @@ def read_document(path):
                     url = part.attrGet("href" if part.type == "link_open" else "src")
                     # 进度和专题链接可以分列写在同一表格行里。
                     links.append((url, part.type == "link_open", lines[row]))
+                    if outline and part.type == "link_open":
+                        if problem := outline_label_issue(url, token.children[k + 1:]):
+                            issues.append(f"{row + 1} — {problem}")
     return ids, headings, links, issues
+
+
+def outline_label_issue(url, children):
+    """两条链接的目标都存在时，仍需识别把第 0 章和第 1 章对调的错误。"""
+    parts = urlsplit(url)
+    if parts.scheme or parts.netloc:
+        return
+    target = posixpath.normpath(posixpath.join("Part01", unquote(parts.path)))
+    chapter = chapter_navigation.BOOK_CHAPTER.fullmatch(target)
+    if not chapter:
+        return
+    label = ""
+    for token in children:
+        if token.type == "link_close":
+            break
+        label += token.content
+    prefix = re.match(r"(?:P([0-9]+)|第\s*([0-9]+)\s*章)", label.strip())
+    if prefix and int(prefix[1] or prefix[2]) != int(chapter[1]):
+        return f"链接章号与目标不符 [{label}]({target})"
 
 
 def check_image(path):
@@ -135,12 +157,57 @@ def check_image(path):
             raise ValueError("SVG viewBox 应为 16:9")
 
 
-def check_topics(files, listed, links):
+def chapter_catalogs(files, issues):
+    """按资料目录找目录页。复习章和未采用分篇大纲的专题仍使用原入口。"""
     topics = {m[1] for name in files if (m := TOPIC.match(name))}
+    catalogs = {topic: f"{topic}/README.md" for topic in topics}
+    entries = sorted(name for name in files if posixpath.dirname(name) == "Part01"
+                     and name != chapter_navigation.OUTLINE)
+    if chapter_navigation.OUTLINE not in files:
+        if any(chapter_navigation.BOOK_CHAPTER.fullmatch(name) for name in entries):
+            issues.append(f"缺少篇目录 {chapter_navigation.OUTLINE}")
+        return catalogs
+    by_number = {}
+    for name in entries:
+        match = chapter_navigation.BOOK_CHAPTER.fullmatch(name)
+        if not match or int(match[1]) not in chapter_navigation.BOOK_FOLDERS:
+            issues.append(f"{name} — 第一篇只保留大纲.md 和已登记的 Pxx_章名.md 编号章文件")
+            continue
+        number = int(match[1])
+        if number in by_number:
+            issues.append(f"{name} — 章号 P{number:02} 重复，已有 {by_number[number]}")
+            continue
+        by_number[number] = name
+    for number, topic in chapter_navigation.BOOK_FOLDERS.items():
+        if number in by_number:
+            catalogs[topic] = by_number[number]
+        elif topic in topics:
+            issues.append(f"{topic} — 缺少 Part01/P{number:02}_章名.md")
+            del catalogs[topic]
+    for name in sorted(files):
+        if name.lower().endswith(".md") and posixpath.dirname(name) in chapter_navigation.BOOK_FOLDERS.values():
+            issues.append(f"{name} — 章资料目录根下不放散页，正文归入章文件或分节目录")
+    return catalogs
+
+
+def check_chapter_links(catalogs, links):
+    """大纲可到达各章，不能代替直接返回大纲和按顺序翻章。"""
+    chapters = {int(m[1]): path for path in catalogs.values()
+                if (m := chapter_navigation.BOOK_CHAPTER.fullmatch(path))}
+    for number, path in sorted(chapters.items()):
+        targets = links.get(path, ())
+        if chapter_navigation.OUTLINE not in targets:
+            yield f"{path} — 缺少返回 {chapter_navigation.OUTLINE} 的链接"
+        for other, label in ((number - 1, "上一章"), (number + 1, "下一章")):
+            if other in chapters and chapters[other] not in targets:
+                yield f"{path} — 缺少直达{label} {chapters[other]} 的链接"
+
+
+def check_topics(files, listed, links, catalogs):
     questions = {m[0]: m[1] for name in files if (m := QUESTION.match(name))}
-    for topic in sorted(topics):
-        if f"{topic}/README.md" not in listed:
-            yield f"{topic}/README.md — 首页缺少带进度的专题链接"
+    for catalog in sorted(catalogs.values()):
+        if catalog not in listed:
+            yield f"{catalog} — 首页缺少带进度的专题链接"
     for folder, number in sorted(questions.items()):
         for part in ("题目.md", "题解.md", f"{number}.m"):
             if folder + part not in files:
@@ -154,7 +221,7 @@ def check_topics(files, listed, links):
             reached.add(name)
             pending.extend(links.get(name, ()))
     for name in sorted(files - reached):
-        if not TOPIC.match(name):
+        if name != chapter_navigation.OUTLINE and not (TOPIC.match(name) or chapter_navigation.managed_page(name)):
             continue
         shared = (".md", ".m", ".csv", ".log", ".xlsx")
         suffixes = shared + (".txt",) if name.startswith("Part") else shared
@@ -166,6 +233,7 @@ def check_repository(root):
     root = root.resolve()
     files = project_files(root)
     issues, owners, anchors, links = [], {}, {}, {}
+    catalogs = chapter_catalogs(files, issues)
     images = {name for name in files if TOPIC.match(name) and "/assets/" in name
               and name.lower().endswith((".png", ".svg"))}
     for name in sorted(images):
@@ -176,7 +244,9 @@ def check_repository(root):
     documents = {name for name in files if name.lower().endswith(".md")}
     for name in sorted(documents):
         try:
-            ids, anchors[name], links[name], code_issues = read_document(root / name)
+            ids, anchors[name], links[name], code_issues = read_document(
+                root / name, outline=name == chapter_navigation.OUTLINE,
+            )
             issues.extend(f"{name}:{message}" for message in code_issues)
         except (ValueError, OSError) as error:
             issues.append(f"{name} — {error}")
@@ -207,18 +277,23 @@ def check_repository(root):
                 index = "review/README.md" if target.startswith("review/") else "README.md"
                 if target.startswith("Part"):
                     index = target.split("/")[0] + "/README.md"
+                    if target.startswith("Part01/") and chapter_navigation.OUTLINE in files:
+                        index = chapter_navigation.OUTLINE
                 if name == index and any(marker in line for marker in "🔴🟡🟢"):
                     listed.add(target)
 
     for required in ("README.md", "AGENTS.md"):
         if required not in documents:
             issues.append(f"缺少入口 {required}")
-    issues.extend(check_topics(files, listed, navigation))
+    issues.extend(check_topics(files, listed, navigation, catalogs))
+    issues.extend(check_chapter_links(catalogs, navigation))
     for name in sorted(documents):
         if match := chapter_navigation.CHAPTER.match(name):
-            catalog = match[0] + "README.md"
-            if name != catalog and name not in navigation[catalog]:
+            catalog = catalogs.get(match[0].rstrip("/"))
+            if catalog and name != catalog and name not in navigation[catalog]:
                 issues.append(f"{catalog} — 章目录缺少直达课文 {name}")
+            if catalog and chapter_navigation.BOOK_CHAPTER.fullmatch(catalog) and catalog not in navigation[name]:
+                issues.append(f"{name} — 缺少返回章文件 {catalog} 的链接")
     try:
         texts = {p: (root / p).read_text(encoding="utf-8-sig") for p in sorted(documents)}
         for name in chapter_navigation.plan(texts):

@@ -1,6 +1,6 @@
 # 7.3.5\_global 与显式传参
 
-[第 7 章目录](../README.md#7.3_工作区与可见范围) · 上一页　[persistent 与跨次调用](04_persistent与跨次调用.md) · 下一页　[分批采样的状态传递](06_分批采样的状态传递.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.3_工作区与可见范围) · 上一页　[persistent 与跨次调用](04_persistent与跨次调用.md) · 下一页　[分批采样的状态传递](06_分批采样的状态传递.md)
 
 **本页目录**
 
@@ -196,6 +196,6 @@ disp([a b])
 
 查阅 MathWorks 的 [global](https://www.mathworks.com/help/matlab/ref/global.html)、[按名字清除](https://www.mathworks.com/help/matlab/ref/clear.html)、[工作区变量列表](https://www.mathworks.com/help/matlab/ref/who.html)、[变量属性](https://www.mathworks.com/help/matlab/ref/whos.html)和[退出时清理](https://www.mathworks.com/help/matlab/ref/oncleanup.html)。
 
-[第 7 章目录](../README.md#7.3_工作区与可见范围) · 上一页　[persistent 与跨次调用](04_persistent与跨次调用.md) · 下一页　[分批采样的状态传递](06_分批采样的状态传递.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.3_工作区与可见范围) · 上一页　[persistent 与跨次调用](04_persistent与跨次调用.md) · 下一页　[分批采样的状态传递](06_分批采样的状态传递.md)
 
 <!-- id: book.functions.735 -->

@@ -1,6 +1,6 @@
 # 7.7.4\_assert、error 与错误标识
 
-[第 7 章目录](../README.md#7.7_输入检查与最小复现) · 上一页　[验证函数与原样检查](03_验证函数与原样检查.md) · 下一页　[从失败输入到最小复现](05_从失败输入到最小复现.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.7_输入检查与最小复现) · 上一页　[验证函数与原样检查](03_验证函数与原样检查.md) · 下一页　[从失败输入到最小复现](05_从失败输入到最小复现.md)
 
 **本页目录**
 
@@ -232,6 +232,6 @@ MATLAB:expectedFinite
 
 **查阅**　[assert](https://www.mathworks.com/help/matlab/ref/assert.html) · [error](https://www.mathworks.com/help/matlab/ref/error.html) · [try 和 catch](https://www.mathworks.com/help/matlab/ref/try.html)
 
-[第 7 章目录](../README.md#7.7_输入检查与最小复现) · 上一页　[验证函数与原样检查](03_验证函数与原样检查.md) · 下一页　[从失败输入到最小复现](05_从失败输入到最小复现.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.7_输入检查与最小复现) · 上一页　[验证函数与原样检查](03_验证函数与原样检查.md) · 下一页　[从失败输入到最小复现](05_从失败输入到最小复现.md)
 
 <!-- id: book.functions.774 -->

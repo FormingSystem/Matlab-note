@@ -1,6 +1,6 @@
 # 7.2.3\_输出列表与 nargout
 
-[第 7 章目录](../README.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[nargin 与缺省输入](02_nargin与缺省输入.md) · 下一页　[return 与提前返回](04_return与提前返回.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[nargin 与缺省输入](02_nargin与缺省输入.md) · 下一页　[return 与提前返回](04_return与提前返回.md)
 
 **本页目录**
 
@@ -232,6 +232,6 @@ disp(replyOnly(4))
 
 [查阅 MathWorks 的 nargout 说明](https://www.mathworks.com/help/matlab/ref/nargout.html) · [忽略函数输出](https://www.mathworks.com/help/matlab/matlab_prog/ignore-function-outputs.html)
 
-[第 7 章目录](../README.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[nargin 与缺省输入](02_nargin与缺省输入.md) · 下一页　[return 与提前返回](04_return与提前返回.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[nargin 与缺省输入](02_nargin与缺省输入.md) · 下一页　[return 与提前返回](04_return与提前返回.md)
 
 <!-- id: book.functions.723 -->

@@ -1,6 +1,6 @@
 # 第5章\_分支、循环、函数与调试
 
-[第一篇目录](../README.md) · [上一章　数组、索引与矩阵](../04_arrays/README.md) · [下一章　图形](../06_graphics/README.md)
+[第一篇目录](../大纲.md) · [上一章　数组、索引与矩阵](../04_arrays/README.md) · [下一章　图形](../06_graphics/README.md)
 
 ## 本章目录
 

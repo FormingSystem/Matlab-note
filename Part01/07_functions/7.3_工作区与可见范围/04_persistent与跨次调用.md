@@ -1,6 +1,6 @@
 # 7.3.4\_persistent 与跨次调用
 
-[第 7 章目录](../README.md#7.3_工作区与可见范围) · 上一页　[嵌套函数与共享变量](03_嵌套函数与共享变量.md) · 下一页　[global 与显式传参](05_global与显式传参.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.3_工作区与可见范围) · 上一页　[嵌套函数与共享变量](03_嵌套函数与共享变量.md) · 下一页　[global 与显式传参](05_global与显式传参.md)
 
 **本页目录**
 
@@ -184,6 +184,6 @@ clear previous73
 
 查阅 MathWorks 的 [persistent](https://www.mathworks.com/help/matlab/ref/persistent.html) 和 [clear](https://www.mathworks.com/help/matlab/ref/clear.html)。
 
-[第 7 章目录](../README.md#7.3_工作区与可见范围) · 上一页　[嵌套函数与共享变量](03_嵌套函数与共享变量.md) · 下一页　[global 与显式传参](05_global与显式传参.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.3_工作区与可见范围) · 上一页　[嵌套函数与共享变量](03_嵌套函数与共享变量.md) · 下一页　[global 与显式传参](05_global与显式传参.md)
 
 <!-- id: book.functions.734 -->

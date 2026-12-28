@@ -1,6 +1,23 @@
 P01　命令窗口与脚本
 MATLAB R2026b（win64）实测摘录，命令与关键输出按实验分组。
 
+【1.1　找回温差公式，保留新的外壳读数】
+>> temp = 80
+temp =
+    80
+>> room = 20
+room =
+    20
+>> delta = temp - room
+delta =
+    60
+>> temp = 50
+temp =
+    50
+>> delta = temp - room
+delta =
+    30
+
 【1.1　两次执行相同的加法】
 >> 1 + 2
 ans =

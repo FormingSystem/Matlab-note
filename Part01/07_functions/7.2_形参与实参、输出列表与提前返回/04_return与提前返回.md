@@ -1,6 +1,6 @@
 # 7.2.4\_return 与提前返回
 
-[第 7 章目录](../README.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[输出列表与 nargout](03_输出列表与nargout.md) · 下一页　[varargin 与 varargout](05_varargin与varargout.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[输出列表与 nargout](03_输出列表与nargout.md) · 下一页　[varargin 与 varargout](05_varargin与varargout.md)
 
 **本页目录**
 
@@ -241,6 +241,6 @@ disp([r ok])
 
 [查阅 MathWorks 的 return 说明](https://www.mathworks.com/help/matlab/ref/return.html)
 
-[第 7 章目录](../README.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[输出列表与 nargout](03_输出列表与nargout.md) · 下一页　[varargin 与 varargout](05_varargin与varargout.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[输出列表与 nargout](03_输出列表与nargout.md) · 下一页　[varargin 与 varargout](05_varargin与varargout.md)
 
 <!-- id: book.functions.724 -->

@@ -1,6 +1,6 @@
 # 6.5.2\_break 语句
 
-[第 6 章目录](../README.md#6.5_break%20与%20continue) · 上一页　[循环中的三条执行路径](01_循环中的三条执行路径.md) · 下一页　[continue 语句](03_continue语句.md)
+[第 6 章目录](../../P06_循环语句与执行控制.md#6.5_break%20与%20continue) · 上一页　[循环中的三条执行路径](01_循环中的三条执行路径.md) · 下一页　[continue 语句](03_continue语句.md)
 
 **本页目录**
 
@@ -220,6 +220,6 @@ disp(v <= 3)
 
 只在 `switch` 或 `if` 中写 `break`，外面没有循环，本机报告 `MATLAB:break_outside_of_loop`。写成 `break(2)` 则在左括号处报告 `MATLAB:m_improper_grouping`。要结束两层循环，见 [让外层也停止](05_嵌套循环中的跳转.md)。若要提前离开整个函数，要用第 7 章的 `return`。可在命令行输入 `doc break` 查阅 [MATLAB 的 `break` 说明](https://www.mathworks.com/help/matlab/ref/break.html)。
 
-[第 6 章目录](../README.md#6.5_break%20与%20continue) · 上一页　[循环中的三条执行路径](01_循环中的三条执行路径.md) · 下一页　[continue 语句](03_continue语句.md)
+[第 6 章目录](../../P06_循环语句与执行控制.md#6.5_break%20与%20continue) · 上一页　[循环中的三条执行路径](01_循环中的三条执行路径.md) · 下一页　[continue 语句](03_continue语句.md)
 
 <!-- id: book.loops.652 -->

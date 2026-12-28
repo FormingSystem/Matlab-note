@@ -1,6 +1,6 @@
 # 7.2.5\_varargin 与 varargout
 
-[第 7 章目录](../README.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[return 与提前返回](04_return与提前返回.md) · 下一页　[找出第一次越限](06_找出第一次越限.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[return 与提前返回](04_return与提前返回.md) · 下一页　[找出第一次越限](06_找出第一次越限.md)
 
 **本页目录**
 
@@ -208,6 +208,6 @@ MATLAB:unassignedOutputs
 
 [查阅 varargin](https://www.mathworks.com/help/matlab/ref/varargin.html) · [查阅 varargout](https://www.mathworks.com/help/matlab/ref/varargout.html)
 
-[第 7 章目录](../README.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[return 与提前返回](04_return与提前返回.md) · 下一页　[找出第一次越限](06_找出第一次越限.md)
+[第 7 章目录](../../P07_函数定义作用域与调试.md#7.2_形参与实参、输出列表与提前返回) · 上一页　[return 与提前返回](04_return与提前返回.md) · 下一页　[找出第一次越限](06_找出第一次越限.md)
 
 <!-- id: book.functions.725 -->

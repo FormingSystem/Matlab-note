@@ -1,6 +1,6 @@
 # 5.4.5\_permute 与维度次序
 
-[第 5 章目录](../README.md#5.4_拼接、转置与重排) · 上一页　[reshape 与列序](04_reshape与列序.md) · 下一页　[小结与练习](06_小结与练习.md)
+[第 5 章目录](../../P05_数组索引与矩阵运算.md#5.4_拼接、转置与重排) · 上一页　[reshape 与列序](04_reshape与列序.md) · 下一页　[小结与练习](06_小结与练习.md)
 
 **本页目录**
 
@@ -189,6 +189,6 @@ restored = permute(B,q);
 
 [函数参考　permute](https://www.mathworks.com/help/matlab/ref/double.permute.html) · [ipermute](https://www.mathworks.com/help/matlab/ref/ipermute.html)
 
-[第 5 章目录](../README.md#5.4_拼接、转置与重排) · 上一页　[reshape 与列序](04_reshape与列序.md) · 下一页　[小结与练习](06_小结与练习.md)
+[第 5 章目录](../../P05_数组索引与矩阵运算.md#5.4_拼接、转置与重排) · 上一页　[reshape 与列序](04_reshape与列序.md) · 下一页　[小结与练习](06_小结与练习.md)
 
 <!-- id: book.arrange.545 -->

@@ -1,6 +1,6 @@
 # 6.5.3\_continue 语句
 
-[第 6 章目录](../README.md#6.5_break%20与%20continue) · 上一页　[break 语句](02_break语句.md) · 下一页　[例 6.5 while 中的更新与停滞](04_例6.5_while中的更新与停滞.md)
+[第 6 章目录](../../P06_循环语句与执行控制.md#6.5_break%20与%20continue) · 上一页　[break 语句](02_break语句.md) · 下一页　[例 6.5 while 中的更新与停滞](04_例6.5_while中的更新与停滞.md)
 
 **本页目录**
 
@@ -271,6 +271,6 @@ disp([v s])
 
 单独在循环外写 `continue`，即使套在 `if` 里，本机仍报告 `MATLAB:mir_error_continue_without_loop`。写 `continue(2)` 会在左括号处出错。需要查语法时可输入 `doc continue` 打开 [MATLAB 的 `continue` 说明](https://www.mathworks.com/help/matlab/ref/continue.html)。
 
-[第 6 章目录](../README.md#6.5_break%20与%20continue) · 上一页　[break 语句](02_break语句.md) · 下一页　[例 6.5 while 中的更新与停滞](04_例6.5_while中的更新与停滞.md)
+[第 6 章目录](../../P06_循环语句与执行控制.md#6.5_break%20与%20continue) · 上一页　[break 语句](02_break语句.md) · 下一页　[例 6.5 while 中的更新与停滞](04_例6.5_while中的更新与停滞.md)
 
 <!-- id: book.loops.653 -->

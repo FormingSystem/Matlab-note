@@ -1,14 +1,15 @@
 # 带着问题查例题
 
-[全书目录](CONTENTS.md) · [第一篇](../Part01/README.md) · [例 2.1～2.7](#第-2-章-变量表达式与数据类型) · [例 3.1～3.13](#第-3-章-关系运算逻辑运算与选择结构) · [例 4.1～4.4 与第 4 章数学函数](#第-4-章-数学函数与公式计算) · [5.1 数组构造与预分配](#第-5-章-数组索引与矩阵运算) · [例 6.1 至 6.6 与循环练习](#第-6-章-循环语句与执行控制) · [第 6 章末十二题](#第-6-章末练习) · [例 7.1 与自定义函数](#第-7-章-函数定义作用域与调试) · [7.2 传参与返回](#72-形参与实参输出列表与提前返回) · [7.3 工作区与可见范围](#73-工作区与可见范围) · [7.4 函数句柄与匿名函数](#74-函数句柄与匿名函数) · [7.5 把函数作为输入](#75-把函数作为输入) · [7.6 断点、单步和调用栈](#76-断点单步和调用栈) · [7.7 输入检查与最小复现](#77-输入检查与最小复现) · [第 7 章末十二题](#第-7-章末练习) · [原版公式与后续应用](#数学表达式数组与工程应用) · [原第 2 章复习](#原第-2-章复习) · [复习区](../review/README.md)
+[全书目录](CONTENTS.md) · [第一篇](../Part01/大纲.md) · [例 2.1～2.7](#第-2-章-变量表达式与数据类型) · [例 3.1～3.13](#第-3-章-关系运算逻辑运算与选择结构) · [例 4.1～4.4 与第 4 章数学函数](#第-4-章-数学函数与公式计算) · [5.1 数组构造与预分配](#第-5-章-数组索引与矩阵运算) · [例 6.1 至 6.6 与循环练习](#第-6-章-循环语句与执行控制) · [第 6 章末十二题](#第-6-章末练习) · [例 7.1 与自定义函数](#第-7-章-函数定义作用域与调试) · [7.2 传参与返回](#72-形参与实参输出列表与提前返回) · [7.3 工作区与可见范围](#73-工作区与可见范围) · [7.4 函数句柄与匿名函数](#74-函数句柄与匿名函数) · [7.5 把函数作为输入](#75-把函数作为输入) · [7.6 断点、单步和调用栈](#76-断点单步和调用栈) · [7.7 输入检查与最小复现](#77-输入检查与最小复现) · [第 7 章末十二题](#第-7-章末练习) · [原版公式与后续应用](#数学表达式数组与工程应用) · [原第 2 章复习](#原第-2-章复习) · [复习区](../review/README.md)
 
 ## 认识 MATLAB 与使用桌面
 
 | 手头的问题 | 先看哪一节 | 用什么来检验 |
 | --- | --- | --- |
-| 只改一个读数，为什么温差没有变？ | [查询和复算](../Part01/00_intro/01_变量与复算.md#0.4_读数变了，温差会跟着变吗) | 先查 `delta`，再重新计算 |
-| 前两个读数都吻合，模型就可用吗？ | [留出数据检验](../Part01/00_intro/cooling.md#1%29_哪几条数据可以检验预测) | 改动一个没有参与定参数的读数 |
-| 调出同一行加法，答案为什么会变？ | [调出与执行](../Part01/01_desktop/1.1_命令窗口和历史记录/01_调出旧命令.md#1.1.2_选取命令和执行命令) | 比较按 ↑ 和按 Enter 后的 `ans` |
+| 只改一个读数，为什么温差没有变？ | [查询和复算](../Part01/P00_认识MATLAB与第一次计算.md#0.4_读数变了，温差会跟着变吗) | 先查 `delta`，再重新计算 |
+| 前两个读数都吻合，模型就可用吗？ | [留出数据检验](../Part01/P00_认识MATLAB与第一次计算.md#%281%29_哪几条数据可以检验预测) | 改动一个没有参与定参数的读数 |
+| 怎样只找回温差公式，不把 50 改回 80？ | [调出减法](../Part01/P01_使用MATLAB桌面.md#1.1.1_找回计算温差的命令) | 选中时看旧值，按 Enter 后核对新的 `delta` |
+| 调出同一行加法，答案为什么会变？ | [调出与执行](../Part01/P01_使用MATLAB桌面.md#1.1.3_选取命令和执行命令) | 比较按 ↑ 和按 Enter 后的 `ans` |
 | 清屏后还能查到数，删除输入以后还能重算吗？ | [清屏和移除变量](../Part01/01_desktop/1.2_工作区与清屏/02_删除变量与重放.md#1.2.4_移除结果和移除输入有什么区别) | 分别移除 `y` 和 `n`，先查值再复算 |
 | 已经改了采样次数，为什么重算仍是 8？ | [分行与整行](../Part01/01_desktop/1.2_工作区与清屏/02_删除变量与重放.md#1.2.5_为什么重做了乘法还是八个位置) | 查看乘法前有没有再次给 `n` 赋值 |
 | 双击文件后，工作区里的数为什么没有变？ | [打开和运行](../Part01/01_desktop/1.3_打开已有程序/01_打开与运行.md#1.3.2_用两种方法运行一份脚本) | 两次从 10 开始，比较打开和运行后的值 |
@@ -26,7 +27,7 @@
 
 ## 第 2 章 变量、表达式与数据类型
 
-[章目录](../Part01/02_basics/README.md) · [按符号查用法](CONTENTS.md#我想找一个符号) · [分节程序](../Part01/02_basics/examples/values.m) · [实测记录](../Part01/02_basics/assets/values_log.txt)
+[章目录](../Part01/P02_变量表达式与数据类型.md) · [按符号查用法](CONTENTS.md#我想找一个符号) · [分节程序](../Part01/02_basics/examples/values.m) · [实测记录](../Part01/02_basics/assets/values_log.txt)
 
 | 例题与问题 | 先看哪一节 | 用什么来检验 |
 | --- | --- | --- |
@@ -40,7 +41,7 @@
 
 ## 第 3 章 关系运算、逻辑运算与选择结构
 
-[章目录](../Part01/03_logic/README.md)
+[章目录](../Part01/P03_关系运算逻辑运算与选择结构.md)
 
 - [3.1 小结与练习](../Part01/03_logic/3.1_关系运算符与逻辑值/05_小结与练习.md) · [3.1 程序](../Part01/03_logic/examples/relations.m) · [3.1 日志](../Part01/03_logic/assets/relations_log.txt)
 - [3.2 小结与练习](../Part01/03_logic/3.2_逻辑运算与真值表/04_小结与练习.md) · [3.2 程序](../Part01/03_logic/examples/truth_values.m) · [3.2 日志](../Part01/03_logic/assets/truth_log.txt)
@@ -91,7 +92,7 @@
 
 ## 第 4 章 数学函数与公式计算
 
-[章目录](../Part01/04_math/README.md)
+[章目录](../Part01/P04_数学函数与公式计算.md)
 
 - [4.1 小结与练习](../Part01/04_math/4.1_公式转写/05_小结与练习.md) · [4.1 程序](../Part01/04_math/examples/write_formula.m) · [4.1 日志](../Part01/04_math/assets/formula_log.txt)
 - [4.2 小结与练习](../Part01/04_math/4.2_根式、指数与对数/06_小结与练习.md) · [4.2 程序](../Part01/04_math/examples/roots_logs.m) · [4.2 日志](../Part01/04_math/assets/roots_log.txt)
@@ -175,7 +176,7 @@
 
 ## 第 5 章 数组、索引与矩阵运算
 
-[章目录](../Part01/05_arrays/README.md) · [5.1 小结与练习](../Part01/05_arrays/5.1_构造与预分配/06_小结与练习.md) · [5.1 程序](../Part01/05_arrays/examples/build_arrays.m) · [5.1 日志](../Part01/05_arrays/assets/build_arrays_log.txt) · [5.2 小结与练习](../Part01/05_arrays/5.2_位置下标、线性下标与赋值/06_小结与练习.md) · [5.2 程序](../Part01/05_arrays/examples/index_arrays.m) · [5.2 日志](../Part01/05_arrays/assets/index_arrays_log.txt) · [5.3 小结与练习](../Part01/05_arrays/5.3_逻辑索引与原位置/06_小结与练习.md) · [5.3 程序](../Part01/05_arrays/examples/mask_arrays.m) · [5.3 日志](../Part01/05_arrays/assets/mask_arrays_log.txt) · [5.4 小结与练习](../Part01/05_arrays/5.4_拼接、转置与重排/06_小结与练习.md) · [5.4 程序](../Part01/05_arrays/examples/arrange_arrays.m) · [5.4 日志](../Part01/05_arrays/assets/arrange_arrays_log.txt) · [5.5 小结与练习](../Part01/05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/06_小结与练习.md) · [5.5 程序](../Part01/05_arrays/examples/compute_arrays.m) · [5.5 日志](../Part01/05_arrays/assets/compute_arrays_log.txt) · [5.6 小结与练习](../Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md) · [5.6 程序](../Part01/05_arrays/examples/summary_arrays.m) · [5.6 日志](../Part01/05_arrays/assets/summary_arrays_log.txt) · [5.7 小结与练习](../Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md) · [5.7 程序](../Part01/05_arrays/examples/record_arrays.m) · [5.7 日志](../Part01/05_arrays/assets/record_arrays_log.txt)
+[章目录](../Part01/P05_数组索引与矩阵运算.md) · [5.1 小结与练习](../Part01/05_arrays/5.1_构造与预分配/06_小结与练习.md) · [5.1 程序](../Part01/05_arrays/examples/build_arrays.m) · [5.1 日志](../Part01/05_arrays/assets/build_arrays_log.txt) · [5.2 小结与练习](../Part01/05_arrays/5.2_位置下标、线性下标与赋值/06_小结与练习.md) · [5.2 程序](../Part01/05_arrays/examples/index_arrays.m) · [5.2 日志](../Part01/05_arrays/assets/index_arrays_log.txt) · [5.3 小结与练习](../Part01/05_arrays/5.3_逻辑索引与原位置/06_小结与练习.md) · [5.3 程序](../Part01/05_arrays/examples/mask_arrays.m) · [5.3 日志](../Part01/05_arrays/assets/mask_arrays_log.txt) · [5.4 小结与练习](../Part01/05_arrays/5.4_拼接、转置与重排/06_小结与练习.md) · [5.4 程序](../Part01/05_arrays/examples/arrange_arrays.m) · [5.4 日志](../Part01/05_arrays/assets/arrange_arrays_log.txt) · [5.5 小结与练习](../Part01/05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/06_小结与练习.md) · [5.5 程序](../Part01/05_arrays/examples/compute_arrays.m) · [5.5 日志](../Part01/05_arrays/assets/compute_arrays_log.txt) · [5.6 小结与练习](../Part01/05_arrays/5.6_按维统计、峰值与原帧回查/06_小结与练习.md) · [5.6 程序](../Part01/05_arrays/examples/summary_arrays.m) · [5.6 日志](../Part01/05_arrays/assets/summary_arrays_log.txt) · [5.7 小结与练习](../Part01/05_arrays/5.7_元胞数组和结构体/07_小结与练习.md) · [5.7 程序](../Part01/05_arrays/examples/record_arrays.m) · [5.7 日志](../Part01/05_arrays/assets/record_arrays_log.txt)
 
 | 手头的问题 | 先看哪一节 | 用什么来检验 |
 | --- | --- | --- |
@@ -263,7 +264,7 @@
 
 ## 第 6 章 循环语句与执行控制
 
-[章目录](../Part01/06_loops/README.md) · [6.1 清单](../Part01/06_loops/examples/for_loops.m) · [6.1 日志](../Part01/06_loops/assets/for_loops_log.txt) · [6.2 清单](../Part01/06_loops/examples/while_loops.m) · [6.2 日志](../Part01/06_loops/assets/while_loops_log.txt) · [6.3 清单](../Part01/06_loops/examples/compare_loops.m) · [6.3 日志](../Part01/06_loops/assets/compare_loops_log.txt) · [6.4 清单](../Part01/06_loops/examples/nested_loops.m) · [6.4 日志](../Part01/06_loops/assets/nested_loops_log.txt) · [6.5 清单](../Part01/06_loops/examples/jump_loops.m) · [6.5 日志](../Part01/06_loops/assets/jump_loops_log.txt) · [6.6 清单](../Part01/06_loops/examples/state_loops.m) · [6.6 日志](../Part01/06_loops/assets/state_loops_log.txt) · [章末练习](#第-6-章末练习)
+[章目录](../Part01/P06_循环语句与执行控制.md) · [6.1 清单](../Part01/06_loops/examples/for_loops.m) · [6.1 日志](../Part01/06_loops/assets/for_loops_log.txt) · [6.2 清单](../Part01/06_loops/examples/while_loops.m) · [6.2 日志](../Part01/06_loops/assets/while_loops_log.txt) · [6.3 清单](../Part01/06_loops/examples/compare_loops.m) · [6.3 日志](../Part01/06_loops/assets/compare_loops_log.txt) · [6.4 清单](../Part01/06_loops/examples/nested_loops.m) · [6.4 日志](../Part01/06_loops/assets/nested_loops_log.txt) · [6.5 清单](../Part01/06_loops/examples/jump_loops.m) · [6.5 日志](../Part01/06_loops/assets/jump_loops_log.txt) · [6.6 清单](../Part01/06_loops/examples/state_loops.m) · [6.6 日志](../Part01/06_loops/assets/state_loops_log.txt) · [章末练习](#第-6-章末练习)
 
 ### 6.1 for 语句
 
@@ -374,7 +375,7 @@
 
 ## 第 7 章 函数定义、作用域与调试
 
-[章目录](../Part01/07_functions/README.md) · [7.1 函数定义与调用](#71-函数定义行函数文件与调用) · [7.2 传参与返回](#72-形参与实参输出列表与提前返回) · [7.3 工作区与可见范围](#73-工作区与可见范围) · [7.4 函数句柄与匿名函数](#74-函数句柄与匿名函数) · [7.5 把函数作为输入](#75-把函数作为输入) · [7.6 断点、单步和调用栈](#76-断点单步和调用栈) · [7.7 输入检查与最小复现](#77-输入检查与最小复现) · [第 7 章末十二题](#第-7-章末练习)
+[章目录](../Part01/P07_函数定义作用域与调试.md) · [7.1 函数定义与调用](#71-函数定义行函数文件与调用) · [7.2 传参与返回](#72-形参与实参输出列表与提前返回) · [7.3 工作区与可见范围](#73-工作区与可见范围) · [7.4 函数句柄与匿名函数](#74-函数句柄与匿名函数) · [7.5 把函数作为输入](#75-把函数作为输入) · [7.6 断点、单步和调用栈](#76-断点单步和调用栈) · [7.7 输入检查与最小复现](#77-输入检查与最小复现) · [第 7 章末十二题](#第-7-章末练习)
 
 ### 7.1 函数定义行、函数文件与调用
 
