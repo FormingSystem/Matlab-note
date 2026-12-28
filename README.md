@@ -36,7 +36,15 @@ MATLAB 是 MathWorks 开发的科学与工程计算软件，也是用来编写�
 
 ## Windows 批量检查
 
-已能在命令窗口运行示例时可以跳过。需要从 PowerShell 检查环境时，在仓库内执行以下命令。
+已经能在命令窗口运行示例的读者可以跳过这一项。下面的 PowerShell 命令会启动 MATLAB，在 `review/P00_start` 调用 [check_environment.m](review/P00_start/check_environment.m)。先读这个文件的第 6～8 行，无须另行输入。
+
+```matlab
+    coefficients = [1 2; 3 4];
+    weights = [1; 2];
+    result = coefficients * weights;
+```
+
+第一行的两个数分别乘以 1 和 2，相加得到 `1*1 + 2*2 = 5`。第二行同样算出 `3*1 + 4*2 = 11`。程序检查结果是否恰好是两行一列的 `[5; 11]`。在仓库内打开 PowerShell，执行下面的命令。
 
 ```powershell
 $root = git rev-parse --show-toplevel

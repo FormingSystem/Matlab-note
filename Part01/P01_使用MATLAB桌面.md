@@ -61,6 +61,6 @@
 | --- | --- | --- |
 | 章末 | [小结与练习](01_desktop/章末_小结与练习/01_小结与练习.md) | 换成两路仪器，怎样发现把行数写成列数的错误？ |
 
-[回到 1.1　找回温差公式](01_desktop/1.1_命令窗口和历史记录/01_找回温差公式.md#1.1.1_找回计算温差的命令) · [整章复算程序](01_desktop/examples/p01_lab.m) · [分步回显](01_desktop/assets/run_log.txt) · [练习日志](01_desktop/examples/p01_lab.txt) · [参考解答](01_desktop/章末_小结与练习/01_小结与练习.md#3%29_参考解答)
+[回到 1.1　找回温差公式](01_desktop/1.1_命令窗口和历史记录/01_找回温差公式.md#1.1.1_找回计算温差的命令) · [部分例题与编程练习的复算程序](01_desktop/examples/p01_lab.m) · [分步回显](01_desktop/assets/run_log.txt) · [练习日志](01_desktop/examples/p01_lab.txt) · [参考解答](01_desktop/章末_小结与练习/01_小结与练习.md#3%29_参考解答)
 
 <!-- id: book.desktop -->

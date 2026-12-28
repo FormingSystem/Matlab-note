@@ -725,6 +725,10 @@ function desktop_scripts
     disp('>> last')
     last
     assert(isequal(last,[5 7]))
+    disp('仅准备改稿，尚未执行。批处理在内存中比较版本，保存与重开见图 1.4-8、1.4-9。')
+    disp('>> last')
+    last
+    assert(c(end) == 7 && D(end,2) == 7 && isequal(last,[5 7]))
     disp('执行末码为 9 的四行语句')
     fprintf('%s',evalc(changed))
     assert(isequal(last,[5 9]))
@@ -784,6 +788,23 @@ function desktop_scripts
     disp('>> replay_sections')
     replay_sections
     assert(c(end) == 7 && isequal(last,[5 7]))
+    disp('【1.4　取末行时缺少 D，检查失败后保留的 last】')
+    disp('>> clear D')
+    clear D
+    disp('>> last = D(end,:)')
+    try
+        last = D(end,:);
+        error('desktop:MissingD','缺少 D 时不能取末行')
+    catch E
+        assert(strcmp(E.identifier,'MATLAB:refClearedVar'))
+        disp(E.identifier)
+    end
+    disp('>> last')
+    last
+    assert(~exist('D','var') && isequal(last,[5 7]))
+    disp('>> D = [t c]; last = D(end,:)')
+    D = [t c]; last = D(end,:)
+    assert(isequal(last,[5 7]))
     disp('【1.4　读程序与追加第六条记录】')
     disp('>> a = D(5,:)')
     a = D(5,:)
@@ -814,6 +835,10 @@ function desktop_scripts
 end
 
 function desktop_help
+    disp('【1.5　先从五条记录建立输入】')
+    disp('>> sample_log')
+    sample_log
+    assert(isequal(last,[5 7]) && D(3,2) == -1)
     disp('【1.5　从帮助中选取两种调用形式】')
     % 只摘出实际语法，避免把帮助链接中的本机安装路径写入日志。
     for query = {'help size','help(''size'')'}
@@ -824,8 +849,8 @@ function desktop_help
         assert(~isempty(whole) && ~isempty(oneDim),'未找到 size 的两条参考语法')
         fprintf('%s\n%s\n',whole,oneDim)
     end
-    disp('>> sample_log')
-    sample_log
+    disp('>> D')
+    D
     disp('>> shape = size(D)')
     shape = size(D)
     disp('>> size(shape)')
@@ -836,6 +861,9 @@ function desktop_help
     disp('>> check_size')
     check_size
     assert(isequal(byValue,[5 2]) && isequal(ans,[1 1]))
+    disp('>> last = D(end,:);')
+    last = D(end,:);
+    assert(isequal(last,[5 7]))
     disp('>> size(''D'')')
     size('D')
     assert(isequal(ans,[1 1]))
@@ -881,6 +909,11 @@ function desktop_help
     end
 
     disp('【1.5　查行列数与取一行记录】')
+    disp('>> sample_log')
+    sample_log
+    disp('>> shape = size(D)')
+    shape = size(D)
+    assert(isequal(shape,[5 2]))
     disp('>> nRows = size(D,1)')
     nRows = size(D,1)
     disp('>> nCols = size(D,2)')
@@ -895,36 +928,57 @@ function desktop_help
     D(:,1)
     assert(isequal(ans,[0;1;2;3;5]))
 
-    disp('【1.5　移除四个变量后重建原始记录】')
-    disp('>> clear t c D last')
+    disp('【1.5　从原稿重建后按尺寸、末行、第三行抽查】')
     clear t c D last
     disp('>> sample_log')
     sample_log
     disp('>> size(D)')
     size(D)
-    assert(isequal(ans,[5 2]) && isequal(last,[5 7]) && D(3,2) == -1)
-    disp('【1.5　只改末码，尺寸不变】')
-    disp('>> c(end) = 9; D = [t c]; last = D(end,:)')
-    c(end) = 9; D = [t c]; last = D(end,:)
-    disp('>> size(D)')
-    size(D)
-    assert(isequal(ans,[5 2]) && isequal(last,[5 9]))
+    assert(isequal(ans,[5 2]))
+    disp('>> last')
+    last
     disp('>> D(3,:)')
     D(3,:)
-    assert(isequal(ans,[2 -1]))
+    assert(isequal(last,[5 7]) && isequal(ans,[2 -1]))
+    disp('【1.5　只改末码，尺寸不变】')
+    disp('>> c(end) = 9; D = [t c]; last = D(end,:);')
+    c(end) = 9; D = [t c]; last = D(end,:);
+    disp('>> size(D)')
+    size(D)
+    assert(isequal(ans,[5 2]))
+    disp('>> last')
+    last
+    disp('>> D(3,:)')
+    D(3,:)
+    assert(isequal(last,[5 9]) && isequal(ans,[2 -1]))
     disp('【1.5　恢复末码后只改第三个码，尺寸和末行都不变】')
     disp('>> c(end) = 7; c(3) = 6;')
     c(end) = 7; c(3) = 6;
-    disp('>> D = [t c]; last = D(end,:)')
-    D = [t c]; last = D(end,:)
+    disp('>> D = [t c]; last = D(end,:);')
+    D = [t c]; last = D(end,:);
     disp('>> size(D)')
     size(D)
-    assert(isequal(ans,[5 2]) && isequal(last,[5 7]))
+    assert(isequal(ans,[5 2]))
+    disp('>> last')
+    last
     disp('>> D(3,:)')
     D(3,:)
-    assert(isequal(ans,[2 6]))
+    assert(isequal(last,[5 7]) && isequal(ans,[2 6]))
+    disp('【1.5　不退出，移除四个变量后重建原始记录】')
+    disp('>> clear t c D last')
+    clear t c D last
+    assert(~exist('last','var') && ~exist('D','var') && isequal(shape,[5 2]) && nRows == 5)
+    disp('批处理保留日志中的文字，省略桌面清屏操作 clc。')
     disp('>> sample_log')
     sample_log
+    disp('>> size(D)')
+    size(D)
+    assert(isequal(ans,[5 2]))
+    disp('>> D(3,:)')
+    D(3,:)
+    assert(isequal(ans,[2 -1]))
+    disp('>> last')
+    last
     assert(isequal(D,[0 1; 1 3; 2 -1; 3 5; 5 7]) && isequal(last,[5 7]))
 end
 
