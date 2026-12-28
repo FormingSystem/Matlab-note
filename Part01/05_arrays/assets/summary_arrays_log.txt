@@ -223,6 +223,26 @@ out =
 空组对照　【14】只写第 4 行（帧号 59）　k = zeros(0,1)　first 为 0 × 5　ties 为 0 × 3　early = zeros(0,1)
 标签对照　【15】【16】通道 11　读数 = [3 90 1 6 2]　[编号 峰值 帧号] = [11 6 59]　旧标签误报 [11 8 52]
 标签对照　【15】【16】通道 22　读数 = [0 99 8 NaN 8]　[编号 峰值 帧号] = [22 8 52]　旧标签误报 [22 6 59]
+类型对照　帧号与电压　uint8 [41 3]　先转换后 double [41 2.6]
+单帧对照　【16】只写首帧，原式 report = [D;hi;frames(k).']
+MATLAB:catenate:dimensionMismatch
+要串联的数组的维度不一致。
+单帧对照　【16】只写首帧，固定行向
+dims =
+     1     2
+     2     1
+report =
+    11    22
+     3     0
+    41    41
+单帧对照　【16】恢复四帧，固定行向
+dims =
+     2     1
+     1     2
+report =
+    11    22
+     6     8
+    59    52
 P1　第二批只写 8　A = [0 4 99;8 NaN Inf]　W = [1 1 0;1 0 0]　n = [2;1]　batch = [2;8]　pool = 4　ok = 1
 P1　第二批未写　A = [0 4 99;8 NaN Inf]　W = [1 1 0;0 0 0]　n = [2;0]　batch = [2;NaN]　pool = 2　ok = 0
 P1　全表无效　A = [NaN -Inf 99;Inf NaN Inf]　W = [1 1 0;1 1 1]　n = [0;0]　batch = [NaN;NaN]　pool = NaN　ok = 0

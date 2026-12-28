@@ -135,6 +135,11 @@ function check_part1(mode)
     recordLog = run_lab(fullfile(root,'05_arrays','examples','check_record_arrays.m'));
     assert(contains(recordLog,'RECORD_ARRAYS_OK sections=24'))
     disp('RECORD_ARRAYS_OK sections=24')
+    arrayReviewLog = run_lab(fullfile(root,'05_arrays','examples','check_array_review.m'));
+    assert(contains(arrayReviewLog,'ARRAY_SEQUENCE_OK scripts=8 sections=147'))
+    assert(contains(arrayReviewLog,'ARRAY_REVIEW_OK sections=12'))
+    disp('ARRAY_SEQUENCE_OK scripts=8 sections=147')
+    disp('ARRAY_REVIEW_OK sections=12')
     frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
     layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
@@ -149,7 +154,7 @@ function check_part1(mode)
     assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog reductionLog ...
             choiceLog orderLog switchLog chapter3Log formulaLog rootsLog trigLog complexLog elementLog ...
             resultLog roundingLog rcLog mathLog buildLog indexingLog maskLog arrangeLog computeLog summaryLog ...
-            recordLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
+            recordLog arrayReviewLog frameLog layoutLog operatorLog statsLog endLog reviewLog], ...
         {fileparts(root),tempdir},'IgnoreCase',true))
     disp('LOGIC27_OK')
     disp('LAYOUT44_OK')
@@ -209,6 +214,8 @@ function check_part1(mode)
             clean_log('5.6　按维统计、峰值与原帧回查',summaryLog))
         write_log(fullfile(root,'05_arrays','assets','record_arrays_log.txt'), ...
             clean_log('5.7　元胞数组和结构体',recordLog))
+        write_log(fullfile(root,'05_arrays','assets','array_review_log.txt'), ...
+            clean_log('第 5 章　章末复习与编程练习',arrayReviewLog))
         write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
         write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
@@ -234,7 +241,7 @@ function check_part1(mode)
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
-        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+33)
+        fprintf('MATLAB_LOGS_WRITTEN count=%d\n',numel(logs)+numel(labLogs)+34)
     end
     disp('MATLAB_PART1_OK chapters=7 handoff=1')
 end

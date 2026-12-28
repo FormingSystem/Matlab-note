@@ -80,6 +80,7 @@ function check_variants(parts,states)
         mat2str(s.k),size(s.first),size(s.ties),mat2str(s.early))
 
     check_labels(states{15},states{16})
+    check_frame_direction(parts{16})
     check_batches(parts{19})
     check_peaks(parts{20})
 end
@@ -99,6 +100,40 @@ function check_labels(rows,cols)
         fprintf('标签对照　【15】【16】通道 %d　读数 = %s　[编号 峰值 帧号] = %s　旧标签误报 %s\n', ...
             label,mat2str(a),mat2str(byRow),mat2str(wrong))
     end
+end
+
+function check_frame_direction(code)
+    % 帧号为整数时，拼接前统一为能保留编号和小数读数的类型。
+    f = uint8(41);
+    raw = [f 2.6];
+    pair = [double(f) 2.6];
+    assert(isa(raw,'uint8') && isequal(raw,uint8([41 3])))
+    assert(isa(pair,'double') && isequal(pair,[41 2.6]))
+    fprintf('类型对照　帧号与电压　%s %s　先转换后 %s %s\n', ...
+        class(raw),mat2str(raw),class(pair),mat2str(pair))
+
+    % 同一对通道，分别用首帧和原来的四帧。只改变写入标记。
+    one = strrep(code,'[1;0;1;1;1]','[1;0;0;0;0]');
+    original = 'report = [D;hi;frames(k).'']';
+    assert(contains(one,original) && ~strcmp(code,one))
+    before = extractBefore(one,original);
+    [s,~,issues] = index_run([before '% 试错：' original]);
+    assert(isequal(s.frames,41) && isequal(s.k,[1 1]))
+    assert(numel(issues)==1 && strcmp(issues.identifier,'MATLAB:catenate:dimensionMismatch'))
+    fprintf('单帧对照　【16】只写首帧，原式 %s\n%s\n%s\n', ...
+        issues.line,issues.identifier,issues.message)
+
+    % 先把帧号排成一列，再转成一行。两种输入都要得到三行两列。
+    reportCode = ['id = frames(k);' newline 'dims = [size(id);size(id.'')]' ...
+        newline 'report = [D;hi;id(:).'']'];
+    [s,echo] = index_run([before reportCode]);
+    assert(isequal(s.id,[41 41]) && isequal(s.dims,[1 2;2 1]))
+    assert(isequal(s.report,[11 22;3 0;41 41]))
+    fprintf('单帧对照　【16】只写首帧，固定行向\n%s\n',strtrim(echo))
+    [s,echo] = index_run([extractBefore(code,original) reportCode]);
+    assert(isequal(s.id,[59;52]) && isequal(s.dims,[2 1;1 2]))
+    assert(isequal(s.report,[11 22;6 8;59 52]))
+    fprintf('单帧对照　【16】恢复四帧，固定行向\n%s\n',strtrim(echo))
 end
 
 function check_batches(code)

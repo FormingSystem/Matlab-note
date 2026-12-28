@@ -36,9 +36,41 @@ function check_book_mask_arrays
     check_state(actual,finalValues,'整份脚本')
     assert(strcmp(regexprep([outputs{:}],'\s+',' '),regexprep(whole,'\s+',' ')), ...
         '逐段运行与整份运行的回显不一致。')
+    check_report_columns(parts{11})
     check_calibration
     check_exercises(parts)
     disp('MASK_ARRAYS_OK sections=22')
+end
+
+function check_report_columns(code)
+    % 只留首帧，两个通道都命中。原式中两组下标横排，帧号和时刻却竖排。
+    one = strrep(strrep(code,'F ~= 24','F == 21'),'B >= 6','B >= 0');
+    [s,~,issues] = index_run(strrep(one,'report = ','% 试错：report = '));
+    assert(isequal(s.i,[1 1]) && isequal(s.c,[1 2]) && isequal(s.r,[1 1]))
+    assert(isequal(s.F(s.r),[21;21]) && isequal(s.t(s.r),[0;0]) && isequal(s.v,[0 8]))
+    assert(numel(issues)==1 && strcmp(issues.identifier,'MATLAB:catenate:dimensionMismatch'))
+    fprintf('单行对照　【11】帧 21，门槛 0 mV，原式 %s\n%s\n%s\n', ...
+        issues.line,issues.identifier,issues.message)
+
+    % 在回查原行之前统一方向。改选帧 28，筛后行号与原行号就不同了。
+    fixed = strrep(code,'r = origin(i);',['i = i(:); c = c(:);' newline 'r = origin(i);']);
+    check_state(index_run(fixed),reference(11),'【11】坐标转列，恢复三帧')
+    trials = {
+        21, 0, [1 1 21 0 1 0;1 1 21 0 2 8]
+        21, 6, [1 1 21 0 2 8]
+        21, 10, zeros(0,6)
+        28, 0, [1 3 28 3 1 3;1 3 28 3 2 9]
+    };
+    for n = 1:size(trials,1)
+        [frame,limit,expected] = trials{n,:};
+        trial = strrep(fixed,'F ~= 24',sprintf('F == %d',frame));
+        trial = strrep(trial,'B >= 6',sprintf('B >= %d',limit));
+        [s,echo] = index_run(trial);
+        assert(isequal(s.i,expected(:,1)) && isequal(s.c,expected(:,5)))
+        assert(isequal(s.report,expected))
+        fprintf('单行对照　【11】帧 %d，门槛 %d mV，坐标转列　报告 %d × %d\n%s\n', ...
+            frame,limit,size(s.report),strtrim(echo))
+    end
 end
 
 function check_exercises(parts)
@@ -227,6 +259,11 @@ function check_calibration
         '参考缺失','E(4) = NaN;',true,4
         '已写读数非有限','A(1,2) = Inf;',true,1
         '没有已写行','W(:) = false;',true,[]
+        '读数多一页','A = cat(3,A,A+100);',false,[]
+        '帧号多一页','F = cat(3,F,F);',false,[]
+        '写入标记多一页','W = cat(3,W,W);',false,[]
+        '参考帧号多一页','G = cat(3,G,G);',false,[]
+        '参考读数多一页','E = cat(3,E,E);',false,[]
     };
     for i = 1:size(trials,1)
         text = strrep(code,'tol = 0.25;',[trials{i,2} newline 'tol = 0.25;']);

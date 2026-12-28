@@ -263,6 +263,31 @@ pass =
   logical
    0
 
+单行对照　【11】帧 21，门槛 0 mV，原式 report = [i r F(r) t(r) c v]
+MATLAB:catenate:dimensionMismatch
+要串联的数组的维度不一致。
+单行对照　【11】帧 21，门槛 0 mV，坐标转列　报告 2 × 6
+origin =
+     1
+report =
+     1     1    21     0     1     0
+     1     1    21     0     2     8
+单行对照　【11】帧 21，门槛 6 mV，坐标转列　报告 1 × 6
+origin =
+     1
+report =
+     1     1    21     0     2     8
+单行对照　【11】帧 21，门槛 10 mV，坐标转列　报告 0 × 6
+origin =
+     1
+report =
+  空的 0×6 double 矩阵
+单行对照　【11】帧 28，门槛 0 mV，坐标转列　报告 2 × 6
+origin =
+     3
+report =
+     1     3    28     3     1     3
+     1     3    28     3     2     9
 例 5.1　整批复核
 paired =
   logical
@@ -283,6 +308,11 @@ pass =
 参考缺失　paired = 1　bad = 4　pass = 0
 已写读数非有限　paired = 1　bad = 1　pass = 0
 没有已写行　paired = 1　bad = zeros(0,1)　pass = 0
+读数多一页　paired = 0　bad = []　pass = 0
+帧号多一页　paired = 0　bad = []　pass = 0
+写入标记多一页　paired = 0　bad = []　pass = 0
+参考帧号多一页　paired = 0　bad = []　pass = 0
+参考读数多一页　paired = 0　bad = []　pass = 0
 P1　门槛 6　最早 48　全部 [48;51]　报告 2 × 5
 P1　门槛 8　最早 48　全部 48　报告 1 × 5
 P1　门槛 9　最早 zeros(0,1)　全部 zeros(0,1)　报告 0 × 5

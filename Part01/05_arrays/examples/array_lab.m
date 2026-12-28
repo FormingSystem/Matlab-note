@@ -67,7 +67,9 @@ function fig = array_lab(number,visibility,source,section,subject,notes)
         original = format;
         restore = onCleanup(@() format(original));
         [~,result,issues] = index_run(parts{k});
-        output.Text = regexprep(strtrim(result),'<a href="matlab:[^>]*>|</a>','');
+        % disp 的首行左侧也有列填充。去掉末尾换行，保留各行对齐所需的空格。
+        result = regexprep(result,'[\r\n]+$','');
+        output.Text = regexprep(result,'<a href="matlab:[^>]*>|</a>','');
         status.Text = '已运行';
         if isempty(issues)
             check.Text = ['读图　' notes{k}];

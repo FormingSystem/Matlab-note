@@ -25,7 +25,11 @@ function count = check_array_lab(openLab,source,folder)
         assert(~contains(footer.Text,'另试') && ~contains(footer.Text,'读图'))
         button.ButtonPushedFcn(button,[]);
         [~,result,errors] = index_run(parts{n});
-        plain = regexprep(strtrim(result),'<a href="matlab:[^>]*>|</a>','');
+        % 与显示端独立地从末尾去掉换行。首行空格参与逐字符比对。
+        while ~isempty(result) && any(result(end)==[char(13) char(10)])
+            result(end) = [];
+        end
+        plain = regexprep(result,'<a href="matlab:[^>]*>|</a>','');
         assert(strcmp(out.Text,plain))
         % 当前固定字号下，两栏各可完整显示 13 行。长行和页脚仍需对照导出图。
         assert(numel(splitlines(expected))<=13 && numel(splitlines(plain))<=13, ...

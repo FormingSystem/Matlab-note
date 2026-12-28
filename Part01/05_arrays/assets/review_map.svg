@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">B(2,1) 里的 8 来自哪一帧、哪一路？</title>
+  <desc id="desc">A = [2 7; 4 5; 6 8]，帧号 F = [42; 13; 50]，通道号 H = [11 22]。取 r = [1 3]，p = [2 1]，得到 B = A(r,p) = [7 2; 8 6]。B 的第 2 行来自 A 的第 3 行，第 1 列来自 A 的第 2 列。交点 A(3,2) 的读数是 8，按 F(3) 和 H(2) 找到帧号 50、通道号 22。</desc>
+  <rect width="1920" height="1080" fill="#fafcfd"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#173653">
+    <text x="960" y="78" font-size="56" font-weight="700">B(2,1) 里的 8 来自哪一帧、哪一路？</text>
+    <g font-family="Consolas, monospace" font-size="48" font-weight="700">
+      <text x="460" y="160" fill="#00645a">r = [1 3];</text>
+      <text x="960" y="160" fill="#124e7b">p = [2 1];</text>
+      <text x="1460" y="160">B = A(r,p);</text>
+    </g>
+    <path d="M44 202H1876M44 914H1876" stroke="#d4e0e9" stroke-width="3"/>
+
+    <g id="column" fill="#124e7b">
+      <path d="M280 338V296Q280 272 304 272H608M986 272H1466Q1490 272 1490 296V320"
+            fill="none" stroke="#175784" stroke-width="7"/>
+      <circle cx="280" cy="338" r="10"/>
+      <path d="M1473 316H1507L1490 349Z"/>
+      <text x="797" y="289" font-family="Consolas, monospace" font-size="55" font-weight="700">p(1) = 2</text>
+      <text x="797" y="358" font-size="39">第 1 列取自原表第 2 列</text>
+    </g>
+
+    <g id="selected">
+      <text x="110" y="406" font-size="48" font-weight="700">结果 B</text>
+      <g font-size="39">
+        <text x="280" y="404" fill="#124e7b" font-weight="700">第 1 列</text>
+        <text x="460" y="404">第 2 列</text>
+        <text x="110" y="530">第 1 行</text>
+        <text x="110" y="710" fill="#00645a" font-weight="700">第 2 行</text>
+      </g>
+      <path d="M190 426H550V786H190Z" fill="#fff"/>
+      <path d="M190 426H370V606H190Z" fill="#dfedfc"/>
+      <path d="M370 606H550V786H370Z" fill="#dcf3ee"/>
+      <path d="M190 426H550V786H190ZM370 426V786M190 606H550" fill="none" stroke="#859bae" stroke-width="4"/>
+      <rect x="190" y="606" width="180" height="180" stroke="#a54a00" stroke-width="6" fill="#ffebc3"/>
+      <g font-family="Consolas, monospace" font-size="64">
+        <text x="280" y="536">7</text>
+        <text x="460" y="536">2</text>
+        <text x="280" y="716" fill="#964000" font-weight="700">8</text>
+        <text x="460" y="716">6</text>
+      </g>
+      <text x="370" y="868" font-family="Consolas, monospace" fill="#964000" font-size="49" font-weight="700">B(2,1) = 8</text>
+    </g>
+
+    <g id="row" fill="#00645a">
+      <path d="M570 696H998" stroke="#007568" stroke-width="7"/>
+      <circle cx="570" cy="696" r="10"/>
+      <path d="M992 679V713L1025 696Z"/>
+      <text x="797" y="650" font-family="Consolas, monospace" font-size="55" font-weight="700">r(2) = 3</text>
+      <text x="797" y="773" font-size="39">第 2 行取自原表第 3 行</text>
+    </g>
+
+    <g id="original">
+      <text x="1120" y="406" font-size="48" font-weight="700">原表 A</text>
+      <g font-size="39">
+        <text x="1310" y="404">第 1 列</text>
+        <text x="1490" y="404" fill="#124e7b" font-weight="700">第 2 列</text>
+        <text x="1120" y="494">第 1 行</text>
+        <text x="1120" y="602">第 2 行</text>
+        <text x="1120" y="710" fill="#00645a" font-weight="700">第 3 行</text>
+      </g>
+      <path d="M1220 426H1580V750H1220Z" fill="#fff"/>
+      <path d="M1400 426H1580V642H1400Z" fill="#dfedfc"/>
+      <path d="M1220 642H1400V750H1220Z" fill="#dcf3ee"/>
+      <path d="M1220 426H1580V750H1220ZM1400 426V750M1220 534H1580M1220 642H1580"
+            fill="none" stroke="#859bae" stroke-width="4"/>
+      <rect x="1400" y="642" width="180" height="108" stroke="#a54a00" stroke-width="6" fill="#ffebc3"/>
+      <g font-family="Consolas, monospace" font-size="64">
+        <text x="1310" y="500">2</text>
+        <text x="1490" y="500">7</text>
+        <text x="1310" y="608">4</text>
+        <text x="1490" y="608">5</text>
+        <text x="1310" y="716">6</text>
+        <text x="1490" y="716" fill="#964000" font-weight="700">8</text>
+      </g>
+    </g>
+
+    <g id="labels">
+      <text x="1760" y="404" font-size="40" font-weight="700" fill="#00645a">帧号 F</text>
+      <text x="1090" y="854" font-size="40" font-weight="700" fill="#124e7b">通道号 H</text>
+      <rect x="1660" y="426" width="200" height="324" fill="#eff3f7"/>
+      <rect x="1220" y="794" width="360" height="92" fill="#eff3f7"/>
+      <rect x="1660" y="642" width="200" height="108" stroke="#007568" stroke-width="4" fill="#dcf3ee"/>
+      <rect x="1400" y="794" width="180" height="92" stroke="#175784" stroke-width="4" fill="#dfedfc"/>
+      <path d="M1584 696H1627" stroke="#007568" stroke-width="6"/>
+      <path d="M1623 683V709L1649 696Z" fill="#00645a"/>
+      <path d="M1490 754V769" stroke="#175784" stroke-width="6"/>
+      <path d="M1478 766H1502L1490 788Z" fill="#124e7b"/>
+      <g font-family="Consolas, monospace" font-size="54">
+        <text x="1760" y="497">42</text>
+        <text x="1760" y="605">13</text>
+        <text x="1760" y="713" fill="#00645a" font-weight="700">50</text>
+        <text x="1310" y="857">11</text>
+        <text x="1490" y="857" fill="#124e7b" font-weight="700">22</text>
+      </g>
+    </g>
+
+    <g font-size="46" font-weight="700">
+      <text x="314" y="1016">原位置 <tspan font-family="Consolas, monospace" fill="#964000">A(3,2) = 8</tspan></text>
+      <text x="960" y="1016">帧号 <tspan font-family="Consolas, monospace" fill="#00645a">F(3) = 50</tspan></text>
+      <text x="1592" y="1016">通道号 <tspan font-family="Consolas, monospace" fill="#124e7b">H(2) = 22</tspan></text>
+    </g>
+  </g>
+</svg>

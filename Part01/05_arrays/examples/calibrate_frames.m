@@ -6,12 +6,12 @@ W = [true;false;true;true];
 G = [21;24;28;33];
 E = [4;0;1.25;8];
 
-% 先确认列数、各列向量的长度和帧序。配对失败时不做标定。
+% 每次只处理一张两列表。比较完整尺寸，防止漏掉多出来的一页。
 tol = 0.25;
 rows = size(A,1);
-shape = size(A,2) == 2 && all(size(F) == [rows 1]);
-shape = shape && all(size(W) == [rows 1]);
-shape = shape && all(size(G) == [rows 1]) && all(size(E) == [rows 1]);
+shape = isequal(size(A),[rows 2]) && isequal(size(F),[rows 1]);
+shape = shape && isequal(size(W),[rows 1]);
+shape = shape && isequal(size(G),[rows 1]) && isequal(size(E),[rows 1]);
 paired = shape && all(G == F);
 B = A;
 bad = [];
