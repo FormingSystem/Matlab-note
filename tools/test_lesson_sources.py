@@ -105,11 +105,18 @@ class LessonSourceTests(unittest.TestCase):
         self.check_data_examples("9.4", "timing94", "tm94", 25, 6)
 
     def test_sampling_line_numbers(self):
+        self.check_data_line_numbers("9.4", "timing94.m", 25)
+
+    def test_missing_data(self):
+        self.check_data_examples("9.5", "missing95", "ms95", 27, 6)
+        self.check_data_line_numbers("9.5", "missing95.m", 27)
+
+    def check_data_line_numbers(self, unit, script, count):
         chapter = PART / "09_data"
-        lines = (chapter / "examples/timing94.m").read_text(encoding="utf-8").splitlines()
-        links = re.compile(r"\[timing94\.m 第 (\d+)～(\d+) 行\]\(\.\./examples/timing94\.m\)【(\d+)】")
+        lines = (chapter / "examples" / script).read_text(encoding="utf-8").splitlines()
+        links = re.compile(rf"\[{re.escape(script)} 第 (\d+)～(\d+) 行\]\(\.\./examples/{re.escape(script)}\)【(\d+)】")
         numbers = []
-        for page in sorted(chapter.glob("9.4_*/*.md")):
+        for page in sorted(chapter.glob(f"{unit}_*/*.md")):
             text = page.read_text(encoding="utf-8")
             for match in links.finditer(text):
                 start, end, number = match.groups()
@@ -118,7 +125,7 @@ class LessonSourceTests(unittest.TestCase):
                     self.assertTrue(lines[int(start) - 2].startswith(f"%% 【{number}】"))
                     shown = LISTING.search(text, match.end())[1].rstrip("\n")
                     self.assertEqual(shown, "\n".join(lines[int(start) - 1:int(end)]))
-        self.assertEqual(numbers, list(range(1, 26)))
+        self.assertEqual(numbers, list(range(1, count + 1)))
 
     def test_import_inputs(self):
         chapter = PART / "09_data"
