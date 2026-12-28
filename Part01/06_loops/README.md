@@ -8,6 +8,7 @@
 - [6.2 while 语句](#6.2_while%20语句)
 - [6.3 两种循环的选择与改写](#6.3_两种循环的选择与改写)
 - [6.4 嵌套循环](#6.4_嵌套循环)
+- [6.5 break 与 continue](#6.5_break%20与%20continue)
 - [后续各节（提纲）](#后续各节（提纲）)
 
 在第 5 章，把两路读数排在两列，一个表达式就能标定整张表。如果还要在每收到一帧时更新一次累计量，程序怎样从上一帧留下的结果接着算？先从同一条加法语句执行三次开始。
@@ -74,9 +75,25 @@
 
 [24 段清单](examples/nested_loops.m) · [练习图窗](examples/nested_lab.m) · [逐题日志与变式](assets/nested_loops_log.txt) · [复算程序](examples/check_nested_loops.m) · [核对图窗](examples/check_nested_lab.m)
 
+## 6.5\_break 与 continue
+
+- [6.5.1 循环中的三条执行路径](6.5_break与continue/01_循环中的三条执行路径.md)　【01～04】同一笔零，是正常读数、结束标记还是无效读数？
+- [6.5.2 break 语句](6.5_break与continue/02_break语句.md)　【05～08】独立语法、首次命中、`switch` 分支和体内判停。
+- [6.5.3 continue 语句](6.5_break与continue/03_continue语句.md)　【09～12、25】按列略过、末轮、用 `if` 改写、缺测与逻辑列取反。
+- [6.5.4 例 6.5 while 中的更新与停滞](6.5_break与continue/04_例6.5_while中的更新与停滞.md)　【13～16】被跳过的更新、两种修法与最后一次入口检查。
+- [6.5.5 嵌套循环中的跳转](6.5_break与continue/05_嵌套循环中的跳转.md)　【17～20】每路一处和全表一处，先按通道还是先按时间。
+- [6.5.6 小结与练习](6.5_break与continue/06_小结与练习.md)　【21～24】查用表、追踪显示、逆序查找、结束码和逐列登记。
+
+**按写法查**　[`break` 语法](6.5_break与continue/02_break语句.md#%281%29_参考语法) · [`continue` 语法](6.5_break与continue/03_continue语句.md#%281%29_参考语法) · [`switch` 里的 `break`](6.5_break与continue/02_break语句.md#%284%29_switch%20分支里的%20break%20退出哪里) · [`while true`](6.5_break与continue/02_break语句.md#%285%29_while%20true%20和循环体内的停止条件) · [`if` 改写](6.5_break与continue/03_continue语句.md#%284%29_用%20if%20改写时，要包住哪些语句) · [逻辑列取反](6.5_break与continue/03_continue语句.md#2%29_一列判断能直接取反吗)
+
+**按执行过程查**　[三条路径](6.5_break与continue/01_循环中的三条执行路径.md) · [查无结果](6.5_break与continue/02_break语句.md#1%29_为什么还要单独保存%20pos) · [下标停滞](6.5_break与continue/04_例6.5_while中的更新与停滞.md) · [刚好到上限](6.5_break与continue/04_例6.5_while中的更新与停滞.md#%284%29_刚好做了四轮，怎样判断有没有剩余) · [退出两层](6.5_break与continue/05_嵌套循环中的跳转.md#1%29_让外层也停止)
+
+**运行和核对**　把本章 `examples` 设为当前文件夹，输入 `jump_lab` 并按 Enter。在 **选清单** 中切换例子，单击 **运行本例**。对照跳转前的读取和退出后的结果。
+
+[25 段清单](examples/jump_loops.m) · [练习图窗](examples/jump_lab.m) · [逐题日志与变式](assets/jump_loops_log.txt) · [复算程序](examples/check_jump_loops.m) · [核对图窗](examples/check_jump_lab.m)
+
 ## 后续各节（提纲）
 
-- [6.5 break 与 continue](../第6章分节提纲.md#65-break-与-continue)　顺序执行、跳过本轮剩余语句和退出最内层循环。
 - [6.6 循环中的状态](../第6章分节提纲.md#66-循环中的状态)　在已有的累计与预分配写法上，确定哪些量在入口初始化，哪些跨轮保持、更新或复位。
 - [章末复习与编程练习](../第6章分节提纲.md#章末复习与编程练习)　复习题追踪执行顺序，改错题用最小输入揭示漏写或漏更新。
 

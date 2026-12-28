@@ -1,6 +1,6 @@
 # 带着问题查例题
 
-[全书目录](CONTENTS.md) · [第一篇](Part01/README.md) · [例 2.1～2.7](#第-2-章-变量表达式与数据类型) · [例 3.1～3.13](#第-3-章-关系运算逻辑运算与选择结构) · [例 4.1～4.4 与第 4 章数学函数](#第-4-章-数学函数与公式计算) · [5.1 数组构造与预分配](#第-5-章-数组索引与矩阵运算) · [例 6.1 至 6.4 与循环练习](#第-6-章-循环语句与执行控制) · [原版公式与后续应用](#数学表达式数组与工程应用) · [原第 2 章复习](#原第-2-章复习) · [复习区](review/README.md)
+[全书目录](CONTENTS.md) · [第一篇](Part01/README.md) · [例 2.1～2.7](#第-2-章-变量表达式与数据类型) · [例 3.1～3.13](#第-3-章-关系运算逻辑运算与选择结构) · [例 4.1～4.4 与第 4 章数学函数](#第-4-章-数学函数与公式计算) · [5.1 数组构造与预分配](#第-5-章-数组索引与矩阵运算) · [例 6.1 至 6.5 与循环练习](#第-6-章-循环语句与执行控制) · [原版公式与后续应用](#数学表达式数组与工程应用) · [原第 2 章复习](#原第-2-章复习) · [复习区](review/README.md)
 
 ## 认识 MATLAB 与使用桌面
 
@@ -263,7 +263,7 @@
 
 ## 第 6 章 循环语句与执行控制
 
-[章目录](Part01/06_loops/README.md) · [6.1 清单](Part01/06_loops/examples/for_loops.m) · [6.1 日志](Part01/06_loops/assets/for_loops_log.txt) · [6.2 清单](Part01/06_loops/examples/while_loops.m) · [6.2 日志](Part01/06_loops/assets/while_loops_log.txt) · [6.3 清单](Part01/06_loops/examples/compare_loops.m) · [6.3 日志](Part01/06_loops/assets/compare_loops_log.txt) · [6.4 清单](Part01/06_loops/examples/nested_loops.m) · [6.4 日志](Part01/06_loops/assets/nested_loops_log.txt)
+[章目录](Part01/06_loops/README.md) · [6.1 清单](Part01/06_loops/examples/for_loops.m) · [6.1 日志](Part01/06_loops/assets/for_loops_log.txt) · [6.2 清单](Part01/06_loops/examples/while_loops.m) · [6.2 日志](Part01/06_loops/assets/while_loops_log.txt) · [6.3 清单](Part01/06_loops/examples/compare_loops.m) · [6.3 日志](Part01/06_loops/assets/compare_loops_log.txt) · [6.4 清单](Part01/06_loops/examples/nested_loops.m) · [6.4 日志](Part01/06_loops/assets/nested_loops_log.txt) · [6.5 清单](Part01/06_loops/examples/jump_loops.m) · [6.5 日志](Part01/06_loops/assets/jump_loops_log.txt)
 
 ### 6.1 for 语句
 
@@ -321,6 +321,21 @@
 | 第二行漏读 | [R2 题面](Part01/06_loops/6.4_嵌套循环/06_小结与练习.md#2%29_R2%20第二行漏读) · [R2 解答](Part01/06_loops/6.4_嵌套循环/06_小结与练习.md#2%29_R2%20解答) | 第二行改为两个零 |
 | 每路有几帧超限 | [P1 题面](Part01/06_loops/6.4_嵌套循环/06_小结与练习.md#1%29_P1%20每路有几帧超限) · [P1 解答](Part01/06_loops/6.4_嵌套循环/06_小结与练习.md#3%29_P1%20解答) | 改为只有一列或零列 |
 | 每对帧只算一次 | [P2 题面](Part01/06_loops/6.4_嵌套循环/06_小结与练习.md#2%29_P2%20每对帧只算一次) · [P2 解答](Part01/06_loops/6.4_嵌套循环/06_小结与练习.md#4%29_P2%20解答) | 两个读数相同 |
+
+### 6.5 break 与 continue
+
+| 想查的问题 | 读哪一页 | 换一个条件再试 |
+| --- | --- | --- |
+| 遇到零还读下一笔吗？ | [三条路径与计数](Part01/06_loops/6.5_break与continue/01_循环中的三条执行路径.md) | 把零移到末项 |
+| 末项命中和没有命中怎么分？ | [记下位置再退出](Part01/06_loops/6.5_break与continue/02_break语句.md) | 改为空输入 |
+| 跳过负数等于只收非负数吗？ | [用 if 改写](Part01/06_loops/6.5_break与continue/03_continue语句.md) | 末项换为 NaN |
+| 一列真假值取反，能替代原来的跳转吗？ | [补充实验 25](Part01/06_loops/6.5_break与continue/03_continue语句.md#2%29_一列判断能直接取反吗) | 取一真一假，再换成空列 |
+| 例 6.5　怎么又读到同一个零？ | [更新与停滞](Part01/06_loops/6.5_break与continue/04_例6.5_while中的更新与停滞.md) | 第四笔后再接 8 |
+| 要结束两层查找，在哪里判断？ | [逐层退出](Part01/06_loops/6.5_break与continue/05_嵌套循环中的跳转.md) | 改为按帧查 |
+| 哪些位置留下了记录 | [R1 题面](Part01/06_loops/6.5_break与continue/06_小结与练习.md#1%29_R1%20哪些位置留下了记录) · [R1 解答](Part01/06_loops/6.5_break与continue/06_小结与练习.md#1%29_R1%20解答) | 第四笔改成 5 |
+| 从右向左找第一处 | [R2 题面](Part01/06_loops/6.5_break与continue/06_小结与练习.md#2%29_R2%20从右向左找第一处) · [R2 解答](Part01/06_loops/6.5_break与continue/06_小结与练习.md#2%29_R2%20解答) | 构造最短反例 |
+| 收到结束码前的有效项 | [P1 题面](Part01/06_loops/6.5_break与continue/06_小结与练习.md#1%29_P1%20收到结束码前的有效项) · [P1 解答](Part01/06_loops/6.5_break与continue/06_小结与练习.md#3%29_P1%20解答) | 收到的第一笔就是结束码 |
+| 每列第一笔合格读数 | [P2 题面](Part01/06_loops/6.5_break与continue/06_小结与练习.md#2%29_P2%20每列第一笔合格读数) · [P2 解答](Part01/06_loops/6.5_break与continue/06_小结与练习.md#4%29_P2%20解答) | 试零行和零列 |
 
 ## 原第 2 章复习
 
