@@ -1,0 +1,106 @@
+"""检查随书脚本的可执行行在本章课文中是否完整出现。"""
+# SPDX-License-Identifier: Apache-2.0
+
+import re
+import unittest
+from collections import defaultdict
+from pathlib import Path
+
+PART = Path(__file__).resolve().parents[1] / "Part01"
+LISTING = re.compile(r"^```matlab *\n(.*?)^``` *$", re.M | re.S)
+SECTION = re.compile(r"^%% 【(\d+)】[^\n]*\n", re.M)
+
+
+def statements(source, *, include_trials=False):
+    """保留语句顺序、空格和分号。第 7 章用 %! 标记在命令行单独试错的语句。"""
+    lines = []
+    for row in source.splitlines():
+        line = row.strip()
+        if include_trials and line.startswith("%!"):
+            line = line[2:].lstrip()
+        if line and not line.startswith("%"):
+            lines.append(line)
+    return tuple(lines)
+
+
+def lesson_listings(chapter):
+    # 只查课文，章首页的示范不能替代本课的代码。
+    found = defaultdict(list)
+    for lesson in chapter.glob("*/*.md"):
+        text = lesson.read_text(encoding="utf-8")
+        for block in LISTING.finditer(text):
+            found[statements(block[1])].append((lesson, block.start()))
+    return found
+
+
+class LessonSourceTests(unittest.TestCase):
+    def test_numbered_sections(self):
+        for chapter in sorted(PART.glob("0[2-7]_*")):
+            if not chapter.is_dir():
+                continue
+            found = lesson_listings(chapter)
+            checked = 0
+            for path in sorted((chapter / "examples").glob("*.m")):
+                code = path.read_text(encoding="utf-8")
+                parts = SECTION.split(code)
+                for number, body in zip(parts[1::2], parts[2::2]):
+                    checked += 1
+                    with self.subTest(file=path.name, section=number):
+                        key = statements(body, include_trials=chapter.name == "07_functions")
+                        self.assertTrue(key, "编号清单没有可核对的语句")
+                        self.assertTrue(found.get(key), "本章没有对应的完整 MATLAB 代码块")
+            self.assertGreater(checked, 0, f"{chapter.name} 未找到分节脚本")
+
+    def test_function_source_precedes_call(self):
+        chapter = PART / "07_functions"
+        found = lesson_listings(chapter)
+        for script in (chapter / "examples").glob("*.m"):
+            parts = SECTION.split(script.read_text(encoding="utf-8"))
+            for number, body in zip(parts[1::2], parts[2::2]):
+                source = re.search(r"^% 文件 (\S+\.m)", body, re.M)
+                self.assertIsNotNone(source, f"{script.name}【{number}】缺少主文件标记")
+                with self.subTest(file=script.name, section=number, source=source[1]):
+                    path = script.parent / source[1]
+                    prior = found[statements(path.read_text(encoding="utf-8"))]
+                    calls = found[statements(body, include_trials=True)]
+                    self.assertTrue(any(page == lesson and before < at
+                                        for page, before in prior for lesson, at in calls),
+                                    "同页调用之前缺少主文件的实现")
+
+    def test_source_line_ranges(self):
+        # 单独置于清单前的来源行。正文中引用检查程序的行号只做人工核对。
+        label = re.compile(
+            r"\[(\w+\.m) 第 (\d+)～(\d+) 行\]\(\.\./examples/(\w+\.m)\)$", re.M
+        )
+        for lesson in PART.glob("0[2-6]_*/*/*.md"):
+            text = lesson.read_text(encoding="utf-8")
+            for ref in label.finditer(text):
+                with self.subTest(page=lesson.name, label=ref[0]):
+                    self.assertEqual(ref[1], ref[4])
+                    path = lesson.parent.parent / "examples" / ref[4]
+                    lines = path.read_text(encoding="utf-8").splitlines()
+                    start, end = int(ref[2]), int(ref[3])
+                    self.assertTrue(1 <= start <= end <= len(lines))
+                    block = LISTING.search(text, ref.end())
+                    self.assertIsNotNone(block)
+                    expected = statements("\n".join(lines[start - 1:end]))
+                    self.assertEqual(expected, statements(block[1]))
+
+    def test_desktop_inputs(self):
+        chapter = PART / "01_desktop"
+        examples = chapter / "examples"
+        found = lesson_listings(chapter)
+        for name, topics in {
+            "two/count_slots.m": ["1.3"],
+            "three/count_slots.m": ["1.3"],
+            "sample_log.m": ["1.4", "1.5", "章末"],
+            "double_count.m": ["1.4", "章末"],
+            "replay_sections.m": ["1.4"],
+            "sample_eight.m": ["章末"],
+            "inspect_frames.m": ["章末"],
+        }.items():
+            key = statements((examples / name).read_text(encoding="utf-8"))
+            for topic in topics:
+                with self.subTest(file=name, section=topic):
+                    self.assertTrue(any(p.parent.name.startswith(topic + "_") for p, _ in found[key]),
+                                    "课文里的输入或语句与随书文件不同")
