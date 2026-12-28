@@ -6,6 +6,8 @@ function [code,output,result] = graphics_case(file,n,mode,runCase)
             count = 10;
         case 'plot82.m'
             count = 20;
+        case 'layers83.m'
+            count = 19;
         otherwise
             error('请选择本章提供的清单。')
     end
