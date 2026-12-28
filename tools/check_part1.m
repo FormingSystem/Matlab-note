@@ -238,9 +238,14 @@ function check_part1(mode)
     cd(fullfile(root,'09_data','examples'))
     [~,~,matRecordLog] = check_records91();
     [~,~,tableIndexLog] = check_tables92();
+    [~,~,importLog] = check_imports93();
+    importFile = fullfile(root,'09_data','assets','imports93.txt');
     tableIndexFile = fullfile(root,'09_data','assets','tables92.txt');
     recordFile = fullfile(root,'09_data','assets','records91.txt');
     if mode == "check"
+        published = fileread(importFile,'Encoding','UTF-8');
+        assert(strcmp(strrep(published,sprintf('\r\n'),newline),importLog), ...
+            '9.3 的回显与随书日志不一致。')
         published = fileread(tableIndexFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),tableIndexLog), ...
             '9.2 的回显与随书日志不一致。')
@@ -276,6 +281,7 @@ function check_part1(mode)
     if mode == "write-logs"
         write_log(recordFile,matRecordLog)
         write_log(tableIndexFile,tableIndexLog)
+        write_log(importFile,importLog)
         write_log(objectsFile,objectsLog)
         write_log(plotFile,plotLog)
         write_log(layersFile,layersLog)

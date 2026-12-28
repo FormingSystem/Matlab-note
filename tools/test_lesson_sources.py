@@ -5,6 +5,8 @@ import re
 import unittest
 from collections import defaultdict
 from pathlib import Path
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 PART = Path(__file__).resolve().parents[1] / "Part01"
 LISTING = re.compile(r"^```matlab *\n(.*?)^``` *$", re.M | re.S)
@@ -95,6 +97,61 @@ class LessonSourceTests(unittest.TestCase):
 
     def test_table_examples(self):
         self.check_data_examples("9.2", "tables92", "tab92", 24, 6)
+
+    def test_import_examples(self):
+        self.check_data_examples("9.3", "imports93", "imp93", 22, 6)
+
+    def test_import_inputs(self):
+        chapter = PART / "09_data"
+        examples = chapter / "examples"
+        script = (examples / "imports93.m").read_text(encoding="utf-8")
+        names = set(re.findall(r"""["']([^"'\n]+\.(?:csv|xlsx))["']""", "\n".join(statements(script))))
+        self.assertEqual(names, {"id93.csv", "frames93.csv", "bench93.csv", "bad93.csv", "cells93.xlsx"})
+        pages = [page.read_text(encoding="utf-8") for page in chapter.glob("9.3_*/*.md")]
+        for name in sorted(names):
+            with self.subTest(file=name):
+                self.assertTrue((examples / name).is_file())
+                linked = [p for p in pages if f"](../examples/{name})" in p]
+                self.assertTrue(linked, "本节课文没有链接输入文件")
+                if name.endswith(".csv"):
+                    raw = (examples / name).read_text(encoding="utf-8").removesuffix("\n")
+                    self.assertTrue(any(f"\n```text\n{raw}\n```\n" in p for p in linked),
+                                    "链接所在课文缺少逐行一致的 CSV 原文")
+
+    def test_import_workbook(self):
+        # 直接查工作簿中的单元格。文本 0042 和设为四位显示的数值 42 看起来相同。
+        with ZipFile(PART / "09_data/examples/cells93.xlsx") as book:
+            def xml(name):
+                return ElementTree.fromstring(book.read("xl/" + name))
+
+            sheets = xml("workbook.xml").findall("{*}sheets/{*}sheet")
+            self.assertEqual([s.get("name") for s in sheets], ["Info", "Meter"])
+            targets = {r.get("Id"): r.get("Target") for r in xml("_rels/workbook.xml.rels")}
+            rid = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+            strings = [s.findtext("{*}t") for s in xml("sharedStrings.xml")]
+            styles = xml("styles.xml")
+            formats = {f.get("numFmtId"): f.get("formatCode") for f in styles.find("{*}numFmts")}
+            values = {}
+            for sheet in sheets:
+                name = sheet.get("name")
+                values[name] = {}
+                for cell in xml(targets[sheet.get(rid)]).iterfind(".//{*}c"):
+                    address = cell.get("r")
+                    kind = cell.get("t", "n")
+                    self.assertIn(kind, {"s", "n"})
+                    self.assertIsNone(cell.find("{*}f"), f"{name}!{address} 应是原始数据")
+                    value = cell.findtext("{*}v")
+                    values[name][address] = strings[int(value)] if kind == "s" else float(value)
+                    if name == "Meter" and address in {"B2", "B3"}:
+                        style = styles.find("{*}cellXfs")[int(cell.get("s", "0"))]
+                        self.assertNotEqual(style.get("applyNumberFormat"), "0")
+                        self.assertEqual(formats.get(style.get("numFmtId")), "0000")
+        self.assertEqual(values["Info"], {"A1": "item", "B1": "value", "A2": "run", "B2": 7})
+        self.assertEqual(values["Meter"], {
+            "A1": "tag", "B1": "shown", "C1": "V",
+            "A2": "0042", "B2": 42, "C2": 0,
+            "A3": "0043", "B3": 43, "C3": 5,
+        })
 
     def check_data_examples(self, unit, name, prefix, count, page_count):
         chapter = PART / "09_data"

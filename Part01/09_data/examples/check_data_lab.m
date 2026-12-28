@@ -5,8 +5,10 @@ function check_data_lab(readCases,openLab,prefix,folder)
         assert(~isfolder(folder) && ~isfile(folder),'请指定尚未使用的导出目录。')
         mkdir(folder)
     end
+    original = pwd;
     before = findall(groot,'Type','figure');
     [blocks,outputs] = readCases();
+    assert(strcmp(pwd,original),'清单复算后没有恢复原目录。')
     fig = openLab(1,'off');
     cleanup = onCleanup(@() delete(fig));
     pick = findobj(fig,'Tag','section');
@@ -32,6 +34,7 @@ function check_data_lab(readCases,openLab,prefix,folder)
         % 连续运行同一节，不能沿用上一次的文件状态、旧字段或回显。
         for run = 1:2
             button.ButtonPushedFcn(button,[]);
+            assert(strcmp(pwd,original),'%s 运行后没有恢复原目录。',item.label)
             assert(strcmp(status.Text,'已运行') && strcmp(note.Text,item.note))
             assert(strcmp(source.Text,item.code) && strcmp(out.Text,outputs{k}), ...
                 '%s 第 %d 次执行的清单或回显不符。',item.label,run)

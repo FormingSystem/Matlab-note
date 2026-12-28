@@ -1,7 +1,12 @@
-function fig = data_lab(blocks,heading,fileName,number,visibility)
+function fig = data_lab(blocks,heading,fileName,number,visibility,inputFolder)
 % 第 9 章共用图窗。仅运行当前清单，切换编号或重跑时清空上次回显。
 % SPDX-License-Identifier: Apache-2.0
     assert(number<=numel(blocks),'清单号超出本节范围。')
+    if nargin < 6
+        inputFolder = '';
+    end
+    % 开窗后即使切换了当前目录，按钮也应调用原来的清单执行器。
+    runBlock = @run_record_block;
     scale = 1;
     if strcmp(visibility,'on')
         screen = get(groot,'ScreenSize');
@@ -61,7 +66,7 @@ function fig = data_lab(blocks,heading,fileName,number,visibility)
         select();
         % 只执行左侧正在显示的这一节，每次从独立工作区开始。
         try
-            out.Text = run_record_block(source.Text);
+            out.Text = runBlock(source.Text,inputFolder);
             status.Text = '已运行';
             status.FontColor = teal;
             note.Text = blocks(pick.Value).note;
