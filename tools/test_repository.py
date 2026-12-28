@@ -1,0 +1,238 @@
+"""在隔离的 Git 仓库验证文档检查器，不改变项目索引。"""
+# SPDX-License-Identifier: Apache-2.0
+
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTE = "P01_arrays/README.md"
+QUESTION = "P01_arrays/Q01_两个数"
+
+
+class repository_test(unittest.TestCase):
+    def setUp(self):
+        cache = ROOT / ".cache"
+        cache.mkdir(exist_ok=True)
+        temp = TemporaryDirectory(dir=cache, prefix="check_notes_")
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        subprocess.run(["git", "init", "--quiet"], cwd=self.root, check=True)
+        (self.root / "tools").mkdir()
+        for script in ("check_repository.py", "chapter_navigation.py"):
+            shutil.copyfile(ROOT / "tools" / script, self.root / "tools" / script)
+        self.page("README.md", f"<!-- id: home -->\n\n| 进度 | 专题 |\n| --- | --- |\n| 🔴 | [数组]({NOTE}#测试) |")
+        self.page("AGENTS.md", "协作约定")
+        self.page(NOTE, "[练习](Q01_两个数/题目.md)\n\n```matlab\n% [代码示意](missing.m)\n<!-- id: home -->\n```")
+        self.page(f"{QUESTION}/题目.md", "[题解](题解.md)")
+        self.page(f"{QUESTION}/题解.md", "[练习](题目.md) · [代码](Q01.m)")
+        (self.root / QUESTION / "Q01.m").write_text("1 + 2\n", encoding="utf-8")
+        self.assets = self.root / "P01_arrays/assets"
+        self.assets.mkdir()
+
+    def page(self, name, body, title="测试"):
+        file = self.root / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(f"# {title}\n\n{body}\n", encoding="utf-8")
+
+    def check(self, expected=None):
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8", "-B", "check_repository.py"],
+            cwd=self.root / "tools", capture_output=True, encoding="utf-8",
+        )
+        self.assertEqual(result.returncode, int(expected is not None), result.stdout + result.stderr)
+        if expected:
+            self.assertIn(expected, result.stderr)
+
+    def test_chapter_requires_direct_entry_even_if_reachable(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/README.md)")
+        self.page("Part01/README.md", "🔴 [综合实验](M_alarm/README.md)")
+        self.page("Part01/M_alarm/README.md", "[第一课](01.md)")
+        self.page("Part01/M_alarm/01.md", "[下一课](02.md)")
+        self.page("Part01/M_alarm/02.md", "[章目录](README.md)")
+        self.check("章目录缺少直达课文 Part01/M_alarm/02.md")
+        self.page("Part01/M_alarm/README.md", "[第一课](01.md) · [第二课](02.md)")
+        self.check()
+
+    def test_handoff_requires_its_own_progress_entry(self):
+        self.page("Part01/README.md", "[综合实验](M_alarm/README.md)")
+        self.page("Part01/M_alarm/README.md", "如何判断首次报警")
+        self.check("Part01/M_alarm/README.md — 首页缺少带进度的专题链接")
+
+    def test_nested_lessons_are_checked_for_reachability(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/README.md)")
+        self.page("Part01/README.md", "🔴 [综合实验](M_alarm/README.md)")
+        self.page("Part01/M_alarm/README.md", "综合实验")
+        self.page("Part01/M_alarm/M.1_证据/01_观察.md", "起点", r"M.1\_观察")
+        self.check("Part01/M_alarm/M.1_证据/01_观察.md — 从首页无法到达")
+        self.page("Part01/M_alarm/README.md", "[观察](M.1_证据/01_观察.md)")
+        self.check()
+
+    def test_math_topic_requires_a_listed_chapter(self):
+        self.page("Part02/P08_functions/README.md", "数值函数与符号计算")
+        self.check("Part02/P08_functions/README.md — 首页缺少带进度的专题链接")
+
+    def test_chinese_path_anchor_and_code_fence(self):
+        self.check()
+
+    def test_fence_requires_language(self):
+        self.page("AGENTS.md", "```\ny = 3;\n```")
+        self.check("AGENTS.md:3 — 代码块缺少语言标记")
+
+    def test_matlab_language_is_lowercase(self):
+        self.page("AGENTS.md", "```MATLAB\nx = 5\n```")
+        self.check("MATLAB 代码块应标为 matlab")
+
+    def test_matlab_prompt_needs_highlighting(self):
+        for prompt in (">>", "K>>"):
+            with self.subTest(prompt=prompt):
+                self.page("AGENTS.md", f"```text\n{prompt} x\nx =\n     3\n```")
+                self.check("MATLAB 代码块应标为 matlab")
+
+    def test_matlab_syntax_and_source(self):
+        for example in ("if 条件\n    语句\nend", "t = 0:2;\ny = t.^2;"):
+            with self.subTest(example=example):
+                self.page("AGENTS.md", f"```text\n{example}\n```")
+                self.check("MATLAB 代码块应标为 matlab")
+
+    def test_preserve_transcripts_output_and_shell(self):
+        self.page("AGENTS.md", "\n\n".join([
+            "```matlab\n>> x\nx =\n     3\n```",
+            "```text\nans =\n     3\n```",
+            "```text\nMATLAB:badsubscript\n```",
+            "```powershell\n$root = git rev-parse --show-toplevel\n```",
+            "```bash\necho 1 >> file\n```",
+            "1. 程序\n\n   ```matlab\n   x = 3;\n   ```",
+        ]))
+        self.check()
+
+    def test_duplicate_id(self):
+        self.page("AGENTS.md", "<!-- id: home -->")
+        self.check("重复 ID")
+
+    def test_incomplete_question(self):
+        for part in ("题目.md", "题解.md", "Q01.m"):
+            with self.subTest(part=part):
+                file = self.root / QUESTION / part
+                contents = file.read_bytes()
+                file.unlink()
+                self.check(f"练习缺少 {QUESTION}/{part}")
+                file.write_bytes(contents)
+
+    def test_isolated_cycle(self):
+        self.page(NOTE, "[首页](../README.md)")
+        self.check(f"{QUESTION}/题目.md — 从首页无法到达")
+
+    def test_unlinked_code(self):
+        self.page(f"{QUESTION}/题解.md", "![代码不能当图片](Q01.m)")
+        self.check("Q01.m — 从首页无法到达")
+
+    def test_unlinked_experiment(self):
+        self.page("P01_arrays/实验.md", "[专题](README.md)")
+        self.check("实验.md — 从首页无法到达")
+
+    def test_missing_image_in_table(self):
+        self.page("AGENTS.md", "| 图 |\n| --- |\n| ![图](missing.svg) |")
+        self.check("missing.svg")
+
+    def test_table_operator_in_body(self):
+        for op in ("|", "||", r"\|", r"\|\|"):
+            with self.subTest(op=op):
+                self.page("AGENTS.md", f"| 条件 | 结果 |\n| --- | --- |\n| [`A {op} B`](README.md) | 真 |")
+                self.check("AGENTS.md:5 — 含竖线的行内代码请移到表格外")
+
+    def test_raw_pipe_prevents_parsing_table_header(self):
+        self.page("AGENTS.md", "输入 | `A | B`\n--- | ---:\n0 | 1")
+        self.check("AGENTS.md:3 — 含竖线的行内代码请移到表格外")
+
+    def test_operators_outside_tables_and_left_division(self):
+        self.page("AGENTS.md", "\n\n".join([
+            "逐元素或 `A | B`，短路或 `A || B`。",
+            "~~~text\n| 条件 | 结果 |\n| --- | --- |\n| `A || B` | 真 |\n~~~",
+            "| 运算 | 写法 |\n| --- | --- |\n| 左除 | `A\\B`、`A.\\B` |",
+        ]))
+        self.check()
+
+    def test_png_pixel_dimensions(self):
+        # 只构造读取像素宽高所需的文件头。
+        header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
+        (self.root / "tools/icon.png").write_bytes(header + struct.pack(">II", 16, 16))
+        image = self.assets / "截图.PNG"
+        image.write_bytes(header + struct.pack(">II", 1920, 1080))
+        self.check()
+        image.write_bytes(header + struct.pack(">II", 1080, 1920))
+        self.check("截图.PNG — 图片应为 1920×1080，实际为 1080×1920")
+        image.write_bytes(header)
+        self.check("截图.PNG — PNG 文件头无效")
+
+    def test_svg_canvas_and_viewbox(self):
+        image = self.assets / "图.svg"
+        start = '<svg xmlns="http://www.w3.org/2000/svg" width="1920px" height="1080"'
+        image.write_text(start + ' viewBox="-10 0 960 540"/>', encoding="utf-8")
+        self.check()
+        image.write_text(start + ' viewBox="0 0 960 720"/>', encoding="utf-8")
+        self.check("图.svg — SVG viewBox 应为 16:9")
+        image.write_text(start + ' viewBox="0 960 540"/>', encoding="utf-8")
+        self.check("图.svg — SVG viewBox 须有四个数值")
+        image.write_text('<svg viewBox="0 0 1920 1080"/>', encoding="utf-8")
+        self.check("图.svg — SVG 根元素须明确设置")
+        image.write_text('<svg width="960" height="540"/>', encoding="utf-8")
+        self.check("图.svg — 图片应为 1920×1080，实际为 960×540")
+
+    def test_bad_anchor(self):
+        self.page("AGENTS.md", "[跳转](#不存在)")
+        self.check("找不到标题")
+
+    def test_missing_progress_or_topic_link(self):
+        self.page("README.md", f"🔴 其他专题\n[无进度]({NOTE})")
+        self.check("首页缺少带进度")
+        self.page("README.md", "🔴 仅有文字")
+        self.check("首页缺少带进度")
+
+    def test_ignored_input_cannot_be_a_public_target(self):
+        (self.root / ".gitignore").write_text("local.mat\n", encoding="utf-8")
+        (self.root / "local.mat").write_bytes(b"data")
+        self.page("AGENTS.md", "[数据](local.mat)")
+        self.check("local.mat")
+
+    def test_review_index_is_independent(self):
+        self.page("README.md", f"🔴 [新版]({NOTE}) · [旧版](review/README.md)")
+        self.page("review/README.md", f"🟢 [原专题]({NOTE})")
+        self.page("review/" + NOTE, "旧题")
+        self.check()
+        self.page("review/README.md", f"[原专题]({NOTE})")
+        self.check("review/" + NOTE + " — 首页缺少带进度")
+
+    def test_review_question_and_screenshots(self):
+        self.page("README.md", f"🔴 [新版]({NOTE}) · [旧版](review/README.md)")
+        self.page("review/README.md", f"🔴 [原专题]({NOTE})")
+        self.page("review/" + NOTE, "[题目](Q01_两个数/题目.md)")
+        self.page("review/" + QUESTION + "/题目.md", "复习")
+        self.check("练习缺少 review/" + QUESTION + "/题解.md")
+        asset = self.root / "review/P01_arrays/assets"
+        asset.mkdir()
+        (asset / "bad.png").write_bytes(b"invalid")
+        self.check("PNG 文件头无效")
+
+    def test_example_input_must_be_reachable(self):
+        self.page("P01_arrays/examples/frames.csv", "t,code")
+        self.check("frames.csv — 从首页无法到达")
+
+    def test_book_navigation_and_log(self):
+        self.page("Part01/README.md", "[桌面](01_desktop/README.md)")
+        self.page("Part01/01_desktop/README.md", "[程序](examples/run.m)")
+        self.page("Part01/01_desktop/examples/run.m", "x = 1")
+        self.page("Part01/01_desktop/examples/run.txt", "1")
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/README.md)")
+        self.check("缺少带进度的专题链接")
+        self.page("Part01/README.md", "🔴 [桌面](01_desktop/README.md)")
+        self.check("run.txt — 从首页无法到达")
+        self.page("Part01/01_desktop/README.md", "[程序](examples/run.m) · [实测](examples/run.txt)")
+        self.check()
+        self.page("Part01/01_desktop/assets/界面.png", "broken")
+        self.check("PNG 文件头无效")
