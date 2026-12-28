@@ -302,6 +302,26 @@ check_function_lab
 
 在 Windows 中文 MATLAB R2026b 中，若【13】的帮助文字超宽，先在命令窗口查 `evalc('help squareReading')` 的内容。捕获的函数名可能带 `<strong>` 和 `</strong>`，纯文本控件会逐字显示标签。[回显处理](Part01/07_functions/examples/function_run.m)保留中间的名字，仅去掉这对格式标签，保留缩进和空行。再跑 [check_function_lab](Part01/07_functions/examples/check_function_lab.m)，检查没有残留标签、每行不超 39 个半角字符的宽度。打开 `function_lab(13)`，单击 **运行本例**，与[完整结果图](Part01/07_functions/assets/f71_13.png)对照，帮助行应完整，空一行后显示 1。自动回调和整窗导出不能代替桌面实点。
 
+7.2 在相同目录运行 [check_argument_calls](Part01/07_functions/examples/check_argument_calls.m)。应看到 `ARGUMENT_CALLS_OK sections=36`。逐段启用【04、06、07、19、20、25、32、33】的试错行。整份运行跳过这 8 行，保留【04】读第二项之前的赋值。核对 28 段正常回显、两节先后运行的工作区，以及[日志](Part01/07_functions/assets/argument_calls_log.txt)末尾 1365 行输入的首笔越限对照。共用入口变更后也要复跑 7.1。
+
+### 函数图窗的整窗检查
+
+Windows 高 DPI 下，MATLAB R2026b 在隐藏图窗第一次运行后立即调用 `exportapp`，个别导出图会出现内容缩在左下角、上方和右侧大片空白的现象。即使用 `imfinfo` 读到预期的宽高，也只能确认画布大小。例如 7.2【04】的错误标识和文字都在，却只占了部分画布。检查原始导出图，先排除后续等比缩小的影响。
+
+在隔离副本的 `Part01/07_functions/examples` 中运行以下命令。`tempname` 只给出尚未使用的路径，验证入口创建两份独立目录。测试进程的临时路径应已指向该副本的测试目录。
+
+```matlab
+outA = tempname;
+outB = tempname;
+check_function_lab(outA)
+check_argument_lab(outB)
+disp(fullfile(outB,'full04.png'))
+```
+
+[共用检查](Part01/07_functions/examples/check_call_lab.m)在刷新控件后导出并读回原始像素。本章深蓝色标题栏在图高 6% 处应覆盖图宽 1% 和 99% 两点。若取到空白背景，保持窗口和输入不变重新绘制并导出，三次仍失败就报告清单号。若修改标题栏颜色和布局，同步调整取样位置与参照色。此检查仅适用于本章的[共用布局](Part01/07_functions/examples/call_lab.m)。
+
+成功时分别输出 `FUNCTION_LAB_OK sections=27`、`ARGUMENT_LAB_OK sections=36`。复看 `full04.png` 时确认标题栏横跨整窗、右侧按钮和底注完整，参照[修正后的图 7.2-04](Part01/07_functions/assets/f72_04.png)。全组按原比例缩到 1920 × 1080，读回尺寸并按正文宽度复看。不要用裁切或拉伸掩盖留白。
+
 ### 章节目录与标题
 
 从仓库根目录执行。首条命令只列出需要同步的文档，存在差异时以非零状态退出。修改标题后先查看这份清单，确认范围再执行第二条。第三条命令也会检查章目录能否直达每页课文。
@@ -324,7 +344,7 @@ git diff --check
 
 Windows 中文 MATLAB R2026b 批处理的数值和英文标记正常，但通过 PowerShell 捕获的中文可能出现乱码。先对照命令行窗口和 UTF-8 文件中的同一段输出，区分控制台解码与脚本本身的问题。试算时在隔离目录内用 `evalc` 收集固定清单的回显，再按 [write_log](tools/check_part1.m) 的写法用 `fopen` 指定 `UTF-8`，通过 `fprintf` 写入并关闭文件。不要从乱码文本反推原字。
 
-复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认 `MATLAB_LOGS_WRITTEN count=59`。计数按本次成功写入的日志累加，核对时逐文件比较副本和书中记录。
+复验时在临时副本中运行上面的 `check_part1('write-logs')`，再用 PowerShell 的 `Get-Content -Encoding utf8` 读取 [formula_log.txt](Part01/04_math/assets/formula_log.txt)。检查首行“4.1　公式转写”、【02】的 4 和 16、末行 `FORMULA_OK sections=10`，并确认 `MATLAB_LOGS_WRITTEN count=60`。计数按本次成功写入的日志累加，核对时逐文件比较副本和书中记录。
 
 ### 表格中的运算符
 

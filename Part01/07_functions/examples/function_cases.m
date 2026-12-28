@@ -1,10 +1,6 @@
 function cases = function_cases
-% 从随书脚本和同目录的函数文件取出图窗两侧的实际源码。
+% 将 7.1 每段调用与对应的读图提示配对。
 % SPDX-License-Identifier: Apache-2.0
-    base = fileparts(mfilename('fullpath'));
-    script = fileread(fullfile(base,'function_calls.m'),'Encoding','UTF-8');
-    script = strrep(script,sprintf('\r\n'),newline);
-    [head,body] = regexp(script,'(?m)^%% ([^\n]+)\n% 文件 (\w+\.m)\n','tokens','split');
     notes = {
         '局部名 x 接收 3，函数交回 9。调用处的 a 仍为 3。'
         '调用处的 x 和 y 仍是 8 和 12。只有 b 接收了结果 9。'
@@ -34,17 +30,5 @@ function cases = function_cases
         '第一列是本路首报的原帧号，第二列是本路有效笔数。每行独立调用一次。'
         '没有输入，也没有返回值。屏幕上的文字是函数体中的 disp 显示的。'
     };
-    assert(isempty(body{1}) && numel(notes)==numel(head),'请检查清单号、文件名和读图提示。')
-    cases = repmat(struct('label','','file','','source','','call','','note',''),numel(head),1);
-    for n = 1:numel(head)
-        c = head{n};
-        assert(startsWith(c{1},sprintf('【%02d】',n)))
-        text = fileread(fullfile(base,c{2}),'Encoding','UTF-8');
-        cases(n).label = c{1};
-        cases(n).file = c{2};
-        cases(n).source = strtrim(strrep(text,sprintf('\r\n'),newline));
-        % 试错行在整份脚本中保留为注释，图窗逐段运行时单独启用。
-        cases(n).call = regexprep(strtrim(body{n+1}),'(?m)^%! ','');
-        cases(n).note = notes{n};
-    end
+    cases = call_cases('function_calls.m',notes);
 end

@@ -33,7 +33,7 @@
 | 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) · [4.2](04_math/examples/roots_logs.m) · [4.3](04_math/examples/trig_angles.m) · [4.4](04_math/examples/complex_numbers.m) · [4.5](04_math/examples/element_ops.m) · [4.6](04_math/examples/result_checks.m) · [4.7](04_math/examples/rounding.m) · [4.8](04_math/examples/rc_response.m) · [章末](04_math/examples/math_review.m) | [4.1](04_math/assets/formula_log.txt) · [4.2](04_math/assets/roots_log.txt) · [4.3](04_math/assets/trig_log.txt) · [4.4](04_math/assets/complex_log.txt) · [4.5](04_math/assets/element_log.txt) · [4.6](04_math/assets/result_log.txt) · [4.7](04_math/assets/rounding_log.txt) · [4.8](04_math/assets/rc_response_log.txt) · [章末](04_math/assets/math_review_log.txt) |
 | 🔴 | [第 5 章　数组、索引与矩阵运算](05_arrays/README.md) | 哪些行已经写过？筛选或重排后，怎样查回每笔读数的来源？ | [5.1](05_arrays/examples/build_arrays.m) · [5.2](05_arrays/examples/index_arrays.m) · [5.3](05_arrays/examples/mask_arrays.m) · [5.4](05_arrays/examples/arrange_arrays.m) · [5.5](05_arrays/examples/compute_arrays.m) · [5.6](05_arrays/examples/summary_arrays.m) · [5.7](05_arrays/examples/record_arrays.m) · [章末](05_arrays/examples/array_review.m) | [5.1](05_arrays/assets/build_arrays_log.txt) · [5.2](05_arrays/assets/index_arrays_log.txt) · [5.3](05_arrays/assets/mask_arrays_log.txt) · [5.4](05_arrays/assets/arrange_arrays_log.txt) · [5.5](05_arrays/assets/compute_arrays_log.txt) · [5.6](05_arrays/assets/summary_arrays_log.txt) · [5.7](05_arrays/assets/record_arrays_log.txt) · [章末](05_arrays/assets/array_review_log.txt) |
 | 🔴 | [第 6 章　循环语句与执行控制](06_loops/README.md) | 事先列出每轮用的值，还是每轮开始前判断？ | [6.1](06_loops/examples/for_loops.m) · [6.2](06_loops/examples/while_loops.m) · [6.3](06_loops/examples/compare_loops.m) · [6.4](06_loops/examples/nested_loops.m) · [6.5](06_loops/examples/jump_loops.m) · [6.6](06_loops/examples/state_loops.m) · [章末](06_loops/examples/loop_review.m) | [6.1](06_loops/assets/for_loops_log.txt) · [6.2](06_loops/assets/while_loops_log.txt) · [6.3](06_loops/assets/compare_loops_log.txt) · [6.4](06_loops/assets/nested_loops_log.txt) · [6.5](06_loops/assets/jump_loops_log.txt) · [6.6](06_loops/assets/state_loops_log.txt) · [章末](06_loops/assets/loop_review_log.txt) |
-| 🔴 | [第 7 章　函数定义、作用域与调试](07_functions/README.md) | 怎样把整张采样表传给函数，取回首报的帧号和通道号？ | [7.1](07_functions/examples/function_calls.m) | [7.1](07_functions/assets/function_calls_log.txt) |
+| 🔴 | [第 7 章　函数定义、作用域与调试](07_functions/README.md) | 怎样把整张采样表传给函数，取回首报的帧号和通道号？ | [7.1](07_functions/examples/function_calls.m) · [7.2](07_functions/examples/argument_calls.m) | [7.1](07_functions/assets/function_calls_log.txt) · [7.2](07_functions/assets/argument_calls_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [原第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [原第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
@@ -218,7 +218,7 @@
 
 ## 第 7 章 函数定义、作用域与调试
 
-[第 7 章目录](07_functions/README.md) · [7.1 函数定义行、函数文件与调用](07_functions/README.md#7.1_函数定义行、函数文件与调用) · [分节提纲](第7章分节提纲.md) · [函数题例](../CASES.md#第-7-章-函数定义作用域与调试)
+[第 7 章目录](07_functions/README.md) · [7.1 函数定义行、函数文件与调用](07_functions/README.md#7.1_函数定义行、函数文件与调用) · [7.2 形参与实参、输出列表与提前返回](07_functions/README.md#7.2_形参与实参、输出列表与提前返回) · [分节提纲](第7章分节提纲.md) · [函数题例](../CASES.md#第-7-章-函数定义作用域与调试)
 
 - [7.1.1 函数定义行与第一次调用](07_functions/7.1_函数定义行、函数文件与调用/01_函数定义行与第一次调用.md)
 - [7.1.2 输入表与输出表](07_functions/7.1_函数定义行、函数文件与调用/02_输入表与输出表.md)
@@ -228,6 +228,16 @@
 - [7.1.6 小结与练习](07_functions/7.1_函数定义行、函数文件与调用/06_小结与练习.md)
 
 [调用清单](07_functions/examples/function_calls.m) · [练习图窗](07_functions/examples/function_lab.m) · [实测日志](07_functions/assets/function_calls_log.txt)
+
+- [7.2.1 实参求值与按位置传入](07_functions/7.2_形参与实参、输出列表与提前返回/01_实参求值与按位置传入.md)
+- [7.2.2 nargin 与缺省输入](07_functions/7.2_形参与实参、输出列表与提前返回/02_nargin与缺省输入.md)
+- [7.2.3 输出列表与 nargout](07_functions/7.2_形参与实参、输出列表与提前返回/03_输出列表与nargout.md)
+- [7.2.4 return 与提前返回](07_functions/7.2_形参与实参、输出列表与提前返回/04_return与提前返回.md)
+- [7.2.5 varargin 与 varargout](07_functions/7.2_形参与实参、输出列表与提前返回/05_varargin与varargout.md)
+- [7.2.6 找出第一次越限](07_functions/7.2_形参与实参、输出列表与提前返回/06_找出第一次越限.md)
+- [7.2.7 小结与练习](07_functions/7.2_形参与实参、输出列表与提前返回/07_小结与练习.md)
+
+[调用清单](07_functions/examples/argument_calls.m) · [练习图窗](07_functions/examples/argument_lab.m) · [实测日志](07_functions/assets/argument_calls_log.txt)
 
 以下保留原版课文与节号，供复习查阅。
 
