@@ -2,6 +2,7 @@
 *.md text eol=lf
 *.m text eol=lf
 Part01/09_data/examples/*.csv text eol=lf
+Part01/M_alarm/examples/*.csv text eol=lf
 *.py text eol=lf
 *.sh text eol=lf
 *.txt text eol=lf

@@ -639,6 +639,29 @@ check_part1
 - [P4](../Part01/09_data/章末_小结与练习/06_编程练习解答.md#%284%29_P4%20两种判据下的首报)的【17】应得 `NaN NaN 1 NaN`。【18】假定设备内部每秒有效，分别代入中间码 4 和 5，首报只能是未报或第 1 秒。检查题面和答案是否都交代这一假定。
 - [题目索引](../index/CASES.md#第-9-章末练习)逐题验证两种入口。运行下文回归命令，核对 24 个目标、正文中两份 CSV 和 `pair97.m` 全文、清单行号、回显及图片引用。
 
+### 综合实验复验
+
+使用完整仓库的隔离副本。从 `tools` 目录启动基础 MATLAB R2026b。保留第 9 章的 `examples`，[alarm_helpers.m](../Part01/M_alarm/examples/alarm_helpers.m) 会临时调用其中的清单与图窗工具，退出后恢复搜索路径。导出前确认 `proofM` 和 `result_m` 都是新目录名。
+
+```matlab
+here = pwd;
+p = fullfile(fileparts(here),'Part01','M_alarm','examples');
+addpath(p)
+check_alarm_cases
+check_alarm_steps
+check_alarm_lab('proofM')
+plot_alarm_results('result_m')
+mark_first
+assert(strcmp(pwd,here))
+rmpath(p)
+check_part1
+```
+
+- [文件与边界](../Part01/M_alarm/examples/check_alarm_cases.m)应给出 `ALARM_CASES_OK frames=625 runs=1016`。检查乱序、故障和未收帧的区别。缺口两侧的点不能拼成相邻一对。
+- [清单复算](../Part01/M_alarm/examples/check_alarm_steps.m)和[回调复验](../Part01/M_alarm/examples/check_alarm_lab.m)应给出 `ALARM_STEPS_OK sections=20` 和 `ALARM_LAB_OK sections=20`。核对 `proofM` 下 20 幅整窗与[逐段回显](../Part01/M_alarm/assets/alarm_steps.txt)。在空会话的实验 `examples` 中打开 `alarm_lab(3)`，单击 **运行本例** 后用 `whos R t` 确认基础工作区没有这两个变量。仅执行清单【03】的五行后，`t+1` 和 `R(:,1)+1` 应分别得到 `[1;2;3;4]` 和 `[3;1;2]`。另打开 `alarm_lab(7)`，单击 **运行本例**，换到【09】确认旧结果消失，再运行核对实收与假设两组结果。
+- [两幅结果图](../Part01/M_alarm/examples/plot_alarm_results.m)导出到 `result_m`。[双图脚本](../Part01/M_alarm/examples/mark_first.m)在屏幕上绘图。对照[运行记录](../Part01/M_alarm/assets/mark_first.txt)，左图只在第 1 秒、2.5 mA 处圈出首报，右图中间断开，无首报圈。
+- 从[篇目录](../Part01/大纲.md)和第 9 章 P4 解答进入[实验首页](../Part01/M_首次报警能否确定.md)。从[例题索引](../index/CASES.md#综合实验)逐题验证五道题的题面与解答定位，再由末页进入第二篇。
+
 ### 章节目录与标题
 
 “查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。

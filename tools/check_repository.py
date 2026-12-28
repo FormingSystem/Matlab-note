@@ -122,8 +122,12 @@ def outline_label_issue(url, children):
         if token.type == "link_close":
             break
         label += token.content
-    prefix = re.match(r"(?:P([0-9]+)|第\s*([0-9]+)\s*章)", label.strip())
-    if prefix and int(prefix[1] or prefix[2]) != int(chapter[1]):
+    prefix = re.match(r"(?:P([0-9]+)|第\s*([0-9]+)\s*章|综合实验|M(?=$|[\s.]))", label.strip())
+    if not prefix:
+        return
+    digits = prefix[1] or prefix[2]
+    key = f"P{int(digits):02}" if digits else "M"
+    if key != chapter[1]:
         return f"链接章号与目标不符 [{label}]({target})"
 
 
@@ -164,7 +168,8 @@ def check_section_folders(files):
         parts = name.split("/")
         if len(parts) >= 4 and name.lower().endswith(".md") and chapter_navigation.UNIT.match(parts[2]):
             sections["/".join(parts[:2])].add(parts[2])
-    for chapter, topic in chapter_navigation.BOOK_FOLDERS.items():
+    for key, topic in chapter_navigation.BOOK_FOLDERS.items():
+        chapter = chapter_navigation.chapter_number(key)
         seen = {}
         for folder in sorted(sections[topic]):
             number = folder.split("_", 1)[0]
@@ -187,7 +192,7 @@ def chapter_catalogs(files, issues):
     catalogs = {topic: f"{topic}/README.md" for topic in topics}
     folders = {"/".join(name.split("/", 2)[:2]) for name in files
                if name.startswith("Part01/") and name.count("/") >= 2}
-    allowed = {*chapter_navigation.BOOK_FOLDERS.values(), "Part01/M_alarm"}
+    allowed = set(chapter_navigation.BOOK_FOLDERS.values())
     for topic in sorted(folders - allowed):
         issues.append(f"{topic} — 第一篇未登记的资料目录，同一章号只保留现行目录")
     entries = sorted(name for name in files if posixpath.dirname(name) == "Part01"
@@ -197,33 +202,34 @@ def chapter_catalogs(files, issues):
             issues.append(f"缺少篇目录 {chapter_navigation.OUTLINE}")
         return catalogs
     issues.extend(check_section_folders(files))
-    by_number = {}
+    entries_by_key = {}
     for name in entries:
         match = chapter_navigation.BOOK_CHAPTER.fullmatch(name)
-        if not match or int(match[1]) not in chapter_navigation.BOOK_FOLDERS:
-            issues.append(f"{name} — 第一篇只保留大纲.md 和已登记的 Pxx_章名.md 编号章文件")
+        if not match or match[1] not in chapter_navigation.BOOK_FOLDERS:
+            issues.append(f"{name} — 第一篇只保留大纲.md、Pxx_章名.md 编号章文件和 M_题名.md 综合实验")
             continue
-        number = int(match[1])
-        if number in by_number:
-            issues.append(f"{name} — 章号 P{number:02} 重复，已有 {by_number[number]}")
+        key = match[1]
+        if key in entries_by_key:
+            issues.append(f"{name} — 章号 {key} 重复，已有 {entries_by_key[key]}")
             continue
-        by_number[number] = name
-    for number, topic in chapter_navigation.BOOK_FOLDERS.items():
-        if number in by_number:
-            catalogs[topic] = by_number[number]
+        entries_by_key[key] = name
+    for key, topic in chapter_navigation.BOOK_FOLDERS.items():
+        if key in entries_by_key:
+            catalogs[topic] = entries_by_key[key]
         elif topic in topics:
-            issues.append(f"{topic} — 缺少 Part01/P{number:02}_章名.md")
+            issues.append(f"{topic} — 缺少 Part01/{key}_章名.md")
             del catalogs[topic]
     for name in sorted(files):
-        if name.lower().endswith(".md") and posixpath.dirname(name) in chapter_navigation.BOOK_FOLDERS.values():
+        if name.lower().endswith(".md") and posixpath.dirname(name) in allowed:
             issues.append(f"{name} — 章资料目录根下不放散页，正文归入章文件或分节目录")
     return catalogs
 
 
 def check_chapter_links(catalogs, links):
     """大纲可到达各章，不能代替直接返回大纲和按顺序翻章。"""
-    chapters = {int(m[1]): path for path in catalogs.values()
-                if (m := chapter_navigation.BOOK_CHAPTER.fullmatch(path))}
+    # 按登记顺序判断相邻章，既包含 P09 与 M，也不跨过缺失的章节。
+    chapters = {position: path for position, topic in enumerate(chapter_navigation.BOOK_FOLDERS.values())
+                if (path := catalogs.get(topic)) and chapter_navigation.BOOK_CHAPTER.fullmatch(path)}
     for number, path in sorted(chapters.items()):
         targets = links.get(path, ())
         if chapter_navigation.OUTLINE not in targets:

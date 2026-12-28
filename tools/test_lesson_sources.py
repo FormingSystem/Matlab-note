@@ -174,8 +174,37 @@ class LessonSourceTests(unittest.TestCase):
                     expected.append((f"{label} {role}", target))
         self.assertCountEqual([(label, unquote(url)) for label, url in links], expected)
 
-    def check_data_line_numbers(self, unit, script, count):
-        chapter = PART / "09_data"
+    def test_alarm_steps(self):
+        # M 的清单从第一节到章末连续编号，按章节和页码顺读。
+        chapter = PART / "M_alarm"
+        self.check_data_examples("*", "alarm_steps", "alarm", 20, 9, chapter=chapter)
+        self.check_data_line_numbers("*", "alarm_steps.m", 20, chapter=chapter)
+
+    def test_alarm_function_sources(self):
+        chapter = PART / "M_alarm"
+        for page, name in (
+            ("M.1_*/02_*.md", "placeFrames.m"),
+            ("M.2_*/01_*.md", "firstLevel.m"),
+            ("M.2_*/02_*.md", "mark_first.m"),
+            ("M.3_*/02_*.md", "firstRun.m"),
+        ):
+            with self.subTest(page=page, file=name):
+                lessons = list(chapter.glob(page))
+                self.assertEqual(len(lessons), 1)
+                source = (chapter / "examples" / name).read_text(encoding="utf-8").removesuffix("\n")
+                text = lessons[0].read_text(encoding="utf-8")
+                self.assertIn(source, [block.rstrip("\n") for block in LISTING.findall(text)])
+
+    def test_alarm_mark_output(self):
+        chapter = PART / "M_alarm"
+        text = next(chapter.glob("M.2_*/02_*.md")).read_text(encoding="utf-8")
+        record = (chapter / "assets" / "mark_first.txt").read_text(encoding="utf-8")
+        self.assertEqual(record.splitlines()[1:], [">> mark_first", "1  1", "2  NaN"])
+        self.assertIn("```text\n1  1\n2  NaN\n```", text)
+        self.assertIn("(../assets/alarm_23.png)", text)
+        self.assertIn("(../assets/mark_first.txt)", text)
+
+    def check_data_line_numbers(self, unit, script, count, *, chapter=PART / "09_data"):
         lines = (chapter / "examples" / script).read_text(encoding="utf-8").splitlines()
         links = re.compile(rf"\[{re.escape(script)} 第 (\d+)～(\d+) 行\]\(\.\./examples/{re.escape(script)}\)【(\d+)】")
         numbers = []
@@ -185,9 +214,11 @@ class LessonSourceTests(unittest.TestCase):
                 start, end, number = match.groups()
                 numbers.append(int(number))
                 with self.subTest(page=page.name, number=number):
-                    self.assertTrue(lines[int(start) - 2].startswith(f"%% 【{number}】"))
+                    start, end = int(start), int(end)
+                    self.assertTrue(1 < start <= end <= len(lines))
+                    self.assertTrue(lines[start - 2].startswith(f"%% 【{number}】"))
                     shown = LISTING.search(text, match.end())[1].rstrip("\n")
-                    self.assertEqual(shown, "\n".join(lines[int(start) - 1:int(end)]))
+                    self.assertEqual(shown, "\n".join(lines[start - 1:end]))
         self.assertEqual(numbers, list(range(1, count + 1)))
 
     def test_import_inputs(self):
@@ -242,8 +273,7 @@ class LessonSourceTests(unittest.TestCase):
             "A3": "0043", "B3": 43, "C3": 5,
         })
 
-    def check_data_examples(self, unit, name, prefix, count, page_count):
-        chapter = PART / "09_data"
+    def check_data_examples(self, unit, name, prefix, count, page_count, *, chapter=PART / "09_data"):
         log = (chapter / f"assets/{name}.txt").read_text(encoding="utf-8")
         parts = re.split(r"^【(\d+)】[^\n]*\n", log, flags=re.M)
         self.assertEqual(parts[1::2], [f"{k:02d}" for k in range(1, count + 1)])
@@ -259,7 +289,9 @@ class LessonSourceTests(unittest.TestCase):
                 self.assertEqual(book.count(tag), 1)
                 section = book.split(tag)[1].split(f"](../examples/{name}.m)【")[0]
                 self.assertEqual(LISTING.search(section)[1].strip(), source.strip())
-                self.assertIn(f"](../assets/{prefix}_{num}.png)", section)
+                picture = f"{prefix}_{num}.png"
+                self.assertTrue((chapter / "assets" / picture).is_file())
+                self.assertRegex(section, rf"!\[[^\n]*\]\(\.\./assets/{re.escape(picture)}\)")
                 self.assertIn(f"[实测日志【{num}】](../assets/{name}.txt)", section)
                 # 首行的缩进也要一致，否则数值正确的矩阵可能排错列。
                 shown = re.search(r"^```text\n(.*?)^```", section, re.M | re.S)[1]

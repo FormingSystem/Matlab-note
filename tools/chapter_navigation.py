@@ -13,15 +13,16 @@ from markdown_it import MarkdownIt
 
 
 PARSER = MarkdownIt("commonmark").enable("table")
-# 第一篇每个编号只对应一个资料目录。
+# 第一篇按阅读顺序登记文件名前缀和唯一的资料目录。
 OUTLINE = "Part01/大纲.md"
 BOOK_FOLDERS = {
-    int(folder[:2]): f"Part01/{folder}" for folder in (
+    "P" + folder[:2]: f"Part01/{folder}" for folder in (
         "00_intro", "01_desktop", "02_basics", "03_logic",
         "04_math", "05_arrays", "06_loops", "07_functions", "08_graphics", "09_data",
     )
 }
-BOOK_CHAPTER = re.compile(r"^Part01/P([0-9]{2})_([^/]+)\.md$")
+BOOK_FOLDERS["M"] = "Part01/M_alarm"
+BOOK_CHAPTER = re.compile(r"^Part01/(P[0-9]{2}|M)_([^/]+)\.md$")
 CHAPTER = re.compile(r"^Part\d{2}/(\d{2}|M)_[^/]+/")
 UNIT = re.compile(r"^([0-9M]+\.\d+)_")
 PAGE_TOC = "**本页目录**"
@@ -84,13 +85,19 @@ def managed_page(name):
     return bool(CHAPTER.match(name) or BOOK_CHAPTER.fullmatch(name))
 
 
+def chapter_number(key):
+    """章文件 P09、M 对应书内节号 9.1、M.1。"""
+    return "M" if key == "M" else str(int(key[1:]))
+
+
 def validate_book_title(name, match, headings):
-    """文件名省略题名里的空格和中文标点。章号、节号沿用书内十进制编号。"""
+    """文件名省略题名里的空格和中文标点，综合实验沿用 M 节号。"""
     def compact(text):
         return re.sub(r"[\s、，。；：！？（）《》“”‘’【】…—·]", "", text)
 
-    number = int(match[1])
-    prefix = f"第{number}章_"
+    number = chapter_number(match[1])
+    chapter = "综合实验" if number == "M" else f"第{number}章"
+    prefix = chapter + "_"
     title = headings[0][3]
     if not title.startswith(prefix):
         raise ValueError(f"{name} — 章标题应以 {prefix} 开头")
@@ -101,7 +108,7 @@ def validate_book_title(name, match, headings):
         if not (section := SECTION.match(text)):
             continue
         if not section[1].startswith(f"{number}."):
-            raise ValueError(f"{name} — 标题编号 {section[1]} 不属于第{number}章")
+            raise ValueError(f"{name} — 标题编号 {section[1]} 不属于{chapter}")
         if section[1] in sections:
             raise ValueError(f"{name} — 标题编号 {section[1]} 重复")
         sections.add(section[1])

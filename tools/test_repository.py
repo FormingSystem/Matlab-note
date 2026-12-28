@@ -13,6 +13,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 NOTE = "P01_arrays/README.md"
 QUESTION = "P01_arrays/Q01_两个数"
+HANDOFF = "M_首次报警能否确定.md"
+HANDOFF_TITLE = r"综合实验\_首次报警能否确定"
 
 
 class repository_test(unittest.TestCase):
@@ -182,6 +184,78 @@ class repository_test(unittest.TestCase):
         self.check("Part01/M_alarm/M.1_证据/01_观察.md — 从首页无法到达")
         self.page("Part01/M_alarm/README.md", "[观察](M.1_证据/01_观察.md)")
         self.check()
+
+    def handoff(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/大纲.md)")
+        self.page("Part01/大纲.md", f"🔴 [第 9 章](P09_表.md) · 🟡 [综合实验]({HANDOFF})")
+        self.page("Part01/P09_表.md", f"[篇](大纲.md) · [下一章]({HANDOFF})", r"第9章\_表")
+        self.page("Part01/" + HANDOFF, "[篇](大纲.md) · [上一章](P09_表.md)", HANDOFF_TITLE)
+
+    def test_handoff_chapter_toc_and_links(self):
+        self.handoff()
+        pages = []
+        for n, title in enumerate(("证据", "文件", "增量"), 1):
+            path = f"M_alarm/M.{n}_{title}/01_计算.md"
+            pages.append(f"## M.{n} {title}\n\n[课文]({path})")
+            self.page("Part01/" + path, f"[章目录](../../{HANDOFF})", rf"M.{n}.1\_计算")
+        end = "M_alarm/章末_小结与练习/01_小结与练习.md"
+        pages.append(f"## 章末\n\n[小结]({end})")
+        self.page("Part01/" + end, f"[返回](../../{HANDOFF}#章末)\n\n## 复习\n\n## 练习",
+                  r"综合实验\_小结与练习")
+        self.page("Part01/" + HANDOFF, "[篇](大纲.md) · [上一章](P09_表.md)\n\n" +
+                  "\n\n".join(pages), HANDOFF_TITLE)
+        subprocess.run([sys.executable, "-X", "utf8", "-B", "tools/chapter_navigation.py", "--write"],
+                       cwd=self.root, check=True, capture_output=True)
+        chapter = (self.root / "Part01" / HANDOFF).read_text(encoding="utf-8")
+        self.assertIn("**本章目录**", chapter)
+        self.assertIn("[M.3 增量](#M.3_增量)", chapter)
+        self.assertIn("[章末](#章末)", chapter)
+        self.assertIn("**本页目录**", (self.root / "Part01" / end).read_text(encoding="utf-8"))
+        self.check()
+        self.page("Part01/" + end, "[篇](../../大纲.md)", r"综合实验\_小结与练习")
+        self.check("缺少返回章文件 Part01/" + HANDOFF)
+        (self.root / "Part01/M_alarm/M.2_文件/01_计算.md").unlink()
+        self.check("缺少 M.2 分节目录")
+
+    def test_handoff_replaces_the_old_directory_entry(self):
+        self.handoff()
+        self.check()
+        self.page("Part01/M_alarm/README.md", "旧入口")
+        self.check("M_alarm/README.md — 章资料目录根下不放散页")
+        (self.root / "Part01/M_alarm/README.md").unlink()
+        self.page("Part01/M_旧稿.md", "[篇](大纲.md)", r"综合实验\_旧稿")
+        self.check("章号 M 重复")
+        (self.root / "Part01/M_旧稿.md").unlink()
+        self.page("Part01/M_alarm/M.1_证据/01_观察.md", "起点", r"M.1\_观察")
+        self.check("章目录缺少直达课文 Part01/M_alarm/M.1_证据/01_观察.md")
+        (self.root / "Part01" / HANDOFF).unlink()
+        self.check("M_alarm — 缺少 Part01/M_章名.md")
+
+    def test_handoff_pagination_and_outline_labels(self):
+        self.handoff()
+        self.page("Part01/P09_表.md", "[篇](大纲.md)", r"第9章\_表")
+        self.check("缺少直达下一章 Part01/" + HANDOFF)
+        self.handoff()
+        self.page("Part01/" + HANDOFF, "[篇](大纲.md)", HANDOFF_TITLE)
+        self.check("缺少直达上一章 Part01/P09_表.md")
+        self.handoff()
+        self.page("Part01/大纲.md", f"🔴 [第 9 章](P09_表.md)\n\n[综合实验]({HANDOFF})")
+        self.check(HANDOFF + " — 首页缺少带进度")
+        self.page("Part01/大纲.md", f"🔴 [综合实验](P09_表.md) · 🟢 [第 9 章]({HANDOFF})")
+        self.check("链接章号与目标不符 [综合实验](Part01/P09_表.md)")
+        self.check("链接章号与目标不符 [第 9 章](Part01/" + HANDOFF + ")")
+
+    def test_handoff_title_and_number(self):
+        self.handoff()
+        for title, heading, error in (
+            (r"第10章\_首次报警能否确定", "", "章标题应以 综合实验_ 开头"),
+            (r"综合实验\_旧标题", "", "文件名与章标题不一致"),
+            (HANDOFF_TITLE, "## 9.1 证据", "标题编号 9.1 不属于综合实验"),
+            (HANDOFF_TITLE, "## M.1 证据\n\n## M.1 计算", "标题编号 M.1 重复"),
+        ):
+            with self.subTest(title=title, heading=heading):
+                self.page("Part01/" + HANDOFF, "[篇](大纲.md) · [上一章](P09_表.md)\n\n" + heading, title)
+                self.check(error)
 
     def test_math_topic_requires_a_listed_chapter(self):
         self.page("Part02/P08_functions/README.md", "数值函数与符号计算")

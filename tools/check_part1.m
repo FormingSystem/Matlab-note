@@ -23,7 +23,7 @@ function check_part1(mode)
         fullfile(labs,'programming'),  'run_log.txt',      @program_check,    '复习　程序设计与调试',    'P05_OK'
         fullfile(labs,'graphics'),     'run_log.txt',      @graphics_check,   '复习　二维绘图与三维曲面','P06_OK'
         fullfile(labs,'data'),         'run_log.txt',      @data_check,       '复习　数据文件的读写与处理','P07_OK'
-        fullfile(root,'M_alarm'),        'handoff_log.txt',  @handoff_check,    '综合练习　三份记录的首报','HANDOFF_OK'
+        fullfile(labs,'alarm'),        'handoff_log.txt',  @handoff_check,    '综合练习　三份记录的首报','HANDOFF_OK'
     };
     firstLog = first_reading_check(root);
     disp('FIRST_READING_OK')
@@ -247,6 +247,11 @@ function check_part1(mode)
     missingFile = fullfile(root,'09_data','assets','missing95.txt');
     exportsFile = fullfile(root,'09_data','assets','exports96.txt');
     dataReviewFile = fullfile(root,'09_data','assets','review97.txt');
+    cd(fullfile(root,'M_alarm','examples'))
+    [~,~,alarmLog] = check_alarm_steps();
+    check_alarm_cases
+    alarmFile = fullfile(root,'M_alarm','assets','alarm_steps.txt');
+    cd(fullfile(root,'09_data','examples'))
     importFile = fullfile(root,'09_data','assets','imports93.txt');
     tableIndexFile = fullfile(root,'09_data','assets','tables92.txt');
     recordFile = fullfile(root,'09_data','assets','records91.txt');
@@ -263,6 +268,9 @@ function check_part1(mode)
         published = fileread(dataReviewFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),dataReviewLog), ...
             '第 9 章章末回显与随书日志不一致。')
+        published = fileread(alarmFile,'Encoding','UTF-8');
+        assert(strcmp(strrep(published,sprintf('\r\n'),newline),alarmLog), ...
+            '综合实验 M 的回显与随书日志不一致。')
         published = fileread(importFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),importLog), ...
             '9.3 的回显与随书日志不一致。')
@@ -305,6 +313,7 @@ function check_part1(mode)
         write_log(missingFile,missingLog)
         write_log(exportsFile,exportsLog)
         write_log(dataReviewFile,dataReviewLog)
+        write_log(alarmFile,alarmLog)
         write_log(importFile,importLog)
         write_log(objectsFile,objectsLog)
         write_log(plotFile,plotLog)
@@ -7315,7 +7324,7 @@ function data_check(root)
 end
 
 function handoff_check(root)
-    cd(fullfile(root,'M_alarm','examples'))
+    cd(fullfile(root,'alarm','examples'))
     names = {'raw.csv','missing.xlsx','changed.csv','alarms.png'};
     disp('【逐对判断，先对照甲、乙、丙首对读数，再运行文件版】')
     rows = {[0 5;1 -1;2 6],[0 5;2 6],[0 5;1 5;2 6],[0 4;1 5;2 5],[2 6]};
