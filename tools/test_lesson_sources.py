@@ -105,6 +105,9 @@ class LessonSourceTests(unittest.TestCase):
     def test_grids_results(self):
         self.check_graphics_results("8.5", "grids85", "g85")
 
+    def test_labels_results(self):
+        self.check_graphics_results("8.6", "labels86", "g86")
+
     def check_graphics_results(self, section, stem, prefix):
         # 按源码节号查日志，逐次检验，包括解答中重用的清单。
         chapter = PART / "08_graphics"

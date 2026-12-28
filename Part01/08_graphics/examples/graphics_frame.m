@@ -25,18 +25,20 @@ function fig = graphics_frame(number,visibility,heading,filename,readCase,drawRe
         'FontSize',30*scale,'FontColor',white,'BackgroundColor','#B74709', ...
         'Position',box([1234 807 323 70]),'Tag','run','ButtonPushedFcn',@execute);
 
-    label([28 348 910 417],'',1,white,white);
-    label([28 107 910 221],'',1,white,white);
+    codePane = label([28 348 910 417],'',1,white,white);
+    outPane = label([28 107 910 221],'',1,white,white);
     % 普通 axes 会排在标签之后，右栏用容器作底色，避免遮住坐标轴。
     graph = uipanel(fig,'Position',box([959 107 603 658]), ...
         'BackgroundColor',white,'BorderType','none');
     label([52 701 850 52],['清单　' filename],28,navy,white);
     source = mono([52 354 865 339],'source');
-    label([52 268 620 52],'3　核对 MATLAB 回显',28,teal,white);
+    outputTitle = label([52 268 620 52],'3　核对 MATLAB 回显',28,teal,white);
     status = label([700 268 210 52],'',26,teal,white);
     status.Tag = 'status';
     status.HorizontalAlignment = 'right';
     out = mono([52 111 865 154],'output');
+    % 源码和回显合计 13 行，通常分别占 9 行和 4 行。
+    divider = 0;
     label([982 701 555 52],'4　核对图形对象',28,teal,white);
     footer = label([33 10 1525 86],'',26,navy,fig.Color);
     footer.Tag = 'check';
@@ -59,6 +61,18 @@ function fig = graphics_frame(number,visibility,heading,filename,readCase,drawRe
     function select(~,~)
         delete(findobj(fig,'Tag','result'))
         source.Text = readCase(pick.Value,'preview');
+        % 超过 9 行的清单借用至多 3 行回显空间，字号不变。
+        offset = round(37*scale*min(3,max(0,numel(splitlines(source.Text))-9)));
+        if offset~=divider
+            dy = offset-divider;
+            codePane.Position = codePane.Position+[0 -dy 0 dy];
+            source.Position = source.Position+[0 -dy 0 dy];
+            outPane.Position = outPane.Position-[0 0 0 dy];
+            outputTitle.Position = outputTitle.Position-[0 dy 0 0];
+            status.Position = status.Position-[0 dy 0 0];
+            out.Position = out.Position-[0 0 0 dy];
+            divider = offset;
+        end
         out.Text = '';
         status.Text = '等待运行';
         footer.Text = '先读左边的清单，判断图窗里会留下什么，再单击“运行本例”。';
