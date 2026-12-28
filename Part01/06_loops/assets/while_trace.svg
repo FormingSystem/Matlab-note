@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"
+     role="img" aria-labelledby="title desc">
+  <title id="title">例 6.2　两轮循环，为什么检查了三次？</title>
+  <desc id="desc">电压差 e 的初值为 8 毫伏，轮数 n 从 0 开始。每次在 while 处检查 e 是否大于 2。前两次条件为真，分别把 e 减半，再给 n 加一，依次显示 1 和 4、2 和 2。第二轮中 e 已经降到 2，仍须计数和显示。第三次检查为假，跳过循环体，执行循环外的 after = [n e]，结果是 [2 2]。</desc>
+  <rect width="1920" height="1080" fill="#fafcfd"/>
+  <g fill="#173653" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     font-size="40" text-anchor="middle">
+    <text x="68" y="91" text-anchor="start" font-size="53" font-weight="700">例 6.2　两轮循环，为什么检查了三次？</text>
+    <text x="1848" y="90" text-anchor="end">电压差 e（mV）　已完成的轮数 n</text>
+    <path d="M56 140H1864M56 941H1864" stroke="#c5d6e1" stroke-width="3"/>
+
+    <g id="initial">
+      <text x="73" y="219" text-anchor="start" font-weight="700">初值</text>
+      <text x="222" y="219" text-anchor="start" font-family="Consolas, monospace" font-size="46">e = 8;  n = 0;</text>
+      <text x="1258" y="218" font-size="41" fill="#00645a" font-weight="700">条件为真时，按顺序执行循环体中的三条语句</text>
+    </g>
+    <g id="statements" font-family="Consolas, monospace" font-size="48" font-weight="700">
+      <text x="386" y="304" fill="#124e7b">while e &gt; 2</text>
+      <text x="838" y="304">e = e/2;</text>
+      <text x="1240" y="304">n = n + 1;</text>
+      <text x="1660" y="304">disp([n e])</text>
+    </g>
+
+    <g id="first-pass">
+      <text x="142" y="420" font-weight="700">第 1 次</text>
+      <rect x="256" y="350" width="260" height="108" rx="10" fill="#e0effe" stroke="#175784" stroke-width="4"/>
+      <g font-family="Consolas, monospace" font-size="50" font-weight="700">
+        <text x="386" y="420" fill="#124e7b">8 &gt; 2</text>
+        <text x="838" y="420">8/2 = 4</text>
+        <text x="1240" y="420">0 + 1 = 1</text>
+        <text x="1660" y="420">[1 4]</text>
+      </g>
+      <g fill="#00645a">
+        <text x="607" y="389" font-weight="700">真</text>
+        <path d="M538 405H657M995 405H1054M1428 405H1512" stroke="#00645a" stroke-width="6"/>
+        <path d="M654 390V420L681 405ZM1051 390V420L1078 405ZM1509 390V420L1536 405Z"/>
+      </g>
+      <g fill="#124e7b">
+        <path d="M1660 454V515H1304M746 515H386V548" stroke="#175784" stroke-width="5" fill="none"/>
+        <path d="M372 545H400L386 571Z"/>
+        <text x="1025" y="529">第 1 轮结束，回到 while</text>
+      </g>
+    </g>
+
+    <g id="second-pass">
+      <text x="142" y="646" font-weight="700">第 2 次</text>
+      <rect x="256" y="576" width="260" height="108" rx="10" fill="#e0effe" stroke="#175784" stroke-width="4"/>
+      <rect x="696" y="576" width="716" height="108" rx="10" fill="#e0f4ef"/>
+      <g font-family="Consolas, monospace" font-size="50" font-weight="700">
+        <text x="386" y="646" fill="#124e7b">4 &gt; 2</text>
+        <text x="838" y="646" fill="#00645a">4/2 = 2</text>
+        <text x="1240" y="646" fill="#00645a">1 + 1 = 2</text>
+        <text x="1660" y="646">[2 2]</text>
+      </g>
+      <g fill="#00645a">
+        <text x="607" y="615" font-weight="700">真</text>
+        <path d="M538 631H657M995 631H1054M1428 631H1512" stroke="#00645a" stroke-width="6"/>
+        <path d="M654 616V646L681 631ZM1051 616V646L1078 631ZM1509 616V646L1536 631Z"/>
+      </g>
+      <g fill="#124e7b">
+        <path d="M1660 680V741H1304M746 741H386V774" stroke="#175784" stroke-width="5" fill="none"/>
+        <path d="M372 771H400L386 797Z"/>
+        <text x="1025" y="755">第 2 轮结束，回到 while</text>
+      </g>
+    </g>
+
+    <g id="exit">
+      <text x="142" y="872" font-weight="700">第 3 次</text>
+      <rect x="256" y="802" width="260" height="108" rx="10" fill="#fff0dd" stroke="#a64b0f" stroke-width="4"/>
+      <g fill="#943e05" font-weight="700">
+        <text x="386" y="872" font-family="Consolas, monospace" font-size="50">2 &gt; 2</text>
+        <text x="607" y="841">假</text>
+        <text x="838" y="871" font-size="42">跳过循环体</text>
+        <path d="M538 857H657M995 857H1054M1458 857H1512" stroke="#a64b0f" stroke-width="6"/>
+        <path d="M654 842V872L681 857ZM1051 842V872L1078 857ZM1509 842V872L1536 857Z"/>
+      </g>
+      <text x="1267" y="872" font-family="Consolas, monospace" font-size="44">after = [n e]</text>
+      <text x="1660" y="872" font-family="Consolas, monospace" font-size="50" font-weight="700">[2 2]</text>
+    </g>
+    <text x="960" y="1026" font-size="43" font-weight="700">第 2 轮中，e 降到 2 后仍要给 n 加 1。回到 while 才检查是否继续。</text>
+  </g>
+</svg>

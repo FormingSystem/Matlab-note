@@ -1,7 +1,7 @@
 function [parts,labels] = loop_sections(filename)
 % 图窗和复算程序共用随书脚本，按 %% 【01】标题 读取各段。
 % SPDX-License-Identifier: Apache-2.0
-    assert(strcmp(filename,'for_loops.m'),'请选择本章提供的清单脚本。')
+    assert(any(strcmp(filename,{'for_loops.m','while_loops.m'})),'请选择本章提供的清单脚本。')
     source = fullfile(fileparts(mfilename('fullpath')),filename);
     script = fileread(source,'Encoding','UTF-8');
     [titles,blocks] = regexp(script,'(?m)^%% [^\r\n]*\r?\n','match','split');
