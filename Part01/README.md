@@ -2,9 +2,9 @@
 
 [全书目录](../CONTENTS.md)　·　[从导论读起](00_intro/README.md)　·　[按计算任务找方法](../CASES.md)　·　[复习区](../review/README.md)
 
-**按章跳转**　[导论](00_intro/README.md) · [1 桌面](01_desktop/README.md) · [2 变量与表达式](02_basics/README.md) · [3 逻辑与选择](03_logic/README.md) · [4 数学函数与公式](04_math/README.md) · [5 数组、索引与矩阵运算](05_arrays/README.md)
+**按章跳转**　[导论](00_intro/README.md) · [1 桌面](01_desktop/README.md) · [2 变量与表达式](02_basics/README.md) · [3 逻辑与选择](03_logic/README.md) · [4 数学函数与公式](04_math/README.md) · [5 数组、索引与矩阵运算](05_arrays/README.md) · [6 循环语句与执行控制](06_loops/README.md)
 
-**后续专题**　[绘图](06_graphics/README.md) · [数据文件](07_data/README.md) · [综合实验](M_alarm/README.md) · [新编提纲](新编目录.md)
+**后续专题**　[原第 6 章绘图](06_graphics/README.md) · [数据文件](07_data/README.md) · [综合实验](M_alarm/README.md) · [新编提纲](新编目录.md)
 
 **原章复习**　[原第 2 章 语句与逻辑](02_statements/README.md) · [原第 3 章 公式与函数](03_formulas/README.md) · [原第 4 章 数组与矩阵](04_arrays/README.md) · [原第 5 章 编程与调试](05_programming/README.md)
 
@@ -32,10 +32,11 @@
 | 🔴 | [第 3 章　关系运算、逻辑运算与选择结构](03_logic/README.md) | 怎样判断两笔读数中是否恰好有一笔达到上限？ | [3.1](03_logic/examples/relations.m) · [3.2](03_logic/examples/truth_values.m) · [3.3](03_logic/examples/evaluation.m) · [3.4](03_logic/examples/grouping.m) · [3.5](03_logic/examples/reduce_flags.m) · [3.6](03_logic/examples/choose_path.m) · [3.7](03_logic/examples/branch_order.m) · [3.8](03_logic/examples/select_range.m) · [章末](03_logic/examples/time_window.m) | [3.1](03_logic/assets/relations_log.txt) · [3.2](03_logic/assets/truth_log.txt) · [3.3](03_logic/assets/evaluation_log.txt) · [3.4](03_logic/assets/grouping_log.txt) · [3.5](03_logic/assets/reduction_log.txt) · [3.6](03_logic/assets/choice_log.txt) · [3.7](03_logic/assets/order_log.txt) · [3.8](03_logic/assets/switch_log.txt) · [章末](03_logic/assets/chapter3_log.txt) |
 | 🔴 | [第 4 章　数学函数与公式计算](04_math/README.md) | 只试一组输入，能发现分母少了一对括号吗？ | [4.1](04_math/examples/write_formula.m) · [4.2](04_math/examples/roots_logs.m) · [4.3](04_math/examples/trig_angles.m) · [4.4](04_math/examples/complex_numbers.m) · [4.5](04_math/examples/element_ops.m) · [4.6](04_math/examples/result_checks.m) · [4.7](04_math/examples/rounding.m) · [4.8](04_math/examples/rc_response.m) · [章末](04_math/examples/math_review.m) | [4.1](04_math/assets/formula_log.txt) · [4.2](04_math/assets/roots_log.txt) · [4.3](04_math/assets/trig_log.txt) · [4.4](04_math/assets/complex_log.txt) · [4.5](04_math/assets/element_log.txt) · [4.6](04_math/assets/result_log.txt) · [4.7](04_math/assets/rounding_log.txt) · [4.8](04_math/assets/rc_response_log.txt) · [章末](04_math/assets/math_review_log.txt) |
 | 🔴 | [第 5 章　数组、索引与矩阵运算](05_arrays/README.md) | 哪些行已经写过？筛选或重排后，怎样查回每笔读数的来源？ | [5.1](05_arrays/examples/build_arrays.m) · [5.2](05_arrays/examples/index_arrays.m) · [5.3](05_arrays/examples/mask_arrays.m) · [5.4](05_arrays/examples/arrange_arrays.m) · [5.5](05_arrays/examples/compute_arrays.m) · [5.6](05_arrays/examples/summary_arrays.m) · [5.7](05_arrays/examples/record_arrays.m) · [章末](05_arrays/examples/array_review.m) | [5.1](05_arrays/assets/build_arrays_log.txt) · [5.2](05_arrays/assets/index_arrays_log.txt) · [5.3](05_arrays/assets/mask_arrays_log.txt) · [5.4](05_arrays/assets/arrange_arrays_log.txt) · [5.5](05_arrays/assets/compute_arrays_log.txt) · [5.6](05_arrays/assets/summary_arrays_log.txt) · [5.7](05_arrays/assets/record_arrays_log.txt) · [章末](05_arrays/assets/array_review_log.txt) |
+| 🔴 | [第 6 章　循环语句与执行控制](06_loops/README.md) | 怎样判断每轮取得的是一个数还是整列？ | [6.1](06_loops/examples/for_loops.m) | [6.1](06_loops/assets/for_loops_log.txt) |
 | 🔴 | [原第 3 章　数学表达式、内置函数与公式验证](03_formulas/README.md) | 同一个电路，为什么两条合法的公式算出不同的电压？ | [程序](03_formulas/examples/p03_lab.m) | [日志](03_formulas/examples/p03_lab.txt) |
 | 🔴 | [原第 4 章　数组、索引与矩阵](04_arrays/README.md) | 峰值所在的行号，怎样换回实际时刻？ | [程序](04_arrays/examples/p04_lab.m) | [日志](04_arrays/examples/p04_lab.txt) |
 | 🔴 | [原第 5 章　分支、循环、函数与调试](05_programming/README.md) | 怎样保留首次报警，又统计完整过程？ | [程序](05_programming/examples/p05_lab.m) | [日志](05_programming/examples/p05_lab.txt) |
-| 🔴 | [第 6 章　数据可视化](06_graphics/README.md) | 两个测量点之间，图上画出的数是谁算的？ | [程序](06_graphics/examples/p06_lab.m) | [日志](06_graphics/examples/p06_lab.txt) |
+| 🔴 | [原第 6 章　数据可视化](06_graphics/README.md) | 两个测量点之间，图上画出的数是谁算的？ | [程序](06_graphics/examples/p06_lab.m) | [日志](06_graphics/examples/p06_lab.txt) |
 | 🔴 | [第 7 章　从文件到可复核的结果](07_data/README.md) | 文件里少一行和少一个值，会影响哪些计算？ | [程序](07_data/examples/p07_lab.m) | [日志](07_data/examples/p07_lab.txt) |
 | 🔴 | [综合实验　首次报警能否确定](M_alarm/README.md) | 曲线上的有效点相同，报警结论也相同吗？ | [程序](M_alarm/examples/p08_lab.m) | [日志](M_alarm/examples/p08_lab.txt) |
 | 🔴 | [复习 · 原第 2 章　语句、数据与逻辑判断](02_statements/README.md) | 电子尺的半毫米在哪一步丢掉了？ | [程序](02_statements/examples/p02_lab.m) | [日志](02_statements/examples/p02_lab.txt) |
@@ -167,6 +168,17 @@
 - [5.7 小结与练习](05_arrays/5.7_元胞数组和结构体/07_小结与练习.md) · [复算程序](05_arrays/examples/record_arrays.m) · [实测日志](05_arrays/assets/record_arrays_log.txt)
 - [第 5 章末](05_arrays/README.md#章末复习与编程练习)　[本章小结](05_arrays/章末_小结与练习/01_本章小结.md) · [复习与改错](05_arrays/章末_小结与练习/02_复习与改错.md) · [编程练习](05_arrays/章末_小结与练习/03_编程练习.md) · [复习题解答](05_arrays/章末_小结与练习/04_复习题解答.md) · [改错题解答](05_arrays/章末_小结与练习/05_改错题解答.md) · [编程练习解答](05_arrays/章末_小结与练习/06_编程练习解答.md)
 
+## 第 6 章 循环语句与执行控制
+
+[第 6 章目录](06_loops/README.md) · [6.1 for 语句](06_loops/README.md#6.1_for%20语句) · [后续提纲](第6章分节提纲.md#62-while-语句)
+
+- [6.1.1 for 语句的格式与执行顺序](06_loops/6.1_for语句/01_for语句的格式与执行顺序.md)　【01～03】多行、单行、逗号和分号。跟着每一条赋值读到配对的 `end` 之后。
+- [6.1.2 冒号序列与步长](06_loops/6.1_for语句/02_冒号序列与步长.md)　【04～07】默认步长、倒序、零轮和一轮。换成指定值，分清轮号与读数。
+- [6.1.3 例 6.1 按列取值](06_loops/6.1_for语句/03_例6.1_按列取值.md)　【08～12】同样的三个数，横排三轮、竖排一轮。再看矩阵、空列、多页和元胞。
+- [6.1.4 下标循环与按位置写回](06_loops/6.1_for语句/04_下标循环与按位置写回.md)　【13～15】逐帧、逐路与逐元素。逆序读取，按原位置写回，检查 `length` 造成的漏写。
+- [6.1.5 循环中的赋值与循环后的变量](06_loops/6.1_for语句/05_循环中的赋值与循环后的变量.md)　【16～18】入口求值一次，每轮重新赋值。对照末轮改写、正常零轮与入口报错。
+- [6.1.6 小结与练习](06_loops/6.1_for语句/06_小结与练习.md)　【19～22】预测每轮取值，判断整列是否合格，按帧求差，逆序累计。题解按题号返回。
+
 以下保留原版课文与节号，供复习查阅。
 
 ## 原第 3 章 数学表达式、内置函数与公式验证
@@ -203,7 +215,7 @@
 - [原 5.4 调试与防错](05_programming/5.4_调试与防错/01_调试.md)
 - [原第 5 章小结与练习](05_programming/章末_小结与练习/01_小结与练习.md)
 
-## 6 数据可视化
+## 原第 6 章 数据可视化
 
 - [6.1 图窗与坐标轴](06_graphics/6.1_图窗与坐标轴/01_图窗与坐标轴.md)
 - [6.2 多列与多条曲线](06_graphics/6.2_多列与多条曲线/01_多列与多条曲线.md)
