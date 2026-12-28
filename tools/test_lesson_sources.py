@@ -174,6 +174,36 @@ class LessonSourceTests(unittest.TestCase):
                     expected.append((f"{label} {role}", target))
         self.assertCountEqual([(label, unquote(url)) for label, url in links], expected)
 
+    def test_math_input_routes(self):
+        chapter = PART.parent / "Part02" / "08_functions"
+        for name, count in (("values801", 10), ("symbols801", 6)):
+            with self.subTest(route=name):
+                self.check_data_examples("P08.01", name, name, count, 5, chapter=chapter)
+                self.check_data_line_numbers("P08.01", name + ".m", count, chapter=chapter)
+
+    def test_math_input_answers(self):
+        chapter = PART.parent / "Part02" / "08_functions"
+        question, answer = sorted(chapter.glob("P08.01_*/0[45]_*.md"))
+        cases = (PART.parent / "index" / "CASES.md").read_text(encoding="utf-8")
+        index = cases.split("## 第二篇 P08.01 三类输入")[1].split("\n## ")[0]
+        for tag in ("R1", "D1", "P1", "S1"):
+            for src, target, label, entry in (
+                (question, answer, f"查看 {tag} 解答", "解答"),
+                (answer, question, f"回到 {tag}", "题面"),
+            ):
+                with self.subTest(tag=tag, entry=entry):
+                    text = src.read_text(encoding="utf-8")
+                    matches = re.findall(rf"\[{label}\]\(([^)]+)\)", text)
+                    self.assertEqual(len(matches), 1)
+                    page, anchor = unquote(matches[0]).split("#")
+                    self.assertEqual(page, target.name)
+                    self.assertIn(f"_{tag} ", anchor)
+                    self.assertIn("## " + anchor.replace("_", r"\_", 1),
+                                  target.read_text(encoding="utf-8").splitlines())
+                    refs = re.findall(rf"\[{tag} {entry}\]\(([^)]+)\)", index)
+                    path = target.relative_to(PART.parent).as_posix()
+                    self.assertEqual([unquote(r) for r in refs], [f"../{path}#{anchor}"])
+
     def test_alarm_steps(self):
         # M 的清单从第一节到章末连续编号，按章节和页码顺读。
         chapter = PART / "M_alarm"

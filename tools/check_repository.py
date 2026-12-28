@@ -103,17 +103,17 @@ def read_document(path, *, outline=False):
                     # 进度和专题链接可以分列写在同一表格行里。
                     links.append((url, part.type == "link_open", lines[row]))
                     if outline and part.type == "link_open":
-                        if problem := outline_label_issue(url, token.children[k + 1:]):
+                        if problem := outline_label_issue(path.parent.name, url, token.children[k + 1:]):
                             issues.append(f"{row + 1} — {problem}")
     return ids, headings, links, issues
 
 
-def outline_label_issue(url, children):
+def outline_label_issue(part, url, children):
     """两条链接的目标都存在时，仍需识别把第 0 章和第 1 章对调的错误。"""
     parts = urlsplit(url)
     if parts.scheme or parts.netloc:
         return
-    target = posixpath.normpath(posixpath.join("Part01", unquote(parts.path)))
+    target = posixpath.normpath(posixpath.join(part, unquote(parts.path)))
     chapter = chapter_navigation.BOOK_CHAPTER.fullmatch(target)
     if not chapter:
         return
@@ -161,79 +161,87 @@ def check_image(path):
             raise ValueError("SVG viewBox 应为 16:9")
 
 
-def check_section_folders(files):
+def check_section_folders(files, part, folders):
     """按课文所在的分节目录计数。同一节可以分页，短章可以不分节建目录。"""
     sections = defaultdict(set)
     for name in files:
         parts = name.split("/")
         if len(parts) >= 4 and name.lower().endswith(".md") and chapter_navigation.UNIT.match(parts[2]):
             sections["/".join(parts[:2])].add(parts[2])
-    for key, topic in chapter_navigation.BOOK_FOLDERS.items():
-        chapter = chapter_navigation.chapter_number(key)
+    for key, topic in folders.items():
+        chapter = chapter_navigation.chapter_number(part, key)
+        width = 2 if chapter.startswith("P") else 1
         seen = {}
         for folder in sorted(sections[topic]):
             number = folder.split("_", 1)[0]
             unit = int(number.split(".")[1])
-            if number != f"{chapter}.{unit}" or unit < 1:
-                yield f"{topic}/{folder} — 分节目录应从 {chapter}.1 开始，使用本章编号"
+            if number != f"{chapter}.{unit:0{width}}" or unit < 1:
+                yield f"{topic}/{folder} — 分节目录应从 {chapter}.{1:0{width}} 开始，使用本章编号"
             elif unit in seen:
                 yield f"{topic}/{folder} — 节号 {number} 重复，已有 {seen[unit]}"
             else:
                 seen[unit] = folder
         for expected, actual in enumerate(sorted(seen), 1):
             if actual != expected:
-                yield f"{topic} — 缺少 {chapter}.{expected} 分节目录，请核对 {seen[actual]} 之前的课文"
+                yield f"{topic} — 缺少 {chapter}.{expected:0{width}} 分节目录，请核对 {seen[actual]} 之前的课文"
                 break
 
 
 def chapter_catalogs(files, issues):
-    """第一篇每个编号只认登记的资料目录，旧章不能以同号或未登记的目录混入。"""
+    """每篇内的章号唯一。未分篇的旧教材仍从各自的 README 进入。"""
     topics = {m[1] for name in files if (m := TOPIC.match(name))}
     catalogs = {topic: f"{topic}/README.md" for topic in topics}
-    folders = {"/".join(name.split("/", 2)[:2]) for name in files
-               if name.startswith("Part01/") and name.count("/") >= 2}
-    allowed = set(chapter_navigation.BOOK_FOLDERS.values())
-    for topic in sorted(folders - allowed):
-        issues.append(f"{topic} — 第一篇未登记的资料目录，同一章号只保留现行目录")
-    entries = sorted(name for name in files if posixpath.dirname(name) == "Part01"
-                     and name != chapter_navigation.OUTLINE)
-    if chapter_navigation.OUTLINE not in files:
+    for outline, folders in chapter_navigation.BOOK_FOLDERS.items():
+        register_part(outline, folders, files, catalogs, issues)
+    return catalogs
+
+
+def register_part(outline, folders, files, catalogs, issues):
+    part = posixpath.dirname(outline)
+    label = "第一篇" if part == "Part01" else "第二篇"
+    allowed = set(folders.values())
+    found = {"/".join(name.split("/", 2)[:2]) for name in files
+             if name.startswith(part + "/") and name.count("/") >= 2}
+    for topic in sorted(found - allowed):
+        issues.append(f"{topic} — {label}未登记的资料目录，同一章号只保留现行目录")
+    entries = sorted(name for name in files if posixpath.dirname(name) == part and name != outline)
+    if outline not in files:
         if any(chapter_navigation.BOOK_CHAPTER.fullmatch(name) for name in entries):
-            issues.append(f"缺少篇目录 {chapter_navigation.OUTLINE}")
-        return catalogs
-    issues.extend(check_section_folders(files))
+            issues.append(f"缺少篇目录 {outline}")
+        return
+    issues.extend(check_section_folders(files, part, folders))
     entries_by_key = {}
     for name in entries:
         match = chapter_navigation.BOOK_CHAPTER.fullmatch(name)
-        if not match or match[1] not in chapter_navigation.BOOK_FOLDERS:
-            issues.append(f"{name} — 第一篇只保留大纲.md、Pxx_章名.md 编号章文件和 M_题名.md 综合实验")
+        if not match or match[1] not in folders:
+            extra = "和 M_题名.md 综合实验" if "M" in folders else ""
+            issues.append(f"{name} — {label}只保留{posixpath.basename(outline)}、Pxx_章名.md 编号章文件{extra}")
             continue
         key = match[1]
         if key in entries_by_key:
             issues.append(f"{name} — 章号 {key} 重复，已有 {entries_by_key[key]}")
             continue
         entries_by_key[key] = name
-    for key, topic in chapter_navigation.BOOK_FOLDERS.items():
+    for key, topic in folders.items():
         if key in entries_by_key:
             catalogs[topic] = entries_by_key[key]
-        elif topic in topics:
-            issues.append(f"{topic} — 缺少 Part01/{key}_章名.md")
+        elif topic in catalogs:
+            issues.append(f"{topic} — 缺少 {part}/{key}_章名.md")
             del catalogs[topic]
     for name in sorted(files):
         if name.lower().endswith(".md") and posixpath.dirname(name) in allowed:
             issues.append(f"{name} — 章资料目录根下不放散页，正文归入章文件或分节目录")
-    return catalogs
 
 
-def check_chapter_links(catalogs, links):
+def check_chapter_links(outline, folders, catalogs, links):
     """大纲可到达各章，不能代替直接返回大纲和按顺序翻章。"""
     # 按登记顺序判断相邻章，既包含 P09 与 M，也不跨过缺失的章节。
-    chapters = {position: path for position, topic in enumerate(chapter_navigation.BOOK_FOLDERS.values())
+    chapters = {position: path for position, topic in enumerate(folders.values())
                 if (path := catalogs.get(topic)) and chapter_navigation.BOOK_CHAPTER.fullmatch(path)}
     for number, path in sorted(chapters.items()):
         targets = links.get(path, ())
-        if chapter_navigation.OUTLINE not in targets:
-            yield f"{path} — 缺少返回 {chapter_navigation.OUTLINE} 的链接"
+        if outline not in targets:
+            yield f"{path} — 缺少返回 {outline} 的链接"
         for other, label in ((number - 1, "上一章"), (number + 1, "下一章")):
             if other in chapters and chapters[other] not in targets:
                 yield f"{path} — 缺少直达{label} {chapters[other]} 的链接"
@@ -257,7 +265,7 @@ def check_topics(files, listed, links, catalogs):
             reached.add(name)
             pending.extend(links.get(name, ()))
     for name in sorted(files - reached):
-        if name != chapter_navigation.OUTLINE and not (TOPIC.match(name) or chapter_navigation.managed_page(name)):
+        if name not in chapter_navigation.BOOK_FOLDERS and not (TOPIC.match(name) or chapter_navigation.managed_page(name)):
             continue
         shared = (".md", ".m", ".csv", ".log", ".xlsx")
         suffixes = shared + (".txt",) if name.startswith("Part") else shared
@@ -281,7 +289,7 @@ def check_repository(root):
     for name in sorted(documents):
         try:
             ids, anchors[name], links[name], code_issues = read_document(
-                root / name, outline=name == chapter_navigation.OUTLINE,
+                root / name, outline=name in chapter_navigation.BOOK_FOLDERS,
             )
             issues.extend(f"{name}:{message}" for message in code_issues)
         except (ValueError, OSError) as error:
@@ -293,6 +301,7 @@ def check_repository(root):
             owners[doc_id] = name
 
     listed = set()
+    outlines = {posixpath.dirname(p): p for p in chapter_navigation.BOOK_FOLDERS if p in files}
     navigation = defaultdict(set)
     local_count = 0
     for name, references in links.items():
@@ -312,9 +321,8 @@ def check_repository(root):
                 navigation[name].add(target)
                 index = "review/README.md" if target.startswith("review/") else "README.md"
                 if target.startswith("Part"):
-                    index = target.split("/")[0] + "/README.md"
-                    if target.startswith("Part01/") and chapter_navigation.OUTLINE in files:
-                        index = chapter_navigation.OUTLINE
+                    part = target.split("/", 1)[0]
+                    index = outlines.get(part, part + "/README.md")
                 if name == index and any(marker in line for marker in "🔴🟡🟢"):
                     listed.add(target)
 
@@ -322,7 +330,8 @@ def check_repository(root):
         if required not in documents:
             issues.append(f"缺少入口 {required}")
     issues.extend(check_topics(files, listed, navigation, catalogs))
-    issues.extend(check_chapter_links(catalogs, navigation))
+    for outline, folders in chapter_navigation.BOOK_FOLDERS.items():
+        issues.extend(check_chapter_links(outline, folders, catalogs, navigation))
     for name in sorted(documents):
         if match := chapter_navigation.CHAPTER.match(name):
             catalog = catalogs.get(match[0].rstrip("/"))

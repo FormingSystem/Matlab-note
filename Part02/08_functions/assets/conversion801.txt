@@ -1,0 +1,7 @@
+MATLAB R2026b
+>> syms z a
+>> E = a*z^2;
+>> q = subs(E,z,2);
+>> double(q)
+symbolic:double:CantConvertVariable
+无法将包含符号变量的表达式转换为双精度数组。请先应用 'subs' 函数以用变量的值进行替换。

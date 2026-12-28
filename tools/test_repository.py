@@ -261,6 +261,52 @@ class repository_test(unittest.TestCase):
         self.page("Part02/P08_functions/README.md", "数值函数与符号计算")
         self.check("Part02/P08_functions/README.md — 首页缺少带进度的专题链接")
 
+    def math_book(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第二篇](Part02/README.md)")
+        self.page("Part02/README.md", "🔴 [P08 函数](P08_函数.md)")
+        self.page("Part02/P08_函数.md", "[篇](README.md) · [数值](08_functions/P08.01_输入/01_数值.md)"
+                  "\n\n## P08.01\\_输入", r"P08\_函数")
+        self.page("Part02/08_functions/P08.01_输入/01_数值.md", "[章](../../P08_函数.md)", r"P08.01.1\_数值")
+
+    def test_same_chapter_number_in_different_parts(self):
+        self.math_book()
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/大纲.md) · [第二篇](Part02/README.md)")
+        self.page("Part01/大纲.md", "🟡 [第 8 章](P08_图形.md)")
+        self.page("Part01/P08_图形.md", "[篇](大纲.md)", r"第8章\_图形")
+        self.check()
+        self.page("Part02/README.md", "🔴 [P09 函数](P08_函数.md)")
+        self.check("链接章号与目标不符 [P09 函数](Part02/P08_函数.md)")
+        self.page("Part02/README.md", "[P08 函数](P08_函数.md)")
+        self.check("Part02/P08_函数.md — 首页缺少带进度")
+
+    def test_math_chapter_and_lesson_must_link_both_ways(self):
+        self.math_book()
+        self.check()
+        self.page("Part02/P08_函数.md", "[篇](README.md)", r"P08\_函数")
+        self.check("Part02/P08_函数.md — 章目录缺少直达课文 Part02/08_functions/P08.01_输入/01_数值.md")
+        self.math_book()
+        self.page("Part02/08_functions/P08.01_输入/01_数值.md", "[篇](../../README.md)", r"P08.01.1\_数值")
+        self.check("缺少返回章文件 Part02/P08_函数.md")
+        self.math_book()
+        self.page("Part02/P08_函数.md", "[数值](08_functions/P08.01_输入/01_数值.md)", r"P08\_函数")
+        self.check("缺少返回 Part02/README.md")
+
+    def test_math_section_folders_are_unique_and_zero_padded(self):
+        self.math_book()
+        for folder, error in (
+            ("P08.03_跳节", "缺少 P08.02 分节目录"),
+            ("P08.01_重号", "节号 P08.01 重复"),
+            ("P08.2_少一位", "应从 P08.01 开始"),
+            ("8.2_图形", "应从 P08.01 开始"),
+        ):
+            with self.subTest(folder=folder):
+                path = f"Part02/08_functions/{folder}/01_说明.md"
+                self.page(path, "[章](../../P08_函数.md)", folder.replace("_", r"\_"))
+                self.check(error)
+                (self.root / path).unlink()
+        self.page("Part02/08_functions/README.md", "旧目录")
+        self.check("Part02/08_functions/README.md — 章资料目录根下不放散页")
+
     def test_chinese_path_anchor_and_code_fence(self):
         self.check()
 

@@ -13,24 +13,29 @@ from markdown_it import MarkdownIt
 
 
 PARSER = MarkdownIt("commonmark").enable("table")
-# 第一篇按阅读顺序登记文件名前缀和唯一的资料目录。
-OUTLINE = "Part01/大纲.md"
+# 以篇目录隔开同号章。各篇内按阅读顺序登记章号和资料目录。
 BOOK_FOLDERS = {
-    "P" + folder[:2]: f"Part01/{folder}" for folder in (
-        "00_intro", "01_desktop", "02_basics", "03_logic",
-        "04_math", "05_arrays", "06_loops", "07_functions", "08_graphics", "09_data",
-    )
+    "Part01/大纲.md": {
+        "P00": "Part01/00_intro", "P01": "Part01/01_desktop",
+        "P02": "Part01/02_basics", "P03": "Part01/03_logic",
+        "P04": "Part01/04_math", "P05": "Part01/05_arrays",
+        "P06": "Part01/06_loops", "P07": "Part01/07_functions",
+        "P08": "Part01/08_graphics", "P09": "Part01/09_data",
+        "M": "Part01/M_alarm",
+    },
+    "Part02/README.md": {
+        "P08": "Part02/08_functions",
+    },
 }
-BOOK_FOLDERS["M"] = "Part01/M_alarm"
-BOOK_CHAPTER = re.compile(r"^Part01/(P[0-9]{2}|M)_([^/]+)\.md$")
+BOOK_CHAPTER = re.compile(r"^Part0[12]/(P[0-9]{2}|M)_([^/]+)\.md$")
 CHAPTER = re.compile(r"^Part\d{2}/(\d{2}|M)_[^/]+/")
-UNIT = re.compile(r"^([0-9M]+\.\d+)_")
+UNIT = re.compile(r"^((?:P?\d+|M)\.\d+)_")
 PAGE_TOC = "**本页目录**"
 CHAPTER_TOC = "**本章目录**"
 # 编号分隔符在 Markdown 源码中转义，显示时保留一个下划线。
 SEPARATOR = r"\_"
-SECTION = re.compile(r"^([0-9M]+(?:\.\d+){1,2}(?:[–-]\d+)?)(?:\\?_|[ \u3000]+)(.+)$")
-CHAPTER_TITLE = re.compile(r"^((?:复习资料　)?(?:原)?第\s*\d+\s*章|导论|综合实验)(?:\\?_|[ \u3000]+)(.+)$")
+SECTION = re.compile(r"^((?:P?\d+|M)(?:\.\d+){1,2}(?:[–-]\d+)?)(?:\\?_|[ \u3000]+)(.+)$")
+CHAPTER_TITLE = re.compile(r"^((?:复习资料　)?(?:原)?第\s*\d+\s*章|导论|综合实验|P\d{2})(?:\\?_|[ \u3000]+)(.+)$")
 LOCAL = re.compile(r"^(?:\(\d+\)|\d+\)|[a-z]+\))\\?_")
 # 不把行内代码中的链接示例当成真实入口。目的地里的括号由片段编码处理。
 DESTINATION = re.compile(r"(?P<code>(?<!`)(`+)(?!`).*?(?<!`)\2(?!`))"
@@ -85,8 +90,10 @@ def managed_page(name):
     return bool(CHAPTER.match(name) or BOOK_CHAPTER.fullmatch(name))
 
 
-def chapter_number(key):
-    """章文件 P09、M 对应书内节号 9.1、M.1。"""
+def chapter_number(part, key):
+    """第一篇用 8.1、M.1，第二篇沿用数学目录的 P08.01。"""
+    if part == "Part02":
+        return key
     return "M" if key == "M" else str(int(key[1:]))
 
 
@@ -95,8 +102,8 @@ def validate_book_title(name, match, headings):
     def compact(text):
         return re.sub(r"[\s、，。；：！？（）《》“”‘’【】…—·]", "", text)
 
-    number = chapter_number(match[1])
-    chapter = "综合实验" if number == "M" else f"第{number}章"
+    number = chapter_number(posixpath.dirname(name), match[1])
+    chapter = "综合实验" if number == "M" else (f"第{number}章" if number.isdigit() else number)
     prefix = chapter + "_"
     title = headings[0][3]
     if not title.startswith(prefix):
@@ -109,6 +116,8 @@ def validate_book_title(name, match, headings):
             continue
         if not section[1].startswith(f"{number}."):
             raise ValueError(f"{name} — 标题编号 {section[1]} 不属于{chapter}")
+        if number.startswith("P") and not re.fullmatch(r"P\d{2}\.(?!00)\d{2}(?:\.\d+)?", section[1]):
+            raise ValueError(f"{name} — 标题编号 {section[1]} 应从 {number}.01 开始，节号用两位数字")
         if section[1] in sections:
             raise ValueError(f"{name} — 标题编号 {section[1]} 重复")
         sections.add(section[1])

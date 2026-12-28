@@ -73,6 +73,36 @@ class ChapterNavigationTest(unittest.TestCase):
         self.assertEqual(self.toc(pages[book]), ["#4.1_公式", "#章末练习"])
         self.assertEqual(destinations(pages[PAGE]), ["../../P04_指数对数与公式.md#4.1_公式"])
 
+    def test_math_chapter_keeps_its_prefix_and_published_outline_anchors(self):
+        outline = "Part02/README.md"
+        book = "Part02/P08_数值函数与符号计算.md"
+        lesson = "Part02/08_functions/P08.01_三类输入/01_数值.md"
+        pages = self.updated({
+            outline: "# 第二篇\n\n[提纲](#p0801-三类输入) · "
+                     "[正文](P08_数值函数与符号计算.md#p0801-三类输入)\n\n### P08.01 三类输入\n",
+            book: "# P08 数值函数与符号计算\n\n## P08.01 三类输入\n\n## P08.02 精确量\n",
+            lesson: "# P08.01.1 数值\n\n## 输入\n\n### 代入\n\n## 结果\n",
+        })
+        self.assertIn(r"# P08\_数值函数与符号计算", pages[book])
+        self.assertEqual(self.toc(pages[book]), ["#P08.01_三类输入", "#P08.02_精确量"])
+        self.assertIn(r"# P08.01.1\_数值", pages[lesson])
+        self.assertEqual(self.toc(pages[lesson]), ["#(1)_输入", "#1)_代入", "#(2)_结果"])
+        self.assertEqual(destinations(pages[outline]),
+                         ["#p0801-三类输入", "P08_数值函数与符号计算.md#P08.01_三类输入"])
+
+    def test_wrong_math_chapter_or_section_is_rejected(self):
+        book = "Part02/P08_函数.md"
+        lesson = "Part02/08_functions/P08.01_输入/01_数值.md"
+        for path, source, error in (
+            (book, "# 第8章 函数", "章标题应以 P08_"),
+            (book, "# P08 函数\n\n## 8.1 输入", "不属于P08"),
+            (book, "# P08 函数\n\n## P08.1 输入", "节号用两位数字"),
+            (lesson, "# P08.02.1 数值", "不属于 P08.01 节"),
+            (lesson, "# 8.1.1 数值", "不属于 P08.01 节"),
+        ):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, error):
+                plan({path: source + "\n"})
+
     def test_book_chapter_must_match_filename_and_section_number(self):
         for source, message in [
             ("# 第1章 计算", "章标题应以 第0章"),

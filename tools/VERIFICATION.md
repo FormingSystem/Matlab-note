@@ -662,6 +662,37 @@ check_part1
 - [两幅结果图](../Part01/M_alarm/examples/plot_alarm_results.m)导出到 `result_m`。[双图脚本](../Part01/M_alarm/examples/mark_first.m)在屏幕上绘图。对照[运行记录](../Part01/M_alarm/assets/mark_first.txt)，左图只在第 1 秒、2.5 mA 处圈出首报，右图中间断开，无首报圈。
 - 从[篇目录](../Part01/大纲.md)和第 9 章 P4 解答进入[实验首页](../Part01/M_首次报警能否确定.md)。从[例题索引](../index/CASES.md#综合实验)逐题验证五道题的题面与解答定位，再由末页进入第二篇。
 
+### 第二篇三类输入的复验
+
+在 Windows 中文 MATLAB R2026b 的隔离副本中，把当前文件夹设为 `Part02/08_functions/examples`。须保留第一篇第 9 章的清单工具，[路径助手](../Part02/08_functions/examples/inputs801_path.m)会暂时载入它们。`proofN` 和 `proofS` 需为尚不存在的目录。不接收输出调用[数值清单检查](../Part02/08_functions/examples/check_values801.m)和[符号清单检查](../Part02/08_functions/examples/check_symbols801.m)，分别复算单节和整份程序。使用[图窗复验入口](../Part02/08_functions/examples/check_inputs801.m)还会比较实测日志与随书日志，验证切换清单、重复执行和旧输出清除。
+
+基础路线用独立会话执行下列命令。
+
+```matlab
+before = path;
+check_inputs801('numeric','proofN')
+assert(strcmp(before,path))
+F = compare801();
+a = findobj(F,'Tag','curveA');
+b = findobj(F,'Tag','curveB');
+assert(isequal(a.XData([1 101 201]),[0 1 2]))
+assert(isequal(a.YData([1 101 201]),[0 1/3 4/3]))
+assert(isequal(b.YData([1 101 201]),[0 2/3 4/3]))
+delete(F)
+```
+
+应见 `VALUES801_LAB_OK sections=10`。对照[结果图](../Part02/08_functions/assets/compare801.png)，检查两个端点、1 s 处的两个值、箭头和单位。图 N03 前三行分别是三个时刻，三列才是时刻、甲、乙。图 N10 必须区分电压、电阻和功率单位。
+
+具备 Symbolic Math Toolbox 时，另在新会话运行以下命令。
+
+```matlab
+before = path;
+check_inputs801('symbolic','proofS')
+assert(strcmp(before,path))
+```
+
+应见 `SYMBOLS801_LAB_OK sections=6`。图 S04 先保留未定的系数，捕获转换错误后只显示标识末段，再给定系数重算。图 S05 的两行分数相同，末两次判断分别为 0 和 1。核对两条路线各自的脚本、图窗、日志，基础检验不调用符号清单。两组导出图都应为 1920 × 1080。桌面操作另从[第二篇 P08](../Part02/P08_数值函数与符号计算.md)的两种入口逐项选择，确认左侧文件名与图号一致后单击 **运行本例**。
+
 ### 章节目录与标题
 
 “查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。
@@ -676,7 +707,7 @@ $python = '.\.cache\doc_tools\Scripts\python.exe'
 git diff --check
 ```
 
-第一篇的[大纲](../Part01/大纲.md)和 `PXX_中文题名.md` 位于同一层。章文件承载正文和章目录。短章在一页内读完，长章把独立课文分到对应节的子目录。每个章号只能有一个配套资料目录。迁移时逐个核对大纲、读者进度、相对链接和程序拼接的路径。复用的实验见[实验目录](../review/first_edition/README.md)。新增正文章时，在[目录脚本](chapter_navigation.py)的 `BOOK_FOLDERS` 中登记配套资料目录，补全大纲进度、相邻两章的往返以及课文的返回链接。检查器会报告篇根散稿、章号与题名不符、同号错链和遗漏的入口。
+第一篇的[大纲](../Part01/大纲.md)和 `PXX_中文题名.md` 位于同一层。章文件承载正文和章目录。短章在一页内读完，长章把独立课文分到对应节的子目录。每个章号只能有一个配套资料目录。迁移时逐个核对大纲、读者进度、相对链接和程序拼接的路径。复用的实验见[实验目录](../review/first_edition/README.md)。新增正文章时，在[目录脚本](chapter_navigation.py)的 `BOOK_FOLDERS` 中按篇目录路径登记配套资料目录。第二篇使用 `BOOK_FOLDERS["Part02/README.md"]`，章节与篇目录同级，节号使用 `P08.01` 这样的两位编号。保留已有规划锚点，分别从两篇进入各自的 P08，补全大纲进度、相邻两章的往返以及课文的返回链接。检查器会报告篇根散稿、章号与题名不符、同号错链和遗漏的入口。
 
 **章目录有 1.1，文件夹却从 1.2 开始。** 第一节曾夹在章文件里，单查链接不会报错。运行 `python -B tools/check_repository.py`，若提示“缺少 1.1 分节目录”，把第一节课文移到对应的 `1.1_命令窗口和历史记录`，章文件改为直达各课。同步图和日志的相对路径、前后课与索引，保留后续节号。按上面的命令复查，确认目录待更新和仓库问题均为 0。检查按课文所在目录计数，同一节的多页合计一节，不计章末和配套资源。
 
