@@ -1,11 +1,16 @@
-function [code,output,panels] = layers_case(n,mode)
-% 读取 layers83.m 的第 n 段，返回原图窗中按格号排列的坐标轴。
+function [code,output,panels] = layers_case(n,mode,file)
+% 读取 8.3 或 8.4 的第 n 段，返回原图窗中按格号排列的坐标轴。
+% layers_case(n,'run','samples84.m') 读取观测与插值清单。
 % layers_case(n,'preview') 只读取清单，不创建图窗。
 % SPDX-License-Identifier: Apache-2.0
     if nargin < 2
         mode = 'run';
     end
-    [code,output,panels] = graphics_case('layers83.m',n,mode,@runCase);
+    if nargin < 3
+        file = 'layers83.m';
+    end
+    assert(any(strcmp(file,{'layers83.m','samples84.m'})),'请选择 8.3 或 8.4 的清单。')
+    [code,output,panels] = graphics_case(file,n,mode,@runCase);
 end
 
 function [output,panels] = runCase(code)

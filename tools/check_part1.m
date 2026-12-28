@@ -225,6 +225,8 @@ function check_part1(mode)
     plotFile = fullfile(root,'08_graphics','assets','plot82.txt');
     layersLog = check_layers83();
     layersFile = fullfile(root,'08_graphics','assets','layers83.txt');
+    samplesLog = check_samples84();
+    samplesFile = fullfile(root,'08_graphics','assets','samples84.txt');
     if mode == "check"
         published = fileread(objectsFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),objectsLog), ...
@@ -235,12 +237,16 @@ function check_part1(mode)
         published = fileread(layersFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),layersLog), ...
             '8.3 的回显与随书日志不一致。')
+        published = fileread(samplesFile,'Encoding','UTF-8');
+        assert(strcmp(strrep(published,sprintf('\r\n'),newline),samplesLog), ...
+            '8.4 的回显与随书日志不一致。')
     end
     writtenCount = 0;
     if mode == "write-logs"
         write_log(objectsFile,objectsLog)
         write_log(plotFile,plotLog)
         write_log(layersFile,layersLog)
+        write_log(samplesFile,samplesLog)
         write_log(fullfile(root,'02_basics','assets','values_log.txt'), ...
             clean_log('第 2 章　变量、表达式与数据类型',valuesLog))
         write_log(fullfile(root,'03_logic','assets','relations_log.txt'), ...

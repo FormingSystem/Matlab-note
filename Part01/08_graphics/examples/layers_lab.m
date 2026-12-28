@@ -36,65 +36,21 @@ function state = drawLayers(view,n,panels,~)
     if n>=18
         yname = '电流 (mA)';
     end
-    for p = panels(:).'
+    label = '';
+    if isscalar(panels)
+        p = panels;
         count = numel(p.Curves);
-        if isscalar(panels)
-            if ismember(n,[8 9])
-                label = sprintf('%d 条线　　 AutoUpdate　%s',count,p.LegendAutoUpdate);
-            elseif ismember(n,[16 17])
-                mode = '手动';
-                if strcmp(p.XLimMode,'auto'), mode = '自动'; end
-                label = sprintf('保存 %d 个点　　 横轴范围　%s',numel(p.Curves.XData),mode);
-            else
-                mode = 'off';
-                if p.Hold, mode = 'on'; end
-                label = sprintf('最终　%d 条线　　 hold %s',count,mode);
-            end
-            view.titleBox([982 642 557 49],label)
-            region = [118 98 444 396];
-            if ~isempty(p.Legend)
-                region(4) = 349;
-            end
+        if ismember(n,[8 9])
+            label = sprintf('%d 条线　　 AutoUpdate　%s',count,p.LegendAutoUpdate);
+        elseif ismember(n,[16 17])
+            mode = '手动';
+            if strcmp(p.XLimMode,'auto'), mode = '自动'; end
+            label = sprintf('保存 %d 个点　　 横轴范围　%s',numel(p.Curves.XData),mode);
         else
-            % 格号决定上下位置，不能按创建坐标轴的先后顺序排列。
-            offset = 284*(2-p.Tile);
-            label = sprintf('第 %d 格　　 横轴　时间 (ms)　　 %d 条线',p.Tile,count);
-            view.titleBox([982 363+offset 557 44],label)
-            region = [118 66+offset 444 166];
-        end
-        a = axes(view.graph,'Units','pixels','Position',view.box(region), ...
-            'FontUnits','pixels','FontName',view.ui,'FontSize',25*view.scale, ...
-            'Tag','result','UserData',p.Tile,'LineWidth',1.2,'Box','on');
-        a.Toolbar.Visible = 'off';
-        h = gobjects(count,1);
-        for j = 1:count
-            c = p.Curves(j);
-            % 只调整教学图窗的缩印尺寸，保留清单的颜色、虚实和标记类型。
-            if c.LineWidth==0.5, c.LineWidth = 1.8; end
-            if c.MarkerSize==6, c.MarkerSize = 10; end
-            h(j) = line(a,c.XData,c.YData,'Color',c.Color,'LineStyle',c.LineStyle, ...
-                'LineWidth',c.LineWidth,'Marker',c.Marker,'MarkerSize',c.MarkerSize, ...
-                'DisplayName',c.DisplayName,'Tag','sample','UserData',j);
-        end
-        xlim(a,p.XLim)
-        ylim(a,p.YLim)
-        xticks(a,p.XLim(1):p.XLim(2))
-        step = 1;
-        if ~isscalar(panels) && diff(p.YLim)>=4, step = 2; end
-        yticks(a,p.YLim(1):step:p.YLim(2))
-        grid(a,'on')
-        a.GridAlpha = 0.08;
-        ylabel(a,yname)
-        if isscalar(panels)
-            xlabel(a,'时间 (ms)')
-        end
-        if ~isempty(p.Legend)
-            % 保留故意标错名称的反例和未列入图例的基准线。
-            legend(a,h(p.LegendOrder),p.Legend,'Location','northoutside', ...
-                'Orientation','horizontal','Box','off','FontName',view.ui, ...
-                'FontSize',20*view.scale,'AutoUpdate',p.LegendAutoUpdate);
-            a.Position = view.box(region);
+            mode = 'off';
+            if p.Hold, mode = 'on'; end
+            label = sprintf('最终　%d 条线　　 hold %s',count,mode);
         end
     end
-    state = '已运行';
+    state = graphics_panels(view,panels,yname,label);
 end
