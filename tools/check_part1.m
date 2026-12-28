@@ -508,20 +508,57 @@ function desktop_names
     here = pwd;
     restoreDir = onCleanup(@() cd(here)); %#ok<NASGU>
     prefix = fileparts(fileparts(fileparts(here)));
-    disp('【1.3　分别从 10 开始，先运行指定文件，再按名运行】')
+    disp('【1.3　同一份脚本的两个入口。按钮操作见图 1.3-4，批处理用 run 复算】')
     cd two
+    assert(strcmpi(which('count_slots'),fullfile(pwd,'count_slots.m')))
     for k = 1:2
         disp('>> n = 5; y = 2*n')
         n = 5; y = 2*n
         assert(y == 10 && n == 5)
+        fprintf('执行前  n = %d, y = %d\n',n,y)
         if k == 1
-            disp('指定文件 two/count_slots.m（批处理用 run 复算）')
+            disp('>> run(''count_slots.m'')')
             run('count_slots.m')
         else
             disp('>> count_slots')
             fprintf('%s',evalc('count_slots'))
         end
         assert(n == 4 && y == 8)
+        fprintf('执行后  n = %d, y = %d\n',n,y)
+    end
+
+    % 每组都显式恢复相同的 n 和 y，避免继承上一组刚算出的结果。
+    disp('【1.3　只算乘法、手输两句和按名运行。先试五次，再试七次】')
+    for sampled = [5 7]
+        fprintf('>> n = %d; y = 8;\n',sampled)
+        n = sampled; y = 8;
+        fprintf('起点    n = %d, y = %d\n',n,y)
+        disp('>> y = 2*n')
+        y = 2*n
+        assert(n == sampled && y == 2*sampled)
+        fprintf('只乘    n = %d, y = %d\n',n,y)
+
+        fprintf('>> n = %d; y = 8;\n',sampled)
+        n = sampled; y = 8;
+        fprintf('起点    n = %d, y = %d\n',n,y)
+        disp('>> n = 4;')
+        n = 4;
+        assert(n == 4 && y == 8)
+        fprintf('赋值后  n = %d, y = %d\n',n,y)
+        disp('>> y = 2*n')
+        y = 2*n
+        assert(n == 4 && y == 8)
+        fprintf('两句后  n = %d, y = %d\n',n,y)
+
+        fprintf('>> n = %d; y = 8;\n',sampled)
+        n = sampled; y = 8;
+        assert(n == sampled && y == 8)
+        fprintf('起点    n = %d, y = %d\n',n,y)
+        disp('>> count_slots')
+        echoText = evalc('count_slots');
+        fprintf('%s',echoText)
+        assert(n == 4 && y == 8 && ~isempty(regexp(echoText,'y\s*=\s*8\s*$','once')))
+        fprintf('脚本后  n = %d, y = %d\n',n,y)
     end
     disp('【1.3　依次进入 two、上一级、three、two】')
     for folder = {'two','','three','two'}
