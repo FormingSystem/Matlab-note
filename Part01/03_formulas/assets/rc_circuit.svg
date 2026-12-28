@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">串联 RC 充电电路与电容电压的参考极性</title>
+  <desc id="desc">理想电压源在零时刻从 0 V 升到 3.3 V 并保持。充电电流从电源正端向右流过 1 kΩ 电阻，流入 10 μF 电容的上端。电容下端与电源负端共接参考地。电容电压取上端电位减去下端电位，初值为 0 V。</desc>
+  <defs>
+    <style>
+      text { font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 40px; fill: #183148 }
+      .value { font-family: 'Segoe UI', Arial, sans-serif; font-size: 48px; font-weight: bold }
+      .wire { fill: none; stroke: #183148; stroke-width: 8; stroke-linejoin: round; stroke-linecap: round }
+      .guide { fill: none; stroke: #a34119; stroke-width: 4; stroke-dasharray: 14 12 }
+      .reading { fill: #a34119 }
+      .current { fill: #006d67 }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#fff"/>
+
+  <!-- 电源正端经电阻接电容上端。电容下端与电源负端相连。 -->
+  <g class="wire">
+    <path d="M480 416V196H812 M1084 196H1290V484"/>
+    <rect x="812" y="156" width="272" height="80"/>
+    <path d="M1182 484H1398 M1182 540H1398" stroke-width="12"/>
+    <path d="M1290 540V828H480V608"/>
+    <circle cx="480" cy="512" r="96"/>
+    <path d="M454 471H506 M480 445V497 M454 553H506"/>
+    <path d="M884 828V920 M821 920H947 M843 946H925 M865 972H903"/>
+  </g>
+  <circle cx="884" cy="828" r="13" fill="#183148"/>
+  <g text-anchor="middle">
+    <text x="226" y="450">理想电压源</text>
+    <text x="226" y="524">t = 0 时跃升</text>
+    <text x="226" y="600" class="value">0 V → 3.3 V</text>
+    <text x="948" y="108" class="value">R = 1 kΩ</text>
+    <text x="982" y="529" class="value">C = 10 μF</text>
+  </g>
+  <text x="992" y="959">参考地（0 V）</text>
+
+  <!-- 正方向沿电阻从左到右。右侧虚线仅标明取电压的两个位置。 -->
+  <text x="635" y="108" text-anchor="middle" class="current">充电电流</text>
+  <path d="M526 145H704" stroke="#006d67" stroke-width="8"/>
+  <path d="M740 145L697 124V166Z" fill="#006d67"/>
+  <path class="guide" d="M1306 306H1558 M1306 718H1558"/>
+  <circle cx="1290" cy="306" r="13" fill="#a34119"/>
+  <circle cx="1290" cy="718" r="13" fill="#a34119"/>
+  <path d="M1590 306H1654 M1622 274V338 M1590 718H1654" fill="none" stroke="#a34119" stroke-width="9" stroke-linecap="round"/>
+  <g text-anchor="middle">
+    <text x="1622" y="442" class="reading">电容两端电压</text>
+    <text x="1622" y="527" class="value reading">v<tspan dy="13" font-size="35">C</tspan><tspan dy="-13">(t)</tspan></text>
+    <text x="1622" y="609">初值 0 V</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">定位销沿水平导轨向右移动 3 mm 后，销尖到基准点的距离</title>
+  <desc id="desc">虚线和实线分别画出同一枚定位销移动前后的位置。x 表示电子尺的码值。码值为 1 时，销尖在基准点 O 正上方的零位 A。码值为 3 时，销尖移到 P。水平位移 u 为正 3 mm，高度 h 保持 4 mm。三角形 OAP 在 A 处是直角，斜边 OP 长 5 mm。</desc>
+  <defs>
+    <style>
+      text { font: 40px 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #183148 }
+      .value { font: bold 50px Consolas, 'Courier New', monospace }
+      .code { font: 46px Consolas, 'Courier New', monospace }
+      .move { fill: #006d67 }
+      .distance { fill: #a34119 }
+      .extension { fill: none; stroke: #8195a8; stroke-width: 3; stroke-dasharray: 14 10 }
+    </style>
+    <g id="pin" stroke-width="5" stroke-linejoin="round">
+      <path d="M-24 209V286L0 323 24 286V209Z"/>
+      <rect x="-81" y="114" width="162" height="102" rx="8"/>
+      <path d="M-51 165H51"/>
+    </g>
+  </defs>
+  <rect width="1920" height="1080" fill="white"/>
+
+  <!-- 同一滑块的两个位置。销尖的轨迹与导轨平行。 -->
+  <rect x="120" y="142" width="1680" height="46" fill="#e9eff5" stroke="#70869b" stroke-width="4"/>
+  <path d="M120 165H1800" stroke="#b5c6d5" stroke-width="3"/>
+  <use href="#pin" x="696" stroke="#536b82" fill="white" stroke-dasharray="13 8"/>
+  <use href="#pin" x="1188" stroke="#006d67" fill="#dff4f1"/>
+  <g text-anchor="middle">
+    <text x="232" y="79">水平导轨</text>
+    <text x="696" y="79">码值 <tspan class="code">x = 1</tspan></text>
+    <text x="1188" y="79">码值 <tspan class="code">x = 3</tspan></text>
+  </g>
+  <text x="1476" y="79" class="move">向右为正</text>
+  <path d="M1665 64H1789" stroke="#00796f" stroke-width="6"/>
+  <path d="M1800 64L1767 48V80Z" fill="#00796f"/>
+
+  <!-- 每毫米 164 像素。AP、AO 和 OP 分别为 492、656 和 820 像素。 -->
+  <path d="M696 323H1188L696 979Z" fill="#f0f7fa"/>
+  <path d="M696 323V979M696 373H746V323" fill="none" stroke="#415873" stroke-width="6"/>
+  <path d="M696 323H1160" stroke="#00796f" stroke-width="9"/>
+  <path d="M1175 323L1136 304V342Z" fill="#00796f"/>
+  <path d="M696 979L1188 323" stroke="#b55227" stroke-width="10"/>
+  <circle cx="696" cy="323" r="12" fill="white" stroke="#415873" stroke-width="6"/>
+  <circle cx="1188" cy="323" r="13" fill="#006d67"/>
+  <circle cx="696" cy="979" r="14" fill="#183148"/>
+
+  <g text-anchor="end">
+    <text x="651" y="340">零位 <tspan class="value">A</tspan></text>
+    <text x="651" y="996">基准点 <tspan class="value">O</tspan></text>
+  </g>
+  <text x="1224" y="340"><tspan class="value">P</tspan> 销尖</text>
+  <text x="172" y="633">同一销尖从 <tspan class="code">A</tspan> 移到 <tspan class="code">P</tspan>，</text>
+  <text x="172" y="699">与 <tspan class="code">O</tspan> 的高度差不变。</text>
+  <text x="942" y="279" text-anchor="middle" class="value move">u = +3 mm</text>
+  <text x="998" y="679" class="value distance">d = 5 mm</text>
+
+  <!-- 右侧尺寸线与 OA 等高，端点分别对齐 P 和 O。 -->
+  <path class="extension" d="M1382 323H1510M725 979H1510"/>
+  <path d="M1476 350V952" stroke="#415873" stroke-width="5"/>
+  <path d="M1476 323L1462 359H1490ZM1476 979L1462 943H1490Z" fill="#415873"/>
+  <text x="1522" y="668" class="value">h = 4 mm</text>
+</svg>

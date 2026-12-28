@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">长 6 mm 的连杆从水平位置逆时针转过 30°</title>
+  <desc id="desc">连杆左端固定在转轴上，右端沿圆弧从水平原位移到左上方。从新的右端点向水平线作垂线，所得直角三角形的斜边长 6 mm，30° 角的对边长 3 mm。右端升高了 3 mm。</desc>
+  <defs>
+    <style>
+      text { font: 42px 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; fill: #183148 }
+      .value { font: bold 52px Consolas, 'Courier New', monospace }
+      .scale { font-size: 38px; fill: #415873 }
+      .rise { fill: #006d67 }
+      .turn { fill: #a34119 }
+    </style>
+    <marker id="turn" markerUnits="userSpaceOnUse" markerWidth="38" markerHeight="32" refX="35" refY="16" orient="auto">
+      <path d="M0 0L36 16 0 32Z" fill="#b55227"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="white"/>
+
+  <!-- 横纵方向均为每毫米 228 像素，杆长按转轴中心到右端点的距离计算。 -->
+  <g text-anchor="middle">
+    <text x="258" y="95" class="scale">横纵等比例</text>
+    <path d="M144 148H372M144 131V165M372 131V165" stroke="#415873" stroke-width="5"/>
+    <text x="258" y="218" class="scale">1 mm</text>
+  </g>
+
+  <!-- 原位右端和转动后右端分开。虚线圆弧表示端点轨迹，竖直实线标出升高量。 -->
+  <path d="M240 860L1424.722752 176V860Z" fill="#f0f7fa"/>
+  <path d="M240 860H1608" stroke="#536b82" stroke-dasharray="24 14" stroke-width="7"/>
+  <path d="M1608 860A1368 1368 0 0 0 1424.722752 176" fill="none" stroke="#b55227" stroke-width="5" stroke-dasharray="13 12"/>
+  <circle cx="1608" cy="860" r="14" stroke="#536b82" stroke-width="5" fill="white"/>
+  <path d="M1424.722752 860V176" stroke="#00796f" stroke-width="9"/>
+  <path d="M1368.722752 860V804H1424.722752" fill="none" stroke="#00796f" stroke-width="6"/>
+
+  <!-- 固定支座和转动后的连杆。 -->
+  <path d="M240 839L172 949H308Z" fill="#dfe9f2" stroke="#415873" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M139 949H341" stroke="#415873" stroke-width="7"/>
+  <path d="M240 860L1424.722752 176" stroke="#183148" stroke-width="42" stroke-linecap="round"/>
+  <path d="M240 860L1424.722752 176" stroke="#d0e1ed" stroke-width="31" stroke-linecap="round"/>
+  <circle cx="240" cy="860" r="35" fill="#eaf2f8" stroke="#183148" stroke-width="6"/>
+  <circle cx="240" cy="860" r="13" fill="#183148"/>
+  <circle cx="1424.722752" cy="176" r="15" fill="#006d67"/>
+  <path d="M660 860A420 420 0 0 0 603.730670 650" fill="none" stroke="#b55227" stroke-width="7" marker-end="url(#turn)"/>
+
+  <text x="240" y="1024" text-anchor="middle">固定转轴</text>
+  <text x="694" y="767" class="turn">逆时针 <tspan class="value">30°</tspan></text>
+  <text x="645" y="421">连杆长 <tspan class="value">6 mm</tspan></text>
+  <text x="1380" y="553" text-anchor="end" class="rise">升高 <tspan class="value">3 mm</tspan></text>
+  <text x="1424.722752" y="104" text-anchor="middle">转动后的右端</text>
+  <text x="1612" y="494" class="turn">端点轨迹</text>
+  <text x="848" y="945" text-anchor="middle">水平原位</text>
+  <text x="1608" y="945" text-anchor="middle">原来的右端</text>
+</svg>

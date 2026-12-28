@@ -1,0 +1,234 @@
+2.7　逐项逻辑与整组判断
+MATLAB R2026b (win64)
+
+【2.7.1　首码与整包。每节都可单独运行，使用基础 MATLAB】
+firstHit =
+  logical
+   1
+hits =
+  1×2 logical 数组
+   1   0
+ans =
+     1     2
+【2.7.1　同一时刻，至少一路达限还是恰好一路达限】
+ans =
+  4×5 logical 数组
+   0   0   0   0   0
+   1   0   1   1   0
+   0   1   1   1   0
+   1   1   1   0   1
+ans =
+     4     1
+【2.7.1　行和列错配时，为什么得到了四个结果】
+pairs =
+  2×2 logical 数组
+   1   0
+   1   1
+ans =
+     2     2
+ans =
+  2×2 logical 数组
+   1   0
+   0   1
+matched =
+  2×1 logical 数组
+   1
+   1
+ans =
+     2     1
+【2.7.2　温度和电流在同一时刻都达限】
+ans =
+  4×3 logical 数组
+   0   0   0
+   1   0   0
+   0   1   0
+   1   1   1
+【2.7.2　同一个原码要同时通过范围和整数检查】
+ans =
+  5×1 logical 数组
+   1
+   1
+   1
+   1
+   1
+ans =
+  5×3 logical 数组
+   0   1   0
+   1   1   1
+   1   0   0
+   1   1   1
+   0   1   0
+ans =
+  2×3 logical 数组
+   0   1   0
+   1   0   0
+【2.7.3　否定合法性、否定数值和排除故障码】
+ans =
+  5×4 logical 数组
+   0   1   0   0
+   1   0   1   1
+   0   1   0   1
+   1   0   0   1
+   0   1   0   1
+ans =
+  5×2 logical 数组
+   0   0
+   1   1
+   1   1
+   1   1
+   1   1
+ans =
+  5×2 logical 数组
+   1   1
+   0   0
+   1   1
+   0   0
+   1   1
+ans =
+  2×2 logical 数组
+   0   1
+   0   1
+ans =
+     5     1
+ans =
+    'logical'
+【2.7.4　判定整包之前，先说出每一项问的是什么】
+ans =
+  1×3 logical 数组
+   1   0   1
+ans =
+  1×2 logical 数组
+   1   0
+【2.7.4　上下限由不同帧通过，能判定存在合格帧吗】
+ans =
+  1×2 logical 数组
+   1   0
+ans =
+  1×2 logical 数组
+   1   1
+【2.7.4　整数检查与范围检查也要落在同一帧】
+ans =
+  2×3 logical 数组
+   1   0   0
+   0   1   0
+ans =
+  1×2 logical 数组
+   1   0
+【2.7.4　空包与一笔有效零值】
+ans =
+  1×3 logical 数组
+   0   1   1
+ans =
+     0     0
+ans =
+  1×4 logical 数组
+   0   1   1   0
+packetOK =
+  logical
+   0
+ans =
+  1×3 logical 数组
+   0   0   0
+ans =
+     1     1
+ans =
+  1×4 logical 数组
+   1   1   0   1
+packetOK =
+  logical
+   1
+【2.7.4　有一帧命中就亮灯，应该把哪个条件交给 if】
+ans =
+  1×2 logical 数组
+   0   1
+【2.7.5　只看本节用到的次序，从高到低为 ~、关系、&、|、&&、||】
+ans =
+  1×2 logical 数组
+   0   1
+ans =
+  1×2 logical 数组
+   0   1
+ans =
+  1×2 logical 数组
+   1   0
+ans =
+  1×2 logical 数组
+   0   1
+ans =
+  1×2 logical 数组
+   1   0
+【2.7.5　空包上比较 if 的单符号条件和显式短路写法】
+ans =
+  1×2 logical 数组
+   0   1
+ans =
+  1×2 logical 数组
+   0   1
+FRAME_FLAGS_OK
+MATLAB:nonLogicalConditional
+短路 AND (&&)和 OR (||)运算符的操作数必须可转换为逻辑标量。请使用 ANY 或 ALL 函数将数组操作数简化为逻辑标量。对于按元素运算，请改用 AND (&)和 OR (|)运算符。
+VECTOR_OK
+NEGATION_OK
+SAME_FRAME_OK
+REDUCTION_OK
+PRECEDENCE_OK
+MATLAB:badsubscript
+索引超出数组范围。
+MATLAB:badsubscript
+索引超出数组范围。
+ASSIGNMENT_ERRORS_OK
+ans =
+  1×4 logical 数组
+   0   1   0   1
+ans =
+  1×4 logical 数组
+   1   0   1   0
+ans =
+  1×4 logical 数组
+   0   1   0   1
+IF_SHORT_CIRCUIT_OK
+【2.7.5　练习一、二】
+   1   0
+   1   1
+   1
+   1
+   0   1   0
+   1   1   1
+【2.7.5　练习三】
+valid =
+  空的 0×0 logical 数组
+hasGood =
+  logical
+   0
+packetOK =
+  logical
+   0
+valid =
+  logical
+   1
+hasGood =
+  logical
+   1
+packetOK =
+  logical
+   1
+valid =
+  1×3 logical 数组
+   0   1   0
+hasGood =
+  logical
+   1
+packetOK =
+  logical
+   0
+【2.7.5　练习四】
+retry =
+  logical
+   1
+retry =
+  logical
+   0
+retry =
+  logical
+   1
+LOGIC27_OK

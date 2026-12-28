@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">把定位销移到 6 mm 处，检验候选公式给出的长度</title>
+  <desc id="desc">两图和下方量尺比例相同。基准点 O 在零位 A 正下方 4 mm，销尖 P 沿水平方向移动。位移为 3 mm 时，斜边 OP 和候选值 c 都是 5 mm。位移为 6 mm 时，斜边约为 7.2111 mm，候选值约为 5.8310 mm，短于水平边 AP，不可能是斜边长。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 40px; fill: #183148 }
+    .heading { font-size: 44px; font-weight: bold }
+    .value { font-family: Consolas, "Courier New", monospace; font-weight: bold; font-size: 46px }
+    .move { fill: #006d67 }
+    .distance { fill: #a34119 }
+    .candidate { fill: #5c4294 }
+    .guide { fill: none; stroke: #8999ac; stroke-width: 3; stroke-dasharray: 9 9 }
+    .side { stroke: #00796f; stroke-width: 9 }
+    .measure { stroke: #5c4294; stroke-width: 9; stroke-dasharray: 19 10 }
+  </style>
+  <rect width="1920" height="1080" fill="white"/>
+  <path d="M940 44V935" stroke="#d1dce6" stroke-width="3"/>
+
+  <!-- 每毫米 105 像素。两处都从零位 A 量起，OA 始终为 420 像素。 -->
+  <g text-anchor="middle">
+    <text class="heading" x="468" y="75">先用已知的距离验算</text>
+    <text class="heading" x="1415" y="75">把水平位移加倍</text>
+    <text class="value move" x="442.5" y="161">u = 3 mm</text>
+    <text class="value move" x="1460" y="161">u = 6 mm</text>
+  </g>
+  <g transform="translate(285 199)">
+    <path d="M0 0H315L0 420Z" fill="#eef7f8"/>
+    <path d="M0 420V0M0 42H42V0" stroke="#415873" stroke-width="6" fill="none"/>
+    <path class="side" d="M0 0H315"/>
+    <path d="M0 420L315 0" stroke="#b55227" stroke-width="10"/>
+    <circle r="12" fill="white" stroke="#415873" stroke-width="6"/>
+    <circle cx="315" r="13" fill="#006d67"/>
+    <circle cy="420" r="14" fill="#183148"/>
+    <g text-anchor="end">
+      <text x="-34" y="15">零位 A</text>
+      <text class="value" x="-34" y="224">h = 4 mm</text>
+      <text x="-34" y="434">基准点 O</text>
+    </g>
+    <text x="349" y="15">P 销尖</text>
+    <text class="value distance" x="187" y="238">d = 5 mm</text>
+  </g>
+  <g transform="translate(1145 199)">
+    <path d="M0 0H630L0 420Z" fill="#eef7f8"/>
+    <path d="M0 420V0M0 42H42V0" stroke="#415873" stroke-width="6" fill="none"/>
+    <path class="side" d="M0 0H630"/>
+    <path d="M0 420L630 0" stroke="#b55227" stroke-width="10"/>
+    <circle r="12" fill="white" stroke="#415873" stroke-width="6"/>
+    <circle cx="630" r="13" fill="#006d67"/>
+    <circle cy="420" r="14" fill="#183148"/>
+    <g text-anchor="end">
+      <text x="-34" y="15">A</text>
+      <text class="value" x="-34" y="224">4 mm</text>
+      <text x="-34" y="434">O</text>
+    </g>
+    <text x="664" y="15">P</text>
+    <text class="value distance" x="337" y="244">d = √52 mm</text>
+    <text class="value distance" x="388" y="306">≈ 7.2111 mm</text>
+  </g>
+
+  <!-- 两条量线共用左端。右侧候选量线长 105 × √34 像素，其端点落在 6 mm 虚线以内。 -->
+  <path class="guide" d="M285 697V858M600 697V858M1145 697V858M1775 697V858"/>
+  <g text-anchor="end">
+    <text class="move" x="251" y="745">水平边 AP</text>
+    <text class="candidate" x="251" y="850">候选值 c</text>
+    <text class="move" x="1111" y="745">AP</text>
+    <text class="candidate" x="1111" y="850">c</text>
+  </g>
+  <g text-anchor="middle">
+    <text class="move" x="442.5" y="705">3 mm</text>
+    <text class="move" x="1460" y="705">6 mm</text>
+    <text class="candidate" x="442.5" y="810">5 mm</text>
+    <text class="candidate" x="1451" y="810">√34 mm ≈ 5.8310 mm</text>
+  </g>
+  <path class="side" d="M285 730H600M1145 730H1775"/>
+  <path d="M285 714V746M600 714V746M1145 714V746M1775 714V746" stroke="#00796f" stroke-width="6"/>
+  <path class="measure" d="M285 835H810M1145 835H1757.25"/>
+  <path d="M285 819V851M810 819V851M1145 819V851M1757.25 819V851" stroke="#5c4294" stroke-width="6"/>
+  <g text-anchor="middle">
+    <text x="468" y="927">候选值恰好等于斜边长</text>
+    <text x="1415" y="927">候选值比水平边还短，不可能是斜边长</text>
+  </g>
+  <rect x="0" y="970" width="1920" height="110" fill="#eff4f8"/>
+  <g text-anchor="middle">
+    <text class="distance" x="468" y="1040">斜边长 d = √(u² + 16 mm²)</text>
+    <text class="candidate" x="1415" y="1040">候选值 c = √(3 mm × |u| + 16 mm²)</text>
+  </g>
+</svg>

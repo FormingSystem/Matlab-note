@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 672 378"
+     role="img" aria-labelledby="title description">
+  <title id="title">相邻电流样本直线相连，分段面积合计 8.5 库仑</title>
+  <desc id="description">横轴每格一秒，纵轴每格一安培。四个样本在 0、1、3、5 秒，电流分别为 0、1、2、3 安培。三个区间的电荷量为 0.5、3、5 库仑。2 秒没有有效样本。</desc>
+  <rect width="672" height="378" fill="white"/>
+  <g transform="translate(6 6)" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#192e44">
+    <text x="16" y="25" font-weight="bold">电流（A）</text>
+    <g fill="none" stroke="#ccd9e2" stroke-dasharray="4 5" stroke-width="1.3">
+      <path d="M76 204H576 M76 132H576 M76 60H576"/>
+    </g>
+    <path d="M76 276L176 204V276Z" fill="#c1e7ec"/>
+    <path d="M176 276V204L376 132V276Z" fill="#ffe5b4"/>
+    <path d="M376 276V132L576 60V276Z" fill="#c1e7ec"/>
+    <path d="M176 204V276 M376 132V276 M576 60V276" fill="none" stroke="#43637c" stroke-width="1.8"/>
+    <path d="M76 40V276H632 M70 60H76 M70 132H76 M70 204H76
+             M76 276V283 M176 276V283 M276 276V283 M376 276V283 M476 276V283 M576 276V283"
+          fill="none" stroke="#263f56" stroke-width="2"/>
+    <path d="M76 34l-5 11h10Z M638 276l-11 -5v10Z" fill="#263f56"/>
+    <g text-anchor="end">
+      <text x="60" y="66">3</text><text x="60" y="138">2</text><text x="60" y="210">1</text><text x="60" y="282">0</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="76" y="304">0</text><text x="176" y="304">1</text><text x="276" y="304">2</text>
+      <text x="376" y="304">3</text><text x="476" y="304">4</text><text x="576" y="304">5</text>
+    </g>
+    <text x="641" y="335" text-anchor="end" font-weight="bold">时间（s）</text>
+    <path d="M76 276L176 204L376 132L576 60" fill="none" stroke="#006178" stroke-width="3.2"/>
+    <g fill="#006178" stroke="#fff" stroke-width="1.8">
+      <circle cx="76" cy="276" r="6"/><circle cx="176" cy="204" r="6"/>
+      <circle cx="376" cy="132" r="6"/><circle cx="576" cy="60" r="6"/>
+    </g>
+    <g font-weight="bold" text-anchor="middle">
+      <text x="119" y="223">0.5 C</text><text x="276" y="235">3 C</text><text x="476" y="205">5 C</text>
+    </g>
+    <path d="M119 230L139 258" stroke="#243c57" stroke-width="1.6"/>
+    <path d="M141 261l-9 -6 8 -5Z" fill="#243c57"/>
+    <text x="276" y="110" text-anchor="middle" fill="#974107">2 秒没有有效样本</text>
+    <path d="M276 119V160" fill="none" stroke="#974107" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M276 166l-5 -10h10Z" fill="#974107"/>
+    <circle cx="83" cy="338" r="5" fill="#006178"/>
+    <text x="97" y="344">有效样本</text>
+    <path d="M204 338H239" fill="none" stroke="#006178" stroke-width="3"/>
+    <text x="250" y="344">假设两点之间沿直线变化</text>
+  </g>
+</svg>

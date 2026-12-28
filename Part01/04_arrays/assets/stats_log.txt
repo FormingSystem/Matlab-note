@@ -1,0 +1,344 @@
+4.6　按维统计
+MATLAB R2026b (win64)
+
+【4.6.1　同一张贡献表的两种求和】
+>> U = [1 0;2 1]; w = [0.25;0.75];
+>> parts = U .* w.'
+parts =
+    0.2500         0
+    0.5000    0.7500
+>> byChannel = sum(parts,1)
+byChannel =
+    0.7500    0.7500
+>> byFrame = sum(parts,2)
+byFrame =
+    0.2500
+    1.2500
+>> U*w
+ans =
+    0.2500
+    1.2500
+
+【4.6.1　两次求和与整表求和】
+>> parts = [0.25 0;0.50 0.75];
+>> parts(:)
+ans =
+    0.2500
+    0.5000
+         0
+    0.7500
+>> sum(parts(:))
+ans =
+    1.5000
+>> sum(sum(parts,1),2)
+ans =
+    1.5000
+>> size(sum(parts,2))
+ans =
+     2     1
+
+【4.6.2　四帧两路，按通道与按帧求平均】
+>> U = [10 12;20 22;30 32;40 42];
+>> meanChannel = mean(U,1)
+meanChannel =
+    25    27
+>> meanFrame = mean(U,2)
+meanFrame =
+    11
+    21
+    31
+    41
+>> sum(U,2)
+ans =
+    22
+    42
+    62
+    82
+>> sum(U,1) / size(U,1)
+ans =
+    25    27
+
+【4.6.2　最后一批只剩一帧】
+>> U = [10 12;20 22;30 32;40 42];
+>> mean(U)
+ans =
+    25    27
+>> U = U(1,:)
+U =
+    10    12
+>> mean(U)
+ans =
+    11
+>> mean(U,1)
+ans =
+    10    12
+>> sum(U)
+ans =
+    22
+
+【4.6.2　回算恢复后的三帧输入】
+>> X = [2 3;4 4;1 4];
+>> mean(X,1)
+ans =
+    2.3333    3.6667
+>> mean(X,2)
+ans =
+    2.5000
+    4.0000
+    2.5000
+>> mean(X(:))
+ans =
+     3
+
+【4.6.3　下标和采样时刻】
+>> t = [0 0.5 2]; v = [2 7 6];
+>> [peak,idx] = max(v)
+peak =
+     7
+idx =
+     2
+>> when = t(idx)
+when =
+    0.5000
+>> [~,k] = max(v)
+k =
+     2
+
+【4.6.3　指定维度与逐项比较】
+>> U = [10 12;20 22;30 32;40 42];
+>> peakChannel = max(U,[],1)
+peakChannel =
+    40    42
+>> peakFrame = max(U,[],2)
+peakFrame =
+    12
+    22
+    32
+    42
+>> max(U,2)
+ans =
+    10    12
+    20    22
+    30    32
+    40    42
+
+【4.6.3　行号与通道号】
+>> U = [2 7;9 4;5 8]; t = [0 0.5 2];
+>> [p,r] = max(U,[],1)
+p =
+     9     8
+r =
+     2     3
+>> t(r)
+ans =
+    0.5000    2.0000
+>> [q,c] = max(U,[],2)
+q =
+     7
+     9
+     8
+c =
+     2
+     1
+     2
+
+【4.6.3　把行号错当通道号】
+>> U = [2 7;9 4;5 8];
+>> [p,r] = max(U,[],1);
+>> U(1,r(2))
+MATLAB:badsubscript
+位置 2 处的索引超出数组边界。索引不能超过 2。
+
+【4.6.4　首个位置与所有峰时】
+>> t = [0 0.5 2]; v = [2 7 7];
+>> [peak,k] = max(v)
+peak =
+     7
+k =
+     2
+>> hit = v == peak
+hit =
+  1×3 logical 数组
+   0   1   1
+>> t(k)
+ans =
+    0.5000
+>> t(hit)
+ans =
+    0.5000    2.0000
+
+【4.6.4　记录次序改变后查最早峰时】
+>> t = [0 2 0.5]; v = [2 7 7];
+>> [p,k] = max(v);
+>> t(k)
+ans =
+     2
+>> t(v == p)
+ans =
+    2.0000    0.5000
+>> min(t(v == p))
+ans =
+    0.5000
+
+【4.6.4　两处峰值不能拼成一个交点】
+>> U = [0 9;9 0];
+>> [~,i] = max(max(U,[],2))
+i =
+     1
+>> [~,j] = max(max(U,[],1))
+j =
+     1
+>> U(i,j)
+ans =
+     0
+>> [r,c] = find(U == max(U(:)));
+>> [r c]
+ans =
+     2     1
+     1     2
+
+【4.6.4　筛选后从有效行回到原帧】
+>> D = [0 1;1 3;2 -1;3 5;5 7];
+>> ok = D(:,2) ~= -1; id = find(ok);
+>> v = D(ok,2);
+>> [p,k] = max(v)
+p =
+     7
+k =
+     4
+>> id(k)
+ans =
+     5
+>> D(k,:)
+ans =
+     3     5
+>> D(id(k),:)
+ans =
+     5     7
+
+【4.6.5　超限标记按两个方向合并】
+>> U = [7 3;4 8;5 2];
+>> hit = U >= 7
+hit =
+  3×2 logical 数组
+   1   0
+   0   1
+   0   0
+>> ever = any(hit,1)
+ever =
+  1×2 logical 数组
+   1   1
+>> together = all(hit,2)
+together =
+  3×1 logical 数组
+   0
+   0
+   0
+>> [all(ever) any(together)]
+ans =
+  1×2 logical 数组
+   1   0
+
+【4.6.5　只改一个读数再判断】
+>> U = [7 3;4 8;5 2]; t = [0;0.5;2];
+>> U(1,2) = 7;
+>> hit = U >= 7;
+>> [all(any(hit,1)) any(all(hit,2))]
+ans =
+  1×2 logical 数组
+   1   1
+>> t(all(hit,2))
+ans =
+     0
+>> [any(hit,2) all(hit,2)]
+ans =
+  3×2 logical 数组
+   1   1
+   1   0
+   0   0
+
+【4.6.5　保留列数的空表与空数组】
+>> U = zeros(0,2); ok = U < 7;
+>> size(U)
+ans =
+     0     2
+>> any(ok,1)
+ans =
+  1×2 logical 数组
+   0   0
+>> all(ok,1)
+ans =
+  1×2 logical 数组
+   1   1
+>> size([])
+ans =
+     0     0
+>> [all([]) all(ok(:)) ~isempty(U) && all(ok(:))]
+ans =
+  1×3 logical 数组
+   1   1   0
+
+【4.6.6　复习题一，改成单通道】
+>> U = [4;6;8];
+>> [mean(U,2) max(U,[],2) max(U,2)]
+ans =
+     4     4     4
+     6     6     6
+     8     8     8
+>> U(2) = 1;
+>> [mean(U,2) max(U,[],2) max(U,2)]
+ans =
+     4     4     4
+     1     1     2
+     8     8     8
+
+【4.6.6　复习题二，每帧都有报警】
+>> U = [7 3;4 8];
+>> hit = U >= 7;
+>> any(hit,2)
+ans =
+  2×1 logical 数组
+   1
+   1
+>> all(hit,1)
+ans =
+  1×2 logical 数组
+   0   0
+>> [all(any(hit,2)) any(all(hit,1))]
+ans =
+  1×2 logical 数组
+   1   0
+
+【4.6.6　编程练习，双通道读数报告】
+>> peak_report
+avg =
+     6     5
+peaks =
+     3     3
+     4     5
+when =
+     5
+
+【4.6.6　变式，第二处峰值所在帧失效】
+>> peak_report
+avg =
+     6     5
+peaks =
+     3     3
+     4     5
+when =
+     5
+>> D(4,3) = -1;
+>> ok = all(D(:,2:3) ~= -1,2);
+>> id = find(ok); U = D(ok,2:3);
+>> avg = mean(U,1)
+avg =
+    5.3333    4.3333
+>> rows = id(U(:,1) == max(U(:,1)));
+>> peaks = [rows D(rows,1)]
+peaks =
+     3     3
+>> when = D(id(all(U >= 7,2)),1)
+when =
+  空的 0×1 double 列向量
+STATS46_OK

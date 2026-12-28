@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 752 423" role="img" aria-labelledby="title desc">
+  <title id="title">由四个标定点读出增益和偏置</title>
+  <desc id="desc">横轴为码值，纵轴为电流。四个标定点为一和零、三和一、五和二、七和三。码值从三增加到五，电流从一安增加到二安。直线虚延至码值零时，截距为负零点五安。</desc>
+  <rect width="752" height="423" fill="#fff"/>
+  <g transform="translate(8 0)" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#1c3348">
+    <text x="20" y="29" font-weight="bold">电流（A）</text>
+    <circle cx="244" cy="23" r="5.5" fill="#fff" stroke="#173e62" stroke-width="3"/>
+    <text x="258" y="29">标定点</text>
+    <path d="M357 23h38" stroke="#086a99" stroke-width="3"/>
+    <text x="404" y="29">拟合直线</text>
+    <path d="M535 23h38" stroke="#086a99" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <text x="582" y="29">向外延长</text>
+
+    <g fill="none" stroke="#d5e1e9">
+      <path d="M74 72H681M74 158H681M74 244H681M74 373H681"/>
+      <path d="M156 50V339M156 370V382M320 50V339M320 370V382M484 50V382M648 50V382"/>
+    </g>
+    <path d="M74 50V382H681" stroke="#556c7c" stroke-width="1.5" fill="none"/>
+    <path d="M74 330H681" stroke="#8da0ae" stroke-width="1.5"/>
+    <g text-anchor="end">
+      <text x="59" y="78">3</text>
+      <text x="59" y="164">2</text>
+      <text x="59" y="250">1</text>
+      <text x="59" y="336">0</text>
+      <text x="59" y="379">−0.5</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="74" y="407">0</text>
+      <text x="156" y="407">1</text>
+      <text x="320" y="407">3</text>
+      <text x="484" y="407">5</text>
+      <text x="648" y="407">7</text>
+    </g>
+    <text x="680" y="407" font-weight="bold">码值</text>
+
+    <path d="M74 373L156 330" fill="none" stroke="#086a99" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <path d="M156 330L648 72" fill="none" stroke="#086a99" stroke-width="3.5"/>
+    <path d="M320 244H484V158" stroke="#a14a16" stroke-width="2.5" stroke-dasharray="5 3" fill="none"/>
+    <path d="M472 238L484 244L472 250ZM478 177L484 165L490 177Z" fill="#a14a16"/>
+    <g fill="#fff" stroke="#173e62" stroke-width="3">
+      <circle cx="156" cy="330" r="6"/>
+      <circle cx="320" cy="244" r="6"/>
+      <circle cx="484" cy="158" r="6"/>
+      <circle cx="648" cy="72" r="6"/>
+    </g>
+    <g text-anchor="end">
+      <text x="149" y="309">(1, 0)</text>
+      <text x="313" y="222">(3, 1)</text>
+      <text x="477" y="136">(5, 2)</text>
+      <text x="635" y="62">(7, 3)</text>
+    </g>
+    <g fill="#943e10" font-weight="bold">
+      <text x="402" y="270" text-anchor="middle">增加 2 码</text>
+      <text x="500" y="209">增加 1 A</text>
+    </g>
+    <rect x="69" y="368" width="10" height="10" fill="#086a99"/>
+    <text x="153" y="363" fill="#075c85">码值为 0 时，直线给出 −0.5 A</text>
+  </g>
+</svg>

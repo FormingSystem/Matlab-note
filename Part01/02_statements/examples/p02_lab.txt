@@ -1,0 +1,251 @@
+MATLAB R2026b (win64)
+>> p02_lab
+【2.1.5　读程序】相邻脉冲相隔 2 ms
+span_ms =
+    10
+span_ms =
+    10
+span_ms =
+    12
+【2.1.5　换一把尺】比较零位两侧的位移
+offset_mm =
+   -0.5000
+offset_mm =
+    0.2500
+first_mm =
+   -0.5000
+【2.2.3　清单 2.1】核对第一格的位移，单位 mm
+product =
+     6
+top =
+     3
+travel =
+    1.5000
+【2.2.6　读程序】负号管到哪里
+p =
+    -8
+q =
+    10
+r =
+   -10
+【2.2.6　写程序】滑台的平均速度，单位 mm/s
+v =
+   300
+v =
+  -150
+v =
+  -150
+【2.3.6　读程序】改码后，哪些值变了
+ans =
+     3
+ans =
+    1.5000
+u =
+     3
+d =
+     3
+【2.3.6　写程序】查最大距离的首次位置和剩余帧数
+peak =
+     5
+k =
+     3
+signedValue =
+    -5
+left =
+     2
+【复习】直线的一个点与行向量的尺寸
+y =
+     5
+ans =
+     1     1
+ans =
+    'double'
+y =
+     5
+y =
+     7
+dims =
+     1     3
+rows =
+     1
+cols =
+     3
+【2.4.7　读程序，定位乘法与拼接两处信息损失】
+a =
+   63.7500
+b =
+  100.5000
+c =
+  1×2 uint8 行向量
+   201   101
+b =
+  100.5000
+【2.4.8　写程序，保存三毫秒间隔】
+stored =
+  single
+     3
+wrong =
+  single
+     4
+gap =
+     1
+【2.8.3　读程序，两项条件是否落在同一帧】
+a =
+  logical
+   1
+b =
+  logical
+   0
+c =
+  logical
+   1
+【2.8.4　写程序，保留原码、有效标志和通道标签】
+raw =
+    -1     0     3
+valid =
+  1×3 logical 数组
+   0   1   1
+firstOK =
+  logical
+   0
+channel =
+    "03"
+【2.4　补充实验】同一个 2 改以有符号整数保存
+late =
+     2
+travel =
+    1.5000
+  Name        Size            Bytes  Class     Attributes
+
+  raw         1x1                 2  int16
+  travel      1x1                 8  double
+  x           1x1                 8  double
+
+  Name         Size            Bytes  Class    Attributes
+
+  product      1x1                 2  int16
+  q            1x1                 2  int16
+  top          1x1                 2  int16
+
+q =
+  int16
+   2
+ans =
+  1×3 int16 行向量
+   6   3   2
+fraction =
+    1.5000
+ans =
+     3     3
+ans =
+       32767       60000
+ans =
+  1×4 int16 行向量
+   -3   -2    2    3
+ans =
+  1×7 uint8 行向量
+     0     0     0     1     3   255   255
+ans =
+   255   256
+gap =
+   1.4901e-09
+ans =
+  1×2 single 行向量
+     0     1
+delta =
+     0     0     2     4     4
+【2.8】判断整数范围，区分数字和文字
+chained =
+  1×4 logical 数组
+   1   1   1   1
+inRange =
+  1×4 logical 数组
+   0   1   1   0
+inRange =
+  1×5 logical 数组
+   0   1   1   1   0
+whole =
+  1×5 logical 数组
+   1   1   0   1   1
+valid =
+  1×5 logical 数组
+   0   1   0   1   0
+codes =
+    49    50
+reading =
+    12
+alsoReading =
+    12
+changed =
+    50    49
+value =
+    21
+ans =
+    51
+ans =
+     3
+ans =
+     0
+ans =
+     3
+ans =
+     3
+corrected =
+    2.5000
+stored =
+  uint8
+   3
+ans =
+  uint8
+   0
+【2.9.7　读程序，旧字段和更新后的文件】
+ans =
+  1×3 int16 行向量
+    0    6   -1
+ans =
+    12
+ans =
+    "05"
+  Name      Size            Bytes  Class     Attributes
+
+  raw       1x1                 8  double
+
+【2.9.8　写程序，保留新值并读回三项】
+raw =
+    99
+ans =
+  1×3 int16 行向量
+    8    0   -1
+ans =
+  1×3 logical 数组
+   1   1   0
+ans =
+    "08"
+【2.9.8　核对盘上类型、尺寸和三个值】
+  Name       Size            Bytes  Class      Attributes
+
+  port       1x1               166  string
+  raw        1x3                 6  int16
+  valid      1x3                 3  logical
+
+ans =
+  logical
+   1
+ans =
+  logical
+   1
+ans =
+  logical
+   1
+【2.9】读回文件中的三项，保留工作区里的新值
+raw =
+    99
+ans =
+  1×3 int16 行向量
+   -1    0    3
+ans =
+  1×3 logical 数组
+   0   1   1
+ans =
+    "03"
+P02_LAB_OK
