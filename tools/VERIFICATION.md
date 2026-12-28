@@ -600,7 +600,27 @@ rmpath(p)
 - 【18】实录坐标为 0、2、3 ms。按行号估为 5，按采样时刻估为 6。检查两端缺值时再对照【19】的实际填补标记。
 - 【22】甲路首报可能为 0043 或 0044。把输入换成 `[6;NaN;8]`，两窗都未否决，但第 3 帧无法首次报警。对照【24】，中间读数若高则第 2 帧已报，若低则全程未报。若只排除更早的确认窗，会把第三帧也误列为候选，须另查本窗之前的一帧是否已知高。
 
+### 写回与回读复验
+
+在隔离副本的 `tools` 中启动基础 MATLAB R2026b，保留整个 `Part01/09_data/examples`。先确认 `proof96` 尚不存在。
+
+```matlab
+here = pwd;
+p = fullfile(fileparts(here),'Part01','09_data','examples');
+addpath(p)
+check_exports96
+check_export_lab('proof96')
+assert(strcmp(pwd,here))
+rmpath(p)
+```
+
+[清单检查](../Part01/09_data/examples/check_exports96.m)逐段和整份复算 [exports96.m](../Part01/09_data/examples/exports96.m)，逐字符核对【02】【08】【25】的空格与换行。对【11】【12】在临时文件打开后模拟写入异常，确认错误继续向外报告，打开的文件集合恢复原状。用 [five96.m](../Part01/09_data/examples/five96.m) 核对随书 [CSV](../Part01/09_data/examples/frames96.csv) 和 [MAT](../Part01/09_data/examples/frames96.mat)，另检验错列。应见 `EXPORTS96_OK sections=27`。
+
+[图窗检查](../Part01/09_data/examples/check_export_lab.m)逐段切换并复跑，输出 `EXPORT_LAB_OK sections=27`，导出 27 幅 1920 × 1080 图窗。对照[实测日志](../Part01/09_data/assets/exports96.txt)，留心【08】的 `END` 是否紧接等号，【23】的第二项是否为 0。另从[第一课](../Part01/09_data/9.6_格式化输出、写回与回读/01_fprintf与sprintf.md)打开桌面图窗，切换【08】【12】【15】【20】【23】【27】，确认旧结果清空后单击 **运行本例**。保留文件的附加示例只在没有 `run96` 的练习目录试，第二次应在写入之前停止。
+
 ### 章节目录与标题
+
+“查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。
 
 从仓库根目录执行。首条命令只列出需要同步的文档，存在差异时以非零状态退出。修改标题后先查看这份清单，确认范围再执行第二条。第三条命令也会检查章目录能否直达每页课文。
 

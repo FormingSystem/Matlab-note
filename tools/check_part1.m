@@ -240,9 +240,11 @@ function check_part1(mode)
     [~,~,tableIndexLog] = check_tables92();
     [~,~,timingLog] = check_timing94();
     [~,~,missingLog] = check_missing95();
+    [~,~,exportsLog] = check_exports96();
     [~,~,importLog] = check_imports93();
     timingFile = fullfile(root,'09_data','assets','timing94.txt');
     missingFile = fullfile(root,'09_data','assets','missing95.txt');
+    exportsFile = fullfile(root,'09_data','assets','exports96.txt');
     importFile = fullfile(root,'09_data','assets','imports93.txt');
     tableIndexFile = fullfile(root,'09_data','assets','tables92.txt');
     recordFile = fullfile(root,'09_data','assets','records91.txt');
@@ -253,6 +255,9 @@ function check_part1(mode)
         published = fileread(missingFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),missingLog), ...
             '9.5 的回显与随书日志不一致。')
+        published = fileread(exportsFile,'Encoding','UTF-8');
+        assert(strcmp(strrep(published,sprintf('\r\n'),newline),exportsLog), ...
+            '9.6 的回显与随书日志不一致。')
         published = fileread(importFile,'Encoding','UTF-8');
         assert(strcmp(strrep(published,sprintf('\r\n'),newline),importLog), ...
             '9.3 的回显与随书日志不一致。')
@@ -293,6 +298,7 @@ function check_part1(mode)
         write_log(tableIndexFile,tableIndexLog)
         write_log(timingFile,timingLog)
         write_log(missingFile,missingLog)
+        write_log(exportsFile,exportsLog)
         write_log(importFile,importLog)
         write_log(objectsFile,objectsLog)
         write_log(plotFile,plotLog)

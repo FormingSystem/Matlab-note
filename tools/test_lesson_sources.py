@@ -5,6 +5,7 @@ import re
 import unittest
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import unquote
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
@@ -110,6 +111,31 @@ class LessonSourceTests(unittest.TestCase):
     def test_missing_data(self):
         self.check_data_examples("9.5", "missing95", "ms95", 27, 6)
         self.check_data_line_numbers("9.5", "missing95.m", 27)
+
+    def test_labeled_answer_links(self):
+        """题面、解答都存在时，普通锚点校验无法发现两者互指错误。"""
+        pairs = 0
+        for page in PART.rglob("*.md"):
+            text = page.read_text(encoding="utf-8")
+            for label, anchor in re.findall(r"\[查看 ([RDP]\d+\.\d+) 解答\]\(#([^)]+)\)", text):
+                with self.subTest(page=page.name, label=label):
+                    pairs += 1
+                    self.assertTrue(unquote(anchor).endswith(f"_{label} 解答"))
+                    back = re.search(rf"\[回到 {re.escape(label)}\]\(#([^)]+)\)", text)
+                    self.assertIsNotNone(back)
+                    target = unquote(back[1])
+                    self.assertIn(f"_{label} ", target)
+                    self.assertFalse(target.endswith(" 解答"))
+        self.assertGreater(pairs, 0)
+
+    def test_data_exports(self):
+        self.check_data_examples("9.6", "exports96", "io96", 27, 6)
+        self.check_data_line_numbers("9.6", "exports96.m", 27)
+        base = PART / "09_data"
+        page = next(base.glob("9.6_*/05_*.md")).read_text(encoding="utf-8")
+        for name, lang in (("five96.m", "matlab"), ("frames96.csv", "text")):
+            expected = (base / "examples" / name).read_text(encoding="utf-8").strip()
+            self.assertIn(f"```{lang}\n{expected}\n```", page)
 
     def check_data_line_numbers(self, unit, script, count):
         chapter = PART / "09_data"
