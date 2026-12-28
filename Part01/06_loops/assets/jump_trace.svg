@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">第二轮读到零以后的三条路径</title>
+  <desc id="desc">输入 2、0、5。三段程序第一次都计入 2。在第二轮，顺序执行会计入 0，break 立即退出，continue 让 for 取下一列，再由下标 3 读到 5。退出后的下标、笔数和总和分别为 3、3、7，2、1、2 和 3、2、7。</desc>
+  <rect width="1920" height="1080" fill="#fcfdff"/>
+  <g font-family="Microsoft YaHei" fill="#102f48">
+    <text x="62" y="85" fill="#123149" font-size="51" text-anchor="start" font-weight="bold">for 读到零，接下来执行哪一句？</text>
+    <text x="1668" y="83" fill="#385a73" font-size="47" text-anchor="middle" font-family="Consolas">x = [2 0 5]</text>
+    <text x="62" y="165" fill="#123149" font-size="38" text-anchor="start">第一轮已经计入 2。第二轮读到 x(2) 时，三段程序都先显示下标 2 和读数 0。</text>
+    <text x="220" y="269" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">处理规则</text>
+    <text x="676" y="269" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">第二轮的剩余工作</text>
+    <text x="1196" y="269" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">还会读到 5 吗？</text>
+    <text x="1680" y="269" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">退出后 [k n s]</text>
+    <rect x="60" y="308" width="322" height="166" rx="14" fill="#edf6ff" stroke="#235786" stroke-width="3"/>
+    <text x="221" y="367" fill="#235786" font-size="33" text-anchor="middle">清单 01</text>
+    <text x="221" y="434" fill="#235786" font-size="47" text-anchor="middle" font-weight="bold">顺序执行</text>
+    <rect x="461" y="308" width="430" height="166" rx="14" fill="#ffffff" stroke="#b9cbd8" stroke-width="3"/>
+    <text x="676" y="376" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">照常计入 0</text>
+    <text x="676" y="439" fill="#235786" font-size="38" text-anchor="middle" font-family="Consolas">n = 2,  s = 2</text>
+    <rect x="971" y="308" width="437" height="166" rx="14" fill="#ffffff" stroke="#b9cbd8" stroke-width="3"/>
+    <text x="1189" y="376" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">取下标 3，读到 5</text>
+    <text x="1189" y="439" fill="#235786" font-size="38" text-anchor="middle">再计入一笔</text>
+    <path d="M384 391 H438" stroke="#235786" stroke-width="6" fill="none"/><path d="M431 377 l25 14 -25 14 z" fill="#235786"/>
+    <path d="M893 391 H948" stroke="#235786" stroke-width="6" fill="none"/><path d="M941 377 l25 14 -25 14 z" fill="#235786"/>
+    <path d="M1410 391 H1462" stroke="#235786" stroke-width="6" fill="none"/><path d="M1455 377 l25 14 -25 14 z" fill="#235786"/>
+    <rect x="1485" y="308" width="383" height="166" rx="14" fill="#edf6ff" stroke="#235786" stroke-width="3"/>
+    <text x="1676" y="410" fill="#235786" font-size="54" text-anchor="middle" font-weight="bold" font-family="Consolas">3   3   7</text>
+    <rect x="60" y="534" width="322" height="166" rx="14" fill="#fff2e8" stroke="#a33614" stroke-width="3"/>
+    <text x="221" y="593" fill="#a33614" font-size="33" text-anchor="middle">清单 02</text>
+    <text x="221" y="660" fill="#a33614" font-size="47" text-anchor="middle" font-weight="bold" font-family="Consolas">break</text>
+    <rect x="461" y="534" width="430" height="166" rx="14" fill="#ffffff" stroke="#b9cbd8" stroke-width="3"/>
+    <text x="676" y="602" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">跳过计数和加法</text>
+    <text x="676" y="665" fill="#a33614" font-size="38" text-anchor="middle" font-family="Consolas">n = 1,  s = 2</text>
+    <rect x="971" y="534" width="437" height="166" rx="14" fill="#ffffff" stroke="#b9cbd8" stroke-width="3"/>
+    <text x="1189" y="602" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">不取下标 3</text>
+    <text x="1189" y="665" fill="#a33614" font-size="38" text-anchor="middle">直接到循环后</text>
+    <path d="M384 617 H438" stroke="#a33614" stroke-width="6" fill="none"/><path d="M431 603 l25 14 -25 14 z" fill="#a33614"/>
+    <path d="M893 617 H948" stroke="#a33614" stroke-width="6" fill="none"/><path d="M941 603 l25 14 -25 14 z" fill="#a33614"/>
+    <path d="M1410 617 H1462" stroke="#a33614" stroke-width="6" fill="none"/><path d="M1455 603 l25 14 -25 14 z" fill="#a33614"/>
+    <rect x="1485" y="534" width="383" height="166" rx="14" fill="#fff2e8" stroke="#a33614" stroke-width="3"/>
+    <text x="1676" y="636" fill="#a33614" font-size="54" text-anchor="middle" font-weight="bold" font-family="Consolas">2   1   2</text>
+    <rect x="60" y="760" width="322" height="166" rx="14" fill="#e5f7f3" stroke="#006958" stroke-width="3"/>
+    <text x="221" y="819" fill="#006958" font-size="33" text-anchor="middle">清单 03</text>
+    <text x="221" y="886" fill="#006958" font-size="47" text-anchor="middle" font-weight="bold" font-family="Consolas">continue</text>
+    <rect x="461" y="760" width="430" height="166" rx="14" fill="#ffffff" stroke="#b9cbd8" stroke-width="3"/>
+    <text x="676" y="828" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">跳过计数和加法</text>
+    <text x="676" y="891" fill="#006958" font-size="38" text-anchor="middle" font-family="Consolas">n = 1,  s = 2</text>
+    <rect x="971" y="760" width="437" height="166" rx="14" fill="#ffffff" stroke="#b9cbd8" stroke-width="3"/>
+    <text x="1189" y="828" fill="#123149" font-size="39" text-anchor="middle" font-weight="bold">取下标 3，读到 5</text>
+    <text x="1189" y="891" fill="#006958" font-size="38" text-anchor="middle">再计入一笔</text>
+    <path d="M384 843 H438" stroke="#006958" stroke-width="6" fill="none"/><path d="M431 829 l25 14 -25 14 z" fill="#006958"/>
+    <path d="M893 843 H948" stroke="#006958" stroke-width="6" fill="none"/><path d="M941 829 l25 14 -25 14 z" fill="#006958"/>
+    <path d="M1410 843 H1462" stroke="#006958" stroke-width="6" fill="none"/><path d="M1455 829 l25 14 -25 14 z" fill="#006958"/>
+    <rect x="1485" y="760" width="383" height="166" rx="14" fill="#e5f7f3" stroke="#006958" stroke-width="3"/>
+    <text x="1676" y="862" fill="#006958" font-size="54" text-anchor="middle" font-weight="bold" font-family="Consolas">3   2   7</text>
+    <text x="62" y="985" fill="#123149" font-size="36" text-anchor="start">k 是最后取得的下标，n 是计入的笔数，s 是总和。清单 01 和 03 的总和相同，笔数不同。</text>
+    <text x="62" y="1047" fill="#006958" font-size="36" font-weight="bold">continue 后，for 尝试取下一列，while 重新判断条件。没有下一列或条件为假时就退出。</text>
+  </g>
+</svg>
