@@ -158,9 +158,14 @@ def check_image(path):
 
 
 def chapter_catalogs(files, issues):
-    """按资料目录找目录页。复习章和未采用分篇大纲的专题仍使用原入口。"""
+    """第一篇每个编号只认登记的资料目录，旧章不能以同号或未登记的目录混入。"""
     topics = {m[1] for name in files if (m := TOPIC.match(name))}
     catalogs = {topic: f"{topic}/README.md" for topic in topics}
+    folders = {"/".join(name.split("/", 2)[:2]) for name in files
+               if name.startswith("Part01/") and name.count("/") >= 2}
+    allowed = {*chapter_navigation.BOOK_FOLDERS.values(), "Part01/M_alarm"}
+    for topic in sorted(folders - allowed):
+        issues.append(f"{topic} — 第一篇未登记的资料目录，同一章号只保留现行目录")
     entries = sorted(name for name in files if posixpath.dirname(name) == "Part01"
                      and name != chapter_navigation.OUTLINE)
     if chapter_navigation.OUTLINE not in files:
@@ -290,9 +295,11 @@ def check_repository(root):
     for name in sorted(documents):
         if match := chapter_navigation.CHAPTER.match(name):
             catalog = catalogs.get(match[0].rstrip("/"))
-            if catalog and name != catalog and name not in navigation[catalog]:
+            if not catalog or name == catalog:
+                continue
+            if name not in navigation[catalog]:
                 issues.append(f"{catalog} — 章目录缺少直达课文 {name}")
-            if catalog and chapter_navigation.BOOK_CHAPTER.fullmatch(catalog) and catalog not in navigation[name]:
+            if chapter_navigation.BOOK_CHAPTER.fullmatch(catalog) and catalog not in navigation[name]:
                 issues.append(f"{name} — 缺少返回章文件 {catalog} 的链接")
     try:
         texts = {p: (root / p).read_text(encoding="utf-8-sig") for p in sorted(documents)}

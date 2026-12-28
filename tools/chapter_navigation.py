@@ -13,7 +13,7 @@ from markdown_it import MarkdownIt
 
 
 PARSER = MarkdownIt("commonmark").enable("table")
-# 新章与原版复习章会重号，只按完整资料目录认领章文件。
+# 第一篇每个编号只对应一个资料目录。
 OUTLINE = "Part01/大纲.md"
 BOOK_FOLDERS = {
     int(folder[:2]): f"Part01/{folder}" for folder in (

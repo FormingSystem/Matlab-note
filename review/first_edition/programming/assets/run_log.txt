@@ -1,0 +1,98 @@
+复习　程序设计与调试
+MATLAB R2026b（win64）实测摘录，命令与关键输出按实验分组。
+
+【循环逐个计算非负部分】
+>> x = [-2 0 3]; y = zeros(size(x));
+>> for k = 1:numel(x), if x(k) < 0, y(k) = 0; else, y(k) = x(k); end, end
+>> y
+y =
+     0     0     3
+
+【每次翻倍，直到第一个不小于 10 的数】
+>> n = 1; while n < 10, n = 2*n; end, n
+n =
+    16
+
+【改为调用函数求非负部分，函数定义见 P05】
+>> a = [-2 0 3]; b = positive_part(a), positive_part(-5)
+b =
+     0     0     3
+ans =
+     0
+
+【两个输入、两个输出，比较调用者的 n 和有效帧数】
+>> seconds = [0;1;2;3;5]; codes = [1;3;-1;5;7]; n = 99;
+>> [lastRow,validCount] = tail_frame(seconds,codes), n
+lastRow =
+     5     7
+validCount =
+     4
+n =
+    99
+
+【按接收顺序计数，先删故障帧会改变首报时刻（秒）】
+>> t = [0;1;2;3;5]; c = [1;3;-1;5;7]; [alarmTime,streak] = first_alarm(t,c)
+alarmTime =
+     5
+streak =
+     0
+     1
+     0
+     1
+     2
+>> ok = c ~= -1; [early,shortHistory] = first_alarm(t(ok),c(ok))
+early =
+     3
+shortHistory =
+     0
+     1
+     2
+     3
+
+【短路判断跳过空向量索引，再检查首项恰好达到门限的向量】
+>> v = []; hasHit = ~isempty(v) && v(1) >= 3
+hasHit =
+  logical
+   0
+>> v = [3;1]; hasHit = ~isempty(v) && v(1) >= 3
+hasHit =
+  logical
+   1
+
+【两次数到 2，只保留第一次报警的时刻（秒）】
+>> [alarmTime,streak] = first_alarm([0;1;2;3;4],[3;4;-1;5;6])
+alarmTime =
+     1
+streak =
+     1
+     2
+     0
+     1
+     2
+
+【全部故障时取末行会怎样，再试能处理空包的函数】
+>> [~,n1] = tail_frame([0;1],[-1;-1])
+预期报错  MATLAB:badsubscript
+位置 1 处的索引无效。数组索引必须为正整数或逻辑值。
+>> [row0,n0] = last_valid(zeros(0,2))
+row0 =
+  空的 0×2 double 矩阵
+n0 =
+     0
+>> [row1,n1] = last_valid([0 -1;1 -1])
+row1 =
+  空的 0×2 double 矩阵
+n1 =
+     0
+>> [row2,n2] = last_valid([0 0;1 -1])
+row2 =
+     0     0
+n2 =
+     1
+
+【编程练习 3，只取有效条数，再把第三个码改成小数】
+>> D = [0 0;2 -1;4 3]; [~,n] = last_valid(D)
+n =
+     2
+>> D(3,2) = 3.5; [~,n] = last_valid(D)
+预期报错  码值必须为 -1 或非负整数

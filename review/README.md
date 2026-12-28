@@ -2,13 +2,11 @@
 
 [复习　报警组合](logic_cases/01_与或非和括号.md) · [逐帧与整包判断](logic_cases/02_逐项判断与整组判断.md) · [短路求值](logic_cases/03_短路求值.md) · [复习实验日志](logic_cases/run_log.txt)
 
-[原第 2 章　语句、数据与逻辑判断](../Part01/02_statements/README.md) · [新第 2 章　变量、表达式与数据类型](../Part01/P02_变量表达式与数据类型.md)
-
-[第一版入门讲义与习题](first_edition/README.md) · [新版第一篇](../Part01/大纲.md)
+[第一版入门讲义与习题](first_edition/README.md) · [第一篇大纲](../Part01/大纲.md)
 
 [回到教材首页](../README.md) · [运行检查](../README.md#windows-批量检查)
 
-本区保留原 P00–P11 和 Q01–Q19 编号。以下目录和截图中的文件夹从 `review/` 开始找。原练习中的参考表以 **A** 为单位，新教材 P07 的换算练习以 **mA** 为单位，两个案例的采样计划和物理量需分别核对。
+本区保留原 P00–P11 和 Q01–Q19 编号。以下目录和截图中的文件夹从 `review/` 开始找。原练习中的参考表以 **A** 为单位，[记录仪换算练习](first_edition/07_数据文件.md)以 **mA** 为单位，两个案例的采样计划和物理量需分别核对。
 
 [第一次打开 MATLAB](P00_start/README.md) · [从一道题开始](P01_scalar/Q01_两个名字/题目.md) · [从五帧采样开始](P06_scripts/README.md) · [综合题 Q19](P11_model/Q19_电荷相同就不会误报吗/题目.md) · [进阶路线](#从算例走向生产建模)
 

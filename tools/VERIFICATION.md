@@ -4,13 +4,13 @@
 
 ## 实拍与导出排错
 
-**长向量显示不全。** Windows 中文 MATLAB R2026b 的命令行使用 19 磅代码字体时，`format short` 下九个数的回显可能只列前七项，行末带省略号。先看 `1×9` 的大小标记，区分窗口折叠与数据缺失。在[字节转换实验](../Part01/02_statements/2.4_数值类型与精度/02_整数舍入和饱和.md#2.4.3_整数能装下什么)中重跑 `decoded = [-1 -0.5 0 0.4 0.5 2.5 255 255.5 300];`，再输入 `decoded`。若折叠，单击 **显示所有 9 列**。核对展开行末尾的 255、255.5 和 300 与日志一致，再拍下链接和完整回显。保留字号，必要时先给命令行腾出宽度。
+**长向量显示不全。** Windows 中文 MATLAB R2026b 的命令行使用 19 磅代码字体时，`format short` 下九个数的回显可能只列前七项，行末带省略号。先看 `1×9` 的大小标记，区分窗口折叠与数据缺失。在[字节转换实验](../Part01/02_basics/2.5_数值类型、转换与精度/01_类型与转换.md)中重跑 `decoded = [-1 -0.5 0 0.4 0.5 2.5 255 255.5 300];`，再输入 `decoded`。若折叠，单击 **显示所有 9 列**。核对展开行末尾的 255、255.5 和 300 与日志一致，再拍下链接和完整回显。保留字号，必要时先给命令行腾出宽度。
 
 **长报错在行末缺字**。在 Windows 中文 MATLAB R2026b 中，用 19 磅重跑[短路与的非标量示例](../review/logic_cases/03_短路求值.md#一整排判断能交给短路与吗)。若红字断在竖向滚动条内，下方又出现水平滚动条，说明换行后仍有文字超出可见宽度。保留这次报错，向左拖动命令行窗口与文件面板间的分界。确认水平滚动条消失，“逻辑标量”和第二行的运算符都能与日志逐字对上，再做全窗实拍。
 
 也可以在报错出现后双击 **命令行窗口** 的面板标题，将它展开到整个桌面工作区，再双击还原。以 [3.3 的短路对照](../Part01/03_logic/3.3_逐元素逻辑与短路求值/02_短路与和短路或.md#1%29_只把短路与的左侧改成真)为例，先在普通布局分别运行 `a = true && [0 1]`、`b = false || [0 1]`，每次报错后再展开，逐字对照[错误甲、乙的日志](../Part01/03_logic/assets/evaluation_log.txt)。检查“逻辑标量”跨行处和末尾的 `OR (|)` 是否完整。
 
-若加宽后重新执行又缺字，检查报错时的折行位置。以第 3 章的[矩阵幂](../Part01/03_formulas/3.4_同一公式计算多个值/02_逐项乘方.md)和[矩阵乘法](../Part01/03_formulas/3.4_同一公式计算多个值/03_两路读数的乘除.md)为例，先收窄命令窗，再分别执行 `x = [1 2 3]; x^2` 和 `reading = [2 4]; gain = [3 2]; reading * gain`。看到红字后向左拖分界，加宽约 230 像素，保留本次折行，不再重跑。确认命令窗横滚条消失，两行衔接无缺字，`POWER (.^)`、`TIMES (.*)` 及其后文字都与[实测日志](../Part01/03_formulas/assets/run_log.txt)一致。
+若加宽后重新执行又缺字，检查报错时的折行位置。以第 5 章的[矩阵幂](../Part01/05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/01_兼容尺寸与隐式扩展.md)和[矩阵乘法](../Part01/05_arrays/5.5_兼容尺寸、隐式扩展与矩阵乘除幂/02_矩阵乘法与逐元素乘法.md)为例，先收窄命令窗，再分别执行 `x = [1 2 3]; x^2` 和 `reading = [2 4]; gain = [3 2]; reading * gain`。看到红字后向左拖分界，加宽约 230 像素，保留本次折行，不再重跑。确认命令窗横滚条消失，两行衔接无缺字，`POWER (.^)`、`TIMES (.*)` 及其后文字都与[实测日志](../review/first_edition/expressions/assets/run_log.txt)一致。
 
 **Windows 上标注后整窗变小或框线错位**。用 System.Drawing 把高 DPI 截图绘入 96 DPI 画布时，`DrawImageUnscaled` 可能按物理尺寸缩放。对照源图与画布的 `HorizontalResolution` 和 `VerticalResolution`。本次 1866 × 1058 的源图为 168 DPI，按坐标绘制后右下角仍为背景色。制作 1920 × 1080 配图时，在空白画布上居中放置原图，明确按像素指定源、目标矩形，再添加标注。不要放大或截掉界面。以下 PowerShell 片段使用已加载的源图 `$src`、画布 `$canvas` 和画布绘图对象 `$g`，在绘制标注之前复验。
 
@@ -49,15 +49,15 @@ assert(fontSize.ActiveValue == previousSize)
 
 ### 图窗导出的尺寸复验
 
-Windows R2026b 下用 [load_surface.m](../Part01/06_graphics/examples/load_surface.m) 创建图窗，在 `exportgraphics` 中同时指定像素宽高 1920、1080 并启用 `PreserveAspectRatio` 时，本机曾得到 1921 × 1080。保留比例时输出边距与像素取整可能改变最终尺寸。要先用 `imfinfo` 读回文件，不能把参数当成实测值。按 [P06 固定尺寸导出](../Part01/06_graphics/6.6_导出与排版/01_导出与排版.md) 将图窗的纸张和绘图区设为 16 × 9 英寸，使用 `print(F,out,'-dpng','-r120')`。重跑同一输入，`[info.Width info.Height]` 应为 `[1920 1080]`，还须确认图例、刻度和单位完整。这个步骤只用于生成计算图。
+Windows R2026b 下用 [load_surface.m](../review/first_edition/graphics/examples/load_surface.m) 创建图窗，在 `exportgraphics` 中同时指定像素宽高 1920、1080 并启用 `PreserveAspectRatio` 时，本机曾得到 1921 × 1080。保留比例时输出边距与像素取整可能改变最终尺寸。要先用 `imfinfo` 读回文件，不能把参数当成实测值。按 [P06 固定尺寸导出](../review/first_edition/graphics/06_导出与排版.md) 将图窗的纸张和绘图区设为 16 × 9 英寸，使用 `print(F,out,'-dpng','-r120')`。重跑同一输入，`[info.Width info.Height]` 应为 `[1920 1080]`，还须确认图例、刻度和单位完整。这个步骤只用于生成计算图。
 
-图形导出实测中，R2026b 的 1280×720 图窗要求 1920×1080 像素时，保留比例的舍入曾得到 1921×1080。确认源图与目标同为 16∶9 后，按[基本导出](../Part01/06_graphics/6.6_导出与排版/01_导出与排版.md)指定两个尺寸、图窗留白和 `PreserveAspectRatio` 为 `off`，复跑 `export_plot`。`imfinfo` 应返回宽高 1920、1080，`imread` 应得到 1080 行、1920 列。此法只用于等比例的程序图，不能用于拉伸桌面截图。
+图形导出实测中，R2026b 的 1280×720 图窗要求 1920×1080 像素时，保留比例的舍入曾得到 1921×1080。确认源图与目标同为 16∶9 后，按[基本导出](../review/first_edition/graphics/06_导出与排版.md)指定两个尺寸、图窗留白和 `PreserveAspectRatio` 为 `off`，复跑 `export_plot`。`imfinfo` 应返回宽高 1920、1080，`imread` 应得到 1080 行、1920 列。此法只用于等比例的程序图，不能用于拉伸桌面截图。
 
 ## 复验
 
 第一篇在隔离环境中以仓库根目录为起点运行 [check_part1.m](check_part1.m)。PowerShell 使用 `matlab.exe -wait -sd "$((git rev-parse --show-toplevel))/tools" -batch "check_part1"`。应看到 `FIRST_READING_OK`、`COOLING_OK`、P01 至 P07 和 `HANDOFF_OK` 的成功标志，末尾为 `MATLAB_PART1_OK chapters=7 handoff=1` 且退出码为 0。它检查固定输入、反例、文件往返、图像尺寸和跨章报警结果。真实按钮与窗口另做交互验收。
 
-更新实验时，用同一命令将 `-batch` 后的内容换为 `"check_part1('write-logs')"`。全部断言通过后才写入导论、降温选读、各章与综合实验的十份 `assets/` 实测摘录和八份 `examples/pNN_lab.txt` 脚本回显。另有[新第 2 章逐节与整章对照](../Part01/02_basics/assets/values_log.txt)、[3.1 关系运算符与逻辑值](../Part01/03_logic/assets/relations_log.txt)、[3.2 逻辑运算与真值表](../Part01/03_logic/assets/truth_log.txt)、[3.3 逐元素逻辑与短路求值](../Part01/03_logic/assets/evaluation_log.txt)、[3.4 组合条件与运算优先级](../Part01/03_logic/assets/grouping_log.txt)、[3.5 逐项判断与整组判断](../Part01/03_logic/assets/reduction_log.txt)、[3.6 if 语句](../Part01/03_logic/assets/choice_log.txt)、[3.7 分支顺序与嵌套](../Part01/03_logic/assets/order_log.txt)、[3.8 switch 语句](../Part01/03_logic/assets/switch_log.txt)、[第 3 章章末](../Part01/03_logic/assets/chapter3_log.txt)、[新 4.1 公式转写](../Part01/04_math/assets/formula_log.txt)、[新第 5 章的四节复算](../Part01/P05_数组索引与矩阵运算.md)、旧稿逐帧判定、[原 4.4 拼接与重排](../Part01/04_arrays/assets/layout_log.txt)、[兼容尺寸与矩阵运算](../Part01/04_arrays/assets/operators_log.txt)、[按维统计](../Part01/04_arrays/assets/stats_log.txt)、[原第 4 章章末](../Part01/04_arrays/assets/chapter4_log.txt)和复习区各一份日志。[原第 4 章逐课复算](../Part01/04_arrays/examples/check_layout.m)分别核对原始位置、重排、筛选及跨批余项。[运算复算](../Part01/04_arrays/examples/check_operators.m)核对尺寸、按通道校正、乘回方向、级联和两类预期报错。[统计复算](../Part01/04_arrays/examples/check_stats.m)核对单帧默认方向、峰值行列配对、原帧回查、按维判断和空表。[章末复算](../Part01/04_arrays/examples/check_chapter4.m)逐题核对原帧号、合成读数、全部峰时和复测边界。[新第 2 章复算](../Part01/02_basics/examples/check_values.m)依次执行随书的 14 节，检查工作区值、类型、形状、失败路径和章末题，再比较连续运行的回显。[3.1 复算](../Part01/03_logic/examples/check_relations.m)将[关系运算程序](../Part01/03_logic/examples/relations.m)的 8 段分别在独立工作区执行，对照整份运行的回显，核对逻辑类型、行列配对、尺寸错误后的旧值、空数组、非数和容差端点。
+更新实验时，用同一命令将 `-batch` 后的内容换为 `"check_part1('write-logs')"`。全部断言通过后才写入导论、桌面、复习实验与综合实验的十份 `assets/` 实测摘录和八份 `examples/pNN_lab.txt` 脚本回显。另有[第 2 章逐节与整章对照](../Part01/02_basics/assets/values_log.txt)、[3.1 关系运算符与逻辑值](../Part01/03_logic/assets/relations_log.txt)、[3.2 逻辑运算与真值表](../Part01/03_logic/assets/truth_log.txt)、[3.3 逐元素逻辑与短路求值](../Part01/03_logic/assets/evaluation_log.txt)、[3.4 组合条件与运算优先级](../Part01/03_logic/assets/grouping_log.txt)、[3.5 逐项判断与整组判断](../Part01/03_logic/assets/reduction_log.txt)、[3.6 if 语句](../Part01/03_logic/assets/choice_log.txt)、[3.7 分支顺序与嵌套](../Part01/03_logic/assets/order_log.txt)、[3.8 switch 语句](../Part01/03_logic/assets/switch_log.txt)、[第 3 章章末](../Part01/03_logic/assets/chapter3_log.txt)、[4.1 公式转写](../Part01/04_math/assets/formula_log.txt)、[第 5 章的四节复算](../Part01/P05_数组索引与矩阵运算.md)、逐帧判定、[拼接与重排](../review/first_edition/arrays/assets/layout_log.txt)、[兼容尺寸与矩阵运算](../review/first_edition/arrays/assets/operators_log.txt)、[按维统计](../review/first_edition/arrays/assets/stats_log.txt)、[数组综合复习](../review/first_edition/arrays/assets/chapter4_log.txt)和复习区各一份日志。[数组复习实验](../review/first_edition/arrays/examples/check_layout.m)分别核对原始位置、重排、筛选及跨批余项。[运算复算](../review/first_edition/arrays/examples/check_operators.m)核对尺寸、按通道校正、乘回方向、级联和两类预期报错。[统计复算](../review/first_edition/arrays/examples/check_stats.m)核对单帧默认方向、峰值行列配对、原帧回查、按维判断和空表。[章末复算](../review/first_edition/arrays/examples/check_chapter4.m)逐题核对原帧号、合成读数、全部峰时和复测边界。[第 2 章复算](../Part01/02_basics/examples/check_values.m)依次执行随书的 14 节，检查工作区值、类型、形状、失败路径和章末题，再比较连续运行的回显。[3.1 复算](../Part01/03_logic/examples/check_relations.m)将[关系运算程序](../Part01/03_logic/examples/relations.m)的 8 段分别在独立工作区执行，对照整份运行的回显，核对逻辑类型、行列配对、尺寸错误后的旧值、空数组、非数和容差端点。
 
 [3.2 复算](../Part01/03_logic/examples/check_truth.m)先分段执行[逻辑运算程序](../Part01/03_logic/examples/truth_values.m)，再与整份运行的回显对照。检查四种输入组合的标量和逐项真值、标量扩展与横拼行数不符的区别、逻辑与和按位与的类型差别、两条德摩根律和含非数的量程判断。短路实验故意让右项 `probe` 没有定义。左侧条件能决定结果时直接得到逻辑值，必须访问右项时捕获 `MATLAB:UndefinedFunction`。
 
@@ -77,7 +77,7 @@ Windows R2026b 下用 [load_surface.m](../Part01/06_graphics/examples/load_surfa
 
 在 R2026b 上，若回显一致而最终工作区不一致，先比较两边不同的变量名。曾在收集变量时用 `for k = …` 逐项读取，覆盖了 3.6 的 `k`，读到的值随变量总数改变。现在先把清单变量一次读入元胞数组，再构造结构体。重跑 `check_part1`，应看到 `CHAPTER3_OK sections=12` 和第一篇通过标记。
 
-[新 4.1 复算](../Part01/04_math/examples/check_formula.m)按节读取[公式转写清单](../Part01/04_math/examples/write_formula.m)，在单独的工作区运行 10 段，再核对整份脚本的回显与最终变量。换值后查 `back` 的 4 和 16，比较 `stale`、`before` 和 `level` 的 5、5 和 7。【边界】检查 `x = 1e-200` 时平方下溢为 0，开方也得 0，而 `abs(x)` 仍等于 `x`。末尾核对 R1、R2、P1 和 P2。`FORMULA_OK` 对应新第 4 章的第一节，`CHAPTER4_OK` 仍指原数组章的章末实验。
+[4.1 复算](../Part01/04_math/examples/check_formula.m)按节读取[公式转写清单](../Part01/04_math/examples/write_formula.m)，在单独的工作区运行 10 段，再核对整份脚本的回显与最终变量。换值后查 `back` 的 4 和 16，比较 `stale`、`before` 和 `level` 的 5、5 和 7。【边界】检查 `x = 1e-200` 时平方下溢为 0，开方也得 0，而 `abs(x)` 仍等于 `x`。末尾核对 R1、R2、P1 和 P2。`FORMULA_OK` 对应第 4 章的第一节，`CHAPTER4_OK` 对应复习区的数组综合实验。
 
 [新 4.2 复算](../Part01/04_math/examples/check_roots.m)独立运行[根式、指数与对数](../Part01/04_math/examples/roots_logs.m)的 14 段清单，再连跑并核对回显和最终工作区。【09】区分 `log2(0)` 的单输出 `-Inf` 和双输出的两个零。【10】的 `NaN` 是无效输入标记，复算用 `isnan` 检查，比较两次工作区用 `isequaln`。【14】固定第一只电阻作参考，还原 0.5 V、0.000625 W。四道练习见[日志](../Part01/04_math/assets/roots_log.txt)末尾，成功标记为 `ROOTS_OK sections=14`。
 
@@ -93,17 +93,17 @@ Windows R2026b 下用 [load_surface.m](../Part01/06_graphics/examples/load_surfa
 
 [新 4.8 复算](../Part01/04_math/examples/check_rc_response.m)分别运行[综合计算](../Part01/04_math/examples/rc_response.m)的十三段清单，对照整份运行的回显和最终工作区。用【01～05】核对初压、单位、时间常数和反算方向，用【06～08】区分连续时刻、记录下标、窗口边界与等号。用【09～13】分查显示舍入、指数下溢和小量相消，检查稳态容差及正反算。核对[十三段清单及四题回显](../Part01/04_math/assets/rc_response_log.txt)和末行 `RC_RESPONSE_OK sections=13`。
 
-[新第 4 章章末复算](../Part01/04_math/examples/check_math_review.m)独立运行[十二题清单](../Part01/04_math/examples/math_review.m)，再在同一工作区复验 P4 的六轮输入。核对[章末日志](../Part01/04_math/assets/math_review_log.txt)，注意 `ready`、`ok` 和 `pass` 分别表示是否可比较、逐项标记与整批结论。最后把 4.1 至 4.8 和章末共 9 份脚本连跑，与 114 段清单单独运行的回显和最终工作区对照。末尾应出现 `MATH_SEQUENCE_OK scripts=9 sections=114` 和 `MATH_REVIEW_OK sections=12`。
+[第 4 章章末复算](../Part01/04_math/examples/check_math_review.m)独立运行[十二题清单](../Part01/04_math/examples/math_review.m)，再在同一工作区复验 P4 的六轮输入。核对[章末日志](../Part01/04_math/assets/math_review_log.txt)，注意 `ready`、`ok` 和 `pass` 分别表示是否可比较、逐项标记与整批结论。最后把 4.1 至 4.8 和章末共 9 份脚本连跑，与 114 段清单单独运行的回显和最终工作区对照。末尾应出现 `MATH_SEQUENCE_OK scripts=9 sections=114` 和 `MATH_REVIEW_OK sections=12`。
 
 核对 `VALUES_OK sections=14`、`RELATIONS_OK sections=8`、`TRUTH_OK sections=8`、`EVALUATION_OK sections=8`、`GROUPING_OK sections=9`、`REDUCTION_OK sections=12`、`CHOICE_OK sections=15`、`ORDER_OK sections=12`、`SWITCH_OK sections=12`、`CHAPTER3_OK sections=12`、`FORMULA_OK sections=10`、`ROOTS_OK sections=14`、`TRIG_OK sections=13`、`COMPLEX_OK sections=13`、`ELEMENT_OK sections=13`、`RESULT_OK sections=13`、`ROUNDING_OK sections=13`、`RC_RESPONSE_OK sections=13`、`MATH_SEQUENCE_OK scripts=9 sections=114`、`MATH_REVIEW_OK sections=12`、`BUILD_ARRAYS_OK sections=15`、`INDEX_ARRAYS_OK sections=18`、`MASK_ARRAYS_OK sections=22`、`ARRANGE_ARRAYS_OK sections=18`、`COMPUTE_ARRAYS_OK sections=18`、`SUMMARY_ARRAYS_OK sections=20`、`RECORD_ARRAYS_OK sections=24`、`LOGIC27_OK`、`LAYOUT44_OK`、`OPERATORS45_OK`、`STATS46_OK`、`CHAPTER4_OK`、八行 `LAB_OK` 及 `MATLAB_LOGS_WRITTEN count=66`，再逐段检查实际差异和脱敏情况。普通 `check_part1` 不覆盖书中的日志。新编 [5.1 的复算](../Part01/05_arrays/examples/check_build_arrays.m) 先逐节独跑，再连跑 [15 段清单](../Part01/05_arrays/examples/build_arrays.m)，分别比较回显、最终变量名、类型、尺寸和值。核对[日志](../Part01/05_arrays/assets/build_arrays_log.txt)中【02】独立试错的 `MATLAB:catenate:dimensionMismatch`、【10】的 `counts` 和【11】的 `seen`。同一份数值表可有不同的写入记录。截图在命令窗口可用 `format compact` 减少空行，读者按默认格式看到的数值和维度应一致。
 
 **长清单首行不全或分号看成冒号。** 在 Windows 中文 R2026b 的 19 磅命令窗口中运行[结果检查【12、13】](../Part01/04_math/4.6_结果检查/05_组合容差与整组验收.md)。若结果出现时首行滚到窗口标题下面，先给命令窗口腾出高度，也可把短小的初始化语句并排写在一行，同步清单与脚本后重跑。【12】应从 `ref =` 一直看到 `accept` 为 0。若【13】中的 `isreal(ref);` 只在加标注后变得像以冒号结尾，检查下一行文字框的左上角。把标签移到所有相邻行的行尾以外，再检查原图和约 960 像素宽的显示效果，确认分号下尾、括号及下一行赋值完整可辨。
 
-**清屏后保留完整输入。** 在 Windows 中文 R2026b 的独立练习会话中，把 `clearvars; clc` 和[两路报警清单](../Part01/02_statements/2.6_标量逻辑与短路求值/01_短路或.md#%281%29_两项中有一项就够了)作为同一块粘贴并执行，可能只剩四项输出。命令窗口先显示整块输入，随后 `clc` 把它清掉。需要空工作区时只在隔离会话中单独执行 `clearvars; clc`，等 `>>` 返回，再粘贴并运行清单。拍摄前核对同一完整窗口中同时可见首行 `temp = 79; amps = 3;`、末行 `[hot high alarm lamp]`、结果 `0 1 1 1` 和下一行提示符。要观察旧值的连续实验，组内不要清空变量。
+**清屏后保留完整输入。** 在 Windows 中文 R2026b 的独立练习会话中，把 `clearvars; clc` 和[短路或实验](../Part01/03_logic/3.3_逐元素逻辑与短路求值/02_短路与和短路或.md)作为同一块粘贴并执行，可能只剩四项输出。命令窗口先显示整块输入，随后 `clc` 把它清掉。需要空工作区时只在隔离会话中单独执行 `clearvars; clc`，等 `>>` 返回，再粘贴并运行清单。拍摄前核对同一完整窗口中同时可见首行 `temp = 79; amps = 3;`、末行 `[hot high alarm lamp]`、结果 `0 1 1 1` 和下一行提示符。要观察旧值的连续实验，组内不要清空变量。
 
-**先保留报错时的工作区。** 在 Windows 中文 R2026b 中，按[大小写对照实验](../Part01/02_statements/2.1_赋值与更新/02_变量名与排错.md)建立 `steps = 1` 和 `offset_mm = 1.5`。没有变量或程序 `Steps` 时输入 `offset_mm = 1.5*Steps`，红字后可能出现“是不是想输入”并预填小写版本。建议此时还没执行，直接按 Enter 会重新计算，掩盖失败后的状态。先拍下报错和待执行行，按 End、Shift+Home、退格键清掉本行建议，确认只剩空白提示符再查 `offset_mm`。应读到旧值 1.5。另建 `Steps = 8;` 重试应得 12，改回小写后恢复 1.5。`check_part1` 复核数值与报错，预填建议和按键效果需在命令行另验。
+**先保留报错时的工作区。** 在 Windows 中文 R2026b 中，按[大小写对照实验](../Part01/02_basics/2.1_语句、赋值与变量名/01_语句与赋值.md)建立 `steps = 1` 和 `offset_mm = 1.5`。没有变量或程序 `Steps` 时输入 `offset_mm = 1.5*Steps`，红字后可能出现“是不是想输入”并预填小写版本。建议此时还没执行，直接按 Enter 会重新计算，掩盖失败后的状态。先拍下报错和待执行行，按 End、Shift+Home、退格键清掉本行建议，确认只剩空白提示符再查 `offset_mm`。应读到旧值 1.5。另建 `Steps = 8;` 重试应得 12，改回小写后恢复 1.5。`check_part1` 复核数值与报错，预填建议和按键效果需在命令行另验。
 
-**单独验证语法错误和改正结果。** 在 Windows 中文 R2026b 按[标量算式](../Part01/02_statements/2.2_标量运算与表达式/01_标量算式.md#2.2.3_在电子尺上核对第一格)先执行 `x = 2;`，再单独输入 `3x`。缺乘号的语句若直接放入脚本，会在解析阶段阻止整份脚本执行。桌面核对红字和可能预填的 `3*x`，确认后按 Enter 应得 6。批处理用 `try` 内的 `eval('3x')` 单独解析这个固定反例，核对 `MATLAB:m_missing_operator`，再执行正常乘法。运行 `check_part1` 应出现 `P02_OK`，桌面另查按键前后的两张实拍，勿把预填建议当成批处理回显。
+**单独验证语法错误和改正结果。** 在 Windows 中文 R2026b 按[标量算式](../Part01/02_basics/2.2_标量算术与表达式/01_算术运算符.md)先执行 `x = 2;`，再单独输入 `3x`。缺乘号的语句若直接放入脚本，会在解析阶段阻止整份脚本执行。桌面核对红字和可能预填的 `3*x`，确认后按 Enter 应得 6。批处理用 `try` 内的 `eval('3x')` 单独解析这个固定反例，核对 `MATLAB:m_missing_operator`，再执行正常乘法。运行 `check_part1` 应出现 `P02_OK`，桌面另查按键前后的两张实拍，勿把预填建议当成批处理回显。
 
 **验证命令行的删变量示例。** 在 Windows R2026b 的独立练习会话中，执行 `n = 5; y = 2*n; clear y` 后查询 `y`，命令行和脚本会提示“函数或变量 'y' 无法识别”。把相同语句直接写进检查函数时，局部变量已经被清除，捕获的 `E.identifier` 为 `MATLAB:refClearedVar`，与本例脚本的 `MATLAB:UndefinedFunction` 不同。若日志检查因此失败，先分别核对两处的错误标识。用[原脚本](../Part01/01_desktop/examples/command_history.m)重放命令，让检查函数调用它。重跑 `check_part1` 应看到 `P01_OK` 和 `LAB_OK p01_lab`，另核对查询失败、重建结果和删除输入后旧值仍在。命令历史还要在桌面实际按 ↑、Enter，分别核对待执行的整行和执行后的工作区。
 
@@ -111,9 +111,9 @@ Windows R2026b 下用 [load_surface.m](../Part01/06_graphics/examples/load_surfa
 
 **验证脚本名与变量同名的示例。** 在 Windows R2026b 中，若桌面能运行 `two/count_slots.m`，而检查函数在第一次按名运行时已报“变量 'count_slots' 无法识别”，先核对 `pwd` 和 `which count_slots -all`。若位置和文件都正确，检查函数后面是否直接写了 `count_slots = 99;`。函数解析时会把前面的同名引用也当作局部变量。按 [desktop_names](check_part1.m) 的做法，仅在模拟冲突的步骤动态创建这个临时变量，按原顺序逐条查找和执行。不得以添加全局搜索路径代替排查。重跑 `check_part1` 应看到 `P01_OK` 和 `LAB_OK p01_lab`。对照[实测日志](../Part01/01_desktop/assets/run_log.txt)，先得到 8，遇到同名变量时回显 99，移除该变量后又得到 8。另在[桌面实测](../Part01/01_desktop/1.3_打开已有程序/02_定位同名文件.md#1.3.3_怎样查出一个名字指向哪里)中核对退到父目录后出现的定位提示，批处理仅记录错误标识。
 
-同一规则也适用于 [2.3.4 的同名变量实验](../Part01/02_statements/2.3_调用函数与接收返回值/02_输入和输出的个数.md#2.3.4_两个输入怎样排，调用怎样嵌套)。Windows R2026b 的命令行逐条执行 `size = 9;`、`size(1)`、`clear size`、`size(1)`，先得 9，最后得 `[1 1]`。如果整段写进同一个检查函数，清除后的字面调用仍可能按已清除的局部变量解析，报 `MATLAB:refClearedVar`。核对 [shadowed_size_check](check_part1.m)，在独立局部工作区逐次解析固定的实验语句，禁止向 `eval` 传入外来文本。重跑 `check_part1('write-logs')` 应见 `P02_OK`，并在[日志](../Part01/02_statements/assets/run_log.txt)的 2.3.4 核对 9、越界提示、清除后 `[1 1]` 与 `[1 3]`。
+同一规则也适用于 [函数调用实验](../Part01/02_basics/2.4_函数调用与返回值/01_输入和输出.md)。Windows R2026b 的命令行逐条执行 `size = 9;`、`size(1)`、`clear size`、`size(1)`，先得 9，最后得 `[1 1]`。如果整段写进同一个检查函数，清除后的字面调用仍可能按已清除的局部变量解析，报 `MATLAB:refClearedVar`。核对 [shadowed_size_check](check_part1.m)，在独立局部工作区逐次解析固定的实验语句，禁止向 `eval` 传入外来文本。重跑 `check_part1('write-logs')` 应见 `P02_OK`，并在[日志](../review/first_edition/variables/assets/run_log.txt)的 2.3.4 核对 9、越界提示、清除后 `[1 1]` 与 `[1 3]`。
 
-**脚本独立运行正确，函数内读结果却报错。** 在 Windows MATLAB R2026b 中，[report_frames.m](../Part01/04_arrays/examples/report_frames.m) 单独运行能生成两行三列的 `report`。若在 [editing_check](check_part1.m) 内直接调用脚本、再用 `isequal(report,...)` 检查，解析器可能将只在脚本内赋值的 `report` 当作同名函数，提示 `varargout{1}` 未赋值。先核对单独运行时 `size(report)` 为 `[2 3]`，再对比函数内的报错位置。调用脚本前在检查函数中显式初始化 `report = [];`，并断言脚本覆盖了初值。重跑 `check_part1('write-logs')`，应看到 `P04_OK` 和全部日志写入完成，[练习三日志](../Part01/04_arrays/assets/run_log.txt) 中报告应为 `[2 3 0;3 3 9]`。
+**脚本独立运行正确，函数内读结果却报错。** 在 Windows MATLAB R2026b 中，[report_frames.m](../review/first_edition/arrays/examples/report_frames.m) 单独运行能生成两行三列的 `report`。若在 [editing_check](check_part1.m) 内直接调用脚本、再用 `isequal(report,...)` 检查，解析器可能将只在脚本内赋值的 `report` 当作同名函数，提示 `varargout{1}` 未赋值。先核对单独运行时 `size(report)` 为 `[2 3]`，再对比函数内的报错位置。调用脚本前在检查函数中显式初始化 `report = [];`，并断言脚本覆盖了初值。重跑 `check_part1('write-logs')`，应看到 `P04_OK` 和全部日志写入完成，[练习三日志](../review/first_edition/arrays/assets/run_log.txt) 中报告应为 `[2 3 0;3 3 9]`。
 
 Windows 环境检查用[首页命令](../README.md#windows-批量检查)。`matlab.exe -wait` 等待进程退出，`-sd` 指向仓库的 `review/P00_start/`。遇到找不到函数，先核对起始目录和 `which check_environment -all`，无需修改全局搜索路径。输出 `MATLAB_NOTE_OK result=[5; 11]` 且退出码为 0 才通过。通用主机检查只验证基础矩阵运算，其他依赖按专题实测。排错见[运行环境](../review/P00_start/README.md#怎样判断检查是否通过)。
 
@@ -409,7 +409,7 @@ $python = '.\.cache\doc_tools\Scripts\python.exe'
 git diff --check
 ```
 
-第一篇的[大纲](../Part01/大纲.md)和 `PXX_中文题名.md` 位于同一层。章文件承载正文和章目录。短章在一页内读完，长章把独立课文分到对应节的子目录。原版复习资料保留原有入口。新增正文章时，在[目录脚本](chapter_navigation.py)的 `BOOK_FOLDERS` 中登记配套资料目录，补全大纲进度、相邻两章的往返以及课文的返回链接。检查器会报告篇根散稿、章号与题名不符、同号错链和遗漏的入口。
+第一篇的[大纲](../Part01/大纲.md)和 `PXX_中文题名.md` 位于同一层。章文件承载正文和章目录。短章在一页内读完，长章把独立课文分到对应节的子目录。每个章号只能有一个配套资料目录。迁移时逐个核对大纲、读者进度、相对链接和程序拼接的路径。复用的实验见[实验目录](../review/first_edition/README.md)。新增正文章时，在[目录脚本](chapter_navigation.py)的 `BOOK_FOLDERS` 中登记配套资料目录，补全大纲进度、相邻两章的往返以及课文的返回链接。检查器会报告篇根散稿、章号与题名不符、同号错链和遗漏的入口。
 
 **链接都能打开，第一课却接不上。** 按第 0 章最后一问打开[第 1 章](../Part01/P01_使用MATLAB桌面.md)。若读者只学到了温差，却直接跳到加法，说明校对时没有沿着同一个例子验收。按第 0 章原顺序、跳过选读、做完换值练习和新会话四种起点分别复算。逐行与整段执行三行初值，在工作区确认 80、20、60，另把 `temp` 改为 50。只选中减法时 `delta` 仍是 60，按 Enter 后才为 30。若连初值一起重放，`temp` 会退回 80。[桌面实录](../Part01/01_desktop/assets/temperature_history.txt)只含已提交的命令及回显。选中时的状态看[图 1.1-1](../Part01/01_desktop/assets/recall_block.png)，提交后看[图 1.1-2](../Part01/01_desktop/assets/recall_after.png)。用上面的三条命令复查目录和链接，再实点双向导航。静态检查无法证明取值和叙述一致。
 
@@ -421,7 +421,7 @@ git diff --check
 
 ### 中文实测日志
 
-**表格多出操作链接。** Windows 中文 MATLAB R2026b 的 `evalc` 有时会把表格后的“使用 Copilot 获取洞察”一起返回。用 `txt = evalc('T=table([1;2],[3;4])'); disp(txt)` 核对原始文本。若链接目标含 `edMsgPublish`，先在[第一篇复验程序](check_part1.m)中只去掉这一整行操作链接，再清理类型名的帮助标记。不要按关键词删除普通数据。重跑 `check_part1('write-logs')`，逐行比较[表格日志](../Part01/07_data/assets/run_log.txt)，表头、单元格与诊断应保持原样，日志中没有按钮行。
+**表格多出操作链接。** Windows 中文 MATLAB R2026b 的 `evalc` 有时会把表格后的“使用 Copilot 获取洞察”一起返回。用 `txt = evalc('T=table([1;2],[3;4])'); disp(txt)` 核对原始文本。若链接目标含 `edMsgPublish`，先在[第一篇复验程序](check_part1.m)中只去掉这一整行操作链接，再清理类型名的帮助标记。不要按关键词删除普通数据。重跑 `check_part1('write-logs')`，逐行比较[表格日志](../review/first_edition/data/assets/run_log.txt)，表头、单元格与诊断应保持原样，日志中没有按钮行。
 
 Windows 中文 MATLAB R2026b 批处理的数值和英文标记正常，但通过 PowerShell 捕获的中文可能出现乱码。先对照命令行窗口和 UTF-8 文件中的同一段输出，区分控制台解码与脚本本身的问题。试算时在隔离目录内用 `evalc` 收集固定清单的回显，再按 [write_log](check_part1.m) 的写法用 `fopen` 指定 `UTF-8`，通过 `fprintf` 写入并关闭文件。不要从乱码文本反推原字。
 

@@ -64,16 +64,13 @@ class ChapterNavigationTest(unittest.TestCase):
         self.assertEqual(self.toc(pages[book]), ["#0.1_认识 MATLAB", "#0.2_第一次计算", "#选读"])
         self.assertEqual(destinations(pages[outline]), ["P00_认识MATLAB与第一次计算.md#0.2_第一次计算"])
 
-    def test_new_chapter_is_distinct_from_older_chapter_with_same_number(self):
+    def test_lesson_link_uses_the_canonical_chapter_file(self):
         book = "Part01/P04_指数对数与公式.md"
-        old = "Part01/04_arrays/README.md"
         pages = self.updated({
             book: "# 第4章 指数、对数与公式\n\n## 4.1 公式\n\n## 章末练习\n",
-            old: "# 原第4章 数组\n\n## 4.1 数组\n\n## 章末练习\n",
             PAGE: "# 4.1.1 乘积\n\n[章目录](../../P04_指数对数与公式.md#41-公式)\n",
         })
         self.assertEqual(self.toc(pages[book]), ["#4.1_公式", "#章末练习"])
-        self.assertEqual(self.toc(pages[old]), ["#4.1_数组", "#章末练习"])
         self.assertEqual(destinations(pages[PAGE]), ["../../P04_指数对数与公式.md#4.1_公式"])
 
     def test_book_chapter_must_match_filename_and_section_number(self):

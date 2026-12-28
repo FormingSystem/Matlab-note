@@ -1,0 +1,2839 @@
+复习　数学表达式
+MATLAB R2026b（win64）实测摘录，命令与关键输出按实验分组。
+
+【3.1.1　用码值求定位销到基准点的距离】
+>> x = 3;
+>> h = 4;
+>> u = (3*x-3)/2
+u =
+     3
+>> d = sqrt(u^2+h^2)
+d =
+     5
+
+【3.1.2　码值为 3，两种写法都得到 5】
+>> x = 3;
+>> h = 4;
+>> u = (3*x-3)/2;
+>> d = sqrt(u^2+h^2)
+d =
+     5
+>> guess = sqrt(x^2+h^2)
+guess =
+     5
+
+【3.1.2　码值为 1，销尖在基准点正上方】
+>> x = 1;
+>> h = 4;
+>> u = (3*x-3)/2
+u =
+     0
+>> d = sqrt(u^2+h^2)
+d =
+     4
+>> guess = sqrt(x^2+h^2)
+guess =
+    4.1231
+
+【3.1.3　把分子和根号内的和分别存下来】
+>> x = 3;
+>> h = 4;
+>> top = 3*x-3
+top =
+     6
+>> u = top/2
+u =
+     3
+>> inside = u^2+h^2
+inside =
+    25
+>> d = sqrt(inside)
+d =
+     5
+
+【3.1.3　只把高度改为零】
+>> h = 0;
+>> inside = u^2+h^2
+inside =
+     9
+>> d = sqrt(inside)
+d =
+     3
+
+【3.1.4　输入改变，位移仍是旧值】
+>> x = 3;
+>> h = 4;
+>> u = (3*x-3)/2;
+>> x = 1;
+>> u
+u =
+     3
+>> d = sqrt(u^2+h^2)
+d =
+     5
+
+【3.1.4　先重算位移，再重算距离】
+>> u = (3*x-3)/2
+u =
+     0
+>> d = sqrt(u^2+h^2)
+d =
+     4
+
+【3.2.1　分数线和根号各管到哪里】
+>> x = 3;
+>> wrong = 3*x-3/2
+wrong =
+    7.5000
+>> u = (3*x-3)/2
+u =
+     3
+>> d = sqrt(u^2+16)
+d =
+     5
+>> outside = sqrt(u^2)+16
+outside =
+    19
+
+【3.2.1　合成一行，检查平方的范围】
+>> x = 3;
+>> h = 4;
+>> u = (3*x-3)/2;
+>> d = sqrt(u^2+h^2)
+d =
+     5
+>> direct = sqrt(((3*x-3)/2)^2+h^2)
+direct =
+     5
+>> part = sqrt((3*x-3)/2^2+h^2)
+part =
+    4.1833
+
+【3.2.2　负数的平方和平方后的负号】
+>> x = 0;
+>> u = (3*x-3)/2
+u =
+   -1.5000
+>> u^2
+ans =
+    2.2500
+>> -1.5^2
+ans =
+   -2.2500
+>> (-1.5)^2
+ans =
+    2.2500
+>> sqrt(u^2)
+ans =
+    1.5000
+
+【3.2.3　下标、分组和函数调用】
+>> v = [2 4 8];
+>> k = 2;
+>> v(k+1)
+ans =
+     8
+>> v*(k+1)
+ans =
+     6    12    24
+>> sqrt(k+2)
+ans =
+     2
+
+【3.2.3　把标量当作数组取第 3 项】
+>> a = 3;
+>> k = 2;
+>> p = a(k+1)
+索引超过数组元素的数量。索引不能超过 1。
+
+【3.2.3　补上乘号再算一次】
+>> p = a*(k+1)
+p =
+     9
+
+【3.2.4　练习 1，第一项为零】
+>> a = 0;
+>> b = 6;
+>> r = sqrt((a^2+b^2)/2)
+r =
+    4.2426
+>> s = sqrt(a^2+b^2/2)
+s =
+    4.2426
+
+【3.2.4　练习 1，对调两个输入】
+>> a = 6;
+>> b = 0;
+>> r = sqrt((a^2+b^2)/2)
+r =
+    4.2426
+>> s = sqrt(a^2+b^2/2)
+s =
+     6
+
+【3.2.4　练习 2，基准点右移后量距离】
+>> x = 0;
+>> h = 4;
+>> a = 1.5;
+>> u = (3*x-3)/2
+u =
+   -1.5000
+>> dx = u-a
+dx =
+    -3
+>> d = sqrt(dx^2+h^2)
+d =
+     5
+>> direct = sqrt(((3*x-3)/2-a)^2+h^2)
+direct =
+     5
+
+【3.2.4　练习 2，定位销移到另一侧】
+>> x = 4;
+>> h = 4;
+>> a = 1.5;
+>> u = (3*x-3)/2
+u =
+    4.5000
+>> dx = u-a
+dx =
+     3
+>> d = sqrt(dx^2+h^2)
+d =
+     5
+>> direct = sqrt(((3*x-3)/2-a)^2+h^2)
+direct =
+     5
+
+【定位销练习　从头复算】
+>> pin_distance
+
+【练习 1　两个根号下的除法】
+r =
+    4.2426
+s =
+    4.2426
+r =
+    4.2426
+s =
+     6
+
+【练习 2　基准点右移后量距离】
+u =
+   -1.5000
+dx =
+    -3
+d =
+     5
+direct =
+     5
+u =
+    4.5000
+dx =
+     3
+d =
+     5
+direct =
+     5
+PIN_DISTANCE_OK
+
+【3.3.1　先分步求值，再把两次调用写在一起】
+>> x = 1;
+>> difference = x-5
+difference =
+    -4
+>> magnitude = abs(difference)
+magnitude =
+     4
+>> answer = sqrt(magnitude)
+answer =
+     2
+>> together = sqrt(abs(x-5))
+together =
+     2
+
+【3.3.1　先开平方再求绝对值，检查中间结果】
+>> x = 1;
+>> inner = sqrt(x-5)
+inner =
+   0.0000 + 2.0000i
+>> reversed = abs(inner)
+reversed =
+     2
+>> together = sqrt(abs(x-5))
+together =
+     2
+
+【3.3.1　先减去零点和先取绝对值】
+>> x = -4;
+>> late = abs(x-5)
+late =
+     9
+>> early = abs(x)-5
+early =
+    -1
+>> score = sqrt(late)
+score =
+     3
+
+【3.3.1　取绝对值过早，开平方得到复数】
+>> x = -4;
+>> early = abs(x)-5
+early =
+    -1
+>> badScore = sqrt(early)
+badScore =
+   0.0000 + 1.0000i
+
+【3.3.2　水平放置时，两种角度单位都给出零】
+>> L = 6;
+>> a = 0;
+>> byRad = L*sin(a)
+byRad =
+     0
+>> byDeg = L*sind(a)
+byDeg =
+     0
+
+【3.3.2　连杆抬起 30 度，比较两种正弦】
+>> L = 6;
+>> a = 30;
+>> byRad = L*sin(a)
+byRad =
+   -5.9282
+>> byDeg = L*sind(a)
+byDeg =
+     3
+
+【3.3.2　先换算成弧度，再求端点高度】
+>> L = 6;
+>> a = 30;
+>> theta = deg2rad(a)
+theta =
+    0.5236
+>> height = L*sin(theta)
+height =
+    3.0000
+>> nested = L*sin(deg2rad(a))
+nested =
+    3.0000
+>> degrees = rad2deg(theta)
+degrees =
+   30.0000
+
+【3.3.3　向左 3、向上 4，斜率能确定方向吗】
+>> dx = -3;
+>> dy = 4;
+>> slope = dy/dx
+slope =
+   -1.3333
+>> shortWay = atand(slope)
+shortWay =
+  -53.1301
+>> bearing = atan2d(dy,dx)
+bearing =
+  126.8699
+
+【3.3.3　两个分量同时反向，斜率不变】
+>> dx = 3;
+>> dy = -4;
+>> slope = dy/dx
+slope =
+   -1.3333
+>> shortWay = atand(slope)
+shortWay =
+  -53.1301
+>> bearing = atan2d(dy,dx)
+bearing =
+  -53.1301
+
+【3.3.3　竖直向上，交换两个实参会怎样】
+>> dx = 0;
+>> dy = 4;
+>> bearing = atan2d(dy,dx)
+bearing =
+    90
+>> swapped = atan2d(dx,dy)
+swapped =
+     0
+>> hasDirection = (dx ~= 0) || (dy ~= 0)
+hasDirection =
+  logical
+   1
+
+【3.3.3　两个分量都为零时有方向吗】
+>> dx = 0;
+>> dy = 0;
+>> hasDirection = (dx ~= 0) || (dy ~= 0)
+hasDirection =
+  logical
+   0
+>> rawAngle = atan2d(dy,dx)
+rawAngle =
+     0
+
+【3.3.3　水平向左，核对负横轴上的方向角】
+>> dx = -1;
+>> dy = 0;
+>> degrees = atan2d(dy,dx)
+degrees =
+   180
+>> turn = atan2d(dx,dy)
+turn =
+   -90
+
+【3.3.4　从复阻抗读出实部、虚部、模和相角】
+>> Z = complex(3,-4)
+Z =
+   3.0000 - 4.0000i
+>> R = real(Z)
+R =
+     3
+>> X = imag(Z)
+X =
+    -4
+>> m = abs(Z)
+m =
+     5
+>> phi = angle(Z)
+phi =
+   -0.9273
+
+【3.3.4　把相角换成度，再用两个分量核对】
+>> Z = complex(3,-4);
+>> deg = rad2deg(angle(Z))
+deg =
+  -53.1301
+>> byParts = atan2d(imag(Z),real(Z))
+byParts =
+  -53.1301
+>> [real(Z) imag(Z) abs(Z) deg]
+ans =
+    3.0000   -4.0000    5.0000  -53.1301
+
+【3.3.4　只改变虚部的符号】
+>> Z = complex(3,4);
+>> m = abs(Z)
+m =
+     5
+>> deg = rad2deg(angle(Z))
+deg =
+   53.1301
+>> other = 3-4*1i
+other =
+   3.0000 - 4.0000i
+
+【3.3.5　十进制科学记数、自然指数和两种对数】
+>> one = 1e3
+one =
+        1000
+>> two = exp(3)
+two =
+   20.0855
+>> saved = exp(-1)
+saved =
+    0.3679
+>> back = log(saved)
+back =
+    -1
+>> power10 = log10(100)
+power10 =
+     2
+
+【3.3.5　从 100 mV 降到 10 mV 需要多久】
+>> start_mV = 100;
+>> target_mV = 10;
+>> tau_ms = 2;
+>> ratio = target_mV/start_mV
+ratio =
+    0.1000
+>> exponent = log(ratio)
+exponent =
+   -2.3026
+>> wait_ms = -tau_ms*exponent
+wait_ms =
+    4.6052
+>> back_mV = start_mV*exp(-wait_ms/tau_ms)
+back_mV =
+   10.0000
+
+【3.3.5　改用常用对数，把时间代回原式】
+>> start_mV = 100;
+>> target_mV = 10;
+>> tau_ms = 2;
+>> bad_ms = -tau_ms*log10(target_mV/start_mV)
+bad_ms =
+     2
+>> back_mV = start_mV*exp(-bad_ms/tau_ms)
+back_mV =
+   36.7879
+
+【3.3.5　目标与初始值之比为 0 和 1 时能否求解】
+>> ratio = 0;
+>> allowed = (ratio > 0) && (ratio <= 1)
+allowed =
+  logical
+   0
+>> ratio = 1;
+>> allowed = (ratio > 0) && (ratio <= 1)
+allowed =
+  logical
+   1
+>> wait_ms = -2*log(ratio)
+wait_ms =
+     0
+
+【3.3.5　目标高于初始值，算出的时刻在起点之前】
+>> ratio = 2;
+>> exponent = log(ratio)
+exponent =
+    0.6931
+>> candidate_ms = -2*exponent
+candidate_ms =
+   -1.3863
+>> allowed = (ratio > 0) && (ratio <= 1)
+allowed =
+  logical
+   0
+
+【3.3.6　练习 1，复数信号的相位在哪个象限】
+>> z = complex(-4,3);
+>> amp = abs(z)
+amp =
+     5
+>> a = atand(imag(z)/real(z))
+a =
+  -36.8699
+>> b = rad2deg(angle(z))
+b =
+  143.1301
+>> c = atan2d(imag(z),real(z))
+c =
+  143.1301
+
+【3.3.6　练习 1，实部和虚部一起变号】
+>> z = complex(4,-3);
+>> amp = abs(z)
+amp =
+     5
+>> a = atand(imag(z)/real(z))
+a =
+  -36.8699
+>> b = rad2deg(angle(z))
+b =
+  -36.8699
+>> c = atan2d(imag(z),real(z))
+c =
+  -36.8699
+
+【3.3.6　练习 2，连杆端点降到 2 mm】
+>> L = 8;
+>> a = 30;
+>> tau_ms = 5;
+>> target_mm = 2;
+>> initial_mm = L*sind(a)
+initial_mm =
+     4
+>> t_ms = -tau_ms*log(target_mm/initial_mm)
+t_ms =
+    3.4657
+>> back_mm = initial_mm*exp(-t_ms/tau_ms)
+back_mm =
+     2
+
+【3.3.6　练习 2，改为降到 1 mm】
+>> L = 8;
+>> a = 30;
+>> tau_ms = 5;
+>> target_mm = 1;
+>> initial_mm = L*sind(a)
+initial_mm =
+     4
+>> t_ms = -tau_ms*log(target_mm/initial_mm)
+t_ms =
+    6.9315
+>> back_mm = initial_mm*exp(-t_ms/tau_ms)
+back_mm =
+     1
+
+【内置函数练习　从头复算】
+>> function_checks
+
+【练习 1　复数信号的相位在哪个象限】
+amp =
+     5
+a =
+  -36.8699
+b =
+  143.1301
+c =
+  143.1301
+amp =
+     5
+a =
+  -36.8699
+b =
+  -36.8699
+c =
+  -36.8699
+
+【练习 2　连杆释放后多久降到指定高度】
+initial_mm =
+     4
+t_ms =
+    3.4657
+back_mm =
+     2
+initial_mm =
+     4
+t_ms =
+    6.9315
+back_mm =
+     1
+FUNCTION_CHECKS_OK
+
+【3.4.1　同一个码，比较两种分组】
+>> x = 3;
+>> y = 2*x + 1
+y =
+     7
+>> z = 2*(x + 1)
+z =
+     8
+
+【3.4.1　只替换输入，查看两个变量】
+>> x = 3;
+>> y = 2*x + 1;
+>> x = [1 2 3]
+x =
+     1     2     3
+>> size(x)
+ans =
+     1     3
+>> y
+y =
+     7
+>> size(y)
+ans =
+     1     1
+
+【3.4.1　先放大，再逐项加偏移】
+>> x = [1 2 3];
+>> twice = 2*x
+twice =
+     2     4     6
+>> y = twice + 1
+y =
+     3     5     7
+>> size(y)
+ans =
+     1     3
+
+【3.4.1　两种乘法与逐笔观测，单位 mV】
+>> x = [1 2 3];
+>> y = 2.*x + 1
+y =
+     3     5     7
+>> observed = [3 6 7];
+>> gap = observed - y
+gap =
+     0     1     0
+>> size(gap)
+ans =
+     1     3
+
+【3.4.2　一个底数换成一行底数，保留报错】
+>> x = 3;
+>> x^2
+ans =
+     9
+>> x = [1 2 3];
+>> x^2
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+
+【3.4.2　每个底数分别平方】
+>> x = [1 2 3];
+>> squares = x.^2
+squares =
+     1     4     9
+>> size(squares)
+ans =
+     1     3
+
+【3.4.2　定位销的位移和距离，单位 mm】
+>> x = [1 3 5];
+>> u = (3*x-3)/2
+u =
+     0     3     6
+>> inside = u.^2 + 4^2
+inside =
+    16    25    52
+>> d = sqrt(inside)
+d =
+    4.0000    5.0000    7.2111
+>> size(d)
+ans =
+     1     3
+
+【3.4.2　同一个底数，四个指数，每步十分钟】
+>> ratio = 0.5;
+>> steps = [0 1 2 3];
+>> remaining = ratio.^steps
+remaining =
+    1.0000    0.5000    0.2500    0.1250
+>> predicted_C = 20 + 60.*remaining
+predicted_C =
+   80.0000   50.0000   35.0000   27.5000
+
+【3.4.2　把一排剩余比例变成指数，再逐项还原】
+>> fraction = [1 0.5 0.25];
+>> exponent = log(fraction)
+exponent =
+         0   -0.6931   -1.3863
+>> restored = exp(exponent)
+restored =
+    1.0000    0.5000    0.2500
+>> size(restored)
+ans =
+     1     3
+
+【3.4.3　每路用自己的增益，再除以相同的数】
+>> reading = [2 4];
+>> gain = [3 2];
+>> scaled = reading .* gain
+scaled =
+     6     8
+>> same = scaled / 2
+same =
+     3     4
+>> each = scaled ./ 2
+each =
+     3     4
+
+【3.4.3　两个行向量之间省略乘号前的点】
+>> reading = [2 4];
+>> gain = [3 2];
+>> reading * gain
+用于矩阵乘法的维度不正确。请检查并确保第一个矩阵中的列数与第二个矩阵中的行数匹配。要单独对矩阵的每个元素进行运算，请使用 TIMES (.*)执行按元素相乘。
+
+【3.4.3　分路换算及还原，单位 mV】
+>> scaled = [6 8];
+>> scale = [2 4];
+>> paired = scaled ./ scale
+paired =
+     3     2
+>> size(paired)
+ans =
+     1     2
+>> back = paired .* scale
+back =
+     6     8
+
+【3.4.3　右除得到一个数，比较乘回结果】
+>> scaled = [6 8];
+>> scale = [2 4];
+>> common = scaled / scale
+common =
+    2.2000
+>> size(common)
+ans =
+     1     1
+>> back = common * scale
+back =
+    4.4000    8.8000
+>> gap = scaled - back
+gap =
+    1.6000   -0.8000
+
+【3.4.3　通道恰好成比例时，两种回算都吻合】
+>> scaled = [6 12];
+>> scale = [2 4];
+>> paired = scaled ./ scale
+paired =
+     3     3
+>> common = scaled / scale
+common =
+    3.0000
+>> paired .* scale
+ans =
+     6    12
+>> common * scale
+ans =
+    6.0000   12.0000
+
+【3.4.4　增益改成一列，查看组合表】
+>> reading = [2 4];
+>> gain = [3; 2]
+gain =
+     3
+     2
+>> grid_mV = reading .* gain
+grid_mV =
+     6    12
+     4     8
+>> size(grid_mV)
+ans =
+     2     2
+
+【3.4.4　行乘列只得到一个数】
+>> reading = [2 4];
+>> gain = [3; 2];
+>> total = reading * gain
+total =
+    14
+>> size(total)
+ans =
+     1     1
+
+【3.4.4　按通道排成两行输入，各占一行】
+>> reading = [2 4];
+>> gain = [3 2];
+>> scaled = reading .* gain
+scaled =
+     6     8
+>> size(scaled)
+ans =
+     1     2
+
+【3.4.4　只换增益次序，尺寸不变】
+>> reading = [2 4];
+>> gain = [2 3];
+>> scaled = reading .* gain
+scaled =
+     4    12
+>> size(scaled)
+ans =
+     1     2
+
+【3.4.5　同一次释放，按两个目标求时刻并代回】
+>> target_mm = [2 1];
+>> ratio = target_mm / 4
+ratio =
+    0.5000    0.2500
+>> t_ms = -5*log(ratio)
+t_ms =
+    3.4657    6.9315
+>> back_mm = 4*exp(-t_ms/5)
+back_mm =
+     2     1
+>> size(t_ms)
+ans =
+     1     2
+
+【3.4.5　电压一行、电流一列，辨别四项和一项】
+>> v = [3 5];
+>> i_mA = [4; 2];
+>> grid_mW = v .* i_mA
+grid_mW =
+    12    20
+     6    10
+>> total_mW = v * i_mA
+total_mW =
+    22
+
+【3.4.5　按时间配对，再只交换电流】
+>> v = [3 5];
+>> i_mA = [4 2];
+>> p_mW = v .* i_mA
+p_mW =
+    12    10
+>> mixed_mW = v .* [2 4]
+mixed_mW =
+     6    20
+>> size(mixed_mW)
+ans =
+     1     2
+
+【3.4.5　交换两条完整记录并保留各自标签】
+>> v = [5 3];
+>> i_mA = [2 4];
+>> p_mW = v .* i_mA
+p_mW =
+    10    12
+>> size(p_mW)
+ans =
+     1     2
+
+【3.4.5　重建三次直线预测】
+>> x = [1 2 3];
+>> y = 2.*x + 1
+y =
+     3     5     7
+>> size(y)
+ans =
+     1     3
+
+【向量化练习　从头复算】
+>> vector_checks
+
+【练习 1　一次求出两个时刻】
+ratio =
+    0.5000    0.2500
+t_ms =
+    3.4657    6.9315
+back_mm =
+     2     1
+ans =
+     1     2
+
+【练习 2　按记录核对功率】
+grid_mW =
+    12    20
+     6    10
+total_mW =
+    22
+p_mW =
+    12    10
+mixed_mW =
+     6    20
+ans =
+     1     2
+p_mW =
+    10    12
+ans =
+     1     2
+y =
+     3     5     7
+ans =
+     1     3
+VECTOR_CHECKS_OK
+
+【3.5.1　重建电压】
+>> x = [1 2 3];
+>> y = 2.*x + 1
+y =
+     3     5     7
+>> size(y)
+ans =
+     1     3
+
+【3.5.1　改用电子尺的三个码】
+>> x = [1 3 5];
+>> u = (3*x-3)/2
+u =
+     0     3     6
+>> size(u)
+ans =
+     1     3
+
+【3.5.1　已有 y 时试算矩阵平方】
+>> y = sqrt(u^2+16)
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+
+【3.5.1　逐个读出工作区的值】
+>> u
+u =
+     0     3     6
+>> y
+y =
+     3     5     7
+>> size(y)
+ans =
+     1     3
+>> exist('y','var')
+ans =
+     1
+
+【3.5.1　只清除旧电压】
+>> clear y
+>> exist('y','var')
+ans =
+     0
+>> u
+u =
+     0     3     6
+
+【3.5.1　没有 y 时重试原式】
+>> y = sqrt(u^2+16)
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+
+【3.5.1　查名字是否出现】
+>> exist('y','var')
+ans =
+     0
+
+【3.5.1　只改一个运算符】
+>> y = sqrt(u.^2+16)
+y =
+    4.0000    5.0000    7.2111
+>> size(y)
+ans =
+     1     3
+
+【3.5.1　把位移与距离分开命名】
+>> x = [1 3 5];
+>> u = (3*x-3)/2;
+>> d_mm = sqrt(u.^2+16)
+d_mm =
+    4.0000    5.0000    7.2111
+
+【3.5.1　退回单个输入】
+>> u = 3;
+>> y = sqrt(u^2+16)
+y =
+     5
+
+【3.5.2　用新换算结果覆盖旧电压】
+>> y = [3 5 7];
+>> x = [-1 0 2];
+>> num = 2.*x-4
+num =
+    -6    -4     0
+>> den = x+1
+den =
+     0     1     3
+>> y = num./den
+y =
+  -Inf    -4     0
+
+【3.5.2　逐项查找再判断整行】
+>> ok = isfinite(y)
+ok =
+  1×3 logical 数组
+   0   1   1
+>> all(ok)
+ans =
+  logical
+   0
+
+【3.5.2　零与三种非有限结果】
+>> a = [0 -6 6 0];
+>> b = [3 0 0 0];
+>> z = a./b
+z =
+     0  -Inf   Inf   NaN
+>> isfinite(z)
+ans =
+  1×4 logical 数组
+   1   0   0   0
+>> isinf(z)
+ans =
+  1×4 logical 数组
+   0   1   1   0
+>> isnan(z)
+ans =
+  1×4 logical 数组
+   0   0   0   1
+
+【3.5.2　比较与判别】
+>> NaN == NaN
+ans =
+  logical
+   0
+>> isnan(NaN)
+ans =
+  logical
+   1
+
+【3.5.2　换一批正常读数】
+>> x = [0 2 5];
+>> y = (2.*x-4)./(x+1)
+y =
+    -4     0     1
+>> pass = (x >= 0) & isfinite(y)
+pass =
+  1×3 logical 数组
+   1   1   1
+>> all(pass)
+ans =
+  logical
+   1
+
+【3.5.2　有限也可能超出协议】
+>> x = [0 2 -2];
+>> y = (2.*x-4)./(x+1)
+y =
+    -4     0     8
+>> all(isfinite(y))
+ans =
+  logical
+   1
+>> pass = (x >= 0) & isfinite(y)
+pass =
+  1×3 logical 数组
+   1   1   0
+>> all(pass)
+ans =
+  logical
+   0
+
+【3.5.3　移动根号的终点】
+>> u = [-3 0 3];
+>> d = sqrt(u.^2+16)
+d =
+     5     4     5
+>> b = sqrt(u.^2)+16
+b =
+    19    16    19
+>> all(isfinite(b))
+ans =
+  logical
+   1
+
+【3.5.3　核对三个已知位置】
+>> u = [-3 0 3];
+>> c = sqrt(3.*abs(u)+16)
+c =
+     5     4     5
+>> c == d
+ans =
+  1×3 logical 数组
+   1   1   1
+
+【3.5.3　另选一个位置】
+>> u = 6;
+>> d = sqrt(u.^2+16)
+d =
+    7.2111
+>> c = sqrt(3.*abs(u)+16)
+c =
+    5.8310
+>> c < abs(u)
+ans =
+  logical
+   1
+
+【3.5.4　行向量上的旧功率】
+>> p_W = [2 4 8];
+>> v = [2 3 4];
+>> p_W = v^2/2
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+
+【3.5.4　旧功率和本次功率】
+>> p_W
+p_W =
+     2     4     8
+>> p_W = v.^2/2
+p_W =
+    2.0000    4.5000    8.0000
+
+【3.5.4　两通道的差与和】
+>> left = [0 2 4 1];
+>> right = [0 2 0 3];
+>> total = left + right
+total =
+     0     4     4     4
+>> r = (left-right)./total
+r =
+       NaN         0    1.0000   -0.5000
+>> ok = isfinite(r)
+ok =
+  1×4 logical 数组
+   0   1   1   1
+
+【3.5.4　交换两路再算一次】
+>> swapped = (right-left)./total
+swapped =
+       NaN         0   -1.0000    0.5000
+
+【3.5.4　按规程保留逐笔和整批结果】
+>> pass = (total > 0) & ok
+pass =
+  1×4 logical 数组
+   0   1   1   1
+>> accepted = all(pass)
+accepted =
+  logical
+   0
+
+【判断结果练习　从头复算】
+>> diagnosis_checks
+
+【练习 1　同一个电阻的三次功率】
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+p_W =
+     2     4     8
+p_W =
+    2.0000    4.5000    8.0000
+
+【练习 2　保留两路读数的原始次序】
+total =
+     0     4     4     4
+r =
+       NaN         0    1.0000   -0.5000
+ok =
+  1×4 logical 数组
+   0   1   1   1
+
+【复验　交换左右通道】
+swapped =
+       NaN         0   -1.0000    0.5000
+DIAGNOSIS_CHECKS_OK
+
+【3.6.1　保存一次结果】
+>> x = 10
+x =
+    10
+>> class(x)
+ans =
+    'double'
+>> saved = 2*x+1
+saved =
+    21
+>> class(saved)
+ans =
+    'double'
+
+【3.6.1　创建规则并调用】
+>> f = @(x) 2.*x+1;
+>> class(f)
+ans =
+    'function_handle'
+>> [x saved]
+ans =
+    10    21
+>> value = f(3)
+value =
+     7
+>> [x saved value]
+ans =
+    10    21     7
+
+【3.6.1　保留句柄和调用结果】
+>> g = f;
+>> y = f(1+2);
+>> class(g)
+ans =
+    'function_handle'
+>> class(y)
+ans =
+    'double'
+>> [g(4) y saved]
+ans =
+     9     7    21
+
+【3.6.1　使用已有函数】
+>> root = @sqrt;
+>> a = sqrt(9);
+>> class(root)
+ans =
+    'function_handle'
+>> class(a)
+ans =
+    'double'
+>> [root(9) root(16) a]
+ans =
+     3     4     3
+
+【3.6.1　同样的圆括号】
+>> root(1)
+ans =
+     1
+>> a(1)
+ans =
+     3
+>> root(4)
+ans =
+     2
+
+【3.6.1　把数值误当成函数】
+>> a(4)
+索引超过数组元素的数量。索引不能超过 1。
+
+【3.6.2　形参改名】
+>> x = 10;
+>> f = @(x) 2.*x+1;
+>> g = @(p) 2.*p+1;
+>> [f(3) g(3) f(x) x]
+ans =
+     7     7    21    10
+
+【3.6.2　把三个码排成一个输入】
+>> codes = [1 2 3];
+>> y = f(codes)
+y =
+     3     5     7
+>> size(y)
+ans =
+     1     3
+
+【3.6.2　误传三个参数】
+>> f(1,2,3)
+输入参量太多。
+
+【3.6.2　一行与一列都是单个输入】
+>> f([1 2 3])
+ans =
+     3     5     7
+>> col = f([1; 2; 3])
+col =
+     3
+     5
+     7
+>> size(col)
+ans =
+     3     1
+
+【3.6.2　单点平方】
+>> sq = @(u) u^2;
+>> sq(3)
+ans =
+     9
+
+【3.6.2　只换成三个点】
+>> sq([0 3 6])
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+
+【3.6.2　改正函数体】
+>> sq = @(u) u.^2;
+>> sq([0 3 6])
+ans =
+     0     9    36
+>> sq(3)
+ans =
+     9
+
+【3.6.3　验证标定方向】
+>> offset = @(x) (3.*x-3)./2;
+>> offset(3)
+ans =
+     3
+>> offset([0 1 2])
+ans =
+   -1.5000         0    1.5000
+
+【3.6.3　把标定结果送进距离公式】
+>> distanceAt = @(x,h) sqrt(offset(x).^2+h.^2);
+>> u = offset(3)
+u =
+     3
+>> d = distanceAt(3,4)
+d =
+     5
+>> distanceAt(3,0)
+ans =
+     3
+
+【3.6.3　让每个原码沿用同一高度】
+>> codes = [1 3 5];
+>> offset(codes)
+ans =
+     0     3     6
+>> distanceAt(codes,4)
+ans =
+    4.0000    5.0000    7.2111
+>> distanceAt([0 1 2],4)
+ans =
+    4.2720    4.0000    4.2720
+
+【3.6.3　原码和高度交换位置】
+>> distanceAt(3,4)
+ans =
+     5
+>> offset(4)
+ans =
+    4.5000
+>> distanceAt(4,3)
+ans =
+    5.4083
+
+【3.6.4　创建时固定普通数值】
+>> height = 4;
+>> fixed = @(u) sqrt(u.^2+height.^2);
+>> fixed(3)
+ans =
+     5
+>> height = 0;
+>> [height fixed(3)]
+ans =
+     0     5
+
+【3.6.4　保留旧句柄再创建】
+>> prior = fixed;
+>> fixed = @(u) sqrt(u.^2+height.^2);
+>> [prior(3) fixed(3)]
+ans =
+     5     3
+
+【3.6.4　调用时给定高度】
+>> byHeight = @(u,h) sqrt(u.^2+h.^2);
+>> [byHeight(3,4) byHeight(3,0)]
+ans =
+     5     3
+
+【3.6.4　换标定前先比较两种接口】
+>> offset = @(x) (3.*x-3)./2;
+>> distanceAt = @(x,h) sqrt(offset(x).^2+h.^2);
+>> distanceWith = @(rule,x,h) sqrt(rule(x).^2+h.^2);
+>> offset(3)
+ans =
+     3
+>> distanceAt(3,4)
+ans =
+     5
+>> distanceWith(offset,3,4)
+ans =
+     5
+
+【3.6.4　只改工作区的标定句柄】
+>> offset = @(x) 2.*(x-1);
+>> offset(3)
+ans =
+     4
+>> distanceAt(3,4)
+ans =
+     5
+>> distanceWith(offset,3,4)
+ans =
+    5.6569
+
+【3.6.4　用新标定重新创建外层函数】
+>> distanceAt = @(x,h) sqrt(offset(x).^2+h.^2);
+>> distanceAt(3,4)
+ans =
+    5.6569
+>> distanceWith(offset,3,4)
+ans =
+    5.6569
+
+【3.6.5　先改增益再重建规则】
+>> gain = 2;
+>> meter = @(n) gain.*n+1;
+>> keep = meter;
+>> first = meter(3);
+>> gain = 4;
+>> before = meter(3)
+before =
+     7
+>> meter = @(n) gain.*n+1;
+>> after = meter(3)
+after =
+    13
+>> [first keep(3) after]
+ans =
+     7     7    13
+
+【3.6.5　换一个能辨别增益的码】
+>> [keep(0) meter(0)]
+ans =
+     1     1
+>> [keep(1) meter(1)]
+ans =
+     3     5
+
+【3.6.5　同一负载换两套标定】
+>> codes = [0 2 6];
+>> readA = @(n) 5.*(n-2);
+>> readB = @(n) 10.*(n-2);
+>> powerAt = @(readV,n,R) readV(n).^2./R;
+>> v_mV = readA(codes)
+v_mV =
+   -10     0    20
+>> pA_uW = powerAt(readA,codes,10)
+pA_uW =
+    10     0    40
+>> pB_uW = powerAt(readB,codes,10)
+pB_uW =
+    40     0   160
+
+【3.6.5　只把电阻换成原来的两倍】
+>> pHalf_uW = powerAt(readA,codes,20)
+pHalf_uW =
+     5     0    20
+>> size(pHalf_uW)
+ans =
+     1     3
+
+【函数句柄练习　从头复算】
+>> handle_checks
+
+【练习 1　修改增益】
+before =
+     7
+after =
+    13
+ans =
+     7     7    13
+
+【练习 2　由电压求功率】
+v_mV =
+   -10     0    20
+pA_uW =
+    10     0    40
+pB_uW =
+    40     0   160
+
+【复验　只改变电阻】
+pHalf_uW =
+     5     0    20
+HANDLE_CHECKS_OK
+
+【3.7.2　从四个输入求出电容电压】
+>> V = 3.3;
+>> R = 1e3;
+>> C = 10e-6;
+>> t = 10e-3;
+>> tau = R*C
+tau =
+    0.0100
+>> z = -t/tau
+z =
+    -1
+>> left = exp(z)
+left =
+    0.3679
+>> v = V*(1-left)
+v =
+    2.0860
+
+【3.7.2　剩余比例与剩余电压】
+>> gap = V*left
+gap =
+    1.2140
+>> total = v+gap
+total =
+    3.3000
+>> vRounded = V*(1-0.3679)
+vRounded =
+    2.0859
+>> difference = v-vRounded
+difference =
+   6.7844e-05
+
+【3.7.3　两种分组都通过起点】
+>> V = 3.3;
+>> R = 1e3;
+>> C = 10e-6;
+>> t = 0;
+>> vCheck = V*(1-exp(-t/(R*C)))
+vCheck =
+     0
+>> vBad = V*(1-exp(-t/R*C))
+vBad =
+     0
+
+【3.7.3　在一个时间常数处拆开指数】
+>> t = 10e-3;
+>> z = -t/(R*C)
+z =
+    -1
+>> zBad = -t/R*C
+zBad =
+  -1.0000e-10
+>> vCheck = V*(1-exp(z))
+vCheck =
+    2.0860
+>> vBad = V*(1-exp(zBad))
+vBad =
+   3.3000e-10
+
+【3.7.3　横坐标数值相同而单位不同】
+>> tau = R*C;
+>> t_ms = 10;
+>> zWrong = -t_ms/tau
+zWrong =
+       -1000
+>> asSeconds = V*(1-exp(zWrong))
+asSeconds =
+    3.3000
+>> t = t_ms*1e-3;
+>> zRight = -t/tau
+zRight =
+    -1
+>> asMillis = V*(1-exp(zRight))
+asMillis =
+    2.0860
+
+【3.7.3　显示到四位与实际算到零】
+>> remainder = exp(zWrong)
+remainder =
+     0
+>> remainder == 0
+ans =
+  logical
+   1
+>> near = V*(1-exp(-12))
+near =
+    3.3000
+>> near == V
+ans =
+  logical
+   0
+>> V-near
+ans =
+   2.0276e-05
+
+【3.7.4　按顺序计算三个时刻】
+>> V = 3.3;
+>> tau = 10e-3;
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> times = [0 10 20]*1e-3;
+>> ratios = times./tau
+ratios =
+     0     1     2
+>> values = voltage(times)
+values =
+         0    2.0860    2.8534
+>> shape = size(values)
+shape =
+     1     3
+
+【3.7.4　把同一组时刻排成一列】
+>> column = [0;10;20]*1e-3;
+>> columnV = voltage(column)
+columnV =
+         0
+    2.0860
+    2.8534
+>> size(columnV)
+ans =
+     3     1
+
+【3.7.4　每隔十毫秒还剩多少压差】
+>> gaps = V-values
+gaps =
+    3.3000    1.2140    0.4466
+>> factor = exp(-1)
+factor =
+    0.3679
+>> predicted = gaps.*factor
+predicted =
+    1.2140    0.4466    0.1643
+>> next = V-voltage(times+tau)
+next =
+    1.2140    0.4466    0.1643
+
+【3.7.4　五个时间常数以后还差多少】
+>> tLate = 5*tau
+tLate =
+    0.0500
+>> vLate = voltage(tLate)
+vLate =
+    3.2778
+>> gap_mV = (V-vLate)*1e3
+gap_mV =
+   22.2352
+>> reached = 100*vLate/V
+reached =
+   99.3262
+
+【3.7.5　换电容后保持读数时刻】
+>> V = 3.3;
+>> R = 1e3;
+>> C = 10e-6;
+>> t = 10e-3;
+>> tau = R*C;
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> before = voltage(t)
+before =
+    2.0860
+>> C = 20e-6;
+>> [tau R*C]
+ans =
+    0.0100    0.0200
+>> after = voltage(t)
+after =
+    2.0860
+
+【3.7.5　更新工作区再重建函数】
+>> tau = R*C
+tau =
+    0.0200
+>> oldCurve = voltage(t)
+oldCurve =
+    2.0860
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> newCurve = voltage(t)
+newCurve =
+    1.2984
+>> vLater = voltage(2*t)
+vLater =
+    2.0860
+
+【3.7.5　把时间常数也作为实参】
+>> model = @(s,T) V.*(1-exp(-s./T));
+>> times = [0 10 20]*1e-3;
+>> tau1 = R*10e-6;
+>> tau2 = R*20e-6;
+>> v1 = model(times,tau1)
+v1 =
+         0    2.0860    2.8534
+>> v2 = model(times,tau2)
+v2 =
+         0    1.2984    2.0860
+
+【3.7.6　求连续电压达到门限的时刻】
+>> V = 3.3;
+>> tau = 10e-3;
+>> limit = 2;
+>> fraction = 1-limit/V
+fraction =
+    0.3939
+>> tStar = -tau*log(fraction);
+>> tStar_ms = tStar*1e3
+tStar_ms =
+    9.3156
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> check = voltage(tStar)
+check =
+     2
+
+【3.7.6　核对门限两侧的相邻采样】
+>> ticks_ms = [9 10];
+>> samples = voltage(ticks_ms*1e-3)
+samples =
+    1.9583    2.0860
+>> pass = samples >= limit
+pass =
+  1×2 logical 数组
+   0   1
+
+【3.7.6　换电容后复验采样时刻】
+>> tau = 20e-3;
+>> voltage = @(s) V.*(1-exp(-s./tau));
+>> tStar_ms = -tau*log(1-limit/V)*1e3
+tStar_ms =
+   18.6312
+>> ticks_ms = [18 19];
+>> samples = voltage(ticks_ms*1e-3)
+samples =
+    1.9583    2.0238
+>> pass = samples >= limit
+pass =
+  1×2 logical 数组
+   0   1
+
+【3.7.6　两种元件组合的电压】
+>> V = 3.3;
+>> model = @(s,T) V.*(1-exp(-s./T));
+>> times = [10 20]*1e-3;
+>> tauA = 1e3*20e-6;
+>> tauB = 2e3*10e-6;
+>> [tauA tauB]
+ans =
+    0.0200    0.0200
+>> a = model(times,tauA)
+a =
+    1.2984    2.0860
+>> b = model(times,tauB)
+b =
+    1.2984    2.0860
+
+【3.7.6　增加电阻信息再求电容量】
+>> R_known = 2e3;
+>> C_F = tauB/R_known
+C_F =
+   1.0000e-05
+>> C_uF = C_F*1e6
+C_uF =
+    10
+
+【充电练习　从头复算】
+>> charge_checks
+
+【求连续电压达到门限的时刻】
+fraction =
+    0.3939
+tStar_ms =
+    9.3156
+check =
+     2
+
+【核对门限两侧的相邻采样】
+samples =
+    1.9583    2.0860
+pass =
+  1×2 logical 数组
+   0   1
+
+【换电容后复验采样时刻】
+tStar_ms =
+   18.6312
+samples =
+    1.9583    2.0238
+pass =
+  1×2 logical 数组
+   0   1
+
+【两种元件组合的电压】
+ans =
+    0.0200    0.0200
+a =
+    1.2984    2.0860
+b =
+    1.2984    2.0860
+
+【增加电阻信息再求电容量】
+C_F =
+   1.0000e-05
+C_uF =
+    10
+
+【复验　把采样间隔改成 2 ms】
+samples =
+    1.9583    2.0860
+pass =
+  1×2 logical 数组
+   0   1
+CHARGE_CHECKS_OK
+
+【显示限幅 A1　一个数先后与两个界限比较】
+>> lo = -2;
+>> hi = 4;
+>> u = 6;
+>> low = max(u,lo)
+low =
+     6
+>> shown = min(low,hi)
+shown =
+     4
+
+【显示限幅 A1　换成下限外的数】
+>> u = -3;
+>> low = max(u,lo)
+low =
+    -2
+>> shown = min(low,hi)
+shown =
+    -2
+
+【显示限幅 A1　整行找极值或逐项比较】
+>> u = [-3 -2 0 4 6];
+>> peak = max(u)
+peak =
+     6
+>> bottom = min(u)
+bottom =
+    -3
+>> lowLimited = max(u,lo)
+lowLimited =
+    -2    -2     0     4     6
+>> size(lowLimited)
+ans =
+     1     5
+
+【显示限幅 A1　用一次调用合并两次比较】
+>> shown = min(lowLimited,hi)
+shown =
+    -2    -2     0     4     4
+>> displayPos = @(p) min(max(p,lo),hi);
+>> again = displayPos(u)
+again =
+    -2    -2     0     4     4
+>> size(again)
+ans =
+     1     5
+
+【显示限幅 A2　程序清单 3.4　按列核对定位销读数】
+>> % 码值已经通过协议检查。位移、距离和高度的单位均为 mm。
+>> codes = [1 3 5];
+>> height_mm = 4;
+>> offset = @(x) (3.*x-3)./2;
+>> distanceAt = @(x,h) sqrt(offset(x).^2 + h.^2);
+>> displayPos = @(u) min(max(u,-2),4);
+>> offset_mm = offset(codes);
+>> distance_mm = distanceAt(codes,height_mm);
+>> shown_mm = displayPos(offset_mm);
+>> disp('从上到下依次是码值、水平位移、距离、显示位移。长度单位为 mm。')
+从上到下依次是码值、水平位移、距离、显示位移。长度单位为 mm。
+>> result = [codes; offset_mm; distance_mm; shown_mm]
+result =
+    1.0000    3.0000    5.0000
+         0    3.0000    6.0000
+    4.0000    5.0000    7.2111
+         0    3.0000    4.0000
+
+【显示限幅 A2　显示值参与几何公式】
+>> fromScreen = sqrt(shown_mm.^2 + height_mm.^2)
+fromScreen =
+    4.0000    5.0000    5.6569
+>> fromOffset = distance_mm
+fromOffset =
+    4.0000    5.0000    7.2111
+>> lost_mm = fromOffset-fromScreen
+lost_mm =
+         0         0    1.5542
+
+【显示限幅 A2　屏幕同为四毫米的两次输入】
+>> u = [4 6];
+>> onScreen = displayPos(u)
+onScreen =
+     4     4
+>> above = u > 4
+above =
+  1×2 logical 数组
+   0   1
+>> distance = sqrt(u.^2 + height_mm.^2)
+distance =
+    5.6569    7.2111
+
+【显示限幅 A2　换一块量程更大的显示器】
+>> wide = @(p) min(max(p,-2),8);
+>> fromRaw = wide(offset_mm)
+fromRaw =
+     0     3     6
+>> fromSavedScreen = wide(shown_mm)
+fromSavedScreen =
+     0     3     4
+>> distance_mm
+distance_mm =
+    4.0000    5.0000    7.2111
+
+【显示限幅 A2　端点和越界的判据】
+>> lo = -2;
+>> hi = 4;
+>> u = [-3 -2 0 4 6];
+>> shown = displayPos(u);
+>> touch = (u == lo) | (u == hi)
+touch =
+  1×5 logical 数组
+   0   1   0   1   0
+>> outside = (u < lo) | (u > hi)
+outside =
+  1×5 logical 数组
+   1   0   0   0   1
+>> changed = shown ~= u
+changed =
+  1×5 logical 数组
+   1   0   0   0   1
+>> atEdge = (shown == lo) | (shown == hi)
+atEdge =
+  1×5 logical 数组
+   1   1   0   1   1
+
+【显示限幅 A2　换次序与换界限】
+>> upperFirst = max(min(u,hi),lo)
+upperFirst =
+    -2    -2     0     4     4
+>> wrong = min(max(u,hi),lo)
+wrong =
+    -2    -2    -2    -2    -2
+>> ordered = lo <= hi
+ordered =
+  logical
+   1
+>> reversed = hi <= lo
+reversed =
+  logical
+   0
+
+【显示限幅 A2　两个界限相同】
+>> fixed = min(max(u,1),1)
+fixed =
+     1     1     1     1     1
+>> fixedAgain = max(min(u,1),1)
+fixedAgain =
+     1     1     1     1     1
+
+【显示限幅 A3　越界标志为何漏报】
+>> p = [-1 2 5];
+>> show = @(x) min(max(x,-1),3);
+>> y = show(p)
+y =
+    -1     2     3
+>> late = (y < -1) | (y > 3)
+late =
+  1×3 logical 数组
+   0   0   0
+>> rawFlag = (p < -1) | (p > 3)
+rawFlag =
+  1×3 logical 数组
+   0   0   1
+
+【显示限幅 A3　用端点区分误报和越界】
+>> p = [-1 2 3];
+>> y = show(p)
+y =
+    -1     2     3
+>> byEdge = (y <= -1) | (y >= 3)
+byEdge =
+  1×3 logical 数组
+   1   0   1
+>> rawFlag = (p < -1) | (p > 3)
+rawFlag =
+  1×3 logical 数组
+   0   0   0
+
+【显示限幅 A3　原码换算与独立判断】
+>> code = [0;2;6;8;12];
+>> temp = 5.*code-10
+temp =
+   -10
+     0
+    20
+    30
+    50
+>> alarm = temp > 35
+alarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   1
+>> size(temp)
+ans =
+     5     1
+
+【显示限幅 A3　同一列温度在两档的显示】
+>> showTemp = @(x,L,H) min(max(x,L),H);
+>> narrow = showTemp(temp,0,30)
+narrow =
+     0
+     0
+    20
+    30
+    30
+>> wide = showTemp(temp,-20,60)
+wide =
+   -10
+     0
+    20
+    30
+    50
+>> fromNarrow = showTemp(narrow,-20,60)
+fromNarrow =
+     0
+     0
+    20
+    30
+    30
+
+【显示限幅 A3　显示改写和告警逐项比较】
+>> modified = narrow ~= temp
+modified =
+  5×1 logical 数组
+   1
+   0
+   0
+   0
+   1
+>> wrongAlarm = narrow > 35
+wrongAlarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   0
+>> alarm
+alarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   1
+
+【限幅练习　从头复算】
+>> display_checks
+
+【越界标志为何漏报】
+y =
+    -1     2     3
+late =
+  1×3 logical 数组
+   0   0   0
+rawFlag =
+  1×3 logical 数组
+   0   0   1
+
+【用端点区分误报和越界】
+y =
+    -1     2     3
+byEdge =
+  1×3 logical 数组
+   1   0   1
+rawFlag =
+  1×3 logical 数组
+   0   0   0
+
+【原码换算与独立判断】
+temp =
+   -10
+     0
+    20
+    30
+    50
+alarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   1
+ans =
+     5     1
+
+【同一列温度在两档的显示】
+narrow =
+     0
+     0
+    20
+    30
+    30
+wide =
+   -10
+     0
+    20
+    30
+    50
+fromNarrow =
+     0
+     0
+    20
+    30
+    30
+
+【显示改写和告警逐项比较】
+modified =
+  5×1 logical 数组
+   1
+   0
+   0
+   0
+   1
+wrongAlarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   0
+alarm =
+  5×1 logical 数组
+   0
+   0
+   0
+   0
+   1
+
+【复验　把最后一个码值从 12 换成 9】
+ans =
+   -10     0   -10     0
+     0     0     0     0
+    20    20    20     0
+    30    30    30     0
+    35    30    35     0
+DISPLAY_CHECKS_OK
+
+【电压与分贝 B1　程序清单 3.5　比较两次电压和功率】
+>> % 两个电压都是有效值。电阻用欧姆，功率用瓦。
+>> V1_mV = 200;
+>> V1 = V1_mV*1e-3;
+>> V2 = 0.4;
+>> R = 100;
+>> P1 = V1^2/R;
+>> P2 = V2^2/R;
+>> ratio = V2/V1
+ratio =
+     2
+>> powerRatio = P2/P1
+powerRatio =
+     4
+>> fromVoltage_dB = 20*log10(ratio)
+fromVoltage_dB =
+    6.0206
+>> fromPower_dB = 10*log10(powerRatio)
+fromPower_dB =
+    6.0206
+
+【电压与分贝 B1　两个实参各自经过常用对数】
+>> power_mW = [P1 P2]*1e3
+power_mW =
+    0.4000    1.6000
+>> voltageLog = log10(ratio)
+voltageLog =
+    0.3010
+>> powerLog = log10(powerRatio)
+powerLog =
+    0.6021
+>> [20*voltageLog 10*powerLog]
+ans =
+    6.0206    6.0206
+
+【电压与分贝 B1　未统一毫伏和伏特】
+>> mixed = V2/V1_mV
+mixed =
+    0.0020
+>> wrong_dB = 20*log10(mixed)
+wrong_dB =
+  -53.9794
+>> correct_dB = 20*log10(V2/V1)
+correct_dB =
+    6.0206
+>> gap_dB = correct_dB-wrong_dB
+gap_dB =
+    60
+
+【电压与分贝 B1　换底和系数的两个错误】
+>> r = 2;
+>> usingLog = 20*log(r)
+usingLog =
+   13.8629
+>> usingTen = 10*log10(r)
+usingTen =
+    3.0103
+>> usingTwenty = 20*log10(r)
+usingTwenty =
+    6.0206
+>> [log10(10) log(10)]
+ans =
+    1.0000    2.3026
+
+【电压与分贝 B2　先把第二只电阻换成四百欧姆】
+>> V1 = 0.2;
+>> V2 = 0.4;
+>> R1 = 100;
+>> R2 = 400;
+>> P1 = V1^2/R1;
+>> P2 = V2^2/R2;
+>> [P1 P2]*1e3
+ans =
+    0.4000    0.4000
+>> vDiff_dB = 20*log10(V2/V1)
+vDiff_dB =
+    6.0206
+>> pDiff_dB = 10*log10(P2/P1)
+pDiff_dB =
+     0
+
+【电压与分贝 B2　一个电压对应四个负载】
+>> R2 = [100 200 400 800];
+>> P2 = (V2^2)./R2;
+>> power_mW = P2*1e3
+power_mW =
+    1.6000    0.8000    0.4000    0.2000
+>> powerRatio = P2./P1
+powerRatio =
+    4.0000    2.0000    1.0000    0.5000
+>> pDiff_dB = 10*log10(powerRatio)
+pDiff_dB =
+    6.0206    3.0103         0   -3.0103
+>> size(pDiff_dB)
+ans =
+     1     4
+
+【电压与分贝 B2　核对电阻比的方向】
+>> correction = 10*log10(R1./R2)
+correction =
+         0   -3.0103   -6.0206   -9.0309
+>> check = vDiff_dB+correction
+check =
+    6.0206    3.0103         0   -3.0103
+>> wrongWay = vDiff_dB+10*log10(R2./R1)
+wrongWay =
+    6.0206    9.0309   12.0412   15.0515
+
+【电压与分贝 B3　用两种系数反算】
+>> V1 = 0.2;
+>> gain_dB = 20*log10(0.4/V1);
+>> ratioAgain = 10^(gain_dB/20)
+ratioAgain =
+     2
+>> V2 = V1*ratioAgain
+V2 =
+    0.4000
+>> change_V = V2-V1
+change_V =
+    0.2000
+>> powerRatio = 10^(gain_dB/10)
+powerRatio =
+     4
+
+【电压与分贝 B3　指数的右括号放在哪里】
+>> level = 20;
+>> exponent = level/20
+exponent =
+     1
+>> right = 10^(level/20)
+right =
+    10
+>> wrong = 10^level/20
+wrong =
+   5.0000e+18
+
+【电压与分贝 B3　只拿到两位小数时】
+>> fullV = V1*10^(gain_dB/20)
+fullV =
+    0.4000
+>> fromDisplay = V1*10^(6.02/20)
+fromDisplay =
+    0.4000
+>> error_uV = (fromDisplay-fullV)*1e6
+error_uV =
+  -27.6261
+
+【电压与分贝 B3　反向比较与零输入】
+>> ratio = [2 1 0.5 0];
+>> level_dB = 20*log10(ratio)
+level_dB =
+    6.0206         0   -6.0206      -Inf
+>> finite = isfinite(level_dB)
+finite =
+  1×4 logical 数组
+   1   1   1   0
+>> back = 10.^(level_dB./20)
+back =
+    2.0000    1.0000    0.5000         0
+
+【电压与分贝 B3　四种含零和等值的比较】
+>> first = [1 1 0 0];
+>> second = [1 0 1 0];
+>> r = second./first
+r =
+     1     0   Inf   NaN
+>> D = 20*log10(r)
+D =
+     0  -Inf   Inf   NaN
+>> finite = isfinite(D)
+finite =
+  1×4 logical 数组
+   1   0   0   0
+
+【电压与分贝 B3　以一伏和一毫瓦为参考】
+>> V = 0.4;
+>> R = 100;
+>> P = V^2/R;
+>> level_dBV = 20*log10(V/1)
+level_dBV =
+   -7.9588
+>> level_dBm = 10*log10(P/1e-3)
+level_dBm =
+    2.0412
+>> back_V = 10^(level_dBV/20)
+back_V =
+    0.4000
+>> back_mW = 10^(level_dBm/10)
+back_mW =
+    1.6000
+
+【电压与分贝 B3　已知电压电平和负载时】
+>> V = 10^(level_dBV/20);
+>> R = [100 400];
+>> P_mW = (V^2)./R*1e3
+P_mW =
+    1.6000    0.4000
+>> read_dBm = 10*log10(P_mW)
+read_dBm =
+    2.0412   -3.9794
+>> V_again = sqrt(R.*10.^(read_dBm./10)*1e-3)
+V_again =
+    0.4000    0.4000
+
+【电压与分贝 B3　同一个参考下相减】
+>> V = [0.2 0.4];
+>> R = [100 400];
+>> P = (V.^2)./R;
+>> volts_dBV = 20*log10(V./1)
+volts_dBV =
+  -13.9794   -7.9588
+>> watts_dBm = 10*log10(P./1e-3)
+watts_dBm =
+   -3.9794   -3.9794
+
+【电压与分贝 B4　先用相等电阻检验程序】
+>> V1 = 0.1;
+>> V2 = 0.2;
+>> R1 = 50;
+>> R2 = 50;
+>> reported = 20*log10(V2/V1)
+reported =
+    6.0206
+>> P1 = V1^2/R1;
+>> P2 = V2^2/R2;
+>> actual = 10*log10(P2/P1)
+actual =
+    6.0206
+
+【电压与分贝 B4　改一个电阻后重新求功率】
+>> R2 = 100;
+>> P2 = V2^2/R2;
+>> [P1 P2]*1e3
+ans =
+    0.2000    0.4000
+>> actual = 10*log10(P2/P1)
+actual =
+    3.0103
+>> over_dB = reported-actual
+over_dB =
+    3.0103
+
+【电压与分贝 B4　从功率表的列记录还原电压】
+>> level_dBm = [-10;0;10];
+>> R = 100;
+>> to_mW = @(d) 10.^(d./10);
+>> mW = to_mW(level_dBm)
+mW =
+    0.1000
+    1.0000
+   10.0000
+>> V = sqrt((mW*1e-3).*R)
+V =
+    0.1000
+    0.3162
+    1.0000
+>> size(V)
+ans =
+     3     1
+
+【电压与分贝 B4　独立检查电压电平和功率电平】
+>> dBV = 20*log10(V./1)
+dBV =
+   -20
+   -10
+     0
+>> back_dBm = 10*log10(((V.^2)./R)./1e-3)
+back_dBm =
+  -10.0000
+         0
+   10.0000
+>> within = abs(back_dBm-level_dBm) < 1e-10
+within =
+  3×1 logical 数组
+   1
+   1
+   1
+
+【分贝练习　从头复算】
+>> level_checks
+
+【先用相等电阻检验程序】
+reported =
+    6.0206
+actual =
+    6.0206
+
+【改一个电阻后重新求功率】
+ans =
+    0.2000    0.4000
+actual =
+    3.0103
+over_dB =
+    3.0103
+
+【从功率表的列记录还原电压】
+mW =
+    0.1000
+    1.0000
+   10.0000
+V =
+    0.1000
+    0.3162
+    1.0000
+ans =
+     3     1
+
+【独立检查电压电平和功率电平】
+dBV =
+   -20
+   -10
+     0
+back_dBm =
+  -10.0000
+         0
+   10.0000
+within =
+  3×1 logical 数组
+   1
+   1
+   1
+
+【复验　功率电平不变，电阻从 100 换到 400 欧姆】
+ans =
+    0.1000    0.1000    0.2000    6.0206
+    1.0000    0.3162    0.6325    6.0206
+   10.0000    1.0000    2.0000    6.0206
+LEVEL_CHECKS_OK
+
+【章末 R1　先加还是先平方】
+>> x = [2 4];
+>> inside = x+1
+inside =
+     3     5
+>> a = inside.^2
+a =
+     9    25
+>> squares = x.^2
+squares =
+     4    16
+>> b = squares+1
+b =
+     5    17
+>> [(0+1)^2 0^2+1]
+ans =
+     1     1
+
+【章末 R2　取值位置与平方根】
+>> x = [2 4 8];
+>> k = 2;
+>> r = sqrt(x(k));
+>> [k x(k) r]
+ans =
+     2     4     2
+>> k = 3;
+>> [k x(k) r]
+ans =
+     3     8     2
+>> r = sqrt(x(k));
+>> [k x(k) r]
+ans =
+    3.0000    8.0000    2.8284
+
+【章末 R3　单独执行会报错的一行】
+>> y = [9 9];
+>> x = [0 2];
+>> y = x^2
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+
+【章末 R3　旧值、非有限值和新值】
+>> y
+y =
+     9     9
+>> y = 1./x
+y =
+       Inf    0.5000
+>> isfinite(y)
+ans =
+  1×2 logical 数组
+   0   1
+>> y = x.^2
+y =
+     0     4
+
+【章末 R4　两段连杆的高度】
+>> L = [2;4];
+>> theta = [30 90];
+>> s = sind(theta)
+s =
+    0.5000    1.0000
+>> h = L.*s
+h =
+     1     2
+     2     4
+>> size(h)
+ans =
+     2     2
+
+【章末 R4　让两条记录逐项配对】
+>> L = [2 4];
+>> h = L.*sind(theta)
+h =
+     1     4
+>> size(h)
+ans =
+     1     2
+>> other = L.*sin(theta)
+other =
+   -1.9761    3.5760
+
+【章末 R5　同一电阻下的两个时刻】
+>> C = [10 20]*1e-6;
+>> R = 1000;
+>> tau = R.*C
+tau =
+    0.0100    0.0200
+>> v = @(t) 3.3*(1-exp(-t./tau));
+>> v(0)
+ans =
+     0     0
+>> v(0.010)
+ans =
+    2.0860    1.2984
+
+【章末 R5　时间常数相同的两组参数】
+>> R = [1000 500];
+>> tau = R.*C
+tau =
+    0.0100    0.0100
+>> v = @(t) 3.3*(1-exp(-t./tau));
+>> v(0.010)
+ans =
+    2.0860    2.0860
+
+【第 3 章主线练习　从头复算】
+>> p03_practice
+
+【章末 P1　先求分子和分母】
+top =
+     0     2     3
+bottom =
+     5     1     2
+ratio =
+         0    2.0000    1.5000
+byStep =
+         0    1.4142    1.2247
+
+【章末 P1　把一行换成一列】
+value =
+         0    1.4142    1.2247
+ans =
+     1     3
+ans =
+         0
+    1.4142
+    1.2247
+ans =
+     3     1
+
+【章末 P2　输入毫秒和输入秒】
+ans =
+         0    2.0860    2.8534
+ans =
+    2.0860    3.3000
+ans =
+     0
+
+【章末 P2　更换电容后再算一次】
+tau =
+    0.0200
+ans =
+    1.2984    2.0860
+ans =
+         0    1.2984    2.0860
+
+【章末 P2　同样过了十秒，指数项相同吗】
+z =
+       -1000        -500
+left =
+  1.0e-217 *
+         0    0.7125
+ans =
+  7.1246e-218
+ans =
+  1×2 logical 数组
+   1   0
+ans =
+  1×2 logical 数组
+   1   1
+P03_PRACTICE_OK
+
+【第 3 章选读练习　从头复算】
+>> p03_extra
+
+【章末 P3　到达上限与越过上限】
+shown =
+    -1    -1     0     3     3
+ans =
+  1×5 logical 数组
+   0   0   0   0   1
+ans =
+    7.2111    5.0000
+
+【章末 P3　只换最后一项】
+shown =
+    -1    -1     0     3     2
+ans =
+  1×5 logical 数组
+   0   0   0   0   0
+ans =
+    4.4721    4.4721
+
+【章末 P4　比较原始值与显示值】
+shown =
+    0.2000    0.4000    0.4000
+measured =
+    0.4000    0.4000    1.6000
+inferred =
+    0.4000    0.4000    0.4000
+
+【章末 P4　还原三次功率的相对变化】
+ans =
+         0         0    6.0206
+ans =
+     0     0     0
+ans =
+    0.4000    0.4000
+ans =
+    0.4000    1.6000
+P03_EXTRA_OK
+
+【补充实验　以下按复习用例独立编号，请按标题查找】
+
+【例 3.1，读出乘法、加法和分组】
+>> x = 3; y = 2*x + 1, z = 2*(x + 1)
+y =
+     7
+z =
+     8
+>> a = 8; b = 2; [a+b a-b a*b a/b a\b a^b -a]
+ans =
+   10.0000    6.0000   16.0000    4.0000    0.2500   64.0000   -8.0000
+>> [12/2*3, 12/(2*3), 2^3^2, 2^(3^2), -2^2, (-2)^2]
+ans =
+    18     2    64   512    -4     4
+
+【例 3.2，先分步计算，再嵌套调用】
+>> x = 1; difference = x - 5, magnitude = abs(difference), answer = sqrt(magnitude)
+difference =
+    -4
+magnitude =
+     4
+answer =
+     2
+>> answer = sqrt(abs(x - 5))
+answer =
+     2
+
+【例 3.3，先找分子，再看根号的范围】
+>> x = 3; wrong = 3*x-3/2, u = (3*x-3)/2
+wrong =
+    7.5000
+u =
+     3
+>> inside = u^2 + 16, y = sqrt(inside), outside = sqrt(u^2) + 16
+inside =
+    25
+y =
+     5
+outside =
+    19
+>> x = 0; u = (3*x-3)/2; [u^2, -1.5^2, (-1.5)^2, sqrt(u^2)]
+ans =
+    2.2500   -2.2500    2.2500    1.5000
+
+【例 3.4，同一表达式依次处理三列】
+>> x = [1 2 3]; y = 2.*x + 1, squares = x.^2
+y =
+     3     5     7
+squares =
+     1     4     9
+
+【回到导论，同一底数配四个指数，每步 10 分钟，温度单位 °C】
+>> ratio = 0.5; steps = [0 1 2 3]; remaining = ratio.^steps, predicted_C = 20 + 60.*remaining
+remaining =
+    1.0000    0.5000    0.2500    0.1250
+predicted_C =
+   80.0000   50.0000   35.0000   27.5000
+
+【例 3.5，行向量的平方，先尝试矩阵幂，再按元素算距离，单位 mm】
+>> x = [1 3 5]; u = (3*x-3)/2; y = sqrt(u^2 + 16)
+预期报错  MATLAB:mpower:notScalarAndSquareMatrix
+用于对矩阵求幂的维度不正确。请检查并确保矩阵为方阵并且幂为标量。要单独对矩阵的每个元素进行运算，请使用 POWER (.^)执行按元素求幂。
+>> y
+y =
+     3     5     7
+>> y = sqrt(u.^2 + 16), size(y)
+y =
+    4.0000    5.0000    7.2111
+ans =
+     1     3
+
+【例 3.6，逐项相除和矩阵右除的结果尺寸不同】
+>> reading = [2 4]; gain = [3 2]; scale = [2 4];
+>> scaled = reading .* gain, paired = scaled ./ scale, size(paired)
+scaled =
+     6     8
+paired =
+     3     2
+ans =
+     1     2
+>> oneNumber = scaled / scale, oneNumber * scale
+oneNumber =
+    2.2000
+ans =
+    4.4000    8.8000
+
+【例 3.7，30° 时的竖直位移，误用弧度与按度计算，单位 mm】
+>> [6*sin(30) 6*sind(30) 6*sin(deg2rad(30))]
+ans =
+   -5.9282    3.0000    3.0000
+>> dx = -3; dy = 4; [atand(dy/dx) atan2d(dy,dx) atan2d(-dy,-dx)]
+ans =
+  -53.1301  126.8699  -53.1301
+
+【例 3.8，分步求指数和偏差，单位 ms 和 mV】
+>> t_ms = [0 2 4]; tau_ms = 2; E0_mV = 100;
+>> -t_ms ./ tau_ms, exp(-t_ms ./ tau_ms), E_mV = E0_mV .* exp(-t_ms ./ tau_ms)
+ans =
+     0    -1    -2
+ans =
+    1.0000    0.3679    0.1353
+E_mV =
+  100.0000   36.7879   13.5335
+
+【衰减到 10 mV 的等待时间，单位 ms，再代回原式】
+>> wait_ms = -2*log(10/100), back_mV = 100*exp(-wait_ms/2)
+wait_ms =
+    4.6052
+back_mV =
+   10.0000
+
+【例 3.9，同阻值下从电压比和功率比求增益】
+>> ratio = 0.4/0.2; fromVoltage_dB = 20*log10(ratio), fromPower_dB = 10*log10(ratio^2)
+fromVoltage_dB =
+    6.0206
+fromPower_dB =
+    6.0206
+>> ratioAgain = 10^(fromVoltage_dB/20)
+ratioAgain =
+     2
+
+【例 3.10，函数定义、调用和同名变量】
+>> f = @(x) 2.*x + 1; f(3), f([1 2 3])
+ans =
+     7
+ans =
+     3     5     7
+>> x = 10; saved = 2*x + 1; value = f(3); [x saved value]
+ans =
+    10    21     7
+
+【例 3.11，重建匿名函数前后】
+>> k = 2; f = @(x) k*x; k = 3; f(4)
+ans =
+     8
+>> f = @(x) k*x; f(4)
+ans =
+    12
+
+【例 3.12，两次比较得到指示范围内的值】
+>> u_mm = [-3 -2 0 4 6]; displayPos = @(u) min(max(u,-2),4);
+>> lowLimited = max(u_mm,-2), shown_mm = displayPos(u_mm)
+lowLimited =
+    -2    -2     0     4     6
+shown_mm =
+    -2    -2     0     4     4
+
+【三种码值的位移、距离和显示值，单位 mm】
+>> position_demo
+从上到下依次是码值、水平位移、距离、显示位移。长度单位为 mm。
+result =
+    1.0000    3.0000    5.0000
+         0    3.0000    6.0000
+    4.0000    5.0000    7.2111
+         0    3.0000    4.0000
+
+【改变高度，比较已保存的高度与新传入的高度】
+>> h_mm = 4; distance = @(x) sqrt(offset(x).^2 + h_mm.^2);
+>> h_mm = 0; [distance(3) distanceAt(3,h_mm)]
+ans =
+     5     3
+>> h_mm = 4; distance = @(x) sqrt(offset(x).^2 + h_mm.^2); distance(5)
+ans =
+    7.2111
+>> limited_mm = sqrt(displayPos(offset(5)).^2 + h_mm.^2)
+limited_mm =
+    5.6569
+
+【换一张标定单，核对先后次序、输入尺寸和单位】
+>> x = [2 4]; (x+1).^2, x.^2 + 1
+ans =
+     9    25
+ans =
+     5    17
+>> x = [-1 0 1]; f = @(x) 2.*x+1; g = @(x) 2.*(x+1); [f(x); g(x)]
+ans =
+    -1     1     3
+     0     2     4
+>> convert = @(x) (2.*x-4)./(x+1); u = convert([0 2 5]), size(u)
+u =
+    -4     0     1
+ans =
+     1     3
+>> t_ms = -5*log(40/80), check_mV = 80*exp(-t_ms/5), gain_dB = 20*log10(0.5/1)
+t_ms =
+    3.4657
+check_mV =
+    40
+gain_dB =
+   -6.0206
+
+【延伸阅读，左上角的 7 和 1 来自两种算法】
+>> A = [1 2; 3 4]; A^2, A.^2
+ans =
+     7    10
+    15    22
+ans =
+     1     4
+     9    16

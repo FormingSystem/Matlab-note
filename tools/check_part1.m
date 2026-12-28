@@ -6,31 +6,33 @@ function check_part1(mode)
         mode (1,1) string {mustBeMember(mode,["check","write-logs"])} = "check"
     end
     root = fullfile(fileparts(fileparts(mfilename('fullpath'))),'Part01');
+    labs = fullfile(fileparts(root),'review','first_edition');
     original = pwd;
     hidden = get(groot,'defaultFigureVisible');
     restoreDir = onCleanup(@() cd(original)); %#ok<NASGU>
     restoreFigures = onCleanup(@() set(groot,'defaultFigureVisible',hidden)); %#ok<NASGU>
     set(groot,'defaultFigureVisible','off')
 
-    % 每份摘录在自己的函数工作区运行，只收集本次命令的输出。
+    % 第一列指向实验目录。复习实验的脚本编号沿用第一版，和现行章号独立。
     cases = {
-        '00_intro',        'cooling_log.txt',  @cooling_check,    '导论　温差与降温预测',    'COOLING_OK'
-        '01_desktop',      'run_log.txt',      @desktop_check,    'P01　命令窗口与脚本',    'P01_OK'
-        '02_statements',   'run_log.txt',      @type_check,       '第 2 章　语句、数据与逻辑判断',  'P02_OK'
-        '03_formulas',     'run_log.txt',      @expression_check, 'P03　数学表达式',        'P03_OK'
-        '04_arrays',       'run_log.txt',      @array_check,      'P04　数组、矩阵与索引',  'P04_OK'
-        '05_programming',  'run_log.txt',      @program_check,    'P05　程序设计与调试',    'P05_OK'
-        '06_graphics',     'run_log.txt',      @graphics_check,   'P06　二维绘图与三维曲面','P06_OK'
-        '07_data',         'run_log.txt',      @data_check,       'P07　数据文件的读写与处理','P07_OK'
-        'M_alarm',        'handoff_log.txt',  @handoff_check,    '综合练习　三份记录的首报','HANDOFF_OK'
+        fullfile(root,'00_intro'),        'cooling_log.txt',  @cooling_check,    '导论　温差与降温预测',    'COOLING_OK'
+        fullfile(root,'01_desktop'),      'run_log.txt',      @desktop_check,    'P01　命令窗口与脚本',    'P01_OK'
+        fullfile(labs,'variables'),   'run_log.txt',      @type_check,       '复习　语句、数据与逻辑判断',  'P02_OK'
+        fullfile(labs,'expressions'),     'run_log.txt',      @expression_check, '复习　数学表达式',        'P03_OK'
+        fullfile(labs,'arrays'),       'run_log.txt',      @array_check,      '复习　数组、矩阵与索引',  'P04_OK'
+        fullfile(labs,'programming'),  'run_log.txt',      @program_check,    '复习　程序设计与调试',    'P05_OK'
+        fullfile(labs,'graphics'),     'run_log.txt',      @graphics_check,   '复习　二维绘图与三维曲面','P06_OK'
+        fullfile(labs,'data'),         'run_log.txt',      @data_check,       '复习　数据文件的读写与处理','P07_OK'
+        fullfile(root,'M_alarm'),        'handoff_log.txt',  @handoff_check,    '综合练习　三份记录的首报','HANDOFF_OK'
     };
     firstLog = first_reading_check(root);
     disp('FIRST_READING_OK')
     logs = cell(size(cases,1),1);
     for k = 1:numel(logs)
         runCase = cases{k,3};
-        body = evalc('runCase(root)');
-        assert(~contains(body,{root,tempdir},'IgnoreCase',true),'请先移除日志中的本机路径')
+        caseRoot = fileparts(cases{k,1});
+        body = evalc('runCase(caseRoot)');
+        assert(~contains(body,{fileparts(root),tempdir},'IgnoreCase',true),'请先移除日志中的本机路径')
         % R2026b 的 table 可能带有单独一行的操作链接。先去掉按钮，保留数据。
         body = regexprep(body, ...
             '(?m)^\t<a href="matlab:matlab\.internal\.math\.edMsgPublish\([^"\r\n]*\)">使用 Copilot 获取洞察</a>\r?\n','');
@@ -43,10 +45,10 @@ function check_part1(mode)
             cases{k,4},version('-release'),computer('arch'),strtrim(body));
         disp(cases{k,5})
     end
-    % 本篇各章入口再在独立函数工作区执行一次，保留脚本原样回显。
+    % 各实验入口再在独立函数工作区执行一次，保留脚本原样回显。
     labLogs = cell(8,1);
     for k = 1:8
-        cd(fullfile(root,cases{k+1,1},'examples'))
+        cd(fullfile(cases{k+1,1},'examples'))
         script = sprintf('p%02d_lab',k);
         body = run_lab(script);
         assert(~contains(body,{fileparts(root),tempdir},'IgnoreCase',true), ...
@@ -193,15 +195,15 @@ function check_part1(mode)
     sequenceLog = run_lab(fullfile(root,'07_functions','examples','check_function_sequence.m'));
     assert(contains(sequenceLog,'FUNCTION_SEQUENCE_OK scripts=7 sections=219'))
     disp('FUNCTION_SEQUENCE_OK scripts=7 sections=219')
-    frameLog = run_lab(fullfile(root,'02_statements','examples','test_flags.m'));
+    frameLog = run_lab(fullfile(labs,'variables','examples','test_flags.m'));
     assert(contains(frameLog,'LOGIC27_OK'))
-    layoutLog = run_lab(fullfile(root,'04_arrays','examples','check_layout.m'));
+    layoutLog = run_lab(fullfile(labs,'arrays','examples','check_layout.m'));
     assert(contains(layoutLog,'LAYOUT44_OK'))
-    operatorLog = run_lab(fullfile(root,'04_arrays','examples','check_operators.m'));
+    operatorLog = run_lab(fullfile(labs,'arrays','examples','check_operators.m'));
     assert(contains(operatorLog,'OPERATORS45_OK'))
-    statsLog = run_lab(fullfile(root,'04_arrays','examples','check_stats.m'));
+    statsLog = run_lab(fullfile(labs,'arrays','examples','check_stats.m'));
     assert(contains(statsLog,'STATS46_OK'))
-    endLog = run_lab(fullfile(root,'04_arrays','examples','check_chapter4.m'));
+    endLog = run_lab(fullfile(labs,'arrays','examples','check_chapter4.m'));
     assert(contains(endLog,'CHAPTER4_OK'))
     reviewLog = evalc('review_logic');
     assert(~contains([valuesLog relationsLog truthLog evaluationLog groupingLog reductionLog ...
@@ -301,20 +303,20 @@ function check_part1(mode)
             clean_log('7.7　输入检查与最小复现',guardLog))
         write_log(fullfile(root,'07_functions','assets','function_review_log.txt'), ...
             clean_log('第 7 章　复习与编程练习',reviewFunctionLog))
-        write_log(fullfile(root,'02_statements','assets','frame_flags.txt'), ...
+        write_log(fullfile(labs,'variables','assets','frame_flags.txt'), ...
             clean_log('2.7　逐项逻辑与整组判断',frameLog))
-        write_log(fullfile(root,'04_arrays','assets','layout_log.txt'), ...
+        write_log(fullfile(labs,'arrays','assets','layout_log.txt'), ...
             clean_log('4.4　拼接与重排',layoutLog))
-        write_log(fullfile(root,'04_arrays','assets','operators_log.txt'), ...
+        write_log(fullfile(labs,'arrays','assets','operators_log.txt'), ...
             clean_log('4.5　兼容尺寸与矩阵运算',operatorLog))
-        write_log(fullfile(root,'04_arrays','assets','stats_log.txt'), ...
+        write_log(fullfile(labs,'arrays','assets','stats_log.txt'), ...
             clean_log('4.6　按维统计',statsLog))
-        write_log(fullfile(root,'04_arrays','assets','chapter4_log.txt'), ...
+        write_log(fullfile(labs,'arrays','assets','chapter4_log.txt'), ...
             clean_log('第 4 章　章末小结与练习',endLog))
         write_log(fullfile(fileparts(root),'review','logic_cases','run_log.txt'), ...
             clean_log('复习　报警、逐项判断与短路求值',reviewLog))
         for k = 1:numel(logs)
-            folder = fullfile(root,cases{k,1},'assets');
+            folder = fullfile(cases{k,1},'assets');
             if ~isfolder(folder)
                 mkdir(folder)
             end
@@ -322,7 +324,7 @@ function check_part1(mode)
             write_log(filename,logs{k})
         end
         for k = 1:8
-            filename = fullfile(root,cases{k+1,1},'examples',sprintf('p%02d_lab.txt',k));
+            filename = fullfile(cases{k+1,1},'examples',sprintf('p%02d_lab.txt',k));
             write_log(filename,labLogs{k})
         end
         write_log(fullfile(root,'00_intro','assets','first_reading.txt'),firstLog)
@@ -867,7 +869,7 @@ end
 function assignment_check(root)
     previous = pwd;
     restore = onCleanup(@() cd(previous)); %#ok<NASGU>
-    cd(fullfile(root,'02_statements','examples'))
+    cd(fullfile(root,'variables','examples'))
     disp('【2.1.1　第一次运行电子尺脚本】')
     disp('>> ruler_step')
     ruler_step
@@ -1156,7 +1158,7 @@ function calls_check(root)
 
     disp('【2.3.2　运行电子尺脚本，检查距离的尺寸和类型】')
     disp('>> ruler_call')
-    run(fullfile(root,'02_statements','examples','ruler_call.m'))
+    run(fullfile(root,'variables','examples','ruler_call.m'))
     assert(x == 0 && u == -1.5 && distance == 1.5)
     assert(isequal(dims,[1 1]) && strcmp(kind,'double'))
     disp('【2.3.2　把距离另存，再观察 ans】')
@@ -1314,7 +1316,7 @@ function precision_check(root)
 
     disp('【2.4.1　运行 inspect_code，比较两条换算路线，单位 mm】')
     disp('>> inspect_code')
-    run(fullfile(root,'02_statements','examples','inspect_code.m'))
+    run(fullfile(root,'variables','examples','inspect_code.m'))
     assert(isa(raw,'int16') && raw == 2 && isa(x,'double') && x == 2)
     assert(isa(late,'double') && late == 2 && isa(travel,'double') && travel == 1.5)
 
@@ -1770,7 +1772,7 @@ function logic_check(root)
     notFault = code ~= -1
     assert(~atZero && ~notFault && code == -1)
 
-    lampScript = fullfile(root,'02_statements','examples','lamp_once.m');
+    lampScript = fullfile(root,'variables','examples','lamp_once.m');
     disp('【2.5.4　达到门限】')
     disp('>> temp = 80;')
     temp = 80;
@@ -2508,7 +2510,7 @@ function packet_action_check(root)
     retry = isempty(v) || (v(1) < 3)
     assert(~retry)
 
-    packetScript = fullfile(root,'02_statements','examples','packet_action.m');
+    packetScript = fullfile(root,'variables','examples','packet_action.m');
     blocked = []; accept = [];
     disp('【2.6.7　编程　未使能时禁止采样】')
     disp('>> enabled = false; ready = true;')
@@ -3309,7 +3311,7 @@ function type_check(root)
     archive_check
     chapter_end_check
     % 独立运行章末解答，课内复算脚本不会提前显示练习结果。
-    practice = run_lab(fullfile(root,'02_statements','examples','p02_practice.m'));
+    practice = run_lab(fullfile(root,'variables','examples','p02_practice.m'));
     assert(contains(practice,'P02_PRACTICE_OK'))
     disp('【章末编程练习　从头运行三题】')
     disp('>> p02_practice')
@@ -5690,58 +5692,58 @@ function chapter_three_end_check
 end
 
 function expression_check(root)
-    cd(fullfile(root,'03_formulas','examples'))
+    cd(fullfile(root,'expressions','examples'))
     pin_distance_check
-    practice = run_lab(fullfile(root,'03_formulas','examples','pin_distance.m'));
+    practice = run_lab(fullfile(root,'expressions','examples','pin_distance.m'));
     assert(contains(practice,'PIN_DISTANCE_OK'))
     disp('【定位销练习　从头复算】')
     disp('>> pin_distance')
     disp(practice)
 
     builtin_function_check
-    practice = run_lab(fullfile(root,'03_formulas','examples','function_checks.m'));
+    practice = run_lab(fullfile(root,'expressions','examples','function_checks.m'));
     assert(contains(practice,'FUNCTION_CHECKS_OK'))
     disp('【内置函数练习　从头复算】')
     disp('>> function_checks')
     disp(practice)
 
     vector_formula_check
-    practice = run_lab(fullfile(root,'03_formulas','examples','vector_checks.m'));
+    practice = run_lab(fullfile(root,'expressions','examples','vector_checks.m'));
     assert(contains(practice,'VECTOR_CHECKS_OK'))
     disp('【向量化练习　从头复算】')
     disp('>> vector_checks')
     disp(practice)
 
     diagnosis_check
-    practice = run_lab(fullfile(root,'03_formulas','examples','diagnosis_checks.m'));
+    practice = run_lab(fullfile(root,'expressions','examples','diagnosis_checks.m'));
     assert(contains(practice,'DIAGNOSIS_CHECKS_OK'))
     disp('【判断结果练习　从头复算】')
     disp('>> diagnosis_checks')
     disp(practice)
 
     handle_formula_check
-    practice = run_lab(fullfile(root,'03_formulas','examples','handle_checks.m'));
+    practice = run_lab(fullfile(root,'expressions','examples','handle_checks.m'));
     assert(contains(practice,'HANDLE_CHECKS_OK'))
     disp('【函数句柄练习　从头复算】')
     disp('>> handle_checks')
     disp(practice)
 
     charge_formula_check
-    practice = run_lab(fullfile(root,'03_formulas','examples','charge_checks.m'));
+    practice = run_lab(fullfile(root,'expressions','examples','charge_checks.m'));
     assert(contains(practice,'CHARGE_CHECKS_OK'))
     disp('【充电练习　从头复算】')
     disp('>> charge_checks')
     disp(practice)
 
     display_formula_check
-    practice = run_lab(fullfile(root,'03_formulas','examples','display_checks.m'));
+    practice = run_lab(fullfile(root,'expressions','examples','display_checks.m'));
     assert(contains(practice,'DISPLAY_CHECKS_OK'))
     disp('【限幅练习　从头复算】')
     disp('>> display_checks')
     disp(practice)
 
     level_formula_check
-    practice = run_lab(fullfile(root,'03_formulas','examples','level_checks.m'));
+    practice = run_lab(fullfile(root,'expressions','examples','level_checks.m'));
     assert(contains(practice,'LEVEL_CHECKS_OK'))
     disp('【分贝练习　从头复算】')
     disp('>> level_checks')
@@ -5749,12 +5751,12 @@ function expression_check(root)
 
     chapter_three_end_check
     % 主线与选读分开复算。两份脚本各自建立输入，原样保留分题回显。
-    practice = run_lab(fullfile(root,'03_formulas','examples','p03_practice.m'));
+    practice = run_lab(fullfile(root,'expressions','examples','p03_practice.m'));
     assert(contains(practice,'P03_PRACTICE_OK'))
     disp('【第 3 章主线练习　从头复算】')
     disp('>> p03_practice')
     disp(practice)
-    extra = run_lab(fullfile(root,'03_formulas','examples','p03_extra.m'));
+    extra = run_lab(fullfile(root,'expressions','examples','p03_extra.m'));
     assert(contains(extra,'P03_EXTRA_OK'))
     disp('【第 3 章选读练习　从头复算】')
     disp('>> p03_extra')
@@ -6674,7 +6676,7 @@ function editing_check
 end
 
 function array_check(root)
-    cd(fullfile(root,'04_arrays','examples'))
+    cd(fullfile(root,'arrays','examples'))
     construction_check
     [A,predicted,residual] = indexing_check;
     assert(isequal(A,[1 3;2 6;3 7]) && isequal(predicted,[3;5;7]) && isequal(residual,[0;1;0]))
@@ -6714,7 +6716,7 @@ function array_check(root)
 end
 
 function program_check(root)
-    cd(fullfile(root,'05_programming','examples'))
+    cd(fullfile(root,'programming','examples'))
     disp('【循环逐个计算非负部分】')
     disp('>> x = [-2 0 3]; y = zeros(size(x));')
     disp('>> for k = 1:numel(x), if x(k) < 0, y(k) = 0; else, y(k) = x(k); end, end')
@@ -6751,7 +6753,7 @@ function program_check(root)
     [lastRow,validCount] = tail_frame(seconds,codes)
     n
     assert(isequal(lastRow,[5 7]) && validCount==4 && n==99)
-    cd(fullfile(root,'05_programming','examples'))
+    cd(fullfile(root,'programming','examples'))
     disp('【按接收顺序计数，先删故障帧会改变首报时刻（秒）】')
     disp('>> t = [0;1;2;3;5]; c = [1;3;-1;5;7]; [alarmTime,streak] = first_alarm(t,c)')
     t = [0;1;2;3;5]; c = [1;3;-1;5;7];
@@ -6775,7 +6777,7 @@ function program_check(root)
     [alarmTime,streak] = first_alarm([0;1;2;3;4],[3;4;-1;5;6])
     assert(alarmTime==1 && isequal(streak,[1;2;0;1;2]))
 
-    cd(fullfile(root,'05_programming','examples'))
+    cd(fullfile(root,'programming','examples'))
     disp('【全部故障时取末行会怎样，再试能处理空包的函数】')
     disp('>> [~,n1] = tail_frame([0;1],[-1;-1])')
     try
@@ -6823,7 +6825,7 @@ function [row,n] = tail_frame(t,c)
 end
 
 function graphics_check(root)
-    cd(fullfile(root,'06_graphics','examples'))
+    cd(fullfile(root,'graphics','examples'))
     disp('【抛物线的五个点，对照折线中点与公式值】')
     disp(">> x = -2:2; y = x.^2; figure; p = plot(x,y,'-o'); [p.XData; p.YData]")
     x = -2:2; y = x.^2;
@@ -6953,7 +6955,7 @@ function graphics_check(root)
 end
 
 function data_check(root)
-    cd(fullfile(root,'07_data','examples'))
+    cd(fullfile(root,'data','examples'))
     disp('【把三行坐标写进 CSV，再从文件读回】')
     disp(">> A = [0 1;1 3;2 5]; file = [tempname '.csv']; writematrix(A,file); type(file)")
     A = [0 1;1 3;2 5]; file = [tempname '.csv'];

@@ -125,17 +125,20 @@ class repository_test(unittest.TestCase):
         (self.root / "Part01/P00_计算.md").unlink()
         self.check("00_intro — 缺少 Part01/P00_章名.md")
 
-    def test_old_chapter_with_same_number_keeps_own_catalog_and_progress(self):
+    def test_unknown_chapter_folders_cannot_reintroduce_old_or_unregistered_numbers(self):
         self.book()
-        new, old = "P02_变量.md", "02_statements/README.md"
-        self.page("Part01/大纲.md", f"🔴 [导论](P00_计算.md)\n\n🟡 [变量]({new})\n\n🟢 [原章]({old})")
-        self.page("Part01/" + new, "[篇](大纲.md) · [变量](02_basics/2.1_变量/01_变量.md)", r"第2章\_变量")
+        self.page("Part01/大纲.md", "🔴 [导论](P00_计算.md)\n\n🟡 [变量](P02_变量.md)")
+        self.page("Part01/P02_变量.md", "[篇](大纲.md) · [变量](02_basics/2.1_变量/01_变量.md)", r"第2章\_变量")
         self.page("Part01/02_basics/2.1_变量/01_变量.md", "[返回](../../P02_变量.md)", r"2.1\_变量")
-        self.page("Part01/" + old, "[语句](01_语句.md)", r"原第2章\_语句")
-        self.page("Part01/02_statements/01_语句.md", "语句")
         self.check()
-        self.page("Part01/" + new, "[语句](02_statements/01_语句.md)", r"第2章\_变量")
-        self.check("P02_变量.md — 章目录缺少直达课文 Part01/02_basics/2.1_变量/01_变量.md")
+        for folder in ("02_statements", "02_其他", "99_extra", "P08_graphics", "3_临时", "草稿"):
+            with self.subTest(folder=folder):
+                # 只有深层文件，不能靠识别 README 或两位数字前缀发现它。
+                path = f"Part01/{folder}/examples/data.txt"
+                self.page(path, "旧版数据")
+                self.check(f"Part01/{folder} — 第一篇未登记的资料目录")
+                (self.root / path).unlink()
+        self.check()
 
     def test_chapter_requires_direct_entry_even_if_reachable(self):
         self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/README.md)")
