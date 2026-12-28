@@ -63,6 +63,25 @@ class repository_test(unittest.TestCase):
         (self.root / "Part01/大纲.md").unlink()
         self.check("缺少篇目录 Part01/大纲.md")
 
+    def test_split_chapter_starts_at_one_and_keeps_sections_consecutive(self):
+        # 即使章文件有 1.1，资料目录从 1.2 起也会让按文件夹顺读的人漏课。
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/大纲.md)")
+        self.page("Part01/大纲.md", "🟢 [第 1 章　桌面](P01_桌面.md)")
+        links = ["[大纲](大纲.md)"]
+        for section, page, error in (
+            ("1.2_清屏", "01_清屏", "缺少 1.1 分节目录"),
+            ("1.1_历史", "01_输入", None),
+            ("1.1_历史", "02_调出", None),
+            ("1.4_脚本", "01_保存", "缺少 1.3 分节目录"),
+            ("1.3_文件", "01_打开", None),
+            ("1.2_重复", "01_清屏", "节号 1.2 重复"),
+        ):
+            path = f"01_desktop/{section}/{page}.md"
+            links.append(f"[课文]({path})")
+            self.page(f"Part01/{path}", "[章目录](../../P01_桌面.md)", section.replace("_", r"\_"))
+            self.page("Part01/P01_桌面.md", " · ".join(links) + "\n\n## 1.1\\_历史", r"第1章\_桌面")
+            self.check(error)
+
     def test_flat_chapter_requires_a_direct_link_to_every_lesson(self):
         self.book()
         self.page("Part01/00_intro/0.1_计算/01_练习.md", "[下一课](02_读数.md)", r"0.1\_练习")

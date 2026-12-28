@@ -157,6 +157,30 @@ def check_image(path):
             raise ValueError("SVG viewBox 应为 16:9")
 
 
+def check_section_folders(files):
+    """按课文所在的分节目录计数。同一节可以分页，短章可以不分节建目录。"""
+    sections = defaultdict(set)
+    for name in files:
+        parts = name.split("/")
+        if len(parts) >= 4 and name.lower().endswith(".md") and chapter_navigation.UNIT.match(parts[2]):
+            sections["/".join(parts[:2])].add(parts[2])
+    for chapter, topic in chapter_navigation.BOOK_FOLDERS.items():
+        seen = {}
+        for folder in sorted(sections[topic]):
+            number = folder.split("_", 1)[0]
+            unit = int(number.split(".")[1])
+            if number != f"{chapter}.{unit}" or unit < 1:
+                yield f"{topic}/{folder} — 分节目录应从 {chapter}.1 开始，使用本章编号"
+            elif unit in seen:
+                yield f"{topic}/{folder} — 节号 {number} 重复，已有 {seen[unit]}"
+            else:
+                seen[unit] = folder
+        for expected, actual in enumerate(sorted(seen), 1):
+            if actual != expected:
+                yield f"{topic} — 缺少 {chapter}.{expected} 分节目录，请核对 {seen[actual]} 之前的课文"
+                break
+
+
 def chapter_catalogs(files, issues):
     """第一篇每个编号只认登记的资料目录，旧章不能以同号或未登记的目录混入。"""
     topics = {m[1] for name in files if (m := TOPIC.match(name))}
@@ -172,6 +196,7 @@ def chapter_catalogs(files, issues):
         if any(chapter_navigation.BOOK_CHAPTER.fullmatch(name) for name in entries):
             issues.append(f"缺少篇目录 {chapter_navigation.OUTLINE}")
         return catalogs
+    issues.extend(check_section_folders(files))
     by_number = {}
     for name in entries:
         match = chapter_navigation.BOOK_CHAPTER.fullmatch(name)
