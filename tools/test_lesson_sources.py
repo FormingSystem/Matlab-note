@@ -202,6 +202,20 @@ class LessonSourceTests(unittest.TestCase):
         routes = (("values901", "N", 17), ("curves901", "G", 7))
         self.check_math_routes(CALCULUS, "P09.01", 7, routes)
 
+    def test_math_rate_routes(self):
+        routes = (("rates902", "N", 20), ("plots902", "G", 4), ("limits902", "S", 5))
+        self.check_math_routes(CALCULUS, "P09.02", 7, routes)
+
+    def test_math_rate_answers(self):
+        tags = ("R1", "D1", "P1", "R2", "D2", "P2", "S1")
+        self.check_math_answers("P09.02", "极限、连续性与离散变化率", "67", tags, chapter=CALCULUS)
+
+    def test_math_rate_concept_links(self):
+        targets = {"R1": (1, 1), "D1": (2, 4), "P1": (2, 3), "R2": (3, 2),
+                   "D2": (3, 3), "P2": (5, 4), "S1": (4, 3)}
+        self.check_math_concept_links(
+            "P09.02_极限、连续性与离散变化率", "07", targets, chapter=CALCULUS)
+
     def check_math_routes(self, chapter, unit, page_count, routes):
         prefixes = {}
         for name, route, count in routes:
@@ -209,7 +223,7 @@ class LessonSourceTests(unittest.TestCase):
             with self.subTest(route=name):
                 self.check_data_examples(unit, name, name, count, page_count, chapter=chapter)
                 self.check_data_line_numbers(unit, name + ".m", count, chapter=chapter)
-        # 两份脚本都从 01 开始。按同页的脚本顺序核对前缀，防止同号清单互换。
+        # 每份脚本都从 01 开始。按同页的脚本顺序核对前缀，防止同号清单互换。
         for page in chapter.glob(f"{unit}_*/*.md"):
             with self.subTest(page=page.name):
                 text = page.read_text(encoding="utf-8")

@@ -819,6 +819,28 @@ assert(all(isgraphics(opened,'figure')))
 - 图 G01 分开核对 `h.XRange`、`xlim(ax)` 和 `V(4000)`。图 G02 的密度参数不等于指定采样点数，不能跨版本断言 `numel(h.XData)`。图 G05 横纵每单位等长。图 G06 在 2 V 处的辅助线由反求时刻定位。
 - 若图例压住纵轴名，检查实际导出图，改变图例位置再按正文宽度复看。若排除点的白色填充遮住了删点后跨越缺口的线，应使用透明标记并注明标的是原式。创建标记句末漏写分号时，R2026b 在 `evalc` 回显中可能夹带对象属性和帮助链接。补分号后重跑绘图清单，检查正文行号、回显和图号同步。保留没有绘图辅助线的原始数值证据。
 
+### 极限、连续性与离散变化率的复验
+
+在隔离副本的 `Part02/09_calculus/examples` 操作。用函数批量执行清单时，`jump` 在安装了 Financial Toolbox 的 R2026b 中也可能解析为同名构造函数。若原本能运行的阶跃函数句柄在 `evalc` 后读出错，先用 `which jump` 核对。此处使用 `stepAt0`，同时复查【10】的两侧值和点值。在批量检查的函数工作区先声明 `same` 等动态写入的名称，避免把【13】的逻辑数组解释为同名函数调用。保留 `Part01/09_data/examples`、[图窗路径设置](../Part02/09_calculus/examples/domain901_path.m)和[绘图样式](../Part02/09_calculus/examples/style901.m)。每次选用不存在的输出目录。省略第二个参数时只复算，不导出。
+
+基础 MATLAB 会话先执行下句。可在去掉符号工具箱路径的测试会话中确认 `which('syms')` 为空再试。
+
+```matlab
+check_change902('numeric','base902')
+```
+
+[复验入口](../Part02/09_calculus/examples/check_change902.m)核对[数值清单](../Part02/09_calculus/examples/check_rates902.m)和[绘图对象](../Part02/09_calculus/examples/check_plots902.m)的分段、整份与日志，另从图窗切换和重复执行。应看到 `RATES902_LAB_OK sections=20`、`PLOTS902_OK sections=4` 和 `CHANGE902_OK numeric`。检查 `base902/rates` 与 `base902/plots`。所有整窗及函数图均为 1920 × 1080。G03 的空心圆遮盖辅助直线上的点，实际改写的值另在回显中检查。
+
+另开有 Symbolic Math Toolbox 且没有旧假设的会话，再执行下句。
+
+```matlab
+check_change902('symbolic','smart902')
+```
+
+独立核对[符号清单](../Part02/09_calculus/examples/check_limits902.m)的左右极限、变量、原分母和点值。预期 `LIMITS902_LAB_OK sections=5` 与 `CHANGE902_OK symbolic`，另查 `smart902/limits`。运行前后比较 `digits`、`assumptions`、工作目录、搜索路径及现有图窗。
+
+原生桌面另试 `rates902_lab(5)`。先按 **运行本例**，末四行依次为 `0×2`、`1×0`、`0×1` 和 `0×2`。对照单个时刻的默认差分 `0×0`，确认直接相除会报 `MATLAB:sizeDimensionsMustMatch`。切到【07】检查旧结果消失，运行后末行 0 表示时间序列检查失败。切到【13】检查时刻重合一行。符号会话另试 `limits902_lab(3)`，核对两行中趋近的是自变量。程序回调通过不能替代以上实点。
+
 ### 章节目录与标题
 
 “查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。
