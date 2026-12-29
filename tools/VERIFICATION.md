@@ -900,6 +900,19 @@ check_limits207('proof207')
 - N13～N16 保留原时刻。等距先核对两种估计都为 −54 mV/s，再删掉一笔，分清 −51.5 与 −48 的来源。G06 核对中心实点高度 160 mV 与跨点线段中点高度 168 mV。量化例分开核对负斜率和下降速率。
 - 运行 `python -m unittest discover -s tools -p test_lesson_sources.py`。核对 34 页顺序和每段清单，V01～V60 题答往返，七道读图题单独检查题图和解答中的第一幅图。
 
+### 第 2 章复习复验
+
+在独立的 MATLAB 练习会话中，将当前文件夹设为 `Part02/02_limits/examples`，保留仓库的相对目录。用 [check_chapter2_review](../Part02/02_limits/examples/check_chapter2_review.m) 核对[第 2 章复习](../Part02/P02_极限与导数.md#第2章复习)，只需基础 MATLAB。第一行只核对，第二行另存整窗，导出目录必须尚未使用。
+
+```matlab
+check_chapter2_review()
+check_chapter2_review('proof2rev')
+```
+
+- [数值复算](../Part02/02_limits/examples/check_review2.m)先独跑 33 段再整份运行。总入口还检查每段的实际变量，再用[图窗](../Part02/02_limits/examples/review2_lab.m)切换、重跑和导出。判断读数能否确定速度时，分别查原采样区间和新选的动点。N31 把三个下标换回时刻，单独核对 5、15 ms 两段，等权平均不能代替总变化量除以总时长。N32 要检查中间项为何没有违规。
+- [图线复算](../Part02/02_limits/examples/check_graph2rev.m)核对 31 节与整份的实际回显、轴端和线对象，检查导出尺寸。G08、G15、G17、G19、G24、G25、G29 在题面只放图，源码与读数在解答。核对不连接的分支、开闭端点和辅助线是否盖住数据。成功末行是 `CHAPTER2_REVIEW_OK`。
+- 图窗右栏每行最多容纳 32 个半角字符。若出现“回显第 1 行超过 32 个显示字符”，先查 `fprintf` 的列宽。N15 真数用 `%7.4g` 显示，N30 六个时刻和对应斜率两行同用 `%5g`，在 30 像素原字号下保留列对齐。改后重新生成实际回显、日志及完整图窗，再执行以上入口。不要截掉末列。
+
 ### 导函数复验
 
 在独立练习会话里，将当前文件夹设为 `Part02/02_limits/examples`。入口 [check_limits208](../Part02/02_limits/examples/check_limits208.m) 默认只用基础 MATLAB。第一次调用只核对。需要保存校样时，另选一个从未用过的目录名。

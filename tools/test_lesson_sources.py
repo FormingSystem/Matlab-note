@@ -515,11 +515,53 @@ class LessonSourceTests(unittest.TestCase):
 
     def test_derivative_function_reading_order(self):
         self.check_limit_navigation("2.8_导函数", "专题_早期求切线的方法/05_*.md", 55)
-        lab = next(LIMITS.glob("章末_*/01_*.md"))
-        last = next(LIMITS.glob("2.8_*/55_*.md"))
-        for src, dst, label in ((last, lab, "下一页"), (lab, last, "上一页")):
-            links = re.findall(rf"{label}\s*\[.+?\]\(([^)]+)\)", src.read_text(encoding="utf-8"))
-            self.assertEqual(links, [f"../{dst.parent.name}/{dst.name}"] * 2)
+
+    def test_chapter_two_review_reading_order(self):
+        root = LIMITS / "复习_极限与导数"
+        book = (LIMITS.parent / "P02_极限与导数.md").read_text(encoding="utf-8")
+        chapter = book.split("## 第2章复习\n")[1].split("\n## ")[0]
+        pages = sorted(root.glob("*.md"))
+        self.assertEqual(len(pages), 48)
+        previous = next(LIMITS.glob("2.8_*/55_*.md"))
+        for i, page in enumerate(pages, 1):
+            title = page.read_text(encoding="utf-8").splitlines()[0]
+            prefix = f"# 第2章复习 {i}　"
+            self.assertTrue(title.startswith(prefix))
+            topic = title[len(prefix):]
+            self.assertEqual(page.name, f"{i:02d}_{topic.replace('　', '')}.md")
+            self.assertIn(f"[复习 {i}　{topic}]({page.relative_to(LIMITS.parent).as_posix()})", chapter)
+        for page in [*pages, next(LIMITS.glob("章末_*/01_*.md"))]:
+            for src, dst, label in ((previous, page, "下一页"), (page, previous, "上一页")):
+                with self.subTest(source=src.name, direction=label):
+                    route = dst.name if src.parent == dst.parent else f"../{dst.parent.name}/{dst.name}"
+                    text = src.read_text(encoding="utf-8")
+                    self.assertEqual(re.findall(rf"{label}\s*\[.+?\]\(([^)]+)\)", text), [route] * 2)
+            previous = page
+
+    def test_chapter_two_review_exercises(self):
+        folder = LIMITS / "复习_极限与导数"
+        self.check_math_routes(LIMITS, "复习", 48, (("review2", "N", 33), ("graph2rev", "G", 31)))
+        self.check_limit_formulas(folder)
+        # 概念、判断、练习各自从 01 起算。题面页先排完再排解答。
+        questions, answers = [], []
+        for letter, q, a in (
+            ("C", (9, 16), (2, 4, 6, 9, 11, 14, 16)),
+            ("T", (11, 19, 26), (5, 11, 15, 19, 23, 26)),
+            ("E", (2, 12, 20, 28, 34, 41, 48, 56),
+             (2, 6, 9, 12, 16, 20, 22, 24, 28, 30, 34, 37, 41, 43, 44, 46, 48, 51, 53, 54, 56)),
+        ):
+            grouped = exercise_groups(letter, q, a)
+            questions.extend(grouped[:len(q)])
+            answers.extend(grouped[len(q):])
+        self.check_exercise_links(folder.name, "第2章复习", questions + answers, len(questions),
+                                  r"回查\[2\.[1-8]\.\d+ .+?\]\(\.\./2\.", start=1, chapter=LIMITS)
+        for q, a, fig in ((7, 28, 8), (13, 41, 15), (13, 41, 17), (13, 42, 19),
+                          (14, 45, 24), (14, 45, 25), (14, 47, 29)):
+            question = next(folder.glob(f"{q:02d}_*.md")).read_text(encoding="utf-8")
+            answer = next(folder.glob(f"{a:02d}_*.md")).read_text(encoding="utf-8")
+            self.assertIn(f"](../assets/graph2rev_{fig:02d}.png)", question)
+            self.assertNotIn("](../examples/graph2rev.m)", question)
+            self.assertIn(f"](../examples/graph2rev.m)【{fig:02d}】", answer)
 
     def test_derivative_function_examples(self):
         folder = LIMITS / "2.8_导函数"
