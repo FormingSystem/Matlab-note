@@ -800,6 +800,25 @@ assert(digits==32 && isempty(assumptions))
 
 **清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part02/08_functions/assets/manual805.txt)及 [S 日志](../Part02/08_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
 
+### 函数与定义域的复验
+
+[第二篇 P09](../Part02/P09_微积分计算.md)使用 `Part02/09_calculus`，导航脚本按篇和章一起识别，第一篇 P09 仍指向表与文件处理。在隔离副本的 `Part02/09_calculus/examples` 打开基础 MATLAB R2026b 独立练习会话，不与其他绘图任务共用。保留 [domain901_path.m](../Part02/09_calculus/examples/domain901_path.m) 指向的第一篇第 9 章清单工具。[总入口](../Part02/09_calculus/examples/check_domain901.m)分别调用[数值清单复算](../Part02/09_calculus/examples/check_values901.m)和[绘图清单复算](../Part02/09_calculus/examples/check_curves901.m)，分节、整份运行并核对已发布的日志。绘图复算结束会清理复算期间新建的图窗。
+
+```matlab
+before = path;
+here = pwd;
+opened = findall(groot,'Type','figure');
+check_domain901('proof901')
+assert(strcmp(path,before) && strcmp(pwd,here))
+assert(numel(opened)==numel(findall(groot,'Type','figure')))
+assert(all(isgraphics(opened,'figure')))
+```
+
+`proof901` 必须是新目录。应显示 `VALUES901_LAB_OK sections=17`、`CURVES901_OK sections=7` 和 `DOMAIN901_OK`。不导出时用 `check_domain901()`。检查 `values` 和 `curves` 内 17 幅教学图窗和 7 幅实际函数图，均为 1920 × 1080。另在桌面用 `values901_lab(3)` 切换【03】与【07】，单击 **运行本例**，核对选择、状态与[回显](../Part02/09_calculus/assets/values901.txt)。在编辑器运行 [curves901.m](../Part02/09_calculus/examples/curves901.m) 的【03】，对照[图 G03](../Part02/09_calculus/assets/curves901_03.png)和[日志](../Part02/09_calculus/assets/curves901.txt)。
+
+- 图 G01 分开核对 `h.XRange`、`xlim(ax)` 和 `V(4000)`。图 G02 的密度参数不等于指定采样点数，不能跨版本断言 `numel(h.XData)`。图 G05 横纵每单位等长。图 G06 在 2 V 处的辅助线由反求时刻定位。
+- 若图例压住纵轴名，检查实际导出图，改变图例位置再按正文宽度复看。若排除点的白色填充遮住了删点后跨越缺口的线，应使用透明标记并注明标的是原式。创建标记句末漏写分号时，R2026b 在 `evalc` 回显中可能夹带对象属性和帮助链接。补分号后重跑绘图清单，检查正文行号、回显和图号同步。保留没有绘图辅助线的原始数值证据。
+
 ### 章节目录与标题
 
 “查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。

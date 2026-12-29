@@ -10,6 +10,8 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 PART = Path(__file__).resolve().parents[1] / "Part01"
+FUNCTIONS = PART.parent / "Part02" / "08_functions"
+CALCULUS = PART.parent / "Part02" / "09_calculus"
 LISTING = re.compile(r"^```matlab *\n(.*?)^``` *$", re.M | re.S)
 SECTION = re.compile(r"^%% 【(\d+)】[^\n]*\n", re.M)
 
@@ -175,11 +177,10 @@ class LessonSourceTests(unittest.TestCase):
         self.assertCountEqual([(label, unquote(url)) for label, url in links], expected)
 
     def test_math_input_routes(self):
-        chapter = PART.parent / "Part02" / "08_functions"
         for name, count in (("values801", 10), ("symbols801", 6)):
             with self.subTest(route=name):
-                self.check_data_examples("P08.01", name, name, count, 5, chapter=chapter)
-                self.check_data_line_numbers("P08.01", name + ".m", count, chapter=chapter)
+                self.check_data_examples("P08.01", name, name, count, 5, chapter=FUNCTIONS)
+                self.check_data_line_numbers("P08.01", name + ".m", count, chapter=FUNCTIONS)
 
     def test_math_algebra_examples(self):
         self.check_math_listings("P08.02", "algebra802", "hole802.m", "04")
@@ -189,40 +190,43 @@ class LessonSourceTests(unittest.TestCase):
 
     def test_math_equation_routes(self):
         routes = (("numeric804", "F", 11), ("symbolic804", "S", 8))
-        self.check_math_routes("P08.04", 8, routes, "crossings804.m", 13)
+        self.check_math_routes(FUNCTIONS, "P08.04", 8, routes)
+        self.check_math_figure(FUNCTIONS, "P08.04", "crossings804.m", "02", 13)
 
     def test_math_conversion_routes(self):
         routes = (("manual805", "F", 8), ("convert805", "S", 12))
-        self.check_math_routes("P08.05", 7, routes, "pairing805.m", 12)
+        self.check_math_routes(FUNCTIONS, "P08.05", 7, routes)
+        self.check_math_figure(FUNCTIONS, "P08.05", "pairing805.m", "02", 12)
 
-    def check_math_routes(self, unit, page_count, routes, figure, last_line):
-        chapter = PART.parent / "Part02" / "08_functions"
+    def test_math_domain_routes(self):
+        routes = (("values901", "N", 17), ("curves901", "G", 7))
+        self.check_math_routes(CALCULUS, "P09.01", 7, routes)
+
+    def check_math_routes(self, chapter, unit, page_count, routes):
         prefixes = {}
         for name, route, count in routes:
             prefixes[name] = route
             with self.subTest(route=name):
                 self.check_data_examples(unit, name, name, count, page_count, chapter=chapter)
                 self.check_data_line_numbers(unit, name + ".m", count, chapter=chapter)
-        # 两条路线都从 01 开始。按同页的脚本顺序核对前缀，防止 F、S 同号互换。
+        # 两份脚本都从 01 开始。按同页的脚本顺序核对前缀，防止同号清单互换。
         for page in chapter.glob(f"{unit}_*/*.md"):
             with self.subTest(page=page.name):
                 text = page.read_text(encoding="utf-8")
                 links = re.findall(r"\]\(\.\./examples/(\w+)\.m\)【(\d+)】", text)
                 sources = [(name, num) for name, num in links if name in prefixes]
                 labels = [prefixes[name] + num for name, num in sources]
-                self.assertEqual(re.findall(r"^\*\*清单 ([FS]\d+)\s", text, re.M), labels)
-                captions = re.findall(r"^\[图 ([FS]\d+)\b(.*)$", text, re.M)
+                self.assertEqual(re.findall(r"^\*\*清单 ([A-Z]\d+)\s", text, re.M), labels)
+                captions = re.findall(r"^\[图 ([A-Z]\d+)\b(.*)$", text, re.M)
                 self.assertEqual([label for label, _ in captions], labels)
                 for (_, caption), (name, num) in zip(captions, sources):
                     self.assertIn(f"](../assets/{name}_{num}.png)", caption)
                     self.assertIn(f"[实测日志【{num}】](../assets/{name}.txt)", caption)
-        self.check_math_figure(chapter, unit, figure, "02", last_line)
 
     def check_math_listings(self, unit, name, figure, page_number):
-        chapter = PART.parent / "Part02" / "08_functions"
-        self.check_data_examples(unit, name, name, 19, 7, chapter=chapter)
-        self.check_data_line_numbers(unit, name + ".m", 19, chapter=chapter)
-        self.check_math_figure(chapter, unit, figure, page_number, 12)
+        self.check_data_examples(unit, name, name, 19, 7, chapter=FUNCTIONS)
+        self.check_data_line_numbers(unit, name + ".m", 19, chapter=FUNCTIONS)
+        self.check_math_figure(FUNCTIONS, unit, figure, page_number, 12)
 
     def check_math_figure(self, chapter, unit, figure, page_number, last_line):
         graph = (chapter / "examples" / figure).read_text(encoding="utf-8")
@@ -249,6 +253,10 @@ class LessonSourceTests(unittest.TestCase):
     def test_math_conversion_answers(self):
         self.check_math_answers("P08.05", "公式转数值程序", "67", ("R1", "D1", "P1", "R2", "D2", "P2"))
 
+    def test_math_domain_answers(self):
+        tags = ("R1", "D1", "P1", "R2", "D2", "P2")
+        self.check_math_answers("P09.01", "函数与定义域", "67", tags, chapter=CALCULUS)
+
     def test_math_equation_concept_links(self):
         targets = {"R1": (1, 2), "D1": (3, 1), "P1": (2, 3),
                    "P2": (4, 2), "P3": (5, 3), "P4": (6, 2)}
@@ -259,9 +267,14 @@ class LessonSourceTests(unittest.TestCase):
                    "R2": (3, 3), "D2": (4, 2), "P2": (5, 1)}
         self.check_math_concept_links("P08.05_公式转数值程序", "07", targets)
 
-    def check_math_concept_links(self, folder, answer_page, targets):
+    def test_math_domain_concept_links(self):
+        targets = {"R1": (1, 2), "D1": (2, 2), "P1": (3, 1),
+                   "R2": (4, 1), "D2": (5, 2), "P2": (5, 3)}
+        self.check_math_concept_links("P09.01_函数与定义域", "07", targets, chapter=CALCULUS)
+
+    def check_math_concept_links(self, folder, answer_page, targets, *, chapter=FUNCTIONS):
         # 题解返回题面与返回知识点是两种跳转。核对每道题实际进入的主讲小节。
-        module = PART.parent / "Part02" / "08_functions" / folder
+        module = chapter / folder
         text = (module / f"{answer_page}_练习解答.md").read_text(encoding="utf-8")
         answers = re.split(r"^## ", text, flags=re.M)[1:]
         self.assertEqual(len(answers), len(targets))
@@ -275,9 +288,10 @@ class LessonSourceTests(unittest.TestCase):
                 self.assertEqual([unquote(link) for link in links],
                                  [lesson.name + "#" + title.replace("\\_", "_", 1)])
 
-    def check_math_answers(self, unit, title, pages, tags):
-        chapter = PART.parent / "Part02" / "08_functions"
-        question, answer = sorted(chapter.glob(f"{unit}_*/0[{pages}]_*.md"))
+    def check_math_answers(self, unit, title, pages, tags, *, chapter=FUNCTIONS):
+        module = chapter / f"{unit}_{title}"
+        question = module / f"0{pages[0]}_小结与练习.md"
+        answer = module / f"0{pages[1]}_练习解答.md"
         cases = (PART.parent / "index" / "CASES.md").read_text(encoding="utf-8")
         index = cases.split(f"## 第二篇 {unit} {title}")[1].split("\n## ")[0]
         for number, tag in enumerate(tags, start=1):

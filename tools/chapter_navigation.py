@@ -24,7 +24,7 @@ BOOK_FOLDERS = {
         "M": "Part01/M_alarm",
     },
     "Part02/README.md": {
-        "P08": "Part02/08_functions",
+        "P08": "Part02/08_functions", "P09": "Part02/09_calculus",
     },
 }
 BOOK_CHAPTER = re.compile(r"^Part0[12]/(P[0-9]{2}|M)_([^/]+)\.md$")

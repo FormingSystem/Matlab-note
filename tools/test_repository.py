@@ -291,6 +291,22 @@ class repository_test(unittest.TestCase):
         self.page("Part02/P08_函数.md", "[数值](08_functions/P08.01_输入/01_数值.md)", r"P08\_函数")
         self.check("缺少返回 Part02/README.md")
 
+    def test_math_chapter_must_link_to_calculus_and_not_part_one_p09(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/大纲.md) · [第二篇](Part02/README.md)")
+        self.page("Part01/大纲.md", "🔴 [第 9 章](P09_表.md)")
+        self.page("Part01/P09_表.md", "[篇](大纲.md)", r"第9章\_表")
+        self.page("Part02/README.md", "🔴 [P08 函数](P08_函数.md) · 🔴 [P09 微积分计算](P09_微积分计算.md)"
+                  "\n\n### P09.02 极限\n\n计划")
+        self.page("Part02/P08_函数.md", "[篇](README.md) · [下一章](P09_微积分计算.md)", r"P08\_函数")
+        lesson = "09_calculus/P09.01_函数与定义域/01_范围.md"
+        self.page("Part02/P09_微积分计算.md", "[篇](README.md) · [上一章](P08_函数.md)"
+                  f"\n\n## P09.01\\_函数与定义域\n\n[范围]({lesson}) · [下节计划](README.md#p0902-极限)",
+                  r"P09\_微积分计算")
+        self.page("Part02/" + lesson, "[章](../../P09_微积分计算.md)\n\n## (1)\\_区间", r"P09.01.1\_范围")
+        self.check()
+        self.page("Part02/P08_函数.md", "[篇](README.md) · [下一章](../Part01/P09_表.md)", r"P08\_函数")
+        self.check("缺少直达下一章 Part02/P09_微积分计算.md")
+
     def test_math_section_folders_are_unique_and_zero_padded(self):
         self.math_book()
         for folder, error in (
