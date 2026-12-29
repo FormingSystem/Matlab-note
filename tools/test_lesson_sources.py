@@ -485,6 +485,27 @@ class LessonSourceTests(unittest.TestCase):
         for number in (3, 4):
             self.check_question_graph(folder, f"W{number:02d}", 10, 17, f"graph206_{number+4:02d}.png")
 
+    def test_derivative_navigation(self):
+        self.check_limit_navigation("2.7_导数及变化率", "2.6_*/36_*.md", 34)
+
+    def test_derivative_listings_and_exercises(self):
+        folder = LIMITS / "2.7_导数及变化率"
+        self.check_math_routes(LIMITS, "2.7", 34, (("rates207", "N", 35), ("graph207", "G", 34)))
+        questions = (10, 18, 26, 38, 48, 56, 60)
+        solutions = (4, 8, 10, 14, 16, 18, 22, 26, 30, 34, 38, 42, 48, 52, 56, 58, 59, 60)
+        self.check_exercise_links(
+            folder.name, "2.7 导数及变化率", exercise_groups("V", questions, solutions),
+            len(questions), r"回查\[2\.7\.([1-9]) .+?\]\(0\1_", start=9, chapter=LIMITS)
+        for tag, question, answer, number in (
+            ("V15", 11, 21, 13), ("V16", 11, 21, 15), ("V17", 11, 22, 16),
+            ("V18", 11, 22, 17), ("V38", 13, 27, 23), ("V53", 15, 31, 28),
+            ("V54", 15, 31, 29),
+        ):
+            self.check_question_graph(folder, tag, question, answer, f"graph207_{number}.png")
+
+    def test_derivative_formulas(self):
+        self.check_limit_formulas(LIMITS / "2.7_导数及变化率")
+
     def test_infinity_formulas(self):
         self.check_limit_formulas(LIMITS / "2.6_无穷远处的极限与水平渐近线")
 
