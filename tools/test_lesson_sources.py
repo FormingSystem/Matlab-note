@@ -485,6 +485,38 @@ class LessonSourceTests(unittest.TestCase):
         for number in (3, 4):
             self.check_question_graph(folder, f"W{number:02d}", 10, 17, f"graph206_{number+4:02d}.png")
 
+    def test_barrow_listings_and_exercises(self):
+        unit = "专题_早期求切线的方法"
+        self.check_math_routes(LIMITS, "专题", 5, (("barrow", "N", 8), ("barrow_graph", "G", 3)))
+        self.check_limit_formulas(LIMITS / unit)
+        self.check_exercise_links(unit, "早期求切线的方法", ("T01 T02 T03",) * 2, 1,
+                                  r"回查\[写作专题 [1-3]　.+?\]\(0[1-3]_", start=3, chapter=LIMITS)
+
+    def test_barrow_reading_order(self):
+        folder = LIMITS / "专题_早期求切线的方法"
+        pages = sorted(folder.glob("*.md"))
+        chapter = (LIMITS.parent / "P02_极限与导数.md").read_text(encoding="utf-8")
+        section = chapter.split(r"## 写作专题\_早期求切线的方法" + "\n")[1].split("\n## ")[0]
+        self.assertEqual(len(pages), 5)
+        previous = next(LIMITS.glob("2.7_*/34_*.md"))
+        for number, page in enumerate(pages, 1):
+            with self.subTest(page=page.name):
+                seq, title = page.stem.split("_", 1)
+                self.assertEqual(seq, f"{number:02d}")
+                text = page.read_text(encoding="utf-8")
+                self.assertEqual(text.splitlines()[0], f"# 早期求切线的方法 {number}　{title}")
+                path = page.relative_to(LIMITS.parent).as_posix()
+                self.assertIn(f"[写作专题 {number}　{title}]({path})", section)
+                for src, direction, dst in ((previous, "下一页", page), (page, "上一页", previous)):
+                    path = dst.name if number > 1 else f"../{dst.parent.name}/{dst.name}"
+                    links = re.findall(rf"{direction}\s*\[.+?\]\(([^)]+)\)", src.read_text(encoding="utf-8"))
+                    self.assertEqual(links, [path, path])
+            previous = page
+        lab = next(LIMITS.glob("章末_*/01_*.md"))
+        self.assertEqual(text.count("[2.8 导函数预告](../../P02_极限与导数.md#2.8_导函数)"), 2)
+        self.assertEqual(text.count(f"[选读实验](../{lab.parent.name}/{lab.name})"), 2)
+        self.assertEqual(lab.read_text(encoding="utf-8").count(f"](../{folder.name}/{previous.name})"), 2)
+
     def test_derivative_navigation(self):
         self.check_limit_navigation("2.7_导数及变化率", "2.6_*/36_*.md", 34)
 

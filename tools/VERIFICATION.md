@@ -871,6 +871,19 @@ check_limits204('proof204')
 - 检查 54 幅图均为 1920 × 1080，另在约 960 像素宽度查看。G03、G04、G06、G07、G20 让辅助线在纵轴刻度处断开，核对负号和数字。G14、G15 的图例不能盖住轴名。G18 区分瓦、毫瓦和摄氏度。G19 核对两个方向的正负号，G20 核对圆点和带边的间隙。D01～D04 题图与解答首图应一致。
 - 仓库根运行 `.cache/doc_tools/Scripts/python.exe -B -m unittest discover -s tools -p test_lesson_sources.py`。用章页核对 24 页相邻链接、44 题题答与索引、代码行号和公式转义。D02 的题面必须保留待修程序，图题的解法、回显留在解答中。
 
+### 早期求切线的方法复验
+
+在独立会话中将当前文件夹设为 `Part02/02_limits/examples`。直接运行 `check_barrow_topic()` 可核对清单、图线、教学图窗回调和两份日志。若要同时导出图片，选一个还不存在的目录，一次调用如下。
+
+```matlab
+check_barrow_topic('barrow_proof')
+```
+
+- [总检查](../Part02/02_limits/examples/check_barrow_topic.m)应打印 `BARROW_OK sections=8`、`BARROW_LAB_OK sections=8`、`BARROW_GRAPH_OK sections=3` 和 `BARROW_TOPIC_OK`。可分别用[数值检查](../Part02/02_limits/examples/check_barrow.m)和[绘图检查](../Part02/02_limits/examples/check_barrow_graph.m)定位失败的清单。在 `numbers` 查 8 张整窗，在 `graphs` 查 3 张函数图，均为 1920 × 1080。核对 G01 的两个实心标记、G02 的 N 和 S、G03 黑点旁的两个数。
+- N02 先核对水平长度 0.6 和横截距 0.4，再核对截点和切点高度。N03 左移 0.25 时两个降幅不同。N04 同时比较两条过点直线的归一化误差。N05 与 G03 核对正负 40 微米的误差和 4.8 毫伏的限值。T02 原稿在清单 N07 第一笔重现，保留负零。
+- R2026b 中用 `evalc` 执行外部绘图清单后，若检查语句出现 `p.XData(j)` 的非法下标错误，注意未在函数源码声明的 `j` 可能被解析为虚数单位。清单和检查端都用 `idx`，重跑分节和整份，分别检查 G01 横坐标为 −2、0、1，G03 为 −40、40。
+- 在仓库根运行 `.cache/doc_tools/Scripts/python.exe -B -m unittest discover -s tools -p test_lesson_sources.py`，查清单、源码行号及回显，复核 2.7 末页、专题五页、2.8 预告与章末实验的连接。
+
 ### 导数及变化率复验
 
 在独立 MATLAB 会话中将当前文件夹设为 `Part02/02_limits/examples`。只检查可运行 `check_limits207()`。如需导图，改用下列调用，目录须尚未使用。
