@@ -187,15 +187,36 @@ class LessonSourceTests(unittest.TestCase):
     def test_math_precision_examples(self):
         self.check_math_listings("P08.03", "precision803", "pairs803.m", "03")
 
+    def test_math_equation_routes(self):
+        chapter = PART.parent / "Part02" / "08_functions"
+        # 两条路线的脚本编号都从 01 开始，清单和图题还需核对 F、S 前缀。
+        for name, route, count in (("numeric804", "F", 11), ("symbolic804", "S", 8)):
+            with self.subTest(route=name):
+                self.check_data_examples("P08.04", name, name, count, 8, chapter=chapter)
+                self.check_data_line_numbers("P08.04", name + ".m", count, chapter=chapter)
+                for page in chapter.glob("P08.04_*/*.md"):
+                    text = page.read_text(encoding="utf-8")
+                    numbers = re.findall(rf"\]\(\.\./examples/{name}\.m\)【(\d+)】", text)
+                    labels = [route + num for num in numbers]
+                    self.assertEqual(re.findall(rf"^\*\*清单 ({route}\d+)\s", text, re.M), labels, page.name)
+                    self.assertEqual(re.findall(rf"^\[图 ({route}\d+)\b", text, re.M), labels, page.name)
+        self.check_math_figure(chapter, "P08.04", "crossings804.m", "02", 13)
+
     def check_math_listings(self, unit, name, figure, page_number):
         chapter = PART.parent / "Part02" / "08_functions"
         self.check_data_examples(unit, name, name, 19, 7, chapter=chapter)
         self.check_data_line_numbers(unit, name + ".m", 19, chapter=chapter)
+        self.check_math_figure(chapter, unit, figure, page_number, 12)
+
+    def check_math_figure(self, chapter, unit, figure, page_number, last_line):
         graph = (chapter / "examples" / figure).read_text(encoding="utf-8")
         page = next(chapter.glob(f"{unit}_*/{page_number}_*.md")).read_text(encoding="utf-8")
-        excerpt = "\n".join(graph.splitlines()[6:12])
-        self.assertIn(f"{figure} 第 7～12 行", page)
+        excerpt = "\n".join(graph.splitlines()[6:last_line])
+        self.assertIn(f"[{figure} 第 7～{last_line} 行](../examples/{figure})", page)
         self.assertIn(f"```matlab\n{excerpt}\n```", page)
+        picture = Path(figure).with_suffix(".png").name
+        self.assertTrue((chapter / "assets" / picture).is_file())
+        self.assertRegex(page, rf"!\[[^\n]*\]\(\.\./assets/{re.escape(picture)}\)")
 
     def test_math_input_answers(self):
         self.check_math_answers("P08.01", "三类输入", "45", ("R1", "D1", "P1", "S1"))
@@ -206,12 +227,30 @@ class LessonSourceTests(unittest.TestCase):
     def test_math_precision_answers(self):
         self.check_math_answers("P08.03", "变量替换与精度", "67", ("R1", "D1", "P1", "P2", "P3"))
 
+    def test_math_equation_answers(self):
+        self.check_math_answers("P08.04", "解代数方程", "78", ("R1", "D1", "P1", "P2", "P3", "P4"))
+
+    def test_math_equation_concept_links(self):
+        # 题解返回题面与返回知识点是两种跳转。核对每道题实际进入的主讲小节。
+        module = PART.parent / "Part02" / "08_functions" / "P08.04_解代数方程"
+        text = (module / "08_练习解答.md").read_text(encoding="utf-8")
+        targets = {"R1": (1, 2), "D1": (3, 1), "P1": (2, 3),
+                   "P2": (4, 2), "P3": (5, 3), "P4": (6, 2)}
+        for tag, (page, section) in targets.items():
+            with self.subTest(tag=tag):
+                lesson = next(module.glob(f"{page:02d}_*.md"))
+                title = next(line[3:] for line in lesson.read_text(encoding="utf-8").splitlines()
+                             if line.startswith(f"## ({section})\\_"))
+                links = re.findall(rf"\]\(([^)]+)\) · \[回到 {tag}\]", text)
+                self.assertEqual([unquote(link) for link in links],
+                                 [lesson.name + "#" + title.replace("\\_", "_", 1)])
+
     def check_math_answers(self, unit, title, pages, tags):
         chapter = PART.parent / "Part02" / "08_functions"
         question, answer = sorted(chapter.glob(f"{unit}_*/0[{pages}]_*.md"))
         cases = (PART.parent / "index" / "CASES.md").read_text(encoding="utf-8")
         index = cases.split(f"## 第二篇 {unit} {title}")[1].split("\n## ")[0]
-        for tag in tags:
+        for number, tag in enumerate(tags, start=1):
             for src, target, label, entry in (
                 (question, answer, f"查看 {tag} 解答", "解答"),
                 (answer, question, f"回到 {tag}", "题面"),
@@ -222,7 +261,8 @@ class LessonSourceTests(unittest.TestCase):
                     self.assertEqual(len(matches), 1)
                     page, anchor = unquote(matches[0]).split("#")
                     self.assertEqual(page, target.name)
-                    self.assertIn(f"_{tag} ", anchor)
+                    position = number + 1 if target == question else number
+                    self.assertTrue(anchor.startswith(f"({position})_{tag} "), anchor)
                     self.assertIn("## " + anchor.replace("_", r"\_", 1),
                                   target.read_text(encoding="utf-8").splitlines())
                     refs = re.findall(rf"\[{tag} {entry}\]\(([^)]+)\)", index)

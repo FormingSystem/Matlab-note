@@ -739,6 +739,37 @@ delete(F)
 
 **同一行在命令窗口成功、进入函数却失败。** 在 R2026b 的干净会话中，命令窗口执行 `syms u i` 能建立字母。将该句放入单独的函数中调用，会报 `symbolic:sym:SymsCannotOvershadow`。`i` 与内置函数同名，函数工作区里的 `syms` 不能覆盖它。保留数值数组 `I`，将电流符号和对应的替换目标一同改成 `c`。用 [pairs803.m](../Part02/08_functions/examples/pairs803.m) 和上面的图窗入口复验，须得到三帧功率且没有异常。清除工作区数值不能消除内置名称冲突。
 
+### 一元方程的复验
+
+在隔离副本的 `Part02/08_functions/examples` 下使用独立 MATLAB R2026b 会话，保留[共用图窗程序](../Part01/09_data/examples/data_lab.m)。[复验入口](../Part02/08_functions/examples/check_equations804.m)分为[基础清单复算](../Part02/08_functions/examples/check_numeric804.m)和[符号清单复算](../Part02/08_functions/examples/check_symbolic804.m)。第一段只需基础 MATLAB。若要同时导出教学图窗，将尚不存在的文件夹名作为第二个实参传入，例如 `check_equations804('numeric','proofF')`。输出应有 `EQUATIONS804_OK numeric`，共 11 段。另查[交点图](../Part02/08_functions/assets/crossings804.png)的原始数据。
+
+```matlab
+before = path;
+check_equations804('numeric')
+F = crossings804();
+p = findobj(F,'Tag','crossings');
+q = findobj(F,'Tag','checks');
+assert(isequal(p.XData,[1 3]) && isequal(p.YData,[1 1]))
+assert(isequal(q.XData,[0 2 4]) && isequal(q.YData-1,[3 -1 3]))
+delete(F)
+assert(strcmp(path,before))
+```
+
+以下 8 段另需 Symbolic Math Toolbox，使用默认 32 位有效数字且无旧假设的会话。应有 `EQUATIONS804_OK symbolic`。S04 分开检查正根、无区间的两个根和负区间的解。S06、S08 复核交付列和已知角。桌面分别打开 `numeric804_lab(5)` 与 `symbolic804_lab(4)`，单击 **运行本例**，对照 [F 日志](../Part02/08_functions/assets/numeric804.txt)和 [S 日志](../Part02/08_functions/assets/symbolic804.txt)。切换编号后旧结果应清空。19 张教学整窗和 1 张交点图均为 1920 × 1080。
+
+```matlab
+before = path;
+assert(digits==32 && isempty(assumptions))
+check_equations804('symbolic')
+assert(strcmp(path,before) && digits==32 && isempty(assumptions))
+```
+
+**显示合格却漏掉端点。** 本机 F05 的 `roots([1 0 -4])` 返回正根约 2。用 17 位有效数字读得 `2.0000000000000004`，直接比较上界会排除它。另代入端点验算，再判断是否登记。F10 用同一根附近的两项复验，只查升序和残差会误收，检查分支后应拒绝。再换成 `[1+1e-12i;3]`，两项残差都合格，实数检查应让末行两个标志都为 0。不同版本的根序、末位和搜索得到的第一个解可能不同。若原始回显与归档不符，先核对这些差别和完整精度下的原式误差，再判断是否需要重采。
+
+**改动句柄的定义位置。** 把 F07 中定义 `r` 的语句移到循环前。若 `goal` 未定义，创建句柄时未报错，第一次调用才失败，`fzero` 报 `MATLAB:fzero:InvalidFunctionSupplied`。若先置 `goal = 3;`，第二轮调到 0 V 仍会算出 1500 Ω。复验程序在单独的工作区分别试这两条路径，再按原清单在循环内重建句柄。
+
+**复验程序中的变量被覆盖。** 若 F04 运行后访问第 6 段时报下标越界，检查清单数组的名字。第 4 段将右段根写入 `b`，在同一工作区用 `b` 存清单会把结构体数组改写为标量。用独立名称 `blocks` 保存清单，再从入口重跑两路检查。
+
 ### 章节目录与标题
 
 “查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。
