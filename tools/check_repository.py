@@ -161,7 +161,7 @@ def check_image(path):
             raise ValueError("SVG viewBox 应为 16:9")
 
 
-def check_section_folders(files, part, folders):
+def check_section_folders(files, folders):
     """按课文所在的分节目录计数。同一节可以分页，短章可以不分节建目录。"""
     sections = defaultdict(set)
     for name in files:
@@ -169,26 +169,29 @@ def check_section_folders(files, part, folders):
         if len(parts) >= 4 and name.lower().endswith(".md") and chapter_navigation.UNIT.match(parts[2]):
             sections["/".join(parts[:2])].add(parts[2])
     for key, topic in folders.items():
-        chapter = chapter_navigation.chapter_number(part, key)
-        width = 2 if chapter.startswith("P") else 1
+        chapter = chapter_navigation.chapter_number(key)
         seen = {}
         for folder in sorted(sections[topic]):
             number = folder.split("_", 1)[0]
             unit = int(number.split(".")[1])
-            if number != f"{chapter}.{unit:0{width}}" or unit < 1:
-                yield f"{topic}/{folder} — 分节目录应从 {chapter}.{1:0{width}} 开始，使用本章编号"
+            if number != f"{chapter}.{unit}" or unit < 1:
+                yield f"{topic}/{folder} — 分节目录应从 {chapter}.1 开始，使用本章编号"
             elif unit in seen:
                 yield f"{topic}/{folder} — 节号 {number} 重复，已有 {seen[unit]}"
             else:
                 seen[unit] = folder
         for expected, actual in enumerate(sorted(seen), 1):
             if actual != expected:
-                yield f"{topic} — 缺少 {chapter}.{expected:0{width}} 分节目录，请核对 {seen[actual]} 之前的课文"
+                yield f"{topic} — 缺少 {chapter}.{expected} 分节目录，请核对 {seen[actual]} 之前的课文"
                 break
 
 
 def chapter_catalogs(files, issues):
     """每篇内的章号唯一。未分篇的旧教材仍从各自的 README 进入。"""
+    parts = {path.split("/", 1)[0] for path in files if re.match(r"Part\d+/", path)}
+    registered = {posixpath.dirname(path) for path in chapter_navigation.BOOK_FOLDERS}
+    for part in sorted(parts - registered):
+        issues.append(f"{part} — 全书只设第一篇、第二篇和第三篇")
     topics = {m[1] for name in files if (m := TOPIC.match(name))}
     catalogs = {topic: f"{topic}/README.md" for topic in topics}
     for outline, folders in chapter_navigation.BOOK_FOLDERS.items():
@@ -198,7 +201,7 @@ def chapter_catalogs(files, issues):
 
 def register_part(outline, folders, files, catalogs, issues):
     part = posixpath.dirname(outline)
-    label = "第一篇" if part == "Part01" else "第二篇"
+    label = {"Part01": "第一篇", "Part02": "第二篇", "Part03": "第三篇"}[part]
     allowed = set(folders.values())
     found = {"/".join(name.split("/", 2)[:2]) for name in files
              if name.startswith(part + "/") and name.count("/") >= 2}
@@ -209,7 +212,7 @@ def register_part(outline, folders, files, catalogs, issues):
         if any(chapter_navigation.BOOK_CHAPTER.fullmatch(name) for name in entries):
             issues.append(f"缺少篇目录 {outline}")
         return
-    issues.extend(check_section_folders(files, part, folders))
+    issues.extend(check_section_folders(files, folders))
     entries_by_key = {}
     for name in entries:
         match = chapter_navigation.BOOK_CHAPTER.fullmatch(name)
@@ -235,7 +238,7 @@ def register_part(outline, folders, files, catalogs, issues):
 
 def check_chapter_links(outline, folders, catalogs, links):
     """大纲可到达各章，不能代替直接返回大纲和按顺序翻章。"""
-    # 按登记顺序判断相邻章，既包含 P09 与 M，也不跨过缺失的章节。
+    # 每篇按登记顺序判断相邻章，第一篇从 P09 经 M 到 P10，不跨过缺失的章节。
     chapters = {position: path for position, topic in enumerate(folders.values())
                 if (path := catalogs.get(topic)) and chapter_navigation.BOOK_CHAPTER.fullmatch(path)}
     for number, path in sorted(chapters.items()):

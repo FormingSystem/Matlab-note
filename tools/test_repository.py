@@ -2,12 +2,16 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from pathlib import Path
+import re
 import shutil
 import struct
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from urllib.parse import unquote
+
+from chapter_navigation import PARSER, visible
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +19,112 @@ NOTE = "P01_arrays/README.md"
 QUESTION = "P01_arrays/Q01_两个数"
 HANDOFF = "M_首次报警能否确定.md"
 HANDOFF_TITLE = r"综合实验\_首次报警能否确定"
+
+
+class TextbookOutlineTests(unittest.TestCase):
+    def test_printed_chapter_and_section_order(self):
+        # 按原书顺序登记章名和节数。回归检查不依赖本机 PDF 或其文字副本。
+        books = {
+            "Part02": (
+                ("函数与模型", 5), ("极限与导数", 8), ("求导法则", 11), ("导数的应用", 9),
+                ("积分", 5), ("积分的应用", 5), ("积分技巧", 8), ("积分的进一步应用", 5),
+                ("微分方程", 6), ("参数方程与极坐标", 6), ("序列、级数与幂级数", 11),
+                ("向量与空间几何", 6), ("向量函数", 4), ("偏导数", 8), ("多重积分", 9),
+                ("向量微积分", 10),
+            ),
+            "Part03": (
+                ("矩阵与方程组", 6), ("行列式", 3), ("向量空间", 6), ("线性变换", 3),
+                ("正交性", 7), ("特征值", 8), ("数值线性代数", 7),
+            ),
+        }
+        for part, chapters in books.items():
+            with self.subTest(part=part):
+                outline = (ROOT / part / "大纲.md").read_text(encoding="utf-8-sig")
+                tokens = PARSER.parse(outline)
+                titles, sections = [], []
+                # 读取可见文字，章名或节号改为正文链接后仍应识别。
+                for i, token in enumerate(tokens):
+                    if token.type == "heading_open" and token.tag == "h2":
+                        title = visible(tokens[i + 1]).strip()
+                        if re.match(r"第\s*\d+\s*章", title):
+                            titles.append(title)
+                            sections.append([])
+                    elif token.type == "tr_open" and tokens[i + 1].type == "td_open":
+                        number = visible(tokens[i + 2]).strip()
+                        if re.fullmatch(r"\d+\.\d+", number):
+                            self.assertTrue(sections, f"{number} 缺少章标题")
+                            sections[-1].append(number)
+                self.assertEqual(titles, [f"第{n}章　{name}" for n, (name, _) in enumerate(chapters, 1)])
+                for n, (name, count) in enumerate(chapters, 1):
+                    with self.subTest(chapter=name):
+                        self.assertEqual(sections[n - 1], [f"{n}.{j}" for j in range(1, count + 1)])
+
+    @staticmethod
+    def rows(name):
+        """解析表格的可见单元格，保留反查链接，用节号检查落点。"""
+        tokens = PARSER.parse((ROOT / name).read_text(encoding="utf-8-sig"))
+        for i, token in enumerate(tokens):
+            if token.type == "tr_open":
+                row, links = [], []
+            elif token.type == "td_open":
+                cell = tokens[i + 1]
+                row.append(visible(cell).strip())
+                links.extend((cell.children[k + 1].content, unquote(child.attrGet("href")))
+                             for k, child in enumerate(cell.children) if child.type == "link_open")
+            elif token.type == "tr_close" and row:
+                yield row, links
+
+    def test_supplements_follow_their_sections(self):
+        for part, expected in (("Part02", 40), ("Part03", 41)):
+            section, count, reviews = "", 0, 0
+            for row, _ in self.rows(f"{part}/大纲.md"):
+                if re.fullmatch(r"\d+\.\d+", row[0]):
+                    section = row[0]
+                    first = int(row[2])
+                    if section != "16.10":
+                        practice = int(row[3])
+                        self.assertLessEqual(first, practice, section)
+                elif row[0] == "选读":
+                    self.assertEqual(part, "Part02")
+                    self.assertEqual(re.findall(r"\d+\.\d+", row[4]), [section])
+                    self.assertGreaterEqual(int(row[2]), practice, section)
+                    count += 1
+                elif row[0] == "节内应用":
+                    self.assertEqual(part, "Part03")
+                    self.assertEqual(row[1], "§" + section)
+                    pages = [int(p) for p in re.findall(r"（(\d+)）", row[4])]
+                    self.assertTrue(pages, section)
+                    self.assertEqual(pages[0], int(row[2]), section)
+                    self.assertTrue(all(first <= p <= practice for p in pages), section)
+                    count += len(pages)
+                elif row[0] == "复习":
+                    reviews += 1
+                    self.assertEqual(row[1], f"第{reviews}章练习")
+                    self.assertRegex(row[4], r"MATLAB 练习.*测试题 A.*测试题 B")
+            self.assertEqual(count, expected, part)
+            if part == "Part03":
+                self.assertEqual(reviews, 7)
+
+    def test_lay_index_points_to_leon_sections_in_the_right_chapter(self):
+        leon = {row[0] for row, _ in self.rows("Part03/大纲.md")}
+        numbers, extra = [], []
+        for row, links in self.rows("index/BOOKS.md"):
+            if not re.fullmatch(r"\d+\.\d+", row[0]):
+                continue
+            numbers.append(row[0])
+            if row[3] == "无对应专节":
+                extra.append(row[0])
+                continue
+            destinations = [(label[1:], href) for label, href in links if label.startswith("§")]
+            self.assertTrue(destinations, row[0])
+            for section, href in destinations:
+                self.assertIn(section, leon, row[0])
+                ch = section.split(".")[0]
+                self.assertTrue(href.startswith(f"../Part03/大纲.md#第{ch}章"), (row[0], section, href))
+        counts = (10, 9, 3, 9, 8, 8, 5, 6)
+        self.assertEqual(numbers, [f"{n}.{j}" for n, count in enumerate(counts, 1)
+                                   for j in range(1, count + 1)])
+        self.assertEqual(extra, ["7.3", "8.1", "8.2", "8.3", "8.4", "8.5", "8.6"])
 
 
 class repository_test(unittest.TestCase):
@@ -261,67 +371,101 @@ class repository_test(unittest.TestCase):
         self.page("Part02/P08_functions/README.md", "数值函数与符号计算")
         self.check("Part02/P08_functions/README.md — 首页缺少带进度的专题链接")
 
-    def math_book(self):
-        self.page("README.md", f"🔴 [数组]({NOTE}) · [第二篇](Part02/README.md)")
-        self.page("Part02/README.md", "🔴 [P08 函数](P08_函数.md)")
-        self.page("Part02/P08_函数.md", "[篇](README.md) · [数值](08_functions/P08.01_输入/01_数值.md)"
-                  "\n\n## P08.01\\_输入", r"P08\_函数")
-        self.page("Part02/08_functions/P08.01_输入/01_数值.md", "[章](../../P08_函数.md)", r"P08.01.1\_数值")
-
-    def test_same_chapter_number_in_different_parts(self):
-        self.math_book()
-        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/大纲.md) · [第二篇](Part02/README.md)")
-        self.page("Part01/大纲.md", "🟡 [第 8 章](P08_图形.md)")
-        self.page("Part01/P08_图形.md", "[篇](大纲.md)", r"第8章\_图形")
+    def test_symbolic_chapter_follows_handoff(self):
+        self.handoff()
+        chapter = "P10_数值函数与符号计算.md"
+        self.page("Part01/大纲.md", f"🔴 [第 9 章](P09_表.md) · 🟡 [综合实验]({HANDOFF}) · 🟢 [第 10 章]({chapter})")
+        self.page("Part01/" + chapter, f"[篇](大纲.md) · [上一章]({HANDOFF})", r"第10章\_数值函数与符号计算")
+        self.check("缺少直达下一章 Part01/" + chapter)
+        self.page("Part01/" + HANDOFF, f"[篇](大纲.md) · [上一章](P09_表.md) · [下一章]({chapter})", HANDOFF_TITLE)
         self.check()
-        self.page("Part02/README.md", "🔴 [P09 函数](P08_函数.md)")
-        self.check("链接章号与目标不符 [P09 函数](Part02/P08_函数.md)")
-        self.page("Part02/README.md", "[P08 函数](P08_函数.md)")
-        self.check("Part02/P08_函数.md — 首页缺少带进度")
+        self.page("Part01/" + chapter, "[篇](大纲.md) · [上一章](P09_表.md)", r"第10章\_数值函数与符号计算")
+        self.check("缺少直达上一章 Part01/" + HANDOFF)
+
+    def math_book(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第二篇](Part02/大纲.md)")
+        self.page("Part02/大纲.md", "🔴 [第 1 章 函数与模型](P01_函数与模型.md)")
+        self.page("Part02/P01_函数与模型.md", "[篇](大纲.md) · [函数](01_models/1.1_函数/01_表示.md)"
+                  "\n\n## 1.1\\_函数", r"第1章\_函数与模型")
+        self.page("Part02/01_models/1.1_函数/01_表示.md", "[章](../../P01_函数与模型.md)", r"1.1.1\_表示")
+
+    def test_same_chapter_number_in_three_parts(self):
+        self.math_book()
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/大纲.md) · "
+                  "[第二篇](Part02/大纲.md) · [第三篇](Part03/大纲.md)")
+        self.page("Part01/大纲.md", "🟡 [第 1 章](P01_桌面.md)")
+        self.page("Part01/P01_桌面.md", "[篇](大纲.md)", r"第1章\_桌面")
+        self.page("Part03/大纲.md", "第 1 章 矩阵与方程组（计划）")
+        self.check()
+        self.page("Part03/大纲.md", "🟢 [第 1 章](P01_矩阵与方程组.md)")
+        self.page("Part03/P01_矩阵与方程组.md", "[篇](大纲.md) · [方程组](01_systems/1.1_方程组/01_系数.md)",
+                  r"第1章\_矩阵与方程组")
+        lesson = "Part03/01_systems/1.1_方程组/01_系数.md"
+        self.page(lesson, "[章](../../P01_矩阵与方程组.md)", r"1.1.1\_系数")
+        self.check()
+        self.page(lesson, "[章](../../../Part02/P01_函数与模型.md)", r"1.1.1\_系数")
+        self.check("缺少返回章文件 Part03/P01_矩阵与方程组.md")
+        self.page(lesson, "[章](../../P01_矩阵与方程组.md)", r"1.1.1\_系数")
+        self.page("Part02/大纲.md", "🔴 [P02 函数](P01_函数与模型.md)")
+        self.check("链接章号与目标不符 [P02 函数](Part02/P01_函数与模型.md)")
+        self.page("Part02/大纲.md", "[P01 函数](P01_函数与模型.md)")
+        self.check("Part02/P01_函数与模型.md — 首页缺少带进度")
+
+    def test_three_outlines_reject_duplicate_entries(self):
+        for part, label in (("Part01", "第一篇"), ("Part02", "第二篇"), ("Part03", "第三篇")):
+            with self.subTest(part=part):
+                self.page(f"{part}/大纲.md", "待写")
+                self.page(f"{part}/README.md", "旧入口")
+                self.check(f"{part}/README.md — {label}只保留大纲.md")
+                (self.root / part / "README.md").unlink()
+
+    def test_unregistered_part_cannot_bypass_chapter_checks(self):
+        self.page("Part04/大纲.md", "额外选题")
+        self.check("Part04 — 全书只设第一篇、第二篇和第三篇")
 
     def test_math_chapter_and_lesson_must_link_both_ways(self):
         self.math_book()
         self.check()
-        self.page("Part02/P08_函数.md", "[篇](README.md)", r"P08\_函数")
-        self.check("Part02/P08_函数.md — 章目录缺少直达课文 Part02/08_functions/P08.01_输入/01_数值.md")
+        self.page("Part02/P01_函数与模型.md", "[篇](大纲.md)", r"第1章\_函数与模型")
+        self.check("Part02/P01_函数与模型.md — 章目录缺少直达课文 Part02/01_models/1.1_函数/01_表示.md")
         self.math_book()
-        self.page("Part02/08_functions/P08.01_输入/01_数值.md", "[篇](../../README.md)", r"P08.01.1\_数值")
-        self.check("缺少返回章文件 Part02/P08_函数.md")
+        self.page("Part02/01_models/1.1_函数/01_表示.md", "[篇](../../大纲.md)", r"1.1.1\_表示")
+        self.check("缺少返回章文件 Part02/P01_函数与模型.md")
         self.math_book()
-        self.page("Part02/P08_函数.md", "[数值](08_functions/P08.01_输入/01_数值.md)", r"P08\_函数")
-        self.check("缺少返回 Part02/README.md")
+        self.page("Part02/P01_函数与模型.md", "[函数](01_models/1.1_函数/01_表示.md)", r"第1章\_函数与模型")
+        self.check("缺少返回 Part02/大纲.md")
 
-    def test_math_chapter_must_link_to_calculus_and_not_part_one_p09(self):
-        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/大纲.md) · [第二篇](Part02/README.md)")
-        self.page("Part01/大纲.md", "🔴 [第 9 章](P09_表.md)")
-        self.page("Part01/P09_表.md", "[篇](大纲.md)", r"第9章\_表")
-        self.page("Part02/README.md", "🔴 [P08 函数](P08_函数.md) · 🔴 [P09 微积分计算](P09_微积分计算.md)"
-                  "\n\n### P09.02 极限\n\n计划")
-        self.page("Part02/P08_函数.md", "[篇](README.md) · [下一章](P09_微积分计算.md)", r"P08\_函数")
-        lesson = "09_calculus/P09.01_函数与定义域/01_范围.md"
-        self.page("Part02/P09_微积分计算.md", "[篇](README.md) · [上一章](P08_函数.md)"
-                  f"\n\n## P09.01\\_函数与定义域\n\n[范围]({lesson}) · [下节计划](README.md#p0902-极限)",
-                  r"P09\_微积分计算")
-        self.page("Part02/" + lesson, "[章](../../P09_微积分计算.md)\n\n## (1)\\_区间", r"P09.01.1\_范围")
+    def test_calculus_chapter_must_link_to_next_chapter_in_same_part(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第一篇](Part01/大纲.md) · [第二篇](Part02/大纲.md)")
+        self.page("Part01/大纲.md", "🔴 [第 2 章](P02_变量.md)")
+        self.page("Part01/P02_变量.md", "[篇](大纲.md)", r"第2章\_变量")
+        self.page("Part02/大纲.md", "🔴 [第 1 章](P01_函数与模型.md) · 🔴 [第 2 章](P02_极限与导数.md)"
+                  "\n\n### 2.1 切线\n\n计划")
+        self.page("Part02/P01_函数与模型.md", "[篇](大纲.md) · [下一章](P02_极限与导数.md)", r"第1章\_函数与模型")
+        lesson = "02_limits/章末_极限、连续性与离散变化率/01_范围.md"
+        self.page("Part02/P02_极限与导数.md", "[篇](大纲.md) · [上一章](P01_函数与模型.md)"
+                  f"\n\n## 章末练习\n\n[范围]({lesson}) · [下节计划](大纲.md#21-切线)", r"第2章\_极限与导数")
+        self.page("Part02/" + lesson, "[章](../../P02_极限与导数.md)\n\n## (1)\\_区间", r"第2章\_范围")
         self.check()
-        self.page("Part02/P08_函数.md", "[篇](README.md) · [下一章](../Part01/P09_表.md)", r"P08\_函数")
-        self.check("缺少直达下一章 Part02/P09_微积分计算.md")
+        self.page("Part02/P01_函数与模型.md", "[篇](大纲.md) · [下一章](../Part01/P02_变量.md)", r"第1章\_函数与模型")
+        self.check("缺少直达下一章 Part02/P02_极限与导数.md")
 
-    def test_math_section_folders_are_unique_and_zero_padded(self):
+    def test_math_section_folders_are_unique_and_unpadded(self):
         self.math_book()
         for folder, error in (
-            ("P08.03_跳节", "缺少 P08.02 分节目录"),
-            ("P08.01_重号", "节号 P08.01 重复"),
-            ("P08.2_少一位", "应从 P08.01 开始"),
-            ("8.2_图形", "应从 P08.01 开始"),
+            ("1.3_跳节", "缺少 1.2 分节目录"),
+            ("1.1_重号", "节号 1.1 重复"),
+            ("1.02_补零", "应从 1.1 开始"),
+            ("P01.02_旧节号", "应从 1.1 开始"),
+            ("2.2_极限", "应从 1.1 开始"),
         ):
             with self.subTest(folder=folder):
-                path = f"Part02/08_functions/{folder}/01_说明.md"
-                self.page(path, "[章](../../P08_函数.md)", folder.replace("_", r"\_"))
+                path = f"Part02/01_models/{folder}/01_说明.md"
+                self.page(path, "[章](../../P01_函数与模型.md)", folder.replace("_", r"\_"))
                 self.check(error)
                 (self.root / path).unlink()
-        self.page("Part02/08_functions/README.md", "旧目录")
-        self.check("Part02/08_functions/README.md — 章资料目录根下不放散页")
+        self.page("Part02/01_models/README.md", "旧目录")
+        self.check("Part02/01_models/README.md — 章资料目录根下不放散页")
 
     def test_chinese_path_anchor_and_code_fence(self):
         self.check()

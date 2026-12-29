@@ -1,5 +1,6 @@
 function check_part1(mode)
-%CHECK_PART1 在单独的 MATLAB 批处理会话中复核第一篇和综合练习。
+%CHECK_PART1 在独立 MATLAB 批处理会话中复核导论至第 9 章和综合实验 M。
+% 第 10 章基础与符号路线另行复验，见 tools/VERIFICATION.md。
 % 默认只做复验。check_part1('write-logs') 在全部通过后更新各章的实测摘录。
 % SPDX-License-Identifier: Apache-2.0
     arguments

@@ -73,32 +73,49 @@ class ChapterNavigationTest(unittest.TestCase):
         self.assertEqual(self.toc(pages[book]), ["#4.1_公式", "#章末练习"])
         self.assertEqual(destinations(pages[PAGE]), ["../../P04_指数对数与公式.md#4.1_公式"])
 
-    def test_math_chapter_keeps_its_prefix_and_published_outline_anchors(self):
-        outline = "Part02/README.md"
-        book = "Part02/P08_数值函数与符号计算.md"
-        lesson = "Part02/08_functions/P08.01_三类输入/01_数值.md"
+    def test_symbolic_chapter_and_lesson_use_first_part_numbering(self):
+        outline = "Part01/大纲.md"
+        book = "Part01/P10_数值函数与符号计算.md"
+        lesson = "Part01/10_functions/10.1_三类输入/01_数值.md"
         pages = self.updated({
-            outline: "# 第二篇\n\n[提纲](#p0801-三类输入) · "
-                     "[正文](P08_数值函数与符号计算.md#p0801-三类输入)\n\n### P08.01 三类输入\n",
-            book: "# P08 数值函数与符号计算\n\n## P08.01 三类输入\n\n## P08.02 精确量\n",
-            lesson: "# P08.01.1 数值\n\n## 输入\n\n### 代入\n\n## 结果\n",
+            outline: "# 第一篇\n\n[提纲](#101-三类输入) · "
+                     "[正文](P10_数值函数与符号计算.md#101-三类输入)\n\n### 10.1 三类输入\n",
+            book: "# 第10章 数值函数与符号计算\n\n## 10.1 三类输入\n\n## 10.2 精确量\n",
+            lesson: "# 10.1.1 数值\n\n## 输入\n\n### 代入\n\n## 结果\n",
         })
-        self.assertIn(r"# P08\_数值函数与符号计算", pages[book])
-        self.assertEqual(self.toc(pages[book]), ["#P08.01_三类输入", "#P08.02_精确量"])
-        self.assertIn(r"# P08.01.1\_数值", pages[lesson])
+        self.assertIn(r"# 第10章\_数值函数与符号计算", pages[book])
+        self.assertEqual(self.toc(pages[book]), ["#10.1_三类输入", "#10.2_精确量"])
+        self.assertIn(r"# 10.1.1\_数值", pages[lesson])
         self.assertEqual(self.toc(pages[lesson]), ["#(1)_输入", "#1)_代入", "#(2)_结果"])
         self.assertEqual(destinations(pages[outline]),
-                         ["#p0801-三类输入", "P08_数值函数与符号计算.md#P08.01_三类输入"])
+                         ["#101-三类输入", "P10_数值函数与符号计算.md#10.1_三类输入"])
+
+    def test_same_section_number_in_each_part_has_its_own_target(self):
+        chapters = (
+            ("Part01", "桌面", "命令窗口"),
+            ("Part02", "函数与模型", "函数"),
+            ("Part03", "矩阵与方程组", "方程组"),
+        )
+        docs = {}
+        for part, title, section in chapters:
+            docs[f"{part}/P01_{title}.md"] = f"# 第 1 章 {title}\n\n## 1.1 {section}\n\n## 章末练习\n"
+            docs[f"{part}/大纲.md"] = f"# 大纲\n\n[第一节](P01_{title}.md#11-{section})\n"
+        pages = self.updated(docs)
+        for part, title, section in chapters:
+            with self.subTest(part=part):
+                self.assertEqual(self.toc(pages[f"{part}/P01_{title}.md"]), [f"#1.1_{section}", "#章末练习"])
+                self.assertEqual(destinations(pages[f"{part}/大纲.md"]), [f"P01_{title}.md#1.1_{section}"])
 
     def test_wrong_math_chapter_or_section_is_rejected(self):
-        book = "Part02/P08_函数.md"
-        lesson = "Part02/08_functions/P08.01_输入/01_数值.md"
+        book = "Part02/P01_函数.md"
+        lesson = "Part02/01_models/1.1_输入/01_数值.md"
         for path, source, error in (
-            (book, "# 第8章 函数", "章标题应以 P08_"),
-            (book, "# P08 函数\n\n## 8.1 输入", "不属于P08"),
-            (book, "# P08 函数\n\n## P08.1 输入", "节号用两位数字"),
-            (lesson, "# P08.02.1 数值", "不属于 P08.01 节"),
-            (lesson, "# 8.1.1 数值", "不属于 P08.01 节"),
+            (book, "# P01 函数", "章标题应以 第1章_"),
+            (book, "# 第1章 函数\n\n## P01.01 输入", "不属于第1章"),
+            (book, "# 第1章 函数\n\n## 1.01 输入", "节号不补零"),
+            (lesson, "# 1.2.1 数值", "不属于 1.1 节"),
+            (lesson, "# P01.01.1 数值", "不属于 1.1 节"),
+            ("Part03/P01_矩阵.md", "# 第2章 矩阵", "章标题应以 第1章_"),
         ):
             with self.subTest(source=source), self.assertRaisesRegex(ValueError, error):
                 plan({path: source + "\n"})

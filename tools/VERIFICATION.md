@@ -57,7 +57,7 @@ Windows R2026b 下用 [load_surface.m](../review/first_edition/graphics/examples
 
 **先核对读者能看到的清单。** 在仓库根目录运行 `python -B -m unittest discover -s tools -p test_lesson_sources.py`。十二项检查核对第 1 章指定的脚本输入、第 2～8 章标注的来源与行号、按 `%% 【编号】` 切出的语句、第 7 章调用前的完整实现，8.1～8.6 与章末清单的图号、日志和回显，以及两幅读图题和双图导出的回显。第 7 章的 `%!` 试错行按去掉标记后读者要输入的内容比较。其余整行注释、空行和行首缩进不参加比较。若失败，按报出的文件和节号核对课文、源码和日志。通过仅表示能找到相符的代码，仍须逐处遮住回显检查初值、工作区、执行范围和报错后保留的旧值。
 
-第一篇在隔离环境中以仓库根目录为起点运行 [check_part1.m](check_part1.m)。PowerShell 使用 `matlab.exe -wait -sd "$((git rev-parse --show-toplevel))/tools" -batch "check_part1"`。应看到 `FIRST_READING_OK`、`COOLING_OK`、P01 至 P07、`HANDOFF_OK`、`OBJECTS81_OK sections=10`、`PLOT82_OK sections=20`、`LAYERS83_OK sections=19`、`SAMPLES84_OK sections=18`、`GRIDS85_OK sections=18`、`LABELS86_OK sections=23`、`REVIEW87_OK sections=16`、`DELIVERY8_OK`、`RECORDS91_OK sections=19`、`TABLES92_OK sections=24`、`TIMING94_OK sections=25` 和 `IMPORTS93_OK sections=22` 的成功标志，末尾为 `MATLAB_PART1_OK chapters=9 handoff=1` 且退出码为 0。它检查固定输入、反例、文件往返、图像尺寸和跨章报警结果。真实按钮与窗口另做交互验收。
+第一篇从导论至综合实验 M 在隔离环境中以仓库根目录为起点运行 [check_part1.m](check_part1.m)。PowerShell 使用 `matlab.exe -wait -sd "$((git rev-parse --show-toplevel))/tools" -batch "check_part1"`。应看到 `FIRST_READING_OK`、`COOLING_OK`、P01 至 P07、`HANDOFF_OK`、`OBJECTS81_OK sections=10`、`PLOT82_OK sections=20`、`LAYERS83_OK sections=19`、`SAMPLES84_OK sections=18`、`GRIDS85_OK sections=18`、`LABELS86_OK sections=23`、`REVIEW87_OK sections=16`、`DELIVERY8_OK`、`RECORDS91_OK sections=19`、`TABLES92_OK sections=24`、`TIMING94_OK sections=25` 和 `IMPORTS93_OK sections=22` 的成功标志，末尾为 `MATLAB_PART1_OK chapters=9 handoff=1` 且退出码为 0。它检查固定输入、反例、文件往返、图像尺寸和跨章报警结果。真实按钮与窗口另做交互验收。
 
 更新实验时，用同一命令将 `-batch` 后的内容换为 `"check_part1('write-logs')"`。全部断言通过后才写入导论、桌面、复习实验与综合实验的十份 `assets/` 实测摘录和八份 `examples/pNN_lab.txt` 脚本回显。另有[第 2 章逐节与整章对照](../Part01/02_basics/assets/values_log.txt)、[3.1 关系运算符与逻辑值](../Part01/03_logic/assets/relations_log.txt)、[3.2 逻辑运算与真值表](../Part01/03_logic/assets/truth_log.txt)、[3.3 逐元素逻辑与短路求值](../Part01/03_logic/assets/evaluation_log.txt)、[3.4 组合条件与运算优先级](../Part01/03_logic/assets/grouping_log.txt)、[3.5 逐项判断与整组判断](../Part01/03_logic/assets/reduction_log.txt)、[3.6 if 语句](../Part01/03_logic/assets/choice_log.txt)、[3.7 分支顺序与嵌套](../Part01/03_logic/assets/order_log.txt)、[3.8 switch 语句](../Part01/03_logic/assets/switch_log.txt)、[第 3 章章末](../Part01/03_logic/assets/chapter3_log.txt)、[4.1 公式转写](../Part01/04_math/assets/formula_log.txt)、[第 5 章的四节复算](../Part01/P05_数组索引与矩阵运算.md)、逐帧判定、[拼接与重排](../review/first_edition/arrays/assets/layout_log.txt)、[兼容尺寸与矩阵运算](../review/first_edition/arrays/assets/operators_log.txt)、[按维统计](../review/first_edition/arrays/assets/stats_log.txt)、[数组综合复习](../review/first_edition/arrays/assets/chapter4_log.txt)和复习区各一份日志。[数组复习实验](../review/first_edition/arrays/examples/check_layout.m)分别核对原始位置、重排、筛选及跨批余项。[运算复算](../review/first_edition/arrays/examples/check_operators.m)核对尺寸、按通道校正、乘回方向、级联和两类预期报错。[统计复算](../review/first_edition/arrays/examples/check_stats.m)核对单帧默认方向、峰值行列配对、原帧回查、按维判断和空表。[章末复算](../review/first_edition/arrays/examples/check_chapter4.m)逐题核对原帧号、合成读数、全部峰时和复测边界。[第 2 章复算](../Part01/02_basics/examples/check_values.m)依次执行随书的 14 节，检查工作区值、类型、形状、失败路径和章末题，再比较连续运行的回显。[3.1 复算](../Part01/03_logic/examples/check_relations.m)将[关系运算程序](../Part01/03_logic/examples/relations.m)的 8 段分别在独立工作区执行，对照整份运行的回显，核对逻辑类型、行列配对、尺寸错误后的旧值、空数组、非数和容差端点。
 
@@ -660,11 +660,13 @@ check_part1
 - [文件与边界](../Part01/M_alarm/examples/check_alarm_cases.m)应给出 `ALARM_CASES_OK frames=625 runs=1016`。检查乱序、故障和未收帧的区别。缺口两侧的点不能拼成相邻一对。
 - [清单复算](../Part01/M_alarm/examples/check_alarm_steps.m)和[回调复验](../Part01/M_alarm/examples/check_alarm_lab.m)应给出 `ALARM_STEPS_OK sections=20` 和 `ALARM_LAB_OK sections=20`。核对 `proofM` 下 20 幅整窗与[逐段回显](../Part01/M_alarm/assets/alarm_steps.txt)。在空会话的实验 `examples` 中打开 `alarm_lab(3)`，单击 **运行本例** 后用 `whos R t` 确认基础工作区没有这两个变量。仅执行清单【03】的五行后，`t+1` 和 `R(:,1)+1` 应分别得到 `[1;2;3;4]` 和 `[3;1;2]`。另打开 `alarm_lab(7)`，单击 **运行本例**，换到【09】确认旧结果消失，再运行核对实收与假设两组结果。
 - [两幅结果图](../Part01/M_alarm/examples/plot_alarm_results.m)导出到 `result_m`。[双图脚本](../Part01/M_alarm/examples/mark_first.m)在屏幕上绘图。对照[运行记录](../Part01/M_alarm/assets/mark_first.txt)，左图只在第 1 秒、2.5 mA 处圈出首报，右图中间断开，无首报圈。
-- 从[篇目录](../Part01/大纲.md)和第 9 章 P4 解答进入[实验首页](../Part01/M_首次报警能否确定.md)。从[例题索引](../index/CASES.md#综合实验)逐题验证五道题的题面与解答定位，再由末页进入第二篇。
+- 从[篇目录](../Part01/大纲.md)和第 9 章 P4 解答进入[实验首页](../Part01/M_首次报警能否确定.md)。从[例题索引](../index/CASES.md#综合实验)逐题验证五道题的题面与解答定位，再由末页进入第 10 章，完成分压计算后进入第二篇。
 
-### 第二篇三类输入的复验
+### 第10章三类输入的复验
 
-在 Windows 中文 MATLAB R2026b 的隔离副本中，把当前文件夹设为 `Part02/08_functions/examples`。须保留第一篇第 9 章的清单工具，[路径助手](../Part02/08_functions/examples/inputs801_path.m)会暂时载入它们。`proofN` 和 `proofS` 需为尚不存在的目录。不接收输出调用[数值清单检查](../Part02/08_functions/examples/check_values801.m)和[符号清单检查](../Part02/08_functions/examples/check_symbols801.m)，分别复算单节和整份程序。使用[图窗复验入口](../Part02/08_functions/examples/check_inputs801.m)还会比较实测日志与随书日志，验证切换清单、重复执行和旧输出清除。
+第一篇第 10 章的数值与符号清单分路复验。`check_part1` 检查到综合实验 M，以下各节单独运行。
+
+在 Windows 中文 MATLAB R2026b 的隔离副本中，把当前文件夹设为 `Part01/10_functions/examples`。须保留第一篇第 9 章的清单工具，[路径助手](../Part01/10_functions/examples/inputs801_path.m)会暂时载入它们。`proofN` 和 `proofS` 需为尚不存在的目录。不接收输出调用[数值清单检查](../Part01/10_functions/examples/check_values801.m)和[符号清单检查](../Part01/10_functions/examples/check_symbols801.m)，分别复算单节和整份程序。使用[图窗复验入口](../Part01/10_functions/examples/check_inputs801.m)还会比较实测日志与随书日志，验证切换清单、重复执行和旧输出清除。
 
 基础路线用独立会话执行下列命令。
 
@@ -681,7 +683,7 @@ assert(isequal(b.YData([1 101 201]),[0 2/3 4/3]))
 delete(F)
 ```
 
-应见 `VALUES801_LAB_OK sections=10`。对照[结果图](../Part02/08_functions/assets/compare801.png)，检查两个端点、1 s 处的两个值、箭头和单位。图 N03 前三行分别是三个时刻，三列才是时刻、甲、乙。图 N10 必须区分电压、电阻和功率单位。
+应见 `VALUES801_LAB_OK sections=10`。对照[结果图](../Part01/10_functions/assets/compare801.png)，检查两个端点、1 s 处的两个值、箭头和单位。图 N03 前三行分别是三个时刻，三列才是时刻、甲、乙。图 N10 必须区分电压、电阻和功率单位。
 
 具备 Symbolic Math Toolbox 时，另在新会话运行以下命令。
 
@@ -691,11 +693,11 @@ check_inputs801('symbolic','proofS')
 assert(strcmp(before,path))
 ```
 
-应见 `SYMBOLS801_LAB_OK sections=6`。图 S04 先保留未定的系数，捕获转换错误后只显示标识末段，再给定系数重算。图 S05 的两行分数相同，末两次判断分别为 0 和 1。核对两条路线各自的脚本、图窗、日志，基础检验不调用符号清单。两组导出图都应为 1920 × 1080。桌面操作另从[第二篇 P08](../Part02/P08_数值函数与符号计算.md)的两种入口逐项选择，确认左侧文件名与图号一致后单击 **运行本例**。
+应见 `SYMBOLS801_LAB_OK sections=6`。图 S04 先保留未定的系数，捕获转换错误后只显示标识末段，再给定系数重算。图 S05 的两行分数相同，末两次判断分别为 0 和 1。核对两条路线各自的脚本、图窗、日志，基础检验不调用符号清单。两组导出图都应为 1920 × 1080。桌面操作另从[第一篇第 10 章](../Part01/P10_数值函数与符号计算.md)的两种入口逐项选择，确认左侧文件名与图号一致后单击 **运行本例**。
 
 ### 精确量与化简的复验
 
-沿用上一节的隔离副本和示例目录，在装有 Symbolic Math Toolbox 的独立会话中，不接收输出地运行[清单检查](../Part02/08_functions/examples/check_algebra802.m)。下面的[图窗检查](../Part02/08_functions/examples/check_algebra802_lab.m)也会调用清单检查。`proof802` 应为尚不存在的目录。省略该参数可只核验而不导出。
+沿用上一节的隔离副本和示例目录，在装有 Symbolic Math Toolbox 的独立会话中，不接收输出地运行[清单检查](../Part01/10_functions/examples/check_algebra802.m)。下面的[图窗检查](../Part01/10_functions/examples/check_algebra802_lab.m)也会调用清单检查。`proof802` 应为尚不存在的目录。省略该参数可只核验而不导出。
 
 ```matlab
 before = path;
@@ -713,13 +715,13 @@ assert(isequal([gap.XData gap.YData],[1 2]))
 delete(F)
 ```
 
-应见 `ALGEBRA802_LAB_OK sections=19` 和 `ALGEBRA802_CASES_OK`。逐段复算和整份运行都须与[日志](../Part02/08_functions/assets/algebra802.txt)一致。跨版本若因打印顺序而失败，先核对多项式乘回差、常数和重数，不能只改预期文本。A01 列的是输入和原分子、原分母。A11 输出第三列才是斜率。核对[两点斜率图](../Part02/08_functions/assets/hole802.png)的空心圆和实心点。A14 负输入分别得到 −2 和 2，末行应为 1。共 19 幅完整教学图窗和一幅结果图，每幅 1920 × 1080。
+应见 `ALGEBRA802_LAB_OK sections=19` 和 `ALGEBRA802_CASES_OK`。逐段复算和整份运行都须与[日志](../Part01/10_functions/assets/algebra802.txt)一致。跨版本若因打印顺序而失败，先核对多项式乘回差、常数和重数，不能只改预期文本。A01 列的是输入和原分子、原分母。A11 输出第三列才是斜率。核对[两点斜率图](../Part01/10_functions/assets/hole802.png)的空心圆和实心点。A14 负输入分别得到 −2 和 2，末行应为 1。共 19 幅完整教学图窗和一幅结果图，每幅 1920 × 1080。
 
 图窗回调检查和桌面实点分开记录。桌面运行 `algebra802_lab(1)`，选编号、单击 **运行本例**，确认换题时旧回显消失，重复运行结果一致。若符号假设不为空，先核对 `assumptions`，换独立会话再测，不要替读者清除已有条件。
 
 ### 变量替换与精度的复验
 
-在带 Symbolic Math Toolbox 的 Windows MATLAB R2026b 独立会话中，使用隔离副本的 `Part02/08_functions/examples`。保留第一篇第 9 章清单工具。运行[单节与整份检查](../Part02/08_functions/examples/check_precision803.m)或以下[图窗检查](../Part02/08_functions/examples/check_precision803_lab.m)。导出目录 `proof803` 需要尚不存在。V11 依赖 R2026a 增加的 `BoostPrecision` 选项。
+在带 Symbolic Math Toolbox 的 Windows MATLAB R2026b 独立会话中，使用隔离副本的 `Part01/10_functions/examples`。保留第一篇第 9 章清单工具。运行[单节与整份检查](../Part01/10_functions/examples/check_precision803.m)或以下[图窗检查](../Part01/10_functions/examples/check_precision803_lab.m)。导出目录 `proof803` 需要尚不存在。V11 依赖 R2026a 增加的 `BoostPrecision` 选项。
 
 ```matlab
 before = path;
@@ -735,13 +737,13 @@ assert(strcmp(p.LineStyle,'none'))
 delete(F)
 ```
 
-应见 `PRECISION803_LAB_OK sections=19` 和 `PRECISION803_CASES_OK`。复算 V03 的值序、V04 的中间式和 V07 的帧号重排。另从六种帧序逐一复算三帧，核对列向量和逐项数值。对照[实测日志](../Part02/08_functions/assets/precision803.txt)及[配对结果图](../Part02/08_functions/assets/pairs803.png)，正确第 2 帧为 6 mW，跨帧误配为 12 mW。19 幅教学图窗与结果图均须为 1920 × 1080。V09、V18 最后的 1 只能证明正常返回时恢复。图窗检查还在内存副本的 `try` 中主动抛出测试错误，外层捕获并检查错误标识与原精度。V17 检查清单实际留下的 `D`，必须是取值为 `[1;2;2]` 的 3 × 1 符号列向量。桌面另用 `precision803_lab(7)`，单击 **运行本例**，再切换 V09，检查旧回显清空后重新运行。
+应见 `PRECISION803_LAB_OK sections=19` 和 `PRECISION803_CASES_OK`。复算 V03 的值序、V04 的中间式和 V07 的帧号重排。另从六种帧序逐一复算三帧，核对列向量和逐项数值。对照[实测日志](../Part01/10_functions/assets/precision803.txt)及[配对结果图](../Part01/10_functions/assets/pairs803.png)，正确第 2 帧为 6 mW，跨帧误配为 12 mW。19 幅教学图窗与结果图均须为 1920 × 1080。V09、V18 最后的 1 只能证明正常返回时恢复。图窗检查还在内存副本的 `try` 中主动抛出测试错误，外层捕获并检查错误标识与原精度。V17 检查清单实际留下的 `D`，必须是取值为 `[1;2;2]` 的 3 × 1 符号列向量。桌面另用 `precision803_lab(7)`，单击 **运行本例**，再切换 V09，检查旧回显清空后重新运行。
 
-**同一行在命令窗口成功、进入函数却失败。** 在 R2026b 的干净会话中，命令窗口执行 `syms u i` 能建立字母。将该句放入单独的函数中调用，会报 `symbolic:sym:SymsCannotOvershadow`。`i` 与内置函数同名，函数工作区里的 `syms` 不能覆盖它。保留数值数组 `I`，将电流符号和对应的替换目标一同改成 `c`。用 [pairs803.m](../Part02/08_functions/examples/pairs803.m) 和上面的图窗入口复验，须得到三帧功率且没有异常。清除工作区数值不能消除内置名称冲突。
+**同一行在命令窗口成功、进入函数却失败。** 在 R2026b 的干净会话中，命令窗口执行 `syms u i` 能建立字母。将该句放入单独的函数中调用，会报 `symbolic:sym:SymsCannotOvershadow`。`i` 与内置函数同名，函数工作区里的 `syms` 不能覆盖它。保留数值数组 `I`，将电流符号和对应的替换目标一同改成 `c`。用 [pairs803.m](../Part01/10_functions/examples/pairs803.m) 和上面的图窗入口复验，须得到三帧功率且没有异常。清除工作区数值不能消除内置名称冲突。
 
 ### 一元方程的复验
 
-在隔离副本的 `Part02/08_functions/examples` 下使用独立 MATLAB R2026b 会话，保留[共用图窗程序](../Part01/09_data/examples/data_lab.m)。[复验入口](../Part02/08_functions/examples/check_equations804.m)分为[基础清单复算](../Part02/08_functions/examples/check_numeric804.m)和[符号清单复算](../Part02/08_functions/examples/check_symbolic804.m)。第一段只需基础 MATLAB。若要同时导出教学图窗，将尚不存在的文件夹名作为第二个实参传入，例如 `check_equations804('numeric','proofF')`。输出应有 `EQUATIONS804_OK numeric`，共 11 段。另查[交点图](../Part02/08_functions/assets/crossings804.png)的原始数据。
+在隔离副本的 `Part01/10_functions/examples` 下使用独立 MATLAB R2026b 会话，保留[共用图窗程序](../Part01/09_data/examples/data_lab.m)。[复验入口](../Part01/10_functions/examples/check_equations804.m)分为[基础清单复算](../Part01/10_functions/examples/check_numeric804.m)和[符号清单复算](../Part01/10_functions/examples/check_symbolic804.m)。第一段只需基础 MATLAB。若要同时导出教学图窗，将尚不存在的文件夹名作为第二个实参传入，例如 `check_equations804('numeric','proofF')`。输出应有 `EQUATIONS804_OK numeric`，共 11 段。另查[交点图](../Part01/10_functions/assets/crossings804.png)的原始数据。
 
 ```matlab
 before = path;
@@ -755,7 +757,7 @@ delete(F)
 assert(strcmp(path,before))
 ```
 
-以下 8 段另需 Symbolic Math Toolbox，使用默认 32 位有效数字且无旧假设的会话。应有 `EQUATIONS804_OK symbolic`。S04 分开检查正根、无区间的两个根和负区间的解。S06、S08 复核交付列和已知角。桌面分别打开 `numeric804_lab(5)` 与 `symbolic804_lab(4)`，单击 **运行本例**，对照 [F 日志](../Part02/08_functions/assets/numeric804.txt)和 [S 日志](../Part02/08_functions/assets/symbolic804.txt)。切换编号后旧结果应清空。19 张教学整窗和 1 张交点图均为 1920 × 1080。
+以下 8 段另需 Symbolic Math Toolbox，使用默认 32 位有效数字且无旧假设的会话。应有 `EQUATIONS804_OK symbolic`。S04 分开检查正根、无区间的两个根和负区间的解。S06、S08 复核交付列和已知角。桌面分别打开 `numeric804_lab(5)` 与 `symbolic804_lab(4)`，单击 **运行本例**，对照 [F 日志](../Part01/10_functions/assets/numeric804.txt)和 [S 日志](../Part01/10_functions/assets/symbolic804.txt)。切换编号后旧结果应清空。19 张教学整窗和 1 张交点图均为 1920 × 1080。
 
 ```matlab
 before = path;
@@ -772,9 +774,9 @@ assert(strcmp(path,before) && digits==32 && isempty(assumptions))
 
 ### 公式转换的复验
 
-使用隔离副本，当前目录为 `Part02/08_functions/examples`，保留第一篇 [data_lab.m](../Part01/09_data/examples/data_lab.m) 及同目录的共用程序。[复验入口](../Part02/08_functions/examples/check_conversion805.m)校对两路的分节、整份清单、回调、日志和关键值。若要导出完整图窗，第二个实参用尚不存在的文件夹名，如 `check_conversion805('numeric','proofF')`。不要在书稿目录里直接生成校样。
+使用隔离副本，当前目录为 `Part01/10_functions/examples`，保留第一篇 [data_lab.m](../Part01/09_data/examples/data_lab.m) 及同目录的共用程序。[复验入口](../Part01/10_functions/examples/check_conversion805.m)校对两路的分节、整份清单、回调、日志和关键值。若要导出完整图窗，第二个实参用尚不存在的文件夹名，如 `check_conversion805('numeric','proofF')`。不要在书稿目录里直接生成校样。
 
-先在基础 MATLAB 路径下运行 [F 路的 8 段](../Part02/08_functions/examples/check_manual805.m)，应有 `CONVERSION805_OK numeric`。另核对[配对图](../Part02/08_functions/examples/pairing805.m)。转置后对角线完全相同，故要逐格验算。
+先在基础 MATLAB 路径下运行 [F 路的 8 段](../Part01/10_functions/examples/check_manual805.m)，应有 `CONVERSION805_OK numeric`。另核对[配对图](../Part01/10_functions/examples/pairing805.m)。转置后对角线完全相同，故要逐格验算。
 
 ```matlab
 before = path;
@@ -787,7 +789,7 @@ delete(F)
 assert(strcmp(path,before))
 ```
 
-[S 路的 12 段](../Part02/08_functions/examples/check_convert805.m)用 R2026b 和 Symbolic Math Toolbox，独立练习会话，无旧假设。S09 每次运行都会在新临时目录写一个 `divider805.m`，将本轮的临时目录隔离。应有 `CONVERSION805_OK symbolic`。另在命令窗口执行[第 5 页](../Part02/08_functions/P08.05_公式转数值程序/05_多个输出与函数文件.md)整段 S09，核对 `fp9` 指向的文件。仅复制此文件，另开进程去除符号工具箱路径，确认 `which('syms')`、`which('vpasolve')` 均为空，再按第 5 页第 4 小节核对文件和三项回显。仅这一份文件通过，不能据此判断其他生成文件的依赖。
+[S 路的 12 段](../Part01/10_functions/examples/check_convert805.m)用 R2026b 和 Symbolic Math Toolbox，独立练习会话，无旧假设。S09 每次运行都会在新临时目录写一个 `divider805.m`，将本轮的临时目录隔离。应有 `CONVERSION805_OK symbolic`。另在命令窗口执行[第 5 页](../Part01/10_functions/10.5_公式转数值程序/05_多个输出与函数文件.md)整段 S09，核对 `fp9` 指向的文件。仅复制此文件，另开进程去除符号工具箱路径，确认 `which('syms')`、`which('vpasolve')` 均为空，再按第 5 页第 4 小节核对文件和三项回显。仅这一份文件通过，不能据此判断其他生成文件的依赖。
 
 ```matlab
 before = path;
@@ -798,11 +800,11 @@ assert(strcmp(path,before) && strcmp(pwd,startFolder))
 assert(digits==32 && isempty(assumptions))
 ```
 
-**清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part02/08_functions/assets/manual805.txt)及 [S 日志](../Part02/08_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
+**清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part01/10_functions/assets/manual805.txt)及 [S 日志](../Part01/10_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
 
 ### 函数与定义域的复验
 
-[第二篇 P09](../Part02/P09_微积分计算.md)使用 `Part02/09_calculus`，导航脚本按篇和章一起识别，第一篇 P09 仍指向表与文件处理。在隔离副本的 `Part02/09_calculus/examples` 打开基础 MATLAB R2026b 独立练习会话，不与其他绘图任务共用。保留 [domain901_path.m](../Part02/09_calculus/examples/domain901_path.m) 指向的第一篇第 9 章清单工具。[总入口](../Part02/09_calculus/examples/check_domain901.m)分别调用[数值清单复算](../Part02/09_calculus/examples/check_values901.m)和[绘图清单复算](../Part02/09_calculus/examples/check_curves901.m)，分节、整份运行并核对已发布的日志。绘图复算结束会清理复算期间新建的图窗。
+[第二篇第 1 章](../Part02/P01_函数与模型.md)使用 `Part02/01_models`，导航脚本按篇和章一起识别，第一篇 P09 仍指向表与文件处理。在隔离副本的 `Part02/01_models/examples` 打开基础 MATLAB R2026b 独立练习会话，不与其他绘图任务共用。保留 [domain901_path.m](../Part02/01_models/examples/domain901_path.m) 指向的第一篇第 9 章清单工具。[总入口](../Part02/01_models/examples/check_domain901.m)分别调用[数值清单复算](../Part02/01_models/examples/check_values901.m)和[绘图清单复算](../Part02/01_models/examples/check_curves901.m)，分节、整份运行并核对已发布的日志。绘图复算结束会清理复算期间新建的图窗。
 
 ```matlab
 before = path;
@@ -814,14 +816,14 @@ assert(numel(opened)==numel(findall(groot,'Type','figure')))
 assert(all(isgraphics(opened,'figure')))
 ```
 
-`proof901` 必须是新目录。应显示 `VALUES901_LAB_OK sections=17`、`CURVES901_OK sections=7` 和 `DOMAIN901_OK`。不导出时用 `check_domain901()`。检查 `values` 和 `curves` 内 17 幅教学图窗和 7 幅实际函数图，均为 1920 × 1080。另在桌面用 `values901_lab(3)` 切换【03】与【07】，单击 **运行本例**，核对选择、状态与[回显](../Part02/09_calculus/assets/values901.txt)。在编辑器运行 [curves901.m](../Part02/09_calculus/examples/curves901.m) 的【03】，对照[图 G03](../Part02/09_calculus/assets/curves901_03.png)和[日志](../Part02/09_calculus/assets/curves901.txt)。
+`proof901` 必须是新目录。应显示 `VALUES901_LAB_OK sections=17`、`CURVES901_OK sections=7` 和 `DOMAIN901_OK`。不导出时用 `check_domain901()`。检查 `values` 和 `curves` 内 17 幅教学图窗和 7 幅实际函数图，均为 1920 × 1080。另在桌面用 `values901_lab(3)` 切换【03】与【07】，单击 **运行本例**，核对选择、状态与[回显](../Part02/01_models/assets/values901.txt)。在编辑器运行 [curves901.m](../Part02/01_models/examples/curves901.m) 的【03】，对照[图 G03](../Part02/01_models/assets/curves901_03.png)和[日志](../Part02/01_models/assets/curves901.txt)。
 
 - 图 G01 分开核对 `h.XRange`、`xlim(ax)` 和 `V(4000)`。图 G02 的密度参数不等于指定采样点数，不能跨版本断言 `numel(h.XData)`。图 G05 横纵每单位等长。图 G06 在 2 V 处的辅助线由反求时刻定位。
 - 若图例压住纵轴名，检查实际导出图，改变图例位置再按正文宽度复看。若排除点的白色填充遮住了删点后跨越缺口的线，应使用透明标记并注明标的是原式。创建标记句末漏写分号时，R2026b 在 `evalc` 回显中可能夹带对象属性和帮助链接。补分号后重跑绘图清单，检查正文行号、回显和图号同步。保留没有绘图辅助线的原始数值证据。
 
 ### 极限、连续性与离散变化率的复验
 
-在隔离副本的 `Part02/09_calculus/examples` 操作。用函数批量执行清单时，`jump` 在安装了 Financial Toolbox 的 R2026b 中也可能解析为同名构造函数。若原本能运行的阶跃函数句柄在 `evalc` 后读出错，先用 `which jump` 核对。此处使用 `stepAt0`，同时复查【10】的两侧值和点值。在批量检查的函数工作区先声明 `same` 等动态写入的名称，避免把【13】的逻辑数组解释为同名函数调用。保留 `Part01/09_data/examples`、[图窗路径设置](../Part02/09_calculus/examples/domain901_path.m)和[绘图样式](../Part02/09_calculus/examples/style901.m)。每次选用不存在的输出目录。省略第二个参数时只复算，不导出。
+在隔离副本的 `Part02/02_limits/examples` 操作。保留[第 1 章绘图样式](../Part02/01_models/examples/style901.m)及[本章的调用入口](../Part02/02_limits/examples/style902.m)。两章分别运行后核对 MATLAB 搜索路径已恢复。用函数批量执行清单时，`jump` 在安装了 Financial Toolbox 的 R2026b 中也可能解析为同名构造函数。若原本能运行的阶跃函数句柄在 `evalc` 后读出错，先用 `which jump` 核对。此处使用 `stepAt0`，同时复查【10】的两侧值和点值。在批量检查的函数工作区先声明 `same` 等动态写入的名称，避免把【13】的逻辑数组解释为同名函数调用。保留 `Part01/09_data/examples`、[图窗路径设置](../Part02/01_models/examples/domain901_path.m)和[绘图样式](../Part02/01_models/examples/style901.m)。每次选用不存在的输出目录。省略第二个参数时只复算，不导出。
 
 基础 MATLAB 会话先执行下句。可在去掉符号工具箱路径的测试会话中确认 `which('syms')` 为空再试。
 
@@ -829,7 +831,7 @@ assert(all(isgraphics(opened,'figure')))
 check_change902('numeric','base902')
 ```
 
-[复验入口](../Part02/09_calculus/examples/check_change902.m)核对[数值清单](../Part02/09_calculus/examples/check_rates902.m)和[绘图对象](../Part02/09_calculus/examples/check_plots902.m)的分段、整份与日志，另从图窗切换和重复执行。应看到 `RATES902_LAB_OK sections=20`、`PLOTS902_OK sections=4` 和 `CHANGE902_OK numeric`。检查 `base902/rates` 与 `base902/plots`。所有整窗及函数图均为 1920 × 1080。G03 的空心圆遮盖辅助直线上的点，实际改写的值另在回显中检查。
+[复验入口](../Part02/02_limits/examples/check_change902.m)核对[数值清单](../Part02/02_limits/examples/check_rates902.m)和[绘图对象](../Part02/02_limits/examples/check_plots902.m)的分段、整份与日志，另从图窗切换和重复执行。应看到 `RATES902_LAB_OK sections=20`、`PLOTS902_OK sections=4` 和 `CHANGE902_OK numeric`。检查 `base902/rates` 与 `base902/plots`。所有整窗及函数图均为 1920 × 1080。G03 的空心圆遮盖辅助直线上的点，实际改写的值另在回显中检查。
 
 另开有 Symbolic Math Toolbox 且没有旧假设的会话，再执行下句。
 
@@ -837,7 +839,7 @@ check_change902('numeric','base902')
 check_change902('symbolic','smart902')
 ```
 
-独立核对[符号清单](../Part02/09_calculus/examples/check_limits902.m)的左右极限、变量、原分母和点值。预期 `LIMITS902_LAB_OK sections=5` 与 `CHANGE902_OK symbolic`，另查 `smart902/limits`。运行前后比较 `digits`、`assumptions`、工作目录、搜索路径及现有图窗。
+独立核对[符号清单](../Part02/02_limits/examples/check_limits902.m)的左右极限、变量、原分母和点值。预期 `LIMITS902_LAB_OK sections=5` 与 `CHANGE902_OK symbolic`，另查 `smart902/limits`。运行前后比较 `digits`、`assumptions`、工作目录、搜索路径及现有图窗。
 
 原生桌面另试 `rates902_lab(5)`。先按 **运行本例**，末四行依次为 `0×2`、`1×0`、`0×1` 和 `0×2`。对照单个时刻的默认差分 `0×0`，确认直接相除会报 `MATLAB:sizeDimensionsMustMatch`。切到【07】检查旧结果消失，运行后末行 0 表示时间序列检查失败。切到【13】检查时刻重合一行。符号会话另试 `limits902_lab(3)`，核对两行中趋近的是自变量。程序回调通过不能替代以上实点。
 
@@ -855,7 +857,7 @@ $python = '.\.cache\doc_tools\Scripts\python.exe'
 git diff --check
 ```
 
-第一篇的[大纲](../Part01/大纲.md)和 `PXX_中文题名.md` 位于同一层。章文件承载正文和章目录。短章在一页内读完，长章把独立课文分到对应节的子目录。每个章号只能有一个配套资料目录。迁移时逐个核对大纲、读者进度、相对链接和程序拼接的路径。复用的实验见[实验目录](../review/first_edition/README.md)。新增正文章时，在[目录脚本](chapter_navigation.py)的 `BOOK_FOLDERS` 中按篇目录路径登记配套资料目录。第二篇使用 `BOOK_FOLDERS["Part02/README.md"]`，章节与篇目录同级，节号使用 `P08.01` 这样的两位编号。保留已有规划锚点，分别从两篇进入各自的 P08，补全大纲进度、相邻两章的往返以及课文的返回链接。检查器会报告篇根散稿、章号与题名不符、同号错链和遗漏的入口。
+第一篇的[大纲](../Part01/大纲.md)和 `PXX_中文题名.md` 位于同一层。章文件承载正文和章目录。短章在一页内读完，长章把独立课文分到对应节的子目录。每个章号只能有一个配套资料目录。迁移时逐个核对大纲、读者进度、相对链接和程序拼接的路径。复用的实验见[实验目录](../review/first_edition/README.md)。新增正文章时，在[目录脚本](chapter_navigation.py)的 `BOOK_FOLDERS` 中按篇目录路径登记配套资料目录。三篇分别使用 `Part01/大纲.md`、`Part02/大纲.md`、`Part03/大纲.md` 作为登记键。第一篇第 10 章用 10.1～10.5，微积分与线性代数各自从 1.1 开始。检查跨篇同号章、章末实验与正课的边界、相邻章的往返和返回各自大纲的链接。检查器会报告篇根散稿、章号与题名不符、同号错链和遗漏的入口。
 
 **章目录有 1.1，文件夹却从 1.2 开始。** 第一节曾夹在章文件里，单查链接不会报错。运行 `python -B tools/check_repository.py`，若提示“缺少 1.1 分节目录”，把第一节课文移到对应的 `1.1_命令窗口和历史记录`，章文件改为直达各课。同步图和日志的相对路径、前后课与索引，保留后续节号。按上面的命令复查，确认目录待更新和仓库问题均为 0。检查按课文所在目录计数，同一节的多页合计一节，不计章末和配套资源。
 

@@ -21,13 +21,16 @@ BOOK_FOLDERS = {
         "P04": "Part01/04_math", "P05": "Part01/05_arrays",
         "P06": "Part01/06_loops", "P07": "Part01/07_functions",
         "P08": "Part01/08_graphics", "P09": "Part01/09_data",
-        "M": "Part01/M_alarm",
+        "M": "Part01/M_alarm", "P10": "Part01/10_functions",
     },
-    "Part02/README.md": {
-        "P08": "Part02/08_functions", "P09": "Part02/09_calculus",
+    "Part02/大纲.md": {
+        "P01": "Part02/01_models", "P02": "Part02/02_limits",
+    },
+    "Part03/大纲.md": {
+        "P01": "Part03/01_systems",
     },
 }
-BOOK_CHAPTER = re.compile(r"^Part0[12]/(P[0-9]{2}|M)_([^/]+)\.md$")
+BOOK_CHAPTER = re.compile(r"^Part0[123]/(P[0-9]{2}|M)_([^/]+)\.md$")
 CHAPTER = re.compile(r"^Part\d{2}/(\d{2}|M)_[^/]+/")
 UNIT = re.compile(r"^((?:P?\d+|M)\.\d+)_")
 PAGE_TOC = "**本页目录**"
@@ -90,10 +93,8 @@ def managed_page(name):
     return bool(CHAPTER.match(name) or BOOK_CHAPTER.fullmatch(name))
 
 
-def chapter_number(part, key):
-    """第一篇用 8.1、M.1，第二篇沿用数学目录的 P08.01。"""
-    if part == "Part02":
-        return key
+def chapter_number(key):
+    """三篇各自从章号取节号的前缀，综合实验沿用 M。"""
     return "M" if key == "M" else str(int(key[1:]))
 
 
@@ -102,8 +103,8 @@ def validate_book_title(name, match, headings):
     def compact(text):
         return re.sub(r"[\s、，。；：！？（）《》“”‘’【】…—·]", "", text)
 
-    number = chapter_number(posixpath.dirname(name), match[1])
-    chapter = "综合实验" if number == "M" else (f"第{number}章" if number.isdigit() else number)
+    number = chapter_number(match[1])
+    chapter = "综合实验" if number == "M" else f"第{number}章"
     prefix = chapter + "_"
     title = headings[0][3]
     if not title.startswith(prefix):
@@ -116,8 +117,8 @@ def validate_book_title(name, match, headings):
             continue
         if not section[1].startswith(f"{number}."):
             raise ValueError(f"{name} — 标题编号 {section[1]} 不属于{chapter}")
-        if number.startswith("P") and not re.fullmatch(r"P\d{2}\.(?!00)\d{2}(?:\.\d+)?", section[1]):
-            raise ValueError(f"{name} — 标题编号 {section[1]} 应从 {number}.01 开始，节号用两位数字")
+        if section[1].startswith(f"{number}.0"):
+            raise ValueError(f"{name} — 标题编号 {section[1]} 应从 {number}.1 开始，节号不补零")
         if section[1] in sections:
             raise ValueError(f"{name} — 标题编号 {section[1]} 重复")
         sections.add(section[1])

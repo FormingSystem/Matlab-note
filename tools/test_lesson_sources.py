@@ -10,8 +10,9 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 PART = Path(__file__).resolve().parents[1] / "Part01"
-FUNCTIONS = PART.parent / "Part02" / "08_functions"
-CALCULUS = PART.parent / "Part02" / "09_calculus"
+FUNCTIONS = PART / "10_functions"
+MODELS = PART.parent / "Part02" / "01_models"
+LIMITS = PART.parent / "Part02" / "02_limits"
 LISTING = re.compile(r"^```matlab *\n(.*?)^``` *$", re.M | re.S)
 SECTION = re.compile(r"^%% 【(\d+)】[^\n]*\n", re.M)
 
@@ -179,42 +180,43 @@ class LessonSourceTests(unittest.TestCase):
     def test_math_input_routes(self):
         for name, count in (("values801", 10), ("symbols801", 6)):
             with self.subTest(route=name):
-                self.check_data_examples("P08.01", name, name, count, 5, chapter=FUNCTIONS)
-                self.check_data_line_numbers("P08.01", name + ".m", count, chapter=FUNCTIONS)
+                self.check_data_examples("10.1", name, name, count, 5, chapter=FUNCTIONS)
+                self.check_data_line_numbers("10.1", name + ".m", count, chapter=FUNCTIONS)
 
     def test_math_algebra_examples(self):
-        self.check_math_listings("P08.02", "algebra802", "hole802.m", "04")
+        self.check_math_listings("10.2", "algebra802", "hole802.m", "04")
 
     def test_math_precision_examples(self):
-        self.check_math_listings("P08.03", "precision803", "pairs803.m", "03")
+        self.check_math_listings("10.3", "precision803", "pairs803.m", "03")
 
     def test_math_equation_routes(self):
         routes = (("numeric804", "F", 11), ("symbolic804", "S", 8))
-        self.check_math_routes(FUNCTIONS, "P08.04", 8, routes)
-        self.check_math_figure(FUNCTIONS, "P08.04", "crossings804.m", "02", 13)
+        self.check_math_routes(FUNCTIONS, "10.4", 8, routes)
+        self.check_math_figure(FUNCTIONS, "10.4", "crossings804.m", "02", 13)
 
     def test_math_conversion_routes(self):
         routes = (("manual805", "F", 8), ("convert805", "S", 12))
-        self.check_math_routes(FUNCTIONS, "P08.05", 7, routes)
-        self.check_math_figure(FUNCTIONS, "P08.05", "pairing805.m", "02", 12)
+        self.check_math_routes(FUNCTIONS, "10.5", 7, routes)
+        self.check_math_figure(FUNCTIONS, "10.5", "pairing805.m", "02", 12)
 
     def test_math_domain_routes(self):
         routes = (("values901", "N", 17), ("curves901", "G", 7))
-        self.check_math_routes(CALCULUS, "P09.01", 7, routes)
+        self.check_math_routes(MODELS, "章末", 7, routes)
 
     def test_math_rate_routes(self):
         routes = (("rates902", "N", 20), ("plots902", "G", 4), ("limits902", "S", 5))
-        self.check_math_routes(CALCULUS, "P09.02", 7, routes)
+        self.check_math_routes(LIMITS, "章末", 7, routes)
 
     def test_math_rate_answers(self):
         tags = ("R1", "D1", "P1", "R2", "D2", "P2", "S1")
-        self.check_math_answers("P09.02", "极限、连续性与离散变化率", "67", tags, chapter=CALCULUS)
+        self.check_math_answers("章末", "极限、连续性与离散变化率", "67", tags,
+                                chapter=LIMITS, case_section="第二篇 第2章")
 
     def test_math_rate_concept_links(self):
         targets = {"R1": (1, 1), "D1": (2, 4), "P1": (2, 3), "R2": (3, 2),
                    "D2": (3, 3), "P2": (5, 4), "S1": (4, 3)}
         self.check_math_concept_links(
-            "P09.02_极限、连续性与离散变化率", "07", targets, chapter=CALCULUS)
+            "章末_极限、连续性与离散变化率", "07", targets, chapter=LIMITS)
 
     def check_math_routes(self, chapter, unit, page_count, routes):
         prefixes = {}
@@ -253,38 +255,39 @@ class LessonSourceTests(unittest.TestCase):
         self.assertRegex(page, rf"!\[[^\n]*\]\(\.\./assets/{re.escape(picture)}\)")
 
     def test_math_input_answers(self):
-        self.check_math_answers("P08.01", "三类输入", "45", ("R1", "D1", "P1", "S1"))
+        self.check_math_answers("10.1", "三类输入", "45", ("R1", "D1", "P1", "S1"))
 
     def test_math_algebra_answers(self):
-        self.check_math_answers("P08.02", "精确量与化简", "67", ("R1", "D1", "P1", "P2", "P3"))
+        self.check_math_answers("10.2", "精确量与化简", "67", ("R1", "D1", "P1", "P2", "P3"))
 
     def test_math_precision_answers(self):
-        self.check_math_answers("P08.03", "变量替换与精度", "67", ("R1", "D1", "P1", "P2", "P3"))
+        self.check_math_answers("10.3", "变量替换与精度", "67", ("R1", "D1", "P1", "P2", "P3"))
 
     def test_math_equation_answers(self):
-        self.check_math_answers("P08.04", "解代数方程", "78", ("R1", "D1", "P1", "P2", "P3", "P4"))
+        self.check_math_answers("10.4", "解代数方程", "78", ("R1", "D1", "P1", "P2", "P3", "P4"))
 
     def test_math_conversion_answers(self):
-        self.check_math_answers("P08.05", "公式转数值程序", "67", ("R1", "D1", "P1", "R2", "D2", "P2"))
+        self.check_math_answers("10.5", "公式转数值程序", "67", ("R1", "D1", "P1", "R2", "D2", "P2"))
 
     def test_math_domain_answers(self):
         tags = ("R1", "D1", "P1", "R2", "D2", "P2")
-        self.check_math_answers("P09.01", "函数与定义域", "67", tags, chapter=CALCULUS)
+        self.check_math_answers("章末", "函数与定义域", "67", tags,
+                                chapter=MODELS, case_section="第二篇 第1章")
 
     def test_math_equation_concept_links(self):
         targets = {"R1": (1, 2), "D1": (3, 1), "P1": (2, 3),
                    "P2": (4, 2), "P3": (5, 3), "P4": (6, 2)}
-        self.check_math_concept_links("P08.04_解代数方程", "08", targets)
+        self.check_math_concept_links("10.4_解代数方程", "08", targets)
 
     def test_math_conversion_concept_links(self):
         targets = {"R1": (1, 2), "D1": (2, 1), "P1": (2, 3),
                    "R2": (3, 3), "D2": (4, 2), "P2": (5, 1)}
-        self.check_math_concept_links("P08.05_公式转数值程序", "07", targets)
+        self.check_math_concept_links("10.5_公式转数值程序", "07", targets)
 
     def test_math_domain_concept_links(self):
         targets = {"R1": (1, 2), "D1": (2, 2), "P1": (3, 1),
                    "R2": (4, 1), "D2": (5, 2), "P2": (5, 3)}
-        self.check_math_concept_links("P09.01_函数与定义域", "07", targets, chapter=CALCULUS)
+        self.check_math_concept_links("章末_函数与定义域", "07", targets, chapter=MODELS)
 
     def check_math_concept_links(self, folder, answer_page, targets, *, chapter=FUNCTIONS):
         # 题解返回题面与返回知识点是两种跳转。核对每道题实际进入的主讲小节。
@@ -302,12 +305,14 @@ class LessonSourceTests(unittest.TestCase):
                 self.assertEqual([unquote(link) for link in links],
                                  [lesson.name + "#" + title.replace("\\_", "_", 1)])
 
-    def check_math_answers(self, unit, title, pages, tags, *, chapter=FUNCTIONS):
+    def check_math_answers(self, unit, title, pages, tags, *, chapter=FUNCTIONS, case_section=None):
         module = chapter / f"{unit}_{title}"
         question = module / f"0{pages[0]}_小结与练习.md"
         answer = module / f"0{pages[1]}_练习解答.md"
         cases = (PART.parent / "index" / "CASES.md").read_text(encoding="utf-8")
-        index = cases.split(f"## 第二篇 {unit} {title}")[1].split("\n## ")[0]
+        heading = f"## {case_section or f'第一篇 {unit}'} {title}\n"
+        self.assertEqual(cases.count(heading), 1, f"索引应有唯一的 {heading.strip()}")
+        index = cases.split(heading)[1].split("\n## ")[0]
         for number, tag in enumerate(tags, start=1):
             for src, target, label, entry in (
                 (question, answer, f"查看 {tag} 解答", "解答"),
