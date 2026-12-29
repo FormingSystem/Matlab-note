@@ -214,6 +214,21 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_concept_links(
             "1.1_表示函数的四种方法", "08", targets, chapter=MODELS)
 
+    def test_math_modeling_routes(self):
+        routes = (("models102", "N", 24), ("chart102", "G", 9))
+        self.check_math_routes(MODELS, "1.2", 9, routes)
+
+    def test_math_modeling_answers(self):
+        tags = ("R1", "R2", "D1", "P1", "P2", "D2", "P3")
+        self.check_math_answers("1.2", "数学模型：基本函数导引", "89", tags,
+                                chapter=MODELS, case_section="第二篇 1.2")
+
+    def test_math_modeling_concept_links(self):
+        targets = {"R1": (7, 4), "R2": (4, 3), "D1": (5, 1), "P1": (2, 4),
+                   "P2": (4, 3), "D2": (2, 2), "P3": (4, 5)}
+        self.check_math_concept_links(
+            "1.2_数学模型基本函数导引", "09", targets, chapter=MODELS)
+
     def test_math_domain_routes(self):
         routes = (("values901", "N", 17), ("curves901", "G", 7))
         self.check_math_routes(MODELS, "章末", 7, routes)
@@ -321,7 +336,8 @@ class LessonSourceTests(unittest.TestCase):
                                  [lesson.name + "#" + title.replace("\\_", "_", 1)])
 
     def check_math_answers(self, unit, title, pages, tags, *, chapter=FUNCTIONS, case_section=None):
-        module = chapter / f"{unit}_{title}"
+        folder = title.replace("：", "")
+        module = chapter / f"{unit}_{folder}"
         question = module / f"0{pages[0]}_小结与练习.md"
         answer = module / f"0{pages[1]}_练习解答.md"
         cases = (PART.parent / "index" / "CASES.md").read_text(encoding="utf-8")

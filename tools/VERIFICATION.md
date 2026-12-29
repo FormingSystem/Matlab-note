@@ -820,6 +820,21 @@ assert(digits==32 && isempty(assumptions))
 
 **清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part01/10_functions/assets/manual805.txt)及 [S 日志](../Part01/10_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
 
+### 数学模型与基本函数的复验
+
+[第二篇 1.2](../Part02/P01_函数与模型.md#1.2_数学模型：基本函数导引)在独立练习副本的 `Part02/01_models/examples` 中执行。只需基础 MATLAB，保留第一篇第 9 章的清单显示工具。用[统一入口](../Part02/01_models/examples/check_modeling102.m)核对[数值清单](../Part02/01_models/examples/check_models102.m)、[绘图清单](../Part02/01_models/examples/check_chart102.m)、对象与已发布的两份日志。
+
+```matlab
+check_modeling102()
+check_modeling102('proof102')
+```
+
+无参仅复验。第二行要求新目录，`models` 应有 24 张教学图窗，`chart` 应有 9 张函数图，均为 1920 × 1080。应见 `MODELS102_LAB_OK sections=24`、`CHART102_OK sections=9` 和 `MODELING102_OK`。标题栏、按钮和清单区域按[分数缩放](#清单图窗的分数缩放)检查，程序回调与原生实点分开记。
+
+- 按 `models102_lab(3)` 的顺序读回斜率、截距和残差。第 4 段分开检查阈值两侧，不能用连续边界代替第一项。R2026b 中若 `checkNumbers` 调用同名函数 `edge` 而报缺少输入，先确认分节清单能给出正确边界，再核对检查函数中通过 `evalc` 建立的变量。读取前显式声明 `edge`，与清单在同一工作区赋值，按上面两种方式各复跑一次。
+- 第 6 段将候选根代回原系数。第 9、10、24 段查留出输入未用于估计系数。第 23 段要同时看 3 行 3 列和 3 行 1 列的结果，不能只核对平方和。
+- 在第 6 幅函数图上对照菱形与模型值，不能据像素重合断言两数相等。第 5、8 幅检查断点两侧有数据且没有跨越禁点的连线。第 9 幅只有正输入能交给实对数。
+
 ### 四种表示的复验
 
 [第二篇 1.1 正课](../Part02/P01_函数与模型.md#1.1_表示函数的四种方法)和第 1 章章末实验各有自己的清单编号。在独立练习副本的 `Part02/01_models/examples` 运行[正课复验程序](../Part02/01_models/examples/check_representation101.m)，保留仓库中第一篇的清单工具和本目录的 `style901.m`。只需基础 MATLAB。无参时只检查，给出尚不存在的目录才另存图窗。
