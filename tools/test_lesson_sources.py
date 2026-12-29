@@ -430,21 +430,64 @@ class LessonSourceTests(unittest.TestCase):
                         self.assertNotIn("```matlab", part)
 
     def test_strict_limit_navigation(self):
+        self.check_limit_navigation("2.4_极限的严格定义", "2.3_*/29_*.md", 24)
+
+    def test_calculus_book_index(self):
+        # 缺行或缺章名时，其余链接仍可通过链接检查。按已发布课文另核节号和页码。
+        books = (PART.parent / "index/BOOKS.md").read_text(encoding="utf-8")
+        rows = books.split("| 已有正课 |", 1)[1].split("\n\n", 1)[0].splitlines()[2:]
+        sections = sorted(
+            tuple(map(int, folder.name.split("_", 1)[0].split(".")))
+            for folder in LIMITS.parent.glob("*/*")
+            if re.match(r"\d+\.\d+_", folder.name) and any(folder.glob("01_*.md"))
+        )
+        self.assertTrue(sections)
+        self.assertEqual(len(rows), len(sections))
+        for (chapter, section), row in zip(sections, rows):
+            unit = f"{chapter}.{section}"
+            with self.subTest(unit=unit):
+                cells = row.strip("|").split(" | ")
+                self.assertEqual(len(cells), 4)
+                self.assertTrue(cells[0].strip().startswith(f"[§{unit} "))
+                self.assertIn(f"#{unit}_", cells[0])
+                for pair in cells[1:3]:
+                    self.assertRegex(pair, r"^\d+.* / \d+$")
+                self.assertIn(f"/{unit}_", cells[3])
+
+    def test_continuity_navigation(self):
+        self.check_limit_navigation("2.5_连续性", "2.4_*/24_*.md", 33)
+
+    def test_continuity_exercises(self):
+        folder = LIMITS / "2.5_连续性"
+        self.check_math_routes(LIMITS, "2.5", 33, (("continuous205", "N", 47), ("graph205", "G", 31)))
+        questions = (12, 26, 38, 50, 58, 64, 76)
+        solutions = (6, 12, 18, 22, 26, 30, 34, 38, 40, 45, 50, 54, 58, 60, 62, 69, 76)
+        self.check_exercise_links(
+            folder.name, "2.5 连续性", exercise_groups("J", questions, solutions), len(questions),
+            r"回查\[2\.5\.([1-9]) .+?\]\(0\1_", start=9, chapter=LIMITS)
+        for number in range(3, 7):
+            self.check_question_graph(folder, f"J{number:02d}", 10, 17, f"graph205_{number+6:02d}.png")
+
+    def test_continuity_formulas(self):
+        self.check_limit_formulas(LIMITS / "2.5_连续性")
+
+    def check_limit_navigation(self, dirname, previous_pattern, count):
         # 有效链接也可能跳过一课。独立用文件顺序核对章目录、页首和页末。
-        folder = LIMITS / "2.4_极限的严格定义"
+        folder = LIMITS / dirname
+        unit, lesson = dirname.split("_", 1)
         chapter = (LIMITS.parent / "P02_极限与导数.md").read_text(encoding="utf-8")
-        section = chapter.split(r"## 2.4\_极限的严格定义" + "\n")[1].split("\n## ")[0]
-        previous = next(LIMITS.glob("2.3_*/29_*.md"))
+        section = chapter.split(rf"## {unit}\_{lesson}" + "\n")[1].split("\n## ")[0]
+        previous = next(LIMITS.glob(previous_pattern))
         pages = sorted(folder.glob("*.md"))
-        self.assertEqual(len(pages), 24)
+        self.assertEqual(len(pages), count)
         for number, page in enumerate(pages, 1):
             with self.subTest(page=page.name):
                 prefix, title = page.stem.split("_", 1)
                 self.assertEqual(prefix, f"{number:02d}")
                 text = page.read_text(encoding="utf-8")
-                self.assertEqual(text.splitlines()[0], rf"# 2.4.{number}\_{title}")
+                self.assertEqual(text.splitlines()[0], rf"# {unit}.{number}\_{title}")
                 path = page.relative_to(LIMITS.parent).as_posix()
-                self.assertIn(f"[2.4.{number} {title}]({path})", section)
+                self.assertIn(f"[{unit}.{number} {title}]({path})", section)
                 prior = previous.read_text(encoding="utf-8")
                 for src, direction, target in ((prior, "下一页", page), (text, "上一页", previous)):
                     links = re.findall(rf"{direction}\s*\[.+?\]\(([^)]+)\)", src)
