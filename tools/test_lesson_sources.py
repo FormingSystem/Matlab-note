@@ -266,13 +266,28 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_routes(MODELS, "复习", 7, routes)
 
     def test_first_calculus_review_links(self):
-        folder = MODELS / "复习_函数与模型"
-        pages = sorted(folder.glob("*.md"))
-        self.assertEqual(len(pages), 7)
+        concepts = "C1 C2 C3 C4 C5 C6"
+        judgments = "J1 J2 J3 J4 J5 J6"
+        groups = (concepts, judgments, "E1 E2 E3 E4 E5 E6 E7",
+                  concepts, judgments, "E1 E2 E3 E4", "E5 E6 E7")
+        self.check_exercise_links("复习_函数与模型", "第1章复习", groups, 3,
+                                  r"\[回查 1\.[1-5]\.\d+ .+?\]\(\.\./1\.")
+
+    def test_calculus_problem_solving(self):
+        routes = (("solve107", "N", 20), ("graph107", "G", 6))
+        self.check_math_routes(MODELS, "专题", 8, routes)
+        groups = ("A1 A2 A3 B1 B2 B3 C1 C2 C3", "A1 A2 A3", "B1 B2 B3", "C1 C2 C3")
+        self.check_exercise_links("专题_解题的基本原则", "解题的基本原则", groups, 1,
+                                  r"回查\[专题 [1-4]　.+?\]\(0[1-4]_", start=4)
+
+    def check_exercise_links(self, dirname, heading, groups, question_count, backlink, start=0):
+        folder = MODELS / dirname
+        pages = sorted(folder.glob("*.md"))[start:]
+        self.assertEqual(len(pages), len(groups))
         cases = (PART.parent / "index/CASES.md").read_text(encoding="utf-8")
-        index = cases.split("## 第二篇 第1章复习\n")[1].split("\n## ")[0]
+        index = cases.split(f"## 第二篇 {heading}\n")[1].split("\n## ")[0]
         sections = {}
-        # 三页题面对应四页解答。E5 在题面排第五，在后一页解答中排第一。
+        # 题面和对应解答在页内的序号不一定相同，逐题核对实际锚点。
         for page in pages:
             text = page.read_text(encoding="utf-8")
             parts = re.split(r"^## ", text, flags=re.M)[1:]
@@ -284,14 +299,13 @@ class LessonSourceTests(unittest.TestCase):
                 tag = title.split("_", 1)[1].split()[0]
                 self.assertNotIn(tag, sections[page])
                 sections[page][tag] = (title, body)
-        groups = ("C1-C6", "J1-J6", "E1-E7", "C1-C6", "J1-J6", "E1-E4", "E5-E7")
         for page, group in zip(pages, groups):
-            tags = [group[0] + str(i) for i in range(int(group[1]), int(group[-1]) + 1)]
+            tags = group.split()
             self.assertEqual(list(sections[page]), tags)
-        for question in pages[:3]:
+        for question in pages[:question_count]:
             for tag, (title, body) in sections[question].items():
                 with self.subTest(tag=tag):
-                    answers = [p for p in pages[3:] if tag in sections[p]]
+                    answers = [p for p in pages[question_count:] if tag in sections[p]]
                     self.assertEqual(len(answers), 1)
                     answer = answers[0]
                     heading, solution = sections[answer][tag]
@@ -304,7 +318,7 @@ class LessonSourceTests(unittest.TestCase):
                         self.assertIn(f"[{label}]({link})", unquote(src))
                         route = f"../Part02/01_models/{folder.name}/{link}"
                         self.assertIn(f"[{tag} {item}]({route})", unquote(index))
-                    self.assertRegex(solution, r"\[回查 1\.[1-5]\.\d+ .+?\]\(\.\./1\.")
+                    self.assertRegex(solution, backlink)
 
     def test_math_inverse_routes(self):
         routes = (("inverse105", "N", 36), ("graph105", "G", 8))

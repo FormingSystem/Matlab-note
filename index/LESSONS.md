@@ -241,6 +241,21 @@
 
 [数值清单](../Part02/01_models/examples/review101.m) · [数值图窗](../Part02/01_models/examples/review101_lab.m) · [数值回显](../Part02/01_models/assets/review101.txt) · [绘图清单](../Part02/01_models/examples/graph1rev.m) · [绘图回显](../Part02/01_models/assets/graph1rev.txt) · [按题号查解答](CASES.md#第二篇-第1章复习)
 
+**章间专题　[解题的基本原则](../Part02/P01_函数与模型.md#解题的基本原则)**
+
+- [从问题到计划](../Part02/01_models/专题_解题的基本原则/01_从问题到计划.md)
+- [用辅助量消元](../Part02/01_models/专题_解题的基本原则/02_用辅助量消元.md)
+- [按分界点分类](../Part02/01_models/专题_解题的基本原则/03_按分界点分类.md)
+- [从试算到归纳](../Part02/01_models/专题_解题的基本原则/04_从试算到归纳.md)
+- [练习题 A1～C3](../Part02/01_models/专题_解题的基本原则/05_练习题.md)
+- [几何与分段解答 A1～A3](../Part02/01_models/专题_解题的基本原则/06_几何与分段解答.md)
+- [变换与平均量解答 B1～B3](../Part02/01_models/专题_解题的基本原则/07_变换与平均量解答.md)
+- [复合与迭代解答 C1～C3](../Part02/01_models/专题_解题的基本原则/08_复合与迭代解答.md)
+
+[数值清单](../Part02/01_models/examples/solve107.m) · [数值图窗](../Part02/01_models/examples/solve107_lab.m) · [数值回显](../Part02/01_models/assets/solve107.txt) · [绘图清单](../Part02/01_models/examples/graph107.m) · [绘图回显](../Part02/01_models/assets/graph107.txt) · [按题号查解答](CASES.md#第二篇-解题的基本原则)
+
+顺读可进入[第 2 章导读](../Part02/P02_极限与导数.md)。下面两组实验可独立选读。
+
 ## 第二篇　微积分章末实验
 
 [微积分大纲](../Part02/大纲.md) · [第 1 章　函数与模型](../Part02/P01_函数与模型.md) · [第 2 章　极限与导数](../Part02/P02_极限与导数.md) · [第1章实验 函数与定义域六题](CASES.md#第二篇-第1章-函数与定义域) · [第2章实验 极限、连续性与离散变化率七题](CASES.md#第二篇-第2章-极限连续性与离散变化率)
