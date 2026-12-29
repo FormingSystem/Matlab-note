@@ -380,6 +380,46 @@ class LessonSourceTests(unittest.TestCase):
                 if text == page:
                     self.assertNotIn("```matlab", part)
 
+    def test_limit_laws_and_exercises(self):
+        routes = (("laws203", "N", 41), ("graph203", "G", 18))
+        self.check_math_routes(LIMITS, "2.3", 29, routes)
+        questions = (10, 21, 34, 42, 54, 68)
+        solutions = (2, 10, 18, 24, 30, 34, 36, 42, 48, 51, 54, 58, 63, 67, 68)
+        groups = []
+        for ends in (questions, solutions):
+            first = 1
+            for last in ends:
+                groups.append(" ".join(f"K{i:02d}" for i in range(first, last + 1)))
+                first = last + 1
+        self.check_exercise_links(
+            "2.3_利用极限运算法则求极限", "2.3 利用极限运算法则求极限", groups, len(questions),
+            r"回查\[2\.3\.([1-7]) .+?\]\(0\1_", start=8, chapter=LIMITS)
+        folder = LIMITS / "2.3_利用极限运算法则求极限"
+        for tag, pages, graph in (("K02", (9, 15), 7), ("K68", (14, 29), 18)):
+            for page in pages:
+                text = next(folder.glob(f"{page:02d}_*.md")).read_text(encoding="utf-8")
+                part = re.split(rf"^## \(\d+\)\\_{tag} ", text, flags=re.M)[1].split("\n## ")[0]
+                self.assertIn(f"](../assets/graph203_{graph:02d}.png)", part)
+                if page == pages[0]:
+                    self.assertNotIn("```matlab", part)
+
+    def test_limit_law_formulas(self):
+        # 误将 TeX 的 \to、\begin、\frac 解释为转义字符会悄悄损坏公式。
+        folder = LIMITS / "2.3_利用极限运算法则求极限"
+        for page in folder.glob("*.md"):
+            with self.subTest(page=page.name):
+                text = page.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"[\x00-\x09\x0b-\x1f]")
+                prose = re.sub(r"```.*?```", "", text, flags=re.S)
+                self.assertEqual(prose.count("$$") % 2, 0)
+                inline = re.sub(r"\$\$.*?\$\$", "", prose, flags=re.S)
+                for line in inline.splitlines():
+                    self.assertEqual(line.count("$") % 2, 0, line)
+                for expr in re.findall(r"\$\$(.*?)\$\$|\$([^$\n]+)\$", prose, re.S):
+                    math = "".join(expr)
+                    self.assertNotRegex(math, r"(?<!\\)(?:sqrt|(?<!\\[dt])frac|lim_|begin\{|end\{)")
+                    self.assertEqual(math.count("{"), math.count("}"), math)
+
     def test_math_rate_routes(self):
         routes = (("rates902", "N", 20), ("plots902", "G", 4), ("limits902", "S", 5))
         self.check_math_routes(LIMITS, "章末", 7, routes)
