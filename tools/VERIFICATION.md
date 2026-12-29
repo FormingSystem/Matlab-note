@@ -770,6 +770,36 @@ assert(strcmp(path,before) && digits==32 && isempty(assumptions))
 
 **复验程序中的变量被覆盖。** 若 F04 运行后访问第 6 段时报下标越界，检查清单数组的名字。第 4 段将右段根写入 `b`，在同一工作区用 `b` 存清单会把结构体数组改写为标量。用独立名称 `blocks` 保存清单，再从入口重跑两路检查。
 
+### 公式转换的复验
+
+使用隔离副本，当前目录为 `Part02/08_functions/examples`，保留第一篇 [data_lab.m](../Part01/09_data/examples/data_lab.m) 及同目录的共用程序。[复验入口](../Part02/08_functions/examples/check_conversion805.m)校对两路的分节、整份清单、回调、日志和关键值。若要导出完整图窗，第二个实参用尚不存在的文件夹名，如 `check_conversion805('numeric','proofF')`。不要在书稿目录里直接生成校样。
+
+先在基础 MATLAB 路径下运行 [F 路的 8 段](../Part02/08_functions/examples/check_manual805.m)，应有 `CONVERSION805_OK numeric`。另核对[配对图](../Part02/08_functions/examples/pairing805.m)。转置后对角线完全相同，故要逐格验算。
+
+```matlab
+before = path;
+check_conversion805('numeric')
+F = pairing805();
+d = F.UserData;
+ref = [1 5/3 10/3; 15/7 3 30/7; 5/3 5/2 4];
+assert(isequal(d.paired,[1;3;4]) && isequal(d.gridV,ref))
+delete(F)
+assert(strcmp(path,before))
+```
+
+[S 路的 12 段](../Part02/08_functions/examples/check_convert805.m)用 R2026b 和 Symbolic Math Toolbox，独立练习会话，无旧假设。S09 每次运行都会在新临时目录写一个 `divider805.m`，将本轮的临时目录隔离。应有 `CONVERSION805_OK symbolic`。另在命令窗口执行[第 5 页](../Part02/08_functions/P08.05_公式转数值程序/05_多个输出与函数文件.md)整段 S09，核对 `fp9` 指向的文件。仅复制此文件，另开进程去除符号工具箱路径，确认 `which('syms')`、`which('vpasolve')` 均为空，再按第 5 页第 4 小节核对文件和三项回显。仅这一份文件通过，不能据此判断其他生成文件的依赖。
+
+```matlab
+before = path;
+startFolder = pwd;
+assert(digits==32 && isempty(assumptions))
+check_conversion805('symbolic')
+assert(strcmp(path,before) && strcmp(pwd,startFolder))
+assert(digits==32 && isempty(assumptions))
+```
+
+**清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part02/08_functions/assets/manual805.txt)及 [S 日志](../Part02/08_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
+
 ### 章节目录与标题
 
 “查看解答”误指同号题面时，链接检查仍可能通过。对照题面、解答的完整标题调整目标，运行 [test_lesson_sources.py](test_lesson_sources.py) 中的 `test_labeled_answer_links`，再从题面进入解答并返回。落点应为同号的两处不同标题。

@@ -188,19 +188,35 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_listings("P08.03", "precision803", "pairs803.m", "03")
 
     def test_math_equation_routes(self):
+        routes = (("numeric804", "F", 11), ("symbolic804", "S", 8))
+        self.check_math_routes("P08.04", 8, routes, "crossings804.m", 13)
+
+    def test_math_conversion_routes(self):
+        routes = (("manual805", "F", 8), ("convert805", "S", 12))
+        self.check_math_routes("P08.05", 7, routes, "pairing805.m", 12)
+
+    def check_math_routes(self, unit, page_count, routes, figure, last_line):
         chapter = PART.parent / "Part02" / "08_functions"
-        # 两条路线的脚本编号都从 01 开始，清单和图题还需核对 F、S 前缀。
-        for name, route, count in (("numeric804", "F", 11), ("symbolic804", "S", 8)):
+        prefixes = {}
+        for name, route, count in routes:
+            prefixes[name] = route
             with self.subTest(route=name):
-                self.check_data_examples("P08.04", name, name, count, 8, chapter=chapter)
-                self.check_data_line_numbers("P08.04", name + ".m", count, chapter=chapter)
-                for page in chapter.glob("P08.04_*/*.md"):
-                    text = page.read_text(encoding="utf-8")
-                    numbers = re.findall(rf"\]\(\.\./examples/{name}\.m\)【(\d+)】", text)
-                    labels = [route + num for num in numbers]
-                    self.assertEqual(re.findall(rf"^\*\*清单 ({route}\d+)\s", text, re.M), labels, page.name)
-                    self.assertEqual(re.findall(rf"^\[图 ({route}\d+)\b", text, re.M), labels, page.name)
-        self.check_math_figure(chapter, "P08.04", "crossings804.m", "02", 13)
+                self.check_data_examples(unit, name, name, count, page_count, chapter=chapter)
+                self.check_data_line_numbers(unit, name + ".m", count, chapter=chapter)
+        # 两条路线都从 01 开始。按同页的脚本顺序核对前缀，防止 F、S 同号互换。
+        for page in chapter.glob(f"{unit}_*/*.md"):
+            with self.subTest(page=page.name):
+                text = page.read_text(encoding="utf-8")
+                links = re.findall(r"\]\(\.\./examples/(\w+)\.m\)【(\d+)】", text)
+                sources = [(name, num) for name, num in links if name in prefixes]
+                labels = [prefixes[name] + num for name, num in sources]
+                self.assertEqual(re.findall(r"^\*\*清单 ([FS]\d+)\s", text, re.M), labels)
+                captions = re.findall(r"^\[图 ([FS]\d+)\b(.*)$", text, re.M)
+                self.assertEqual([label for label, _ in captions], labels)
+                for (_, caption), (name, num) in zip(captions, sources):
+                    self.assertIn(f"](../assets/{name}_{num}.png)", caption)
+                    self.assertIn(f"[实测日志【{num}】](../assets/{name}.txt)", caption)
+        self.check_math_figure(chapter, unit, figure, "02", last_line)
 
     def check_math_listings(self, unit, name, figure, page_number):
         chapter = PART.parent / "Part02" / "08_functions"
@@ -230,18 +246,32 @@ class LessonSourceTests(unittest.TestCase):
     def test_math_equation_answers(self):
         self.check_math_answers("P08.04", "解代数方程", "78", ("R1", "D1", "P1", "P2", "P3", "P4"))
 
+    def test_math_conversion_answers(self):
+        self.check_math_answers("P08.05", "公式转数值程序", "67", ("R1", "D1", "P1", "R2", "D2", "P2"))
+
     def test_math_equation_concept_links(self):
-        # 题解返回题面与返回知识点是两种跳转。核对每道题实际进入的主讲小节。
-        module = PART.parent / "Part02" / "08_functions" / "P08.04_解代数方程"
-        text = (module / "08_练习解答.md").read_text(encoding="utf-8")
         targets = {"R1": (1, 2), "D1": (3, 1), "P1": (2, 3),
                    "P2": (4, 2), "P3": (5, 3), "P4": (6, 2)}
-        for tag, (page, section) in targets.items():
+        self.check_math_concept_links("P08.04_解代数方程", "08", targets)
+
+    def test_math_conversion_concept_links(self):
+        targets = {"R1": (1, 2), "D1": (2, 1), "P1": (2, 3),
+                   "R2": (3, 3), "D2": (4, 2), "P2": (5, 1)}
+        self.check_math_concept_links("P08.05_公式转数值程序", "07", targets)
+
+    def check_math_concept_links(self, folder, answer_page, targets):
+        # 题解返回题面与返回知识点是两种跳转。核对每道题实际进入的主讲小节。
+        module = PART.parent / "Part02" / "08_functions" / folder
+        text = (module / f"{answer_page}_练习解答.md").read_text(encoding="utf-8")
+        answers = re.split(r"^## ", text, flags=re.M)[1:]
+        self.assertEqual(len(answers), len(targets))
+        for answer, (tag, (page, section)) in zip(answers, targets.items()):
             with self.subTest(tag=tag):
+                self.assertRegex(answer, rf"^\(\d+\)\\_{tag} ")
                 lesson = next(module.glob(f"{page:02d}_*.md"))
                 title = next(line[3:] for line in lesson.read_text(encoding="utf-8").splitlines()
                              if line.startswith(f"## ({section})\\_"))
-                links = re.findall(rf"\]\(([^)]+)\) · \[回到 {tag}\]", text)
+                links = re.findall(rf"\]\(([^)]+)\) · \[回到 {tag}\]", answer)
                 self.assertEqual([unquote(link) for link in links],
                                  [lesson.name + "#" + title.replace("\\_", "_", 1)])
 
@@ -259,6 +289,10 @@ class LessonSourceTests(unittest.TestCase):
                     text = src.read_text(encoding="utf-8")
                     matches = re.findall(rf"\[{label}\]\(([^)]+)\)", text)
                     self.assertEqual(len(matches), 1)
+                    sections = re.split(r"^## ", text, flags=re.M)
+                    section = sections[number + 1 if src == question else number]
+                    self.assertRegex(section, rf"^\(\d+\)\\_{tag} ")
+                    self.assertIn(f"[{label}]({matches[0]})", section)
                     page, anchor = unquote(matches[0]).split("#")
                     self.assertEqual(page, target.name)
                     position = number + 1 if target == question else number
