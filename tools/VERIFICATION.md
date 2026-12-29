@@ -838,6 +838,21 @@ check_revision101('proof1review')
 
 **复算函数如何读取 `j`。** 若清单通过 `evalc` 给 `j` 赋值，外层检查函数却只在静态语句中读取它，MATLAB R2026b 可能按虚数单位解析该名字。症状是 N20 回显的两个下标正确，函数内的 `isequal(j,[7 8])` 却失败。先在检查函数里显式声明 `j = [];`，再执行清单并核对下标、时刻与门限。用同一入口重跑，须看到 `REVISION101_OK`。
 
+### 切线与速度复验
+
+在独立 MATLAB 会话中将当前文件夹切到 `Part02/02_limits/examples`。运行[总检查](../Part02/02_limits/examples/check_secants201.m)。只核对时用第一行。要同时导出整窗图时，改用第二行，目录名须尚未使用。
+
+```matlab
+check_secants201()
+check_secants201('proof201')
+```
+
+[数值检查](../Part02/02_limits/examples/check_tangent201.m)复算 22 段并对照[数值日志](../Part02/02_limits/assets/tangent201.txt)。[图形检查](../Part02/02_limits/examples/check_graph201.m)核对 8 幅图的对象和[绘图日志](../Part02/02_limits/assets/graph201.txt)。应见 `TANGENT201_LAB_OK sections=22`、`GRAPH201_OK sections=8` 和 `SECANTS201_OK`。导出目录下的 `numbers` 和 `graphs` 各自从 01 编号，逐图核对 1920 × 1080、字号、符号及标注位置。
+
+- 从[第 2 章导读](../Part02/P02_极限与导数.md)算得六秒的平均变化率，再按 N01、N05、N06 找到每个商的起止时刻。换成单独执行 N06，核对第 3 秒末附近的斜率。N07 分开看纵差消失与两点重合。N08 先跨过尖角取点，再分别固定尖角从两侧逼近。
+- N09 和 N10 比较删去一笔前后的结果。剩余电荷的变化率取负后才是向外电流。用 1.9 mA 与约 1.7333 mA 检查两种估计各用了多长的区间。G03 核对辅助点与原数据的区别。
+- 从[题号索引](../index/CASES.md#第二篇-21-切线问题与速度问题)逐题往返。T1 排在小结之后，解答从第一项起。T9 比较 N21 与 N22，换取样点再看 G08 的两个横轴范围。把同样的步骤用在另一个周期上，检查几个近零的商能否代表所在邻域。
+
 ### 解题的基本原则复验
 
 用独立 MATLAB 会话，把当前文件夹切到 `Part02/01_models/examples`。保留 `style901.m` 和第一篇第 9 章共用的清单工具。运行[专题检查](../Part02/01_models/examples/check_strategy107.m)，仅核对用第一行，同时导出用第二行。目录名须尚未使用。

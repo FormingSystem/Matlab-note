@@ -280,8 +280,9 @@ class LessonSourceTests(unittest.TestCase):
         self.check_exercise_links("专题_解题的基本原则", "解题的基本原则", groups, 1,
                                   r"回查\[专题 [1-4]　.+?\]\(0[1-4]_", start=4)
 
-    def check_exercise_links(self, dirname, heading, groups, question_count, backlink, start=0):
-        folder = MODELS / dirname
+    def check_exercise_links(self, dirname, heading, groups, question_count, backlink, start=0,
+                             *, chapter=MODELS, summary_title=None):
+        folder = chapter / dirname
         pages = sorted(folder.glob("*.md"))[start:]
         self.assertEqual(len(pages), len(groups))
         cases = (PART.parent / "index/CASES.md").read_text(encoding="utf-8")
@@ -296,6 +297,9 @@ class LessonSourceTests(unittest.TestCase):
                 title, _, body = part.partition("\n")
                 title = title.replace(r"\_", "_")
                 self.assertTrue(title.startswith(f"({pos})_"))
+                if summary_title and page == pages[0] and pos == 1:
+                    self.assertEqual(title, f"(1)_{summary_title}")
+                    continue
                 tag = title.split("_", 1)[1].split()[0]
                 self.assertNotIn(tag, sections[page])
                 sections[page][tag] = (title, body)
@@ -316,7 +320,7 @@ class LessonSourceTests(unittest.TestCase):
                     ):
                         link = f"{target.name}#{anchor}"
                         self.assertIn(f"[{label}]({link})", unquote(src))
-                        route = f"../Part02/01_models/{folder.name}/{link}"
+                        route = f"../Part02/{chapter.name}/{folder.name}/{link}"
                         self.assertIn(f"[{tag} {item}]({route})", unquote(index))
                     self.assertRegex(solution, backlink)
 
@@ -339,6 +343,15 @@ class LessonSourceTests(unittest.TestCase):
     def test_math_domain_routes(self):
         routes = (("values901", "N", 17), ("curves901", "G", 7))
         self.check_math_routes(MODELS, "章末", 7, routes)
+
+    def test_tangent_and_velocity(self):
+        routes = (("tangent201", "N", 22), ("graph201", "G", 8))
+        self.check_math_routes(LIMITS, "2.1", 8, routes)
+        groups = ("T1 T2 T3 T4 T5 T6 T7 T8 T9", "T1 T2 T3", "T4 T5 T6", "T7 T8 T9")
+        self.check_exercise_links(
+            "2.1_切线问题与速度问题", "2.1 切线问题与速度问题", groups, 1,
+            r"回查\[2\.1\.([1-4]) .+?\]\(0\1_", start=4, chapter=LIMITS,
+            summary_title="怎样选点、算斜率和检查结果")
 
     def test_math_rate_routes(self):
         routes = (("rates902", "N", 20), ("plots902", "G", 4), ("limits902", "S", 5))
