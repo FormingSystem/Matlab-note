@@ -900,6 +900,18 @@ check_limits207('proof207')
 - N13～N16 保留原时刻。等距先核对两种估计都为 −54 mV/s，再删掉一笔，分清 −51.5 与 −48 的来源。G06 核对中心实点高度 160 mV 与跨点线段中点高度 168 mV。量化例分开核对负斜率和下降速率。
 - 运行 `python -m unittest discover -s tools -p test_lesson_sources.py`。核对 34 页顺序和每段清单，V01～V60 题答往返，七道读图题单独检查题图和解答中的第一幅图。
 
+### 第 2 章附加题复验
+
+将独立练习会话的当前文件夹设为 `Part02/02_limits/examples`。只需基础 MATLAB。第一行[复算全部清单和日志](../Part02/02_limits/examples/check_chapter2_extra.m)，第二行另导出 15 幅数值教学图窗与 8 幅数学图。导出目录须尚未使用。
+
+```matlab
+check_chapter2_extra()
+check_chapter2_extra('proof2extra')
+```
+
+- [数值复算](../Part02/02_limits/examples/check_extra2.m)逐段核对[数值清单](../Part02/02_limits/examples/extra2.m)，N02 检查舍入发生在加法时。N07 用负增量和仍小于 1 的正增量分查平移与取整的次序。N12 在放大后的整数误差上检查两个并列档，同时核对它们在数组中的位置。复算函数用 `evalc` 在当前工作区读入清单。若 `k(j)` 提示下标无效，检查 `j` 是否被解释为虚数单位。在复算函数中先声明下标变量，再运行同一清单，须同时取得 127、128。
+- [图形复算](../Part02/02_limits/examples/check_graph2ex.m)同时检查[绘图清单](../Part02/02_limits/examples/graph2ex.m)的坐标和回显。作图时，G02、G05 的坐标轴与部分格边重合。R2026b 将 `XColor`、`YColor` 设为 `'none'` 后，轴名对象即便仍有非空文字，导出的轴名也可能消失。沿原位置另画轴名，在两幅导出图同时核对箭头、轴名、虚线、空心点与原点。G03 无须隐藏轴线。G07 对照正根分支和两个极限位置，G08 对照角度与下标。成功末行是 `CHAPTER2_EXTRA_OK`。
+
 ### 第 2 章复习复验
 
 在独立的 MATLAB 练习会话中，将当前文件夹设为 `Part02/02_limits/examples`，保留仓库的相对目录。用 [check_chapter2_review](../Part02/02_limits/examples/check_chapter2_review.m) 核对[第 2 章复习](../Part02/P02_极限与导数.md#第2章复习)，只需基础 MATLAB。第一行只核对，第二行另存整窗，导出目录必须尚未使用。
