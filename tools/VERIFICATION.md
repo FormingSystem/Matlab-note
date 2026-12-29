@@ -838,6 +838,21 @@ check_revision101('proof1review')
 
 **复算函数如何读取 `j`。** 若清单通过 `evalc` 给 `j` 赋值，外层检查函数却只在静态语句中读取它，MATLAB R2026b 可能按虚数单位解析该名字。症状是 N20 回显的两个下标正确，函数内的 `isequal(j,[7 8])` 却失败。先在检查函数里显式声明 `j = [];`，再执行清单并核对下标、时刻与门限。用同一入口重跑，须看到 `REVISION101_OK`。
 
+### 函数极限复验
+
+在独立 MATLAB 会话中将当前文件夹切到 `Part02/02_limits/examples`。运行[本节检查](../Part02/02_limits/examples/check_limits202.m)。只复算用第一行，同时导出全部整图改用第二行，指定的文件夹须尚未存在。
+
+```matlab
+check_limits202()
+check_limits202('proof202')
+```
+
+[数值复验](../Part02/02_limits/examples/check_approach202.m)与[图形复验](../Part02/02_limits/examples/check_graph202.m)分别检查 46 和 29 段，核对[数值日志](../Part02/02_limits/assets/approach202.txt)和[绘图日志](../Part02/02_limits/assets/graph202.txt)。应见 `APPROACH202_LAB_OK sections=46`、`GRAPH202_OK sections=29`、`LIMITS202_OK`。`numbers` 和 `graphs` 下的 PNG 应为 1920 × 1080。依次查标题、输入、回显、单位与行列说明，不能用图幅尺寸代替目检。
+
+- 连跑上一节 N22 和本节 N01，对照前五行。再从独立工作区运行 N01，检查末行 `NaN`。N02～N05 先查点的位置，再沿运算顺序核对舍入，N07 只改显示精度。G01 的三图共用去心数据。G02、G28 放大后检查原点附近是否误连、横轴倍率和空圈说明。
+- N08～N10 分开检验切换前后、点值和两列振荡样本。N11～N15 核对无穷方向与实际输入，确认非零分母的溢出、平方下溢和特殊角的有限回显。用同名变量连跑时避免在复验函数内误用同名内置函数。
+- 从[题号索引](../index/CASES.md#第二篇-22-函数的极限)逐题核对 L01～L51 的题面、解答与回查。L04～L10 独立读图，先查题面给定的画幅外条件，再查解答的 G07～G13。L34 核对实数定义域及边界。L48 改变横轴尺度复查，L49 逐个核对区间内的极点并验证未跨支连线。
+
 ### 切线与速度复验
 
 在独立 MATLAB 会话中将当前文件夹切到 `Part02/02_limits/examples`。运行[总检查](../Part02/02_limits/examples/check_secants201.m)。只核对时用第一行。要同时导出整窗图时，改用第二行，目录名须尚未使用。

@@ -353,6 +353,33 @@ class LessonSourceTests(unittest.TestCase):
             r"回查\[2\.1\.([1-4]) .+?\]\(0\1_", start=4, chapter=LIMITS,
             summary_title="怎样选点、算斜率和检查结果")
 
+    def test_limit_tables_and_graphs(self):
+        routes = (("approach202", "N", 46), ("graph202", "G", 29))
+        self.check_math_routes(LIMITS, "2.2", 23, routes)
+        questions = (10, 18, 28, 40, 51)
+        solutions = (5, 10, 14, 18, 22, 28, 34, 40, 46, 51)
+        groups = []
+        for ends in (questions, solutions):
+            first = 1
+            for last in ends:
+                groups.append(" ".join(f"L{i:02d}" for i in range(first, last + 1)))
+                first = last + 1
+        self.check_exercise_links(
+            "2.2_函数的极限", "2.2 函数的极限", groups, len(questions),
+            r"回查\[2\.2\.([1-7]) .+?\]\(0\1_", start=8, chapter=LIMITS)
+        # 读图题的未解题面只放题图，图号须和对应解答的第一张图一致。
+        folder = LIMITS / "2.2_函数的极限"
+        page = next(folder.glob("09_*.md")).read_text(encoding="utf-8")
+        for number in range(4, 11):
+            tag = f"L{number:02d}"
+            key = rf"^## \(\d+\)\\_{tag} "
+            answer = next(folder.glob("14_*.md" if number <= 5 else "15_*.md"))
+            for text in (page, answer.read_text(encoding="utf-8")):
+                part = re.split(key, text, flags=re.M)[1].split("\n## ")[0]
+                self.assertIn(f"](../assets/graph202_{number + 3:02d}.png)", part)
+                if text == page:
+                    self.assertNotIn("```matlab", part)
+
     def test_math_rate_routes(self):
         routes = (("rates902", "N", 20), ("plots902", "G", 4), ("limits902", "S", 5))
         self.check_math_routes(LIMITS, "章末", 7, routes)
