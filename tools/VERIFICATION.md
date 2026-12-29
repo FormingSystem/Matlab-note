@@ -820,6 +820,22 @@ assert(digits==32 && isempty(assumptions))
 
 **清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part01/10_functions/assets/manual805.txt)及 [S 日志](../Part01/10_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
 
+### 变换与复合的复验
+
+在独立练习副本中将当前文件夹设为 `Part02/01_models/examples`。保留第一篇第 9 章的清单工具和 `style901.m`。用基础 MATLAB 运行[第二篇 1.3 的检查程序](../Part02/01_models/examples/check_transformations103.m)。第一行只复验。需要导出时运行第二行，参数应指向尚不存在的目录。
+
+```matlab
+check_transformations103()
+check_transformations103('proof103')
+```
+
+分别用[数值检查程序](../Part02/01_models/examples/check_transform103.m)对照[数值日志](../Part02/01_models/assets/transform103.txt)，用[图线检查程序](../Part02/01_models/examples/check_graph103.m)对照[绘图日志](../Part02/01_models/assets/graph103.txt)，应见 `TRANSFORM103_LAB_OK sections=28`、`GRAPH103_OK sections=8` 和 `TRANSFORMATIONS103_OK`。导出目录的 `numbers` 和 `graphs` 应分别有 28、8 张 1920 × 1080 的 PNG。单独核对原生实点，区分图窗回调、图像导出与手动操作。
+
+- 从 1.2 的数值清单整份运行后进入 [N01](../Part02/01_models/1.3_从基本函数衍生新的函数/01_平移与时间起点.md)，与独立执行比较。N02 和 G01 都应标清每条线从哪里计时。查 0、0.25、0.50 秒，不能只看后两条线高度相同的时刻。
+- N13 在输入 1 时函数调用和索引结果相同，再查 2 和 3。N15 区分第一层拒绝和第二层拒绝。N16 负输入会经过复数，核对原允许范围。N25 比较两条折线的两次取值，先后交换时不仅查终值，还要核对中间值。
+- R2026b 中若 N18 分节回显和整份运行都正确，`checkNumbers` 的电流断言却失败，先在检查函数中核对 `evalc` 所在工作区。仅在执行文本中赋值的 `i` 可能在外面的表达式里被解析成虚数单位。在 `evalc(blocks(18).code)` 前显式声明 `i = [];`，再让清单写入电流。复跑两种入口，确认读到 `[0 1 2 3]` A，最后一项不应给出温升预测。
+- 图窗诊断写清列号、时间参照和单位。核对实际送到审稿页的清单号和首末读数，附件数相同仍可能重复。重排时把图内编号、程序分节、日志、正文引用和检查一起复核。
+
 ### 数学模型与基本函数的复验
 
 [第二篇 1.2](../Part02/P01_函数与模型.md#1.2_数学模型：基本函数导引)在独立练习副本的 `Part02/01_models/examples` 中执行。只需基础 MATLAB，保留第一篇第 9 章的清单显示工具。用[统一入口](../Part02/01_models/examples/check_modeling102.m)核对[数值清单](../Part02/01_models/examples/check_models102.m)、[绘图清单](../Part02/01_models/examples/check_chart102.m)、对象与已发布的两份日志。

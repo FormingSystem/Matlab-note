@@ -229,6 +229,22 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_concept_links(
             "1.2_数学模型基本函数导引", "09", targets, chapter=MODELS)
 
+    def test_math_transformation_routes(self):
+        routes = (("transform103", "N", 28), ("graph103", "G", 8))
+        self.check_math_routes(MODELS, "1.3", 9, routes)
+
+    def test_math_transformation_answers(self):
+        tags = ("R1", "P1", "D1", "D2", "P2", "R2", "P3", "R3", "P4")
+        self.check_math_answers("1.3", "从基本函数衍生新的函数", "89", tags,
+                                chapter=MODELS, case_section="第二篇 1.3")
+
+    def test_math_transformation_concept_links(self):
+        targets = {"R1": (3, 1), "P1": (3, 3), "D1": (4, 2), "D2": (6, 3),
+                   "P2": (7, 1), "R2": (7, 3), "P3": (1, 3), "R3": (6, 2),
+                   "P4": (2, 3)}
+        self.check_math_concept_links(
+            "1.3_从基本函数衍生新的函数", "09", targets, chapter=MODELS)
+
     def test_math_domain_routes(self):
         routes = (("values901", "N", 17), ("curves901", "G", 7))
         self.check_math_routes(MODELS, "章末", 7, routes)
