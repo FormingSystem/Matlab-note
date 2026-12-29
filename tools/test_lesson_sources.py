@@ -39,6 +39,17 @@ def lesson_listings(chapter):
     return found
 
 
+def exercise_groups(prefix, questions, solutions):
+    """题面和解答各自从 01 编号，按各页末题号展开。"""
+    groups = []
+    for ends in (questions, solutions):
+        first = 1
+        for last in ends:
+            groups.append(" ".join(f"{prefix}{i:02d}" for i in range(first, last + 1)))
+            first = last + 1
+    return groups
+
+
 class LessonSourceTests(unittest.TestCase):
     def test_numbered_sections(self):
         for chapter in sorted(PART.glob("0[2-9]_*")):
@@ -358,12 +369,7 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_routes(LIMITS, "2.2", 23, routes)
         questions = (10, 18, 28, 40, 51)
         solutions = (5, 10, 14, 18, 22, 28, 34, 40, 46, 51)
-        groups = []
-        for ends in (questions, solutions):
-            first = 1
-            for last in ends:
-                groups.append(" ".join(f"L{i:02d}" for i in range(first, last + 1)))
-                first = last + 1
+        groups = exercise_groups("L", questions, solutions)
         self.check_exercise_links(
             "2.2_函数的极限", "2.2 函数的极限", groups, len(questions),
             r"回查\[2\.2\.([1-7]) .+?\]\(0\1_", start=8, chapter=LIMITS)
@@ -385,28 +391,78 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_routes(LIMITS, "2.3", 29, routes)
         questions = (10, 21, 34, 42, 54, 68)
         solutions = (2, 10, 18, 24, 30, 34, 36, 42, 48, 51, 54, 58, 63, 67, 68)
-        groups = []
-        for ends in (questions, solutions):
-            first = 1
-            for last in ends:
-                groups.append(" ".join(f"K{i:02d}" for i in range(first, last + 1)))
-                first = last + 1
+        groups = exercise_groups("K", questions, solutions)
         self.check_exercise_links(
             "2.3_利用极限运算法则求极限", "2.3 利用极限运算法则求极限", groups, len(questions),
             r"回查\[2\.3\.([1-7]) .+?\]\(0\1_", start=8, chapter=LIMITS)
         folder = LIMITS / "2.3_利用极限运算法则求极限"
-        for tag, pages, graph in (("K02", (9, 15), 7), ("K68", (14, 29), 18)):
-            for page in pages:
+        self.check_question_graph(folder, "K02", 9, 15, "graph203_07.png")
+        self.check_question_graph(folder, "K68", 14, 29, "graph203_18.png")
+
+    def test_strict_limit_exercises(self):
+        routes = (("strict204", "N", 34), ("graph204", "G", 20))
+        self.check_math_routes(LIMITS, "2.4", 24, routes)
+        questions = (8, 14, 18, 32, 44)
+        solutions = (4, 8, 12, 14, 18, 24, 28, 32, 35, 40, 44)
+        groups = exercise_groups("D", questions, solutions)
+        self.check_exercise_links(
+            "2.4_极限的严格定义", "2.4 极限的严格定义", groups, len(questions),
+            r"回查\[2\.4\.([1-8]) .+?\]\(0\1_", start=8, chapter=LIMITS)
+        folder = LIMITS / "2.4_极限的严格定义"
+        for number in range(1, 5):
+            self.check_question_graph(folder, f"D{number:02d}", 9, 14, f"graph204_{number+7:02d}.png")
+
+    def check_question_graph(self, folder, tag, question, answer, picture):
+        for page in (question, answer):
+            with self.subTest(tag=tag, page=page):
                 text = next(folder.glob(f"{page:02d}_*.md")).read_text(encoding="utf-8")
                 part = re.split(rf"^## \(\d+\)\\_{tag} ", text, flags=re.M)[1].split("\n## ")[0]
-                self.assertIn(f"](../assets/graph203_{graph:02d}.png)", part)
-                if page == pages[0]:
-                    self.assertNotIn("```matlab", part)
+                images = re.findall(r"!\[[^\n]*?\]\(\.\./assets/([^)]+)\)", part)
+                self.assertEqual(images[:1], [picture])
+                if page == question:
+                    self.assertNotIn("**清单 ", part)
+                    self.assertNotIn("```text", part)
+                    # D02 题面须保留待诊断的原程序，不能提前给出改法。
+                    if tag == "D02":
+                        self.assertEqual(part.count("```matlab"), 1)
+                        self.assertIn("keep = x>2-d & x<2;", part)
+                    else:
+                        self.assertNotIn("```matlab", part)
+
+    def test_strict_limit_navigation(self):
+        # 有效链接也可能跳过一课。独立用文件顺序核对章目录、页首和页末。
+        folder = LIMITS / "2.4_极限的严格定义"
+        chapter = (LIMITS.parent / "P02_极限与导数.md").read_text(encoding="utf-8")
+        section = chapter.split(r"## 2.4\_极限的严格定义" + "\n")[1].split("\n## ")[0]
+        previous = next(LIMITS.glob("2.3_*/29_*.md"))
+        pages = sorted(folder.glob("*.md"))
+        self.assertEqual(len(pages), 24)
+        for number, page in enumerate(pages, 1):
+            with self.subTest(page=page.name):
+                prefix, title = page.stem.split("_", 1)
+                self.assertEqual(prefix, f"{number:02d}")
+                text = page.read_text(encoding="utf-8")
+                self.assertEqual(text.splitlines()[0], rf"# 2.4.{number}\_{title}")
+                path = page.relative_to(LIMITS.parent).as_posix()
+                self.assertIn(f"[2.4.{number} {title}]({path})", section)
+                prior = previous.read_text(encoding="utf-8")
+                for src, direction, target in ((prior, "下一页", page), (text, "上一页", previous)):
+                    links = re.findall(rf"{direction}\s*\[.+?\]\(([^)]+)\)", src)
+                    path = target.name if number > 1 else f"../{target.parent.name}/{target.name}"
+                    self.assertEqual(links, [path, path])
+            previous = page
 
     def test_limit_law_formulas(self):
+        self.check_limit_formulas(LIMITS / "2.3_利用极限运算法则求极限")
+
+    def test_strict_limit_formulas(self):
+        self.check_limit_formulas(LIMITS / "2.4_极限的严格定义")
+
+    def check_limit_formulas(self, folder):
         # 误将 TeX 的 \to、\begin、\frac 解释为转义字符会悄悄损坏公式。
-        folder = LIMITS / "2.3_利用极限运算法则求极限"
-        for page in folder.glob("*.md"):
+        pages = sorted(folder.glob("*.md"))
+        self.assertTrue(pages)
+        for page in pages:
             with self.subTest(page=page.name):
                 text = page.read_text(encoding="utf-8")
                 self.assertNotRegex(text, r"[\x00-\x09\x0b-\x1f]")
@@ -418,6 +474,7 @@ class LessonSourceTests(unittest.TestCase):
                 for expr in re.findall(r"\$\$(.*?)\$\$|\$([^$\n]+)\$", prose, re.S):
                     math = "".join(expr)
                     self.assertNotRegex(math, r"(?<!\\)(?:sqrt|(?<!\\[dt])frac|lim_|begin\{|end\{)")
+                    self.assertNotRegex(math, r"(?<!\\)(?:varepsilon|(?<!\\var)epsilon|delta|forall|exists)")
                     self.assertEqual(math.count("{"), math.count("}"), math)
 
     def test_math_rate_routes(self):
