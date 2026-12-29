@@ -871,6 +871,21 @@ check_limits204('proof204')
 - 检查 54 幅图均为 1920 × 1080，另在约 960 像素宽度查看。G03、G04、G06、G07、G20 让辅助线在纵轴刻度处断开，核对负号和数字。G14、G15 的图例不能盖住轴名。G18 区分瓦、毫瓦和摄氏度。G19 核对两个方向的正负号，G20 核对圆点和带边的间隙。D01～D04 题图与解答首图应一致。
 - 仓库根运行 `.cache/doc_tools/Scripts/python.exe -B -m unittest discover -s tools -p test_lesson_sources.py`。用章页核对 24 页相邻链接、44 题题答与索引、代码行号和公式转义。D02 的题面必须保留待修程序，图题的解法、回显留在解答中。
 
+### 无穷远处的极限复验
+
+在独立 MATLAB 会话中将当前文件夹设为 `Part02/02_limits/examples`。只复算时执行 `check_limits206()`。复算并导出整窗时，指定一个尚未使用的目录。
+
+```matlab
+check_limits206('proof206')
+```
+
+[总检查](../Part02/02_limits/examples/check_limits206.m)逐段与整份执行[数值清单](../Part02/02_limits/examples/check_infinity206.m)，核对图窗回调、[绘图对象](../Part02/02_limits/examples/check_graph206.m)和两份日志。应见 `INFINITY206_OK sections=40`、`INFINITY206_LAB_OK sections=40`、`GRAPH206_OK sections=41` 和 `LIMITS206_OK`。核对 `numbers` 下 40 幅、`graphs` 下 41 幅整图均为 1920 × 1080。
+
+- N05 对照 `Inf/Inf` 与先缩放再除。N07 在 `1e10` 处直接相减会丢失差值，在 `1e200` 处还须防平方溢出，在 `-1e10` 处盲目使用共轭式反而会把分母算成零。N11 再换一组取样起点。N15 检查首次入带后是否又越界。
+- 在 R2026b 中，若单独运行绘图清单成功，检查函数却报告下标无效，检查动态执行清单后读取 `l.YData(j)` 的位置。函数可能将 `j` 解析为虚数单位。先在同一函数工作区声明清单要写入的 `x`、`y` 和 `j`，再执行清单，核对实际索引与坐标。数值图窗若在 N18 超出七行，将输入缩到七个有代表性的点，同一行并列两种格式的结果，重验全部回调。
+- 在正文宽度下沿网格核对外置刻度与负号。G30 的纵轴名须避开两条倒数幂曲线。G39 先核对原电压，再画与 2.7 V 之差，纵轴范围为 −150～150 mV。核对 9、10 ms 的标记分居零线两侧，偏差分别约为 −16.20、53.75 mV。不能把视窗外的曲线当作缺测。
+- 运行 `python -m unittest discover -s tools -p test_lesson_sources.py`，复核 36 页的清单行号、前后导航、公式和 W01～W81 的题答及索引落点。
+
 ### 连续性复验
 
 在独立会话中将当前文件夹设为 `Part02/02_limits/examples`。单独复算用 `check_limits205()`，需要导图时改为下列调用，目录名须尚未使用。

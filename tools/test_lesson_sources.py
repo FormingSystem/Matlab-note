@@ -471,6 +471,23 @@ class LessonSourceTests(unittest.TestCase):
     def test_continuity_formulas(self):
         self.check_limit_formulas(LIMITS / "2.5_连续性")
 
+    def test_infinity_navigation(self):
+        self.check_limit_navigation("2.6_无穷远处的极限与水平渐近线", "2.5_*/33_*.md", 36)
+
+    def test_infinity_exercises(self):
+        folder = LIMITS / "2.6_无穷远处的极限与水平渐近线"
+        self.check_math_routes(LIMITS, "2.6", 36, (("infinity206", "N", 40), ("graph206", "G", 41)))
+        questions = (10, 26, 42, 54, 64, 69, 81)
+        solutions = (4, 10, 14, 20, 26, 32, 36, 42, 44, 46, 49, 52, 54, 59, 64, 67, 70, 74, 77, 81)
+        self.check_exercise_links(
+            folder.name, "2.6 无穷远处的极限与水平渐近线", exercise_groups("W", questions, solutions),
+            len(questions), r"回查\[2\.6\.([1-9]) .+?\]\(0\1_", start=9, chapter=LIMITS)
+        for number in (3, 4):
+            self.check_question_graph(folder, f"W{number:02d}", 10, 17, f"graph206_{number+4:02d}.png")
+
+    def test_infinity_formulas(self):
+        self.check_limit_formulas(LIMITS / "2.6_无穷远处的极限与水平渐近线")
+
     def check_limit_navigation(self, dirname, previous_pattern, count):
         # 有效链接也可能跳过一课。独立用文件顺序核对章目录、页首和页末。
         folder = LIMITS / dirname
