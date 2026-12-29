@@ -506,6 +506,24 @@ check_delivery8
 - [综合题](../Part01/08_graphics/examples/delivery8.m)两次输出尺寸和甲路首报电流相同，若只看这两项，错用第一张图也能过关。对照[原表](../Part01/08_graphics/assets/trial8_1.png)与[移动缺口后](../Part01/08_graphics/assets/trial8_2.png)，核对甲路首报第 43、42 帧及估计 6、7.25 mA，乙路第 43 帧零值不动。在独立副本中把 `L = 5;` 换成 `L = 9;`，直接运行修改后的脚本，第一张图应与[无越限记录](../Part01/08_graphics/assets/limit8.png)一致。还原后重跑原检查。
 - [读图程序](../Part01/08_graphics/examples/readings8.m)在【01】和【02】分别导出 R1、R4 题图。分节运行后及时保存 `pic` 所指文件。整跑后 `pic` 只指向第二张。用 [check_delivery8.m](../Part01/08_graphics/examples/check_delivery8.m) 检查原始对象和实际导出文件。在隔离副本将综合题的 `exportgraphics(tl,png,` 改为 `exportgraphics(ax,png,`，只剩下轴，即使像素相同也应拒绝。还原后应再次通过。
 
+### 清单图窗的分数缩放
+
+Windows 下 MATLAB R2026b 的 `exportapp` 有时将横纵边长分别取整。1590 × 894 的图窗在约 125% 缩放下实测为 1988 × 1118，若硬性要求 `9*w==16*h`，第一张图就会在[共享清单检查](../Part01/09_data/examples/check_data_lab.m)报“请先检查屏幕缩放比例”。先核对标题栏、按钮、源码和回显是否充满原窗。两边都达到交付尺寸，且按高度推算的宽度与实宽最多差一个像素时，`fitFrame` 复制最外沿像素，居中补到最小的 16∶9 画布，再等比缩小。上例左右各补 6 像素，上补 3、下补 4，得到 2000 × 1125。不能用这条规则修复内容缺失、低分辨率或显著变形的截图。
+
+在独立练习副本的 `Part02/01_models/examples` 运行以下复验，目标目录须尚未使用。旧课和新课使用同一图窗检查。
+
+```matlab
+check_representation101('scaled101')
+files = dir(fullfile('scaled101','forms','*.png'));
+assert(numel(files)==18)
+for j = 1:numel(files)
+    info = imfinfo(fullfile(files(j).folder,files(j).name));
+    assert(info.Width==1920 && info.Height==1080)
+end
+```
+
+应出现 `REPRESENTATION101_OK`。在原图和半宽下检查四边与按钮。单独检查像素时，用 1920 × 1080 和 2400 × 1350 对照原路径，应与原图或直接等比缩小的结果逐像素一致。1988 × 1118 对照上述补边后的缩小结果。1919 × 1080、1989 × 1118 和 2000 × 1100 都应拒绝。
+
 ### 结构体与 MAT 文件的复验
 
 在隔离副本的 `Part01/09_data/examples` 下运行下面两行。使用基础 MATLAB R2026b，导出目录须尚不存在。

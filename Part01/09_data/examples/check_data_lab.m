@@ -76,11 +76,30 @@ function saveWindow(fig,file)
            ~any(ink(round(0.75*h):round(0.95*h),round(0.63*w):round(0.97*w)),'all')
             continue
         end
-        assert(9*w==16*h && w>=1920,'原图为 %d × %d，请先检查屏幕缩放比例。',w,h)
-        if w>1920
-            imwrite(imresize(rgb,[1080 1920]),file)
+        frame = fitFrame(rgb);
+        if w~=1920 || h~=1080
+            imwrite(frame,file)
         end
         return
     end
     error('标题栏、按钮或内容导出不完整，请检查 %s。',file)
+end
+
+function frame = fitFrame(rgb)
+    [h,w,~] = size(rgb);
+    % exportapp 在分数缩放下分别取整两条边。按高度折算的宽度最多偏差一像素。
+    assert(w>=1920 && h>=1080 && abs(9*w-16*h)<=9, ...
+        '原图为 %d × %d，请先检查屏幕缩放比例。',w,h)
+    if 9*w~=16*h
+        % 复制最外一行或一列，居中补至能容纳整张图的最小 16:9 画布。
+        n = ceil(max(w/16,h/9));
+        x = (1:16*n)-floor((16*n-w)/2);
+        y = (1:9*n)-floor((9*n-h)/2);
+        rgb = rgb(max(1,min(h,y)),max(1,min(w,x)),:);
+    end
+    if w>1920 || h>1080
+        frame = imresize(rgb,[1080 1920]);
+    else
+        frame = rgb;
+    end
 end
