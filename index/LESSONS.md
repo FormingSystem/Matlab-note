@@ -229,6 +229,18 @@
 
 [数值清单](../Part02/01_models/examples/inverse105.m) · [数值图窗](../Part02/01_models/examples/inverse105_lab.m) · [数值回显](../Part02/01_models/assets/inverse105.txt) · [绘图清单](../Part02/01_models/examples/graph105.m) · [绘图回显](../Part02/01_models/assets/graph105.txt)
 
+**[第 1 章复习](../Part02/P01_函数与模型.md#第1章复习)**
+
+- [概念题 C1～C6](../Part02/01_models/复习_函数与模型/01_概念题.md)
+- [判断题 J1～J6](../Part02/01_models/复习_函数与模型/02_判断题.md)
+- [练习题 E1～E7](../Part02/01_models/复习_函数与模型/03_练习题.md)
+- [概念题解答 C1～C6](../Part02/01_models/复习_函数与模型/04_概念题解答.md)
+- [判断题解答 J1～J6](../Part02/01_models/复习_函数与模型/05_判断题解答.md)
+- [读图与复合解答 E1～E4](../Part02/01_models/复习_函数与模型/06_读图与复合解答.md)
+- [建模与反求解答 E5～E7](../Part02/01_models/复习_函数与模型/07_建模与反求解答.md)
+
+[数值清单](../Part02/01_models/examples/review101.m) · [数值图窗](../Part02/01_models/examples/review101_lab.m) · [数值回显](../Part02/01_models/assets/review101.txt) · [绘图清单](../Part02/01_models/examples/graph1rev.m) · [绘图回显](../Part02/01_models/assets/graph1rev.txt) · [按题号查解答](CASES.md#第二篇-第1章复习)
+
 ## 第二篇　微积分章末实验
 
 [微积分大纲](../Part02/大纲.md) · [第 1 章　函数与模型](../Part02/P01_函数与模型.md) · [第 2 章　极限与导数](../Part02/P02_极限与导数.md) · [第1章实验 函数与定义域六题](CASES.md#第二篇-第1章-函数与定义域) · [第2章实验 极限、连续性与离散变化率七题](CASES.md#第二篇-第2章-极限连续性与离散变化率)

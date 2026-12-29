@@ -820,6 +820,24 @@ assert(digits==32 && isempty(assumptions))
 
 **清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part01/10_functions/assets/manual805.txt)及 [S 日志](../Part01/10_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
 
+### 微积分第 1 章复习的复验
+
+在独立练习会话里进入 `Part02/01_models/examples`，保留 `style901.m` 和第一篇第 9 章的共用清单工具。运行[复习检查程序](../Part02/01_models/examples/check_revision101.m)。第一种调用只做复验，第二种还会写入尚不存在的目录。
+
+```matlab
+check_revision101()
+check_revision101('proof1review')
+```
+
+核对[数值检查](../Part02/01_models/examples/check_review101.m)与[数值实测](../Part02/01_models/assets/review101.txt)、[图形检查](../Part02/01_models/examples/check_graph1rev.m)与[图形实测](../Part02/01_models/assets/graph1rev.txt)。应见 `REVIEW101_LAB_OK sections=20`、`GRAPH1REV_OK sections=5` 和 `REVISION101_OK`。导出时 `numbers` 和 `graphs` 下分别为 20、5 张 1920 × 1080 全图。
+
+- 分别从新会话和整份 `inverse105.m` 运行后的状态执行 N01。目标 4 V 仍能反求 4000 Ω，但超出器件范围。目标 5 V 不存在有限解。N04 核对 `-1 1 1 0 1` 对应同一个输入，按输出行读四种条件。
+- 在编辑器单独运行 N13，然后在数值图窗选择【13】并单击 **运行本例**。原折线在两处交于高度 2，改后的第三段应得到 `0 NaN 1 3`。若仍沿用前两段下标，就无法检验水平段。对照 G02 与 G03，查清顶点如何移动。
+- N17 的最后一笔只用于检验。核对 G04 中原图和放大图的同一笔读数，再用 N19、N20 和 G05 区分 3 秒到界、3.5 秒首超、12 V 不可达。图窗的回调和导出另验，不能代替原生点击。
+- 从题面 E5 进入解答，确认落在复习 7 的第（1）题。由函数索引、题面和解答各走一次，再从复习末页走到章末实验和第 2 章。
+
+**复算函数如何读取 `j`。** 若清单通过 `evalc` 给 `j` 赋值，外层检查函数却只在静态语句中读取它，MATLAB R2026b 可能按虚数单位解析该名字。症状是 N20 回显的两个下标正确，函数内的 `isequal(j,[7 8])` 却失败。先在检查函数里显式声明 `j = [];`，再执行清单并核对下标、时刻与门限。用同一入口重跑，须看到 `REVISION101_OK`。
+
 ### 反函数与对数函数的复验
 
 在独立练习副本中将当前文件夹设为 `Part02/01_models/examples`。保留第一篇第 9 章的清单工具和 `style901.m`。用基础 MATLAB 运行[第二篇 1.5 的检查程序](../Part02/01_models/examples/check_inversion105.m)。第一行只复验。需要导出时运行第二行，参数应指向尚不存在的目录。

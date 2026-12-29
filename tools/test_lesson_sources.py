@@ -261,6 +261,51 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_concept_links(
             "1.4_指数函数", "09", targets, chapter=MODELS)
 
+    def test_first_calculus_review_listings(self):
+        routes = (("review101", "N", 20), ("graph1rev", "G", 5))
+        self.check_math_routes(MODELS, "复习", 7, routes)
+
+    def test_first_calculus_review_links(self):
+        folder = MODELS / "复习_函数与模型"
+        pages = sorted(folder.glob("*.md"))
+        self.assertEqual(len(pages), 7)
+        cases = (PART.parent / "index/CASES.md").read_text(encoding="utf-8")
+        index = cases.split("## 第二篇 第1章复习\n")[1].split("\n## ")[0]
+        sections = {}
+        # 三页题面对应四页解答。E5 在题面排第五，在后一页解答中排第一。
+        for page in pages:
+            text = page.read_text(encoding="utf-8")
+            parts = re.split(r"^## ", text, flags=re.M)[1:]
+            sections[page] = {}
+            for pos, part in enumerate(parts, 1):
+                title, _, body = part.partition("\n")
+                title = title.replace(r"\_", "_")
+                self.assertTrue(title.startswith(f"({pos})_"))
+                tag = title.split("_", 1)[1].split()[0]
+                self.assertNotIn(tag, sections[page])
+                sections[page][tag] = (title, body)
+        groups = ("C1-C6", "J1-J6", "E1-E7", "C1-C6", "J1-J6", "E1-E4", "E5-E7")
+        for page, group in zip(pages, groups):
+            tags = [group[0] + str(i) for i in range(int(group[1]), int(group[-1]) + 1)]
+            self.assertEqual(list(sections[page]), tags)
+        for question in pages[:3]:
+            for tag, (title, body) in sections[question].items():
+                with self.subTest(tag=tag):
+                    answers = [p for p in pages[3:] if tag in sections[p]]
+                    self.assertEqual(len(answers), 1)
+                    answer = answers[0]
+                    heading, solution = sections[answer][tag]
+                    self.assertEqual(title.split("_", 1)[1], heading.split("_", 1)[1])
+                    for src, label, target, anchor, item in (
+                        (body, f"查看 {tag} 解答", answer, heading, "解答"),
+                        (solution, f"回到 {tag}", question, title, "题面"),
+                    ):
+                        link = f"{target.name}#{anchor}"
+                        self.assertIn(f"[{label}]({link})", unquote(src))
+                        route = f"../Part02/01_models/{folder.name}/{link}"
+                        self.assertIn(f"[{tag} {item}]({route})", unquote(index))
+                    self.assertRegex(solution, r"\[回查 1\.[1-5]\.\d+ .+?\]\(\.\./1\.")
+
     def test_math_inverse_routes(self):
         routes = (("inverse105", "N", 36), ("graph105", "G", 8))
         self.check_math_routes(MODELS, "1.5", 9, routes)
