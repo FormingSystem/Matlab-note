@@ -900,6 +900,18 @@ check_limits207('proof207')
 - N13～N16 保留原时刻。等距先核对两种估计都为 −54 mV/s，再删掉一笔，分清 −51.5 与 −48 的来源。G06 核对中心实点高度 160 mV 与跨点线段中点高度 168 mV。量化例分开核对负斜率和下降速率。
 - 运行 `python -m unittest discover -s tools -p test_lesson_sources.py`。核对 34 页顺序和每段清单，V01～V60 题答往返，七道读图题单独检查题图和解答中的第一幅图。
 
+### 幂与指数的复验
+
+在独立的 MATLAB 练习会话中将 **当前文件夹** 设为 `Part02/03_derivatives/examples`。保留原仓库相对路径。第一条命令执行[整节检查](../Part02/03_derivatives/examples/check_derivatives301.m)，第二条还将整窗和函数图导出到此前不存在的目录。
+
+```matlab
+check_derivatives301()
+check_derivatives301('proof301')
+```
+
+1. [数值检查](../Part02/03_derivatives/examples/check_rules301.m)逐段与整份运行，核对 [49 段回显](../Part02/03_derivatives/assets/rules301.txt)。[图窗](../Part02/03_derivatives/examples/rules301_lab.m)每段切换后清空，按钮回调运行两次。N05 在零点分别检查四次方与平方的差商。N11、N40 回代近似根会出现很小的非零数或 `-0.0`。先用因式验证理论根，再核对未舍入残差。N16 的两个近似根须用重因式判定，N17 另验截距。N39 用全部原始记录核对残差方向。
+2. [画图检查](../Part02/03_derivatives/examples/check_graph301.m)逐节与整份核对图窗数量、实数坐标、轴名、箭头及[回显](../Part02/03_derivatives/assets/graph301.txt)。旧的居中图例在横轴范围跨零时可能盖住纵轴。检查 G01、G02、G05、G09、G11、G12、G13 的完整导出，平移图例后同时看轴线、顶端刻度和图例下方的曲线。图和数值窗均为 1920 × 1080。最后应显示 `GRAPH301_OK sections=28` 和 `DERIVATIVES301_OK`。
+
 ### 第 2 章附加题复验
 
 将独立练习会话的当前文件夹设为 `Part02/02_limits/examples`。只需基础 MATLAB。第一行[复算全部清单和日志](../Part02/02_limits/examples/check_chapter2_extra.m)，第二行另导出 15 幅数值教学图窗与 8 幅数学图。导出目录须尚未使用。

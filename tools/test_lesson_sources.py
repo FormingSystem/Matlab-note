@@ -565,6 +565,18 @@ class LessonSourceTests(unittest.TestCase):
         self.check_exercise_links(folder.name, "第2章附加题", groups, 4,
                                   r"回查\[2\.[1-8]\.\d+ .+?\]\(\.\./2\.", start=1, chapter=LIMITS)
 
+    def test_derivative_rules_exercises(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.1_多项式与指数函数的导数"
+        self.check_math_routes(chapter, "3.1", 45, (("rules301", "N", 49), ("graph301", "G", 28)))
+        self.check_limit_formulas(folder)
+        questions = (8, 18, 26, 36, 42, 48, 54, 58, 65, 68, 74, 78, 86, 91)
+        answers = (8, 14, 18, 24, 30, 36, 40, 44, 46, 48, 52, 54, 58, 63, 66, 68, 74,
+                   76, 78, 84, 87, 89, 91)
+        self.check_exercise_links(folder.name, "3.1 多项式与指数函数的导数",
+                                  exercise_groups("R", questions, answers), len(questions),
+                                  r"回查\[3\.1\.[1-7] .+?\]\(0[1-7]_", start=8, chapter=chapter)
+
     def test_chapter_two_review_exercises(self):
         folder = LIMITS / "复习_极限与导数"
         self.check_math_routes(LIMITS, "复习", 48, (("review2", "N", 33), ("graph2rev", "G", 31)))
