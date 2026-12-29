@@ -261,6 +261,22 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_concept_links(
             "1.4_指数函数", "09", targets, chapter=MODELS)
 
+    def test_math_inverse_routes(self):
+        routes = (("inverse105", "N", 36), ("graph105", "G", 8))
+        self.check_math_routes(MODELS, "1.5", 9, routes)
+
+    def test_math_inverse_answers(self):
+        tags = ("R1", "P1", "R2", "D1", "R3", "P2", "D2", "P3", "P4", "R4", "P5")
+        self.check_math_answers("1.5", "反函数与对数函数", "89", tags,
+                                chapter=MODELS, case_section="第二篇 1.5")
+
+    def test_math_inverse_concept_links(self):
+        targets = {"R1": (1, 2), "P1": (2, 2), "R2": (2, 3), "D1": (4, 2),
+                   "R3": (5, 2), "P2": (4, 1), "D2": (4, 4), "P3": (5, 3),
+                   "P4": (6, 1), "R4": (7, 3), "P5": (2, 1)}
+        self.check_math_concept_links(
+            "1.5_反函数与对数函数", "09", targets, chapter=MODELS)
+
     def test_math_domain_routes(self):
         routes = (("values901", "N", 17), ("curves901", "G", 7))
         self.check_math_routes(MODELS, "章末", 7, routes)

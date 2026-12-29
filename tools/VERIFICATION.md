@@ -820,6 +820,24 @@ assert(digits==32 && isempty(assumptions))
 
 **清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part01/10_functions/assets/manual805.txt)及 [S 日志](../Part01/10_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
 
+### 反函数与对数函数的复验
+
+在独立练习副本中将当前文件夹设为 `Part02/01_models/examples`。保留第一篇第 9 章的清单工具和 `style901.m`。用基础 MATLAB 运行[第二篇 1.5 的检查程序](../Part02/01_models/examples/check_inversion105.m)。第一行只复验。需要导出时运行第二行，参数应指向尚不存在的目录。
+
+```matlab
+check_inversion105()
+check_inversion105('proof105')
+```
+
+分别用[数值检查程序](../Part02/01_models/examples/check_inverse105.m)对照[数值日志](../Part02/01_models/assets/inverse105.txt)，用[图线检查程序](../Part02/01_models/examples/check_graph105.m)对照[绘图日志](../Part02/01_models/assets/graph105.txt)，应见 `INVERSE105_LAB_OK sections=36`、`GRAPH105_OK sections=8` 和 `INVERSION105_OK`。导出目录的 `numbers` 和 `graphs` 应分别有 36、8 张 1920 × 1080 的 PNG。单独核对原生实点，区分图窗回调、图像导出与手动操作。
+
+**原生窗口的复核。** Windows 能列出 Typora 或 MATLAB 窗口，但请求切到前台时若返回 `failed to activate captured window`，重新取得目标窗口再试。仍失败时，记录该入口未验，单独完成浏览器跳转和图窗复算。这个提示只说明未取得可操作的前台窗口，不能据此推断锁屏或软件故障。能操作时，在 Typora 从 P3 题面进入解答再返回，核实两处标题都是“充电达到九成”。在 MATLAB 运行 `inverse105_lab(13)`，单击 **运行本例**，检查末行虚部为 6.28319。切到【16】重跑，零输入的最后两列应为 1 和 0。
+
+- 从 [1.4 的数值清单](../Part02/01_models/examples/exponent104.m)整份运行后的状态和新会话分别执行 [N01](../Part02/01_models/examples/inverse105.m)。【01】应自行重建表，复查第四行。再看【02】，三行只对应两个不同时刻。只取首项会漏解。平方两支分别查两次复合，不能只看平方还原。
+- 【08】同一负数单输出有虚部，双输出得到有符号的二进制分数和指数。另试 `2^1023`，先求 `2^1024` 会溢出。【13】在负一处漏写 `abs`，实部仍是零，虚部为两倍圆周率。【16】递减对数要加入零，只验正数检不出漏限正域。
+- 【17】和【18】先扣稳态值，核对单位、连续到达时刻以及每半秒一次的样号。第 5 笔等于 4 V，第 6 笔才低于 4 V。另查【33】的上升过程，九成目标落在两笔之间。
+- 【23】用相反方向和原点检查两个分量。【24】在 R2026b 对照正零与负零的 `acotd`。【25】按原书限定的角度区间重选分支，每个结果同时验范围和回代差。另查【34】一周内的两个角和【35】与题设区间相符的余切反查结果。
+
 ### 指数函数的复验
 
 在独立练习副本中将当前文件夹设为 `Part02/01_models/examples`。保留第一篇第 9 章的清单工具和 `style901.m`。用基础 MATLAB 运行[第二篇 1.4 的检查程序](../Part02/01_models/examples/check_exponential104.m)。第一行只复验。需要导出时运行第二行，参数应指向尚不存在的目录。
