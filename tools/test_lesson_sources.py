@@ -199,6 +199,21 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_routes(FUNCTIONS, "10.5", 7, routes)
         self.check_math_figure(FUNCTIONS, "10.5", "pairing805.m", "02", 12)
 
+    def test_math_representation_routes(self):
+        routes = (("forms101", "N", 18), ("view101", "G", 6))
+        self.check_math_routes(MODELS, "1.1", 8, routes)
+
+    def test_math_representation_answers(self):
+        tags = ("R1", "D1", "P1", "R2", "D2", "P2")
+        self.check_math_answers("1.1", "表示函数的四种方法", "78", tags,
+                                chapter=MODELS, case_section="第二篇 1.1")
+
+    def test_math_representation_concept_links(self):
+        targets = {"R1": (4, 3), "D1": (2, 1), "P1": (5, 1), "R2": (4, 1),
+                   "D2": (6, 3), "P2": (6, 1)}
+        self.check_math_concept_links(
+            "1.1_表示函数的四种方法", "08", targets, chapter=MODELS)
+
     def test_math_domain_routes(self):
         routes = (("values901", "N", 17), ("curves901", "G", 7))
         self.check_math_routes(MODELS, "章末", 7, routes)

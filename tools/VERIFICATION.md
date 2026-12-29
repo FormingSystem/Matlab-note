@@ -802,6 +802,19 @@ assert(digits==32 && isempty(assumptions))
 
 **清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part01/10_functions/assets/manual805.txt)及 [S 日志](../Part01/10_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
 
+### 四种表示的复验
+
+[第二篇 1.1 正课](../Part02/P01_函数与模型.md#1.1_表示函数的四种方法)和第 1 章章末实验各有自己的清单编号。在独立练习副本的 `Part02/01_models/examples` 运行[正课复验程序](../Part02/01_models/examples/check_representation101.m)，保留仓库中第一篇的清单工具和本目录的 `style901.m`。只需基础 MATLAB。无参时只检查，给出尚不存在的目录才另存图窗。
+
+```matlab
+check_representation101()
+check_representation101('proof101')
+```
+
+应看到 `REPRESENTATION101_OK`。[数值复算](../Part02/01_models/examples/check_forms101.m)和[绘图复算](../Part02/01_models/examples/check_view101.m)分别执行清单并核对回显。正课入口同时检查两份发布日志。检查 `proof101/forms` 中 18 个教学图窗和 `proof101/view` 中 6 张图，逐张核对 1920 × 1080、按钮与回显、空实点和标注。把图缩至半宽后再检查可读性。若要试错，在临时副本中分别改动一份日志的一处数字，两次都应报错。不得覆盖已有目录。
+
+另用 `forms101_lab(15)` 核对选单切换会清空旧结果，单击 **运行本例** 后输入 0 只命中右段。切到【17】检查从 0 到 3 和从 2 到 3 的增量。对照 G01 的孤立点与 G02 的采样点、折线和模型，核实 G05 整数处只有一个实心点。程序调用控件回调、实际鼠标操作与 Typora 链接实点分别记录。
+
 ### 函数与定义域的复验
 
 [第二篇第 1 章](../Part02/P01_函数与模型.md)使用 `Part02/01_models`，导航脚本按篇和章一起识别，第一篇 P09 仍指向表与文件处理。在隔离副本的 `Part02/01_models/examples` 打开基础 MATLAB R2026b 独立练习会话，不与其他绘图任务共用。保留 [domain901_path.m](../Part02/01_models/examples/domain901_path.m) 指向的第一篇第 9 章清单工具。[总入口](../Part02/01_models/examples/check_domain901.m)分别调用[数值清单复算](../Part02/01_models/examples/check_values901.m)和[绘图清单复算](../Part02/01_models/examples/check_curves901.m)，分节、整份运行并核对已发布的日志。绘图复算结束会清理复算期间新建的图窗。
