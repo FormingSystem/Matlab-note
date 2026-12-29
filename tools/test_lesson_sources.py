@@ -245,6 +245,22 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_concept_links(
             "1.3_从基本函数衍生新的函数", "09", targets, chapter=MODELS)
 
+    def test_math_exponential_routes(self):
+        routes = (("exponent104", "N", 30), ("graph104", "G", 8))
+        self.check_math_routes(MODELS, "1.4", 9, routes)
+
+    def test_math_exponential_answers(self):
+        tags = ("D1", "R1", "P1", "P2", "D2", "R2", "P3", "P4", "R3")
+        self.check_math_answers("1.4", "指数函数", "89", tags,
+                                chapter=MODELS, case_section="第二篇 1.4")
+
+    def test_math_exponential_concept_links(self):
+        targets = {"D1": (2, 2), "R1": (2, 3), "P1": (2, 1), "P2": (4, 2),
+                   "D2": (2, 2), "R2": (3, 2), "P3": (7, 2), "P4": (4, 3),
+                   "R3": (2, 1)}
+        self.check_math_concept_links(
+            "1.4_指数函数", "09", targets, chapter=MODELS)
+
     def test_math_domain_routes(self):
         routes = (("values901", "N", 17), ("curves901", "G", 7))
         self.check_math_routes(MODELS, "章末", 7, routes)

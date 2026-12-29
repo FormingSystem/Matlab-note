@@ -820,6 +820,22 @@ assert(digits==32 && isempty(assumptions))
 
 **清单能运行，函数内核对路径时却出错。** R2026b 在安装同名函数的环境中，若 S09 通过 `evalc` 创建变量 `dst`，复验函数在源代码中直接读取 `dst` 时可能调用同名函数并报输入不足。用 `which dst -all` 核对同名项，改成专名 `fp9`，同时核对定义、生成、`which` 和断言处的实际拼写。整条符号路线须重跑到结束。桌面实点分别用 `manual805_lab(3)` 和 `convert805_lab(9)`，单击 **运行本例**，核对所选编号、程序、状态、[F 日志](../Part01/10_functions/assets/manual805.txt)及 [S 日志](../Part01/10_functions/assets/convert805.txt)。双输出句柄只接收一项时的报错与文件单接收成功应分别保留。
 
+### 指数函数的复验
+
+在独立练习副本中将当前文件夹设为 `Part02/01_models/examples`。保留第一篇第 9 章的清单工具和 `style901.m`。用基础 MATLAB 运行[第二篇 1.4 的检查程序](../Part02/01_models/examples/check_exponential104.m)。第一行只复验。需要导出时运行第二行，参数应指向尚不存在的目录。
+
+```matlab
+check_exponential104()
+check_exponential104('proof104')
+```
+
+分别用[数值检查程序](../Part02/01_models/examples/check_exponent104.m)对照[数值日志](../Part02/01_models/assets/exponent104.txt)，用[图线检查程序](../Part02/01_models/examples/check_graph104.m)对照[绘图日志](../Part02/01_models/assets/graph104.txt)，应见 `EXPONENT104_LAB_OK sections=30`、`GRAPH104_OK sections=8` 和 `EXPONENTIAL104_OK`。导出目录的 `numbers` 和 `graphs` 应分别有 30、8 张 1920 × 1080 的 PNG。单独核对原生实点，区分图窗回调、图像导出与手动操作。
+
+- 从 [1.3 的数值清单](../Part02/01_models/examples/transform103.m) 整份运行后再执行 [1.4 的 N01](../Part02/01_models/1.4_指数函数/01_底数与指数.md)。与独立执行比较，前两项相等，后两项的指数函数值应为 1、0.5。N03 比较复数主值和实根。N05 在换底数后检查上下界是否反向。N08 同时核对渐近线的方向和位置。
+- N11 比较从 0 数批次和从 1 编样号，用 0.3 秒与 300 毫秒检查向下取整的边界。N28 同一组半秒端点需分别按连续单指数和整批更新计算。首笔编号为 1，首次严格低于 1.5 V 的样号应分别是 6 和 7。
+- N13、N14 和 N29 用每个候选底数构成的单列做左除，复验系数和原量的偏差平方和。G05 区分检验点与外推点，G06 区分零时预测与首笔。N15 末行另测稳态 2 V。N21 用一个半衰期复算临界点，比较先取每毫秒比例与直接用时长之比。双精度中前者在该机略小于 0.5，不能把这点舍入当作真实的提前超限。
+- 在 R2026b 中，若 N10 运行正常而 `checkNumbers` 在 `step(n>=4)` 报错，先检查是否把 `step` 解析成同名工具箱函数。`evalc` 动态写入前先在检查函数中显式声明 `step` 和 `batch`，再执行清单，核对相邻整数的增长倍数。复跑上面的整节检查，确认数值断言和图窗都通过。
+
 ### 变换与复合的复验
 
 在独立练习副本中将当前文件夹设为 `Part02/01_models/examples`。保留第一篇第 9 章的清单工具和 `style901.m`。用基础 MATLAB 运行[第二篇 1.3 的检查程序](../Part02/01_models/examples/check_transformations103.m)。第一行只复验。需要导出时运行第二行，参数应指向尚不存在的目录。
