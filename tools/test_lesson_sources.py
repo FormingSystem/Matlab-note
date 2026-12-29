@@ -422,8 +422,8 @@ class LessonSourceTests(unittest.TestCase):
                 if page == question:
                     self.assertNotIn("**清单 ", part)
                     self.assertNotIn("```text", part)
-                    # D02 题面须保留待诊断的原程序，不能提前给出改法。
-                    if tag == "D02":
+                    # 仅 2.4 的 D02 题面须保留待诊断的原程序，不能提前给出改法。
+                    if folder.name.startswith("2.4_") and tag == "D02":
                         self.assertEqual(part.count("```matlab"), 1)
                         self.assertIn("keep = x>2-d & x<2;", part)
                     else:
@@ -512,10 +512,38 @@ class LessonSourceTests(unittest.TestCase):
                     links = re.findall(rf"{direction}\s*\[.+?\]\(([^)]+)\)", src.read_text(encoding="utf-8"))
                     self.assertEqual(links, [path, path])
             previous = page
+
+    def test_derivative_function_reading_order(self):
+        self.check_limit_navigation("2.8_导函数", "专题_早期求切线的方法/05_*.md", 55)
         lab = next(LIMITS.glob("章末_*/01_*.md"))
-        self.assertEqual(text.count("[2.8 导函数预告](../../P02_极限与导数.md#2.8_导函数)"), 2)
-        self.assertEqual(text.count(f"[选读实验](../{lab.parent.name}/{lab.name})"), 2)
-        self.assertEqual(lab.read_text(encoding="utf-8").count(f"](../{folder.name}/{previous.name})"), 2)
+        last = next(LIMITS.glob("2.8_*/55_*.md"))
+        for src, dst, label in ((last, lab, "下一页"), (lab, last, "上一页")):
+            links = re.findall(rf"{label}\s*\[.+?\]\(([^)]+)\)", src.read_text(encoding="utf-8"))
+            self.assertEqual(links, [f"../{dst.parent.name}/{dst.name}"] * 2)
+
+    def test_derivative_function_examples(self):
+        folder = LIMITS / "2.8_导函数"
+        self.check_math_routes(LIMITS, "2.8", 55, (
+            ("derivative208", "N", 29), ("graph208", "G", 59), ("symbol208", "S", 1),
+        ))
+        self.check_limit_formulas(folder)
+        questions = (3, 7, 11, 15, 20, 26, 32, 35, 40, 44, 46, 48, 52, 56, 62, 65, 68)
+        solutions = (2, 3, 5, 7, 9, 11, 13, 15, 18, 20, 26, 29, 32, 35, 38, 40, 42, 44, 45, 46, 48, 50, 52, 55, 56, 58, 62, 65, 68)
+        self.check_exercise_links(
+            folder.name, "2.8 导函数", exercise_groups("D", questions, solutions),
+            len(questions), r"回查\[2\.8\.([1-9]) .+?\]\(0\1_", start=9, chapter=LIMITS)
+        # 题面先读图。答案才展开绘图语句及实测回显。
+        for number, question, solution, graph in (
+            (1, 10, 27, 8), (2, 10, 27, 9), (3, 10, 28, 10), (4, 11, 29, 11),
+            (5, 11, 29, 12), (6, 11, 30, 13), (7, 11, 30, 14), (8, 12, 31, 15),
+            (9, 12, 31, 16), (10, 12, 32, 17), (11, 12, 32, 18), (12, 13, 33, 19),
+            (13, 13, 33, 20), (14, 13, 34, 21), (15, 13, 34, 22), (41, 19, 43, 32),
+            (42, 19, 43, 33), (43, 19, 44, 34), (44, 19, 44, 35), (45, 20, 45, 36),
+            (46, 20, 46, 38), (47, 21, 47, 40), (48, 21, 47, 41), (49, 22, 48, 42),
+            (50, 22, 48, 43), (51, 22, 49, 44), (52, 22, 49, 45), (56, 23, 51, 49),
+        ):
+            self.check_question_graph(folder, f"D{number:02d}", question, solution,
+                                      f"graph208_{graph:02d}.png")
 
     def test_derivative_navigation(self):
         self.check_limit_navigation("2.7_导数及变化率", "2.6_*/36_*.md", 34)

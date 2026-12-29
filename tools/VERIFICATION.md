@@ -882,7 +882,7 @@ check_barrow_topic('barrow_proof')
 - [总检查](../Part02/02_limits/examples/check_barrow_topic.m)应打印 `BARROW_OK sections=8`、`BARROW_LAB_OK sections=8`、`BARROW_GRAPH_OK sections=3` 和 `BARROW_TOPIC_OK`。可分别用[数值检查](../Part02/02_limits/examples/check_barrow.m)和[绘图检查](../Part02/02_limits/examples/check_barrow_graph.m)定位失败的清单。在 `numbers` 查 8 张整窗，在 `graphs` 查 3 张函数图，均为 1920 × 1080。核对 G01 的两个实心标记、G02 的 N 和 S、G03 黑点旁的两个数。
 - N02 先核对水平长度 0.6 和横截距 0.4，再核对截点和切点高度。N03 左移 0.25 时两个降幅不同。N04 同时比较两条过点直线的归一化误差。N05 与 G03 核对正负 40 微米的误差和 4.8 毫伏的限值。T02 原稿在清单 N07 第一笔重现，保留负零。
 - R2026b 中用 `evalc` 执行外部绘图清单后，若检查语句出现 `p.XData(j)` 的非法下标错误，注意未在函数源码声明的 `j` 可能被解析为虚数单位。清单和检查端都用 `idx`，重跑分节和整份，分别检查 G01 横坐标为 −2、0、1，G03 为 −40、40。
-- 在仓库根运行 `.cache/doc_tools/Scripts/python.exe -B -m unittest discover -s tools -p test_lesson_sources.py`，查清单、源码行号及回显，复核 2.7 末页、专题五页、2.8 预告与章末实验的连接。
+- 在仓库根运行 `.cache/doc_tools/Scripts/python.exe -B -m unittest discover -s tools -p test_lesson_sources.py`，查清单、源码行号及回显，复核 2.7 末页、专题五页、2.8 正课与章末实验的连接。
 
 ### 导数及变化率复验
 
@@ -899,6 +899,26 @@ check_limits207('proof207')
 - 在编辑器只运行 N33，随后输入 `fprintf('%.8f %.8f\n',u(end),v(end))`，应见 `0.00254140 0.00253129`。整份运行后 N35 会改写这两个变量。图窗回调在另一工作区执行。
 - N13～N16 保留原时刻。等距先核对两种估计都为 −54 mV/s，再删掉一笔，分清 −51.5 与 −48 的来源。G06 核对中心实点高度 160 mV 与跨点线段中点高度 168 mV。量化例分开核对负斜率和下降速率。
 - 运行 `python -m unittest discover -s tools -p test_lesson_sources.py`。核对 34 页顺序和每段清单，V01～V60 题答往返，七道读图题单独检查题图和解答中的第一幅图。
+
+### 导函数复验
+
+在独立练习会话里，将当前文件夹设为 `Part02/02_limits/examples`。入口 [check_limits208](../Part02/02_limits/examples/check_limits208.m) 默认只用基础 MATLAB。第一次调用只核对。需要保存校样时，另选一个从未用过的目录名。
+
+```matlab
+check_limits208()
+check_limits208('proof208')
+```
+
+需要同时复算符号选读时，在有 Symbolic Math Toolbox 且没有旧符号假设的会话中单独执行下面这一行。
+
+```matlab
+check_limits208('proof208sym',true)
+```
+
+- [数值检查](../Part02/02_limits/examples/check_derivative208.m)和[图线检查](../Part02/02_limits/examples/check_graph208.m)分别对照分节和整份执行。检查图窗切换编号后旧回显清空，同一段重跑两次，核对 29 份数值输出和 59 份图线数据。应见 `DERIVATIVE208_OK sections=29`、`DERIVATIVE208_LAB_OK sections=29`、`GRAPH208_OK sections=59`、`LIMITS208_OK`。符号路线另检查[符号日志](../Part02/02_limits/examples/check_symbol208.m)和[符号图窗](../Part02/02_limits/examples/symbol208_lab.m)，应见 `SYMBOL208_OK sections=1`、`SYMBOL208_LAB_OK sections=1`。
+- 用 R2026b 在复算函数中动态执行 N12 和 N26，若打印 6 和 3 却在检查 `j` 时失败，核对该名称是否已被解释为虚数单位。执行前显式声明接收量，再读实际结果。N12 的加加速度是与时间同形的常数行，N26 由第 2、4 秒的加速度差得到第 3 秒的估计 3。重新执行同一入口核对两项。N13、N14 另查 100、200、300 ms 的位置配对及步长平方。
+- 整图为 1920 × 1080。以半宽复查 G03 右侧圆点与菱形重合，G06 缩放的横纵比例，G38、G39 在同一组坐标中的差别，G51 三个黑点盖在辅助线上方。图例居中可能挡住穿过原点的竖轴，按图线分布改到空白位置，重验原点、正负刻度和单位。读图题先核对题图不带答案，再核对解答中的完整程序和回显。
+- 在仓库根执行 `.cache/doc_tools/Scripts/python.exe -B -m unittest discover -s tools -p test_lesson_sources.py`，检查 55 页顺序、三套脚本的行号与回显、68 题往返、写作专题与章末实验的相邻入口。2.4 的 D02 保留待改程序，2.8 的 D02 只给题图。
 
 ### 无穷远处的极限复验
 
