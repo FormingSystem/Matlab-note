@@ -1201,6 +1201,110 @@ class LessonSourceTests(unittest.TestCase):
             self.assertTrue(math.isclose(slope, expected, rel_tol=5e-4))
             self.assertEqual(lost, 1 - v == 1)
 
+    def test_rates_navigation(self):
+        self.check_derivative_navigation("3.7_自然科学和社会科学中的变化率", 38, "3.6_*/51_*.md")
+        self.check_programming_links("3.7_*/10_*.md")
+
+    def test_rates_examples(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.7_自然科学和社会科学中的变化率"
+        routes = (("rate307", "N", 27), ("graph307", "G", 9),
+                  ("rate307a", "A", 22), ("graph307a", "GA", 8),
+                  ("rate307b", "B", 23), ("graph307b", "GB", 3))
+        self.check_math_routes(chapter, folder.name, 38, routes)
+        self.check_limit_formulas(folder)
+        # 2.7 与 3.7 都有 V 题号，须在本节索引内核对题面与解答。
+        ends = (4, 8, 12, 15, 18, 22, 26, 28, 30, 32, 35, 39, 41, 43)
+        self.check_exercise_links(folder.name, "3.7 自然科学和社会科学中的变化率",
+                                  exercise_groups("V", ends, ends), len(ends),
+                                  r"回查\[3\.7\.([1-9]) .+?\]\(0\1_", start=10, chapter=chapter)
+
+    def test_rates_exercise_listings(self):
+        late = (*range(23, 29), 29, 29, 30, 30, *range(31, 44))
+        self.check_derivative_listings(
+            "3.7_自然科学和社会科学中的变化率", "V", 43, range(1, 23), late, range(1, 9), (29, 30, 36),
+        )
+
+    def test_rates_exercise_results(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+        text = (assets / "rate307a.txt").read_text(encoding="utf-8")
+        blocks = re.split(r"^【\d+】[^\n]*\n", text, flags=re.M)
+        # V01～V04 按每个单调区间复算路程。回到原点不能把路程记成零。
+        for i, positions in enumerate(((0, 7, -25, -18), (0, 2, 1.2), (0, 2, -2, 0),
+                                       (0, 4*math.exp(-2), 36*math.exp(-6))), 1):
+            rows = blocks[i].strip().splitlines()
+            for row, s in zip(rows[1:-2], positions, strict=True):
+                self.assertAlmostEqual(float(row.split()[1]), s, places=5)
+            distance = sum(abs(b - a) for a, b in zip(positions, positions[1:]))
+            self.assertAlmostEqual(float(rows[-2].split("=")[1]), distance, places=5)
+
+        text = (assets / "rate307b.txt").read_text(encoding="utf-8")
+        blocks = re.split(r"^【\d+】[^\n]*\n", text, flags=re.M)
+        # V29 直接以 u = t - 6 为自变量解最小二乘，得 100/3 + 41u/12 + 55u²/168 + u³/48。
+        rows = blocks[8].strip().splitlines()
+        for row, t in zip(rows[1:-1], (4, 8, 9), strict=True):
+            year, cubic, power = map(float, row.split())
+            self.assertEqual(year, t)
+            u = t - 6
+            self.assertAlmostEqual(cubic, 41/12 + 55*u/84 + u**2/16, places=4)
+            self.assertAlmostEqual(power, 20*1.1**t*math.log(1.1), places=4)
+        cubic, power = map(float, rows[-1].split()[1:])
+        self.assertAlmostEqual(cubic, 100/3 + 41/4 + 55*9/168 + 27/48 - 47, places=4)
+        self.assertAlmostEqual(power, 20*1.1**9 - 47, places=4)
+        # V30 对称样点的奇次项独立拟合，线性项 563/504 即第 6 天的斜率。
+        values = [float(row.split()[1]) for row in blocks[10].strip().splitlines()]
+        slope = 563/504
+        for got, expected in zip(values, (slope*math.sqrt(56/3), slope, slope, 5/4), strict=True):
+            self.assertAlmostEqual(got, expected, places=6)
+
+    def test_rates_fit_units(self):
+        log = PART.parent / "Part02" / "03_derivatives" / "assets" / "rate307.txt"
+        blocks = re.split(r"^【\d+】[^\n]*\n", log.read_text(encoding="utf-8"), flags=re.M)
+        # 令 u = t - 4。读数减去 32 + 4u + u²/4 后的残差与 1、u、u² 均正交。
+        fit = blocks[18].strip().splitlines()
+        sigma = math.sqrt(10)
+        for row, reference in zip(fit, ((2.5, 4*sigma, 32), (4, sigma), (math.sqrt(0.4),), (0.4,)), strict=True):
+            actual = map(float, row.split("=")[1].split())
+            for value, expected in zip(actual, reference, strict=True):
+                self.assertAlmostEqual(value, expected, places=4)
+
+        # 同时验标准化坐标斜率、每分钟斜率及按分钟取步长的中心差商。
+        rows = blocks[19].strip().splitlines()[1:]
+        for row, t in zip(rows, (2, 4, 6), strict=True):
+            x, dz, dt, check = map(float, row.split())
+            slope = 4 + (t - 4)/2
+            self.assertEqual(x, t)
+            self.assertAlmostEqual(dz, slope*sigma, places=3)
+            self.assertAlmostEqual(dt, slope, places=3)
+            self.assertAlmostEqual(check, slope, places=3)
+
+        rows = blocks[20].strip().splitlines()
+        estimate, observed, error = (float(row.split("=")[1].split()[0]) for row in rows[:3])
+        self.assertEqual((estimate, observed), (28.25, 28.4))
+        self.assertAlmostEqual(error, estimate - observed, places=2)
+        self.assertEqual(list(map(float, rows[3].split("=")[1].split())), [2.8, 3.3, 4.3, 5.8])
+
+    def test_rates_programming_results(self):
+        log = PART.parent / "Part02" / "03_derivatives" / "assets" / "rate307.txt"
+        blocks = re.split(r"^【\d+】[^\n]*\n", log.read_text(encoding="utf-8"), flags=re.M)
+        # T1 非等距记录要按时长加权。两条路径在记录时刻完全一致，反向时刻却不同。
+        records = [(0, 0), (2, 6), (5, 3), (9, 11)]
+        rows = blocks[25].strip().splitlines()
+        for row, (t0, q0), (t1, q1) in zip(rows[1:-1], records[:-1], records[1:], strict=True):
+            self.assertEqual(list(map(float, row.split())), [t0, t1, q1 - q0, (q1 - q0)/(t1 - t0)])
+        self.assertAlmostEqual(float(rows[-1].split()[2]), 11/9, places=4)
+        data = [list(map(int, row.split())) for row in blocks[26].strip().splitlines()[1:]]
+        self.assertEqual([row[0] for row in data], [0, 2, 3, 5, 6, 9])
+        for column, turns in ((1, [2, 5]), (2, [3, 6])):
+            self.assertEqual([(row[0], row[column]) for row in data if row[3]], records)
+            changes = [b[column] - a[column] for a, b in zip(data, data[1:])]
+            self.assertEqual([data[i][0] for i in range(1, len(changes)) if changes[i-1]*changes[i] < 0], turns)
+
+        # T2 用展开式 U = 9 - (t - 1)² 验证两项的和，另查每项的正负。
+        rows = blocks[27].strip().splitlines()[1:]
+        for row, t in zip(rows, (0, 1, 2), strict=True):
+            self.assertEqual(list(map(int, row.split())), [t, 9 - (t - 1)**2, -2 - t, 4 - t, 2 - 2*t])
+
     def test_chapter_two_review_exercises(self):
         folder = LIMITS / "复习_极限与导数"
         self.check_math_routes(LIMITS, "复习", 48, (("review2", "N", 33), ("graph2rev", "G", 31)))
