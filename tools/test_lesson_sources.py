@@ -1305,6 +1305,130 @@ class LessonSourceTests(unittest.TestCase):
         for row, t in zip(rows, (0, 1, 2), strict=True):
             self.assertEqual(list(map(int, row.split())), [t, 9 - (t - 1)**2, -2 - t, 4 - t, 2 - 2*t])
 
+    def test_growth_navigation(self):
+        self.check_derivative_navigation("3.8_指数级增长与衰减", 20, "3.7_*/38_*.md")
+        self.check_programming_links("3.8_*/06_*.md")
+
+    def test_growth_examples(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.8_指数级增长与衰减"
+        routes = (("growth308", "N", 14), ("graph308", "G", 3),
+                  ("growth308a", "A", 13), ("graph308a", "GA", 2),
+                  ("growth308b", "B", 9), ("graph308b", "GB", 2))
+        self.check_math_routes(chapter, folder.name, 20, routes)
+        self.check_limit_formulas(folder)
+        ends = (4, 6, 10, 13, 16, 19, 22)
+        self.check_exercise_links(folder.name, "3.8 指数级增长与衰减",
+                                  exercise_groups("Z", ends, ends), len(ends),
+                                  r"回查\[3\.8\.([1-5]) .+?\]\(0\1_", start=6, chapter=chapter)
+        self.check_derivative_listings(folder.name, "Z", 22, range(1, 14), range(14, 23),
+                                       (5, 8), (16, 20))
+
+    def test_growth_thresholds(self):
+        log = PART.parent / "Part02" / "03_derivatives" / "assets" / "growth308.txt"
+        blocks = re.split(r"^【\d+】[^\n]*\n", log.read_text(encoding="utf-8"), flags=re.M)
+        # N07 在第 12 小时正好达到 20 毫克，严格低于要等到下一笔。
+        rows = blocks[7].strip().splitlines()
+        self.assertEqual([float(row.split("=")[1].split()[0]) for row in rows[:3]], [12, 20, 20])
+        first = int(rows[3].split()[-2])
+        self.assertEqual(first, 15)
+        self.assertEqual(80 * 2**(-(first-3)/6), 20)
+        self.assertLess(80 * 2**(-first/6), 20)
+
+        # N08、N09 从起点和第 10 分钟分别计时。每过 10 分钟减半的是温差。
+        rows = blocks[8].strip().splitlines()[1:]
+        for row, temp in zip(rows, (80, 50, 35, 27.5), strict=True):
+            time, gap, value, rate = map(float, row.split())
+            self.assertEqual(gap, 60 * 2**(-time/10))
+            self.assertEqual(value, temp)
+            self.assertEqual(value - gap, 20)
+            self.assertAlmostEqual(rate, -gap*math.log(2)/10, places=3)
+        total, extra, back, wrong = [float(row.split("=")[1].split()[0])
+                                     for row in blocks[9].strip().splitlines()]
+        self.assertAlmostEqual(total, 10*math.log2(6), places=4)
+        self.assertAlmostEqual(extra, total - 10)
+        self.assertEqual(back, 30)
+        self.assertEqual(wrong, 50**2 / 80)
+
+        # N10 机器温度相等时，单独保存的温差仍非零。
+        rows = blocks[10].strip().splitlines()
+        time, gap, temp, equal = map(float, rows[-2].split())
+        self.assertTrue(math.isclose(gap, -12*2**(-time/10), rel_tol=0.005))
+        self.assertLess(gap, 0)
+        self.assertEqual((temp, equal), (20, 1))
+        self.assertEqual(rows[-1], "gap zero = 0")
+
+    def test_growth_programming_results(self):
+        log = PART.parent / "Part02" / "03_derivatives" / "assets" / "growth308.txt"
+        blocks = re.split(r"^【\d+】[^\n]*\n", log.read_text(encoding="utf-8"), flags=re.M)
+        # T1 两段同为三小时。由整段倍率算第三笔，直接用整数比检查 5% 边界。
+        forecast = 120 * Fraction(120, 80)
+        delta = 171 - forecast
+        k, value, error, passed, wrong = [float(row.split("=")[1].split()[0])
+                                          for row in blocks[13].strip().splitlines()]
+        self.assertAlmostEqual(math.exp(3*k), 1.5, places=7)
+        self.assertEqual(value, forecast)
+        self.assertAlmostEqual(error, 100*float(delta/171), places=4)
+        self.assertEqual(passed, abs(delta)*20 <= 171)
+        self.assertEqual(wrong, abs(delta)*20 <= forecast)
+        self.assertNotEqual(passed, wrong)
+
+        # T2 用正的剩余温差逐分钟搜索。温差永远为正，20、21 度不可达。
+        rows = blocks[14].strip().splitlines()
+        pairs = [list(map(float, row.split())) for row in rows[1:4]]
+
+        def gap(t):
+            return 16 * 0.5**(t/20)
+
+        minute = next(i for i in range(61) if gap(i) <= 3)
+        self.assertEqual(pairs, [[17, minute], [20, math.inf], [21, math.inf]])
+        before, hit = [float(row.split("=")[1].split()[0]) for row in rows[4:]]
+        self.assertAlmostEqual(before, 20 - gap(minute-1), places=5)
+        self.assertAlmostEqual(hit, 20 - gap(minute), places=5)
+        self.assertLess(before, 17)
+        self.assertGreaterEqual(hit, 17)
+
+    def test_growth_exercise_results(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+        log = (assets / "growth308a.txt").read_text(encoding="utf-8")
+        blocks = re.split(r"^【\d+】[^\n]*\n", log, flags=re.M)
+        # Z12、Z13 的真实余量都大于零。用分数独立比较下限，不把浮点下溢当作耗尽。
+        for j, half in ((12, 5000), (13, 2000000)):
+            rows = blocks[j].strip().splitlines()
+            data = {row.split(" = ")[0]: float(row.split(" = ")[1].split()[0]) for row in rows}
+            ratio = Fraction(1, 2**(8000000//half))
+            self.assertEqual(data["detect"], ratio >= Fraction(1, 500))
+            self.assertAlmostEqual(data["latest"], half*math.log2(500), places=3)
+            if j == 12:
+                self.assertEqual(data["stored"], 0)
+                self.assertAlmostEqual(data["log10"], -math.log10(ratio.denominator), places=6)
+            else:
+                self.assertEqual(data["ratio"], ratio)
+
+        log = (assets / "growth308b.txt").read_text(encoding="utf-8")
+        blocks = re.split(r"^【\d+】[^\n]*\n", log, flags=re.M)
+        # Z16 冷却时每过 20 分钟温差减半。由 13:40 回推一段，核对钟面与时间原点。
+        rows = blocks[3].strip().splitlines()
+        offset = float(rows[0].split()[2])
+        hh, mm = map(int, rows[1].split()[2].split(":"))
+        self.assertEqual(60*hh + mm, 13*60 + 40 + offset)
+        self.assertEqual(offset, -20)
+        for row, t in zip(rows[3:], (-20, 0, 20), strict=True):
+            self.assertEqual(list(map(float, row.split())), [t, 23 + 24*2**(-t/20)])
+
+        # Z21 直接按每期利率重复计息，检查连续复利为上界。
+        rows = blocks[8].strip().splitlines()
+        upper = 6400*math.exp(4*0.024)
+        self.assertAlmostEqual(float(rows[-1].split()[1]), upper, places=4)
+        for row, n in zip(rows[1:-1], (1, 2, 12, 52, 365), strict=True):
+            actual_n, actual = map(float, row.split())
+            self.assertEqual(actual_n, n)
+            amount = 6400
+            for _ in range(4*n):
+                amount += amount*0.024/n
+            self.assertAlmostEqual(actual, amount, places=4)
+            self.assertLess(actual, upper)
+
     def test_chapter_two_review_exercises(self):
         folder = LIMITS / "复习_极限与导数"
         self.check_math_routes(LIMITS, "复习", 48, (("review2", "N", 33), ("graph2rev", "G", 31)))
