@@ -966,6 +966,20 @@ check_limits207('proof207')
 - N13～N16 保留原时刻。等距先核对两种估计都为 −54 mV/s，再删掉一笔，分清 −51.5 与 −48 的来源。G06 核对中心实点高度 160 mV 与跨点线段中点高度 168 mV。量化例分开核对负斜率和下降速率。
 - 运行 `python -m unittest discover -s tools -p test_lesson_sources.py`。核对 34 页顺序和每段清单，V01～V60 题答往返，七道读图题单独检查题图和解答中的第一幅图。
 
+### 设计过山车复验
+
+[第二篇第 3 章应用专题](../Part02/P03_求导法则.md#应用专题_设计过山车)紧接 3.1。用独立练习会话，保留教材目录，把当前文件夹设为 `Part02/03_derivatives/examples`。下面三行分别核对数值、图窗与函数图。
+
+```matlab
+check_ride()
+check_ride_lab()
+check_ride_graph()
+```
+
+- [数值检查](../Part02/03_derivatives/examples/check_ride.m)对照[十段回显](../Part02/03_derivatives/assets/ride.txt)。检查左右各段的端点值、斜率、二阶导数和独立分数解。对称时十二项均满足。右内接点改成 25 后，核实其余十一行仍成立，右端高度残差为 $-74/65$ m。内点相同、逆序或碰上外端点须拒绝。应见 `RIDE_OK sections=10`。
+- [数值图窗检查](../Part02/03_derivatives/examples/check_ride_lab.m)对比随书日志，切换编号并重复执行回调，末行是 `RIDE_LAB_OK sections=10`。传入不存在的目录名可导出十张整窗。实点时另从 `ride_lab(5)` 进入，单击 **运行本例**，检查 `h` 最后一个系数。切到【06】须先清空旧结果，再执行，核对四行末列。到【07】分别查求解内的通过标志和留出的高度。
+- [函数图检查](../Part02/03_derivatives/examples/check_ride_graph.m)逐节与整份核对真实坐标和回显，应见 `RIDE_GRAPH_OK sections=3`。与[绘图日志](../Part02/03_derivatives/assets/ride_graph.txt)比较时用 `raw = check_ride_graph();` 取出全文。指定新目录可导出三张图。查 G02 的圆圈和菱形、G03 上图的四个空圈和下图的四个实点。原方案的空圈不能被竖线连起来。每张图均为 1920 × 1080。
+
 ### 幂与指数的复验
 
 在独立的 MATLAB 练习会话中将 **当前文件夹** 设为 `Part02/03_derivatives/examples`。保留原仓库相对路径。第一条命令执行[整节检查](../Part02/03_derivatives/examples/check_derivatives301.m)，第二条还将整窗和函数图导出到此前不存在的目录。

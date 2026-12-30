@@ -50,6 +50,12 @@ def exercise_groups(prefix, questions, solutions):
     return groups
 
 
+def unit_pages(chapter, unit):
+    # 同一章可有多个“专题_…”目录。传入完整目录名时只查选中的专题。
+    folder = chapter / unit
+    return folder.glob("*.md") if folder.is_dir() else chapter.glob(f"{unit}_*/*.md")
+
+
 class LessonSourceTests(unittest.TestCase):
     def test_numbered_sections(self):
         for chapter in sorted(PART.glob("0[2-9]_*")):
@@ -580,6 +586,34 @@ class LessonSourceTests(unittest.TestCase):
                                   exercise_groups("R", questions, answers), len(questions),
                                   r"回查\[3\.1\.[1-7] .+?\]\(0[1-7]_", start=8, chapter=chapter)
 
+    def test_ride_examples(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "专题_设计过山车"
+        self.check_math_routes(chapter, folder.name, 5, (("ride", "N", 10), ("ride_graph", "G", 3)))
+        self.check_limit_formulas(folder)
+        lesson = next(folder.glob("02_*.md")).read_text(encoding="utf-8")
+        helper = (chapter / "examples/ride_system.m").read_text(encoding="utf-8")
+        self.assertIn(f"```matlab\n{helper}```", lesson)
+        self.check_exercise_links(folder.name, "设计过山车", ("S01 S02 S03",) * 2, 1,
+                                  r"回查\[应用专题 [1-3]　.+?\]\(0[1-3]_", start=3, chapter=chapter)
+
+    def test_ride_navigation(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        contents = (chapter.parent / "P03_求导法则.md").read_text(encoding="utf-8")
+        section = contents.split(r"## 应用专题\_设计过山车" + "\n")[1].split("\n## ")[0]
+        previous = next(chapter.glob("3.1_*/45_*.md"))
+        for k, page in enumerate(sorted((chapter / "专题_设计过山车").glob("*.md")), 1):
+            with self.subTest(page=page.name):
+                seq, title = page.stem.split("_", 1)
+                self.assertEqual(seq, f"{k:02d}")
+                self.assertEqual(page.read_text(encoding="utf-8").splitlines()[0], f"# 设计过山车 {k}　{title}")
+                self.assertIn(f"[应用专题 {k}　{title}]({page.relative_to(chapter.parent).as_posix()})", section)
+                for src, label, dst in ((previous, "下一页", page), (page, "上一页", previous)):
+                    link = dst.name if k > 1 else f"../{dst.parent.name}/{dst.name}"
+                    links = re.findall(rf"{label}\s*\[.+?\]\(([^)]+)\)", src.read_text(encoding="utf-8"))
+                    self.assertEqual(links, [link, link])
+            previous = page
+
     def test_chapter_two_review_exercises(self):
         folder = LIMITS / "复习_极限与导数"
         self.check_math_routes(LIMITS, "复习", 48, (("review2", "N", 33), ("graph2rev", "G", 31)))
@@ -725,7 +759,7 @@ class LessonSourceTests(unittest.TestCase):
                 self.check_data_examples(unit, name, name, count, page_count, chapter=chapter)
                 self.check_data_line_numbers(unit, name + ".m", count, chapter=chapter)
         # 每份脚本都从 01 开始。按同页的脚本顺序核对前缀，防止同号清单互换。
-        for page in chapter.glob(f"{unit}_*/*.md"):
+        for page in unit_pages(chapter, unit):
             with self.subTest(page=page.name):
                 text = page.read_text(encoding="utf-8")
                 links = re.findall(r"\]\(\.\./examples/(\w+)\.m\)【(\d+)】", text)
@@ -870,7 +904,7 @@ class LessonSourceTests(unittest.TestCase):
         lines = (chapter / "examples" / script).read_text(encoding="utf-8").splitlines()
         links = re.compile(rf"\[{re.escape(script)} 第 (\d+)～(\d+) 行\]\(\.\./examples/{re.escape(script)}\)【(\d+)】")
         numbers = []
-        for page in sorted(chapter.glob(f"{unit}_*/*.md")):
+        for page in sorted(unit_pages(chapter, unit)):
             text = page.read_text(encoding="utf-8")
             for match in links.finditer(text):
                 start, end, number = match.groups()
@@ -939,7 +973,7 @@ class LessonSourceTests(unittest.TestCase):
         log = (chapter / f"assets/{name}.txt").read_text(encoding="utf-8")
         parts = re.split(r"^【(\d+)】[^\n]*\n", log, flags=re.M)
         self.assertEqual(parts[1::2], [f"{k:02d}" for k in range(1, count + 1)])
-        pages = sorted(chapter.glob(f"{unit}_*/*.md"))
+        pages = sorted(unit_pages(chapter, unit))
         self.assertEqual(len(pages), page_count)
         book = "\n".join(page.read_text(encoding="utf-8") for page in pages)
         code = (chapter / f"examples/{name}.m").read_text(encoding="utf-8")
