@@ -4,7 +4,7 @@ assert(isempty(matlab.project.rootProject))
 assert(isempty(which('desk13_app')) && isempty(which('desk13_sensor')))
 assert(~exist('z13','var') && ~exist('appReady13','var') && ~exist('sensorReady13','var'))
 here13 = pwd;
-templates13 = fullfile(here13,'..','..','Part01','07_functions','examples','projects13','templates');
+templates13 = fullfile(here13,'..','..','Part01','01_desktop','examples','projects13','templates');
 scratch13 = tempname;
 mkdir(scratch13)
 log13 = fopen(fullfile(scratch13,'project_refs.txt'),'wt');

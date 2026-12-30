@@ -1,0 +1,20 @@
+MATLAB R2026b  App → Sensor
+<lab> 代表本次练习目录。复制同级 App 和 Sensor 至“迁移复算 Pair”，在另一进程打开新 App。
+
+ans =
+
+    '<lab>\迁移复算 Pair\App'
+
+<lab>\迁移复算 Pair\App\src\desk13_app.m
+<lab>\迁移复算 Pair\Sensor\lib\desk13_sensor.m
+
+z13 =
+
+    0.8000
+
+
+z13 =
+
+    0.2500
+
+MOVE PASS

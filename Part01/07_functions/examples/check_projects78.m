@@ -21,7 +21,7 @@ function [blocks,outputs,logText] = check_projects78()
     };
     [blocks,outputs,logText] = check_data_sections( ...
         fullfile(here,'projects78.m'),notes,expected, ...
-        '第一篇 7.8　多文件程序与 MATLAB 工程',nargout~=1,here);
+        '第一篇 7.8　多文件函数与批量运行',nargout~=1,here);
     if nargout ~= 1
         fprintf('PROJECTS78_OK sections=%d\n',numel(blocks))
     end

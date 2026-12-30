@@ -1,8 +1,8 @@
-function fig = meter_report78(folder)
-% meter_report78() 回放实测日志。传入不存在的目录，导出 meter_archive78.png。
+function fig = meter_report16(folder)
+% meter_report16() 回放实测日志。传入不存在的目录，导出 meter_archive16.png。
 % SPDX-License-Identifier: Apache-2.0
     here = fileparts(mfilename('fullpath'));
-    raw = fileread(fullfile(here,'..','assets','meter_archive78.txt'),'Encoding','UTF-8');
+    raw = fileread(fullfile(here,'..','assets','meter_archive16.txt'),'Encoding','UTF-8');
     rows = splitlines(strip(raw));
     pattern = '(source|copy|extract)  both local, note=(\d), app_main\((\d+)\)=(\d+)';
     runs = regexp(raw,pattern,'tokens');
@@ -26,7 +26,7 @@ function fig = meter_report78(folder)
     label([42 970 1300 96],'复制工程目录与导入工程归档',48,white,navy);
     label([1586 979 305 78],'实测日志回放',33,white,navy);
     label([30 100 1150 826],'',1,white,white);
-    label([60 838 1090 78],'实测回显　meter_archive78.txt',34,teal,white);
+    label([60 838 1090 78],'实测回显　meter_archive16.txt',34,teal,white);
     for j = 1:numel(rows)
         bg = white;
         if ismember(j,[4 7 11]), bg = pale; end
@@ -78,7 +78,7 @@ function fig = meter_report78(folder)
     if nargin == 0
         fig.Visible = 'on';
     else
-        saveWindow(fig,fullfile(folder,'meter_archive78.png'))
+        save_project_window16(fig,fullfile(folder,'meter_archive16.png'))
         fig = [];
     end
 
@@ -87,27 +87,4 @@ function fig = meter_report78(folder)
             'FontColor',fg,'BackgroundColor',bg,'Interpreter','none', ...
             'FontSize',max(1,size*scale),'FontWeight','bold');
     end
-end
-
-function saveWindow(fig,file)
-    cleanup = onCleanup(@() delete(fig));
-    for attempt = 1:3
-        drawnow
-        exportapp(fig,file)
-        rgb = imread(file);
-        [h,w,~] = size(rgb);
-        assert(w>=1920 && h>=1080 && abs(9*w-16*h)<=9,'请检查屏幕缩放比例。')
-        edge = double(rgb(round(.06*h),round([.01 .99]*w),:));
-        if any(abs(edge-reshape([18 49 73],1,1,3))>=16,'all'), continue, end
-        % 分数缩放时仅复制外沿补足 16:9，再将完整窗口等比缩小。
-        if w~=1920 || h~=1080
-            n = ceil(max(w/16,h/9));
-            x = (1:16*n)-floor((16*n-w)/2);
-            y = (1:9*n)-floor((9*n-h)/2);
-            rgb = rgb(max(1,min(h,y)),max(1,min(w,x)),:);
-            imwrite(imresize(rgb,[1080 1920]),file)
-        end
-        return
-    end
-    error('标题栏未完整导出。')
 end

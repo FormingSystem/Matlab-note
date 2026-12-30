@@ -1,0 +1,52 @@
+MATLAB R2026b  make_meter16
+<lab> 代表本次新建的临时目录。顺序为打开、调用两次、关闭并返回起点、重开、导入。
+
+ans =
+
+    '<lab>\source'
+
+<lab>\source\app_main.m
+<lab>\source\models\scale_temp.m
+
+answer =
+
+     8
+
+
+second =
+
+    14
+
+
+answer =
+
+     8
+
+未找到 'scale_temp'。
+
+again =
+
+     8
+
+<lab>\extract\app_main.m
+<lab>\extract\models\scale_temp.m
+
+fromArchive =
+
+    18
+
+METER PASS
+
+【另起 MATLAB 进程】无 lab、start、answer，从工程文件名直接打开同一份工程。
+ans =
+
+    '<lab>\source'
+
+<lab>\source\app_main.m
+<lab>\source\models\scale_temp.m
+
+again =
+
+     8
+
+NEW_SESSION PASS

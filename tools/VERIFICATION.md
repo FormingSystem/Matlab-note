@@ -157,29 +157,66 @@ clear restore78
 
 再从只含一份同名 `slot_total.m` 的临时目录调用添加到路径的 [count_records13](../Part01/07_functions/examples/count_records13.m)。让同名函数原样返回输入。调用 `count_records13(4)` 时，入口核对文件应报 `MATLAB:assertion:failed`，退出前后 `path` 应相同。非法参数在加路径前就已报错，不能代替这个反例。
 
-**7.8　创建、复制与导入工程。** 工程实验独立于 `check_part1`。将 `TEMP`、`TMP` 和 `MATLAB_PREFDIR` 指向本次运行目录下已建的临时目录与偏好目录，核实 `tempdir`、`prefdir`。从 `Part01/07_functions/examples` 启动未打开工程的新会话，运行[归档实验](../Part01/07_functions/examples/meter_archive78.m)。
+**1.6　创建、复制与导入工程。** 工程实验独立于 `check_part1`。在隔离目录中为每个批处理会话分别建临时目录和偏好目录。启动 MATLAB 前将 `TEMP`、`TMP` 指向临时目录，将 `MATLAB_PREFDIR` 指向偏好目录。启动后核实 `tempdir`、`prefdir`、`pwd` 和 `isempty(matlab.project.currentProject)`。练习文件和脚本模板均不要预先加入搜索路径。
+
+先按[打开与新建工程](../Part01/01_desktop/1.6_MATLAB工程/01_打开与新建工程.md)的图 1.6-A 至图 1.6-D 核对空目录新建的 `BlankMeter.prj`、`src` 和 `tests`。随后关闭该工程。
+
+按[从已有源码创建工程](../Part01/01_desktop/1.6_MATLAB工程/02_从已有源码创建工程.md)的图 1.6-E 至图 1.6-J，用已有两个函数和一份笔记的目录新建 XML 工程。设置指引关闭后检查 `p.Files`，按入口、目录、辅助函数、笔记的次序记录四个布尔值。R2026b 本次为 `0 0 0 0`。按实查结果补入入口与目录（包括内容），两次添加路径均选否，重新读取成员后应为 `1 1 1 0`。在工程副本中分别于登记 `models` 路径前后打开 `Meter.prj`，核对[重开记录](../Part01/01_desktop/assets/meter_source16.txt)。入口第二行报错、配置后返回 8、关闭后函数查不到但变量保留，应当分开验证。若工作机有人输入文字，停止操作前台窗口，保留输入，另用隔离副本做批处理。
+
+在 `Part01/01_desktop/examples` 的独立会话按[打开与新建工程](../Part01/01_desktop/1.6_MATLAB工程/01_打开与新建工程.md)执行 `start = pwd; lab = make_meter16;`。确认回到起点且没有打开的工程。打开 `fullfile(lab,'source','Meter.prj')`。检查两个 `which` 指向本次目录，第一次调用前没有 `answer`，两次调用分别返回 8 和 14。关闭并返回起点，复查工作区里的 8 和按名查找失败。重开后再算一次。把 `Meter.mlproj` 提取到另一空目录，两份程序都应来自提取目录，输入 9 得 18，笔记未随归档带入。对照[首次调用日志](../Part01/01_desktop/assets/meter_first16.txt)。测试时令临时目录位于本轮隔离目录中，关闭后只清理由本轮生成的练习副本。
+
+按[复制与导入工程](../Part01/01_desktop/1.6_MATLAB工程/03_复制与导入工程.md)的图 1.6-K 至图 1.6-N 核对归档来源、空的解包目录和导入后的工程根。另从 `Part01/01_desktop/examples` 启动新会话，按[选读中的归档复算程序](../Part01/01_desktop/1.6_MATLAB工程/07_选读_归档复算程序.md)运行 [meter_archive16.m](../Part01/01_desktop/examples/meter_archive16.m)。
 
 ```matlab
-values = meter_archive78;
+values = meter_archive16;
 assert(isequal(values,[8 14 18]))
 assert(isempty(matlab.project.currentProject))
 ```
 
-逐行对照 [meter_archive78.txt](../Part01/07_functions/assets/meter_archive78.txt)。收录 `models` 后 `onPath=0`，还需配置工程路径。原工程、目录副本和归档解包目录分别输入 4、7、9。未收录的 `note.txt` 只在前两处存在。每次关闭后 `models` 均退出路径。实验清理临时副本。
+逐行对照 [meter_archive16.txt](../Part01/01_desktop/assets/meter_archive16.txt)。收录 `models` 后 `onPath=0`，还需配置工程路径。原工程、目录副本和归档解包目录分别输入 4、7、9，应返回 8、14、18。未收录的 `note.txt` 只在前两处存在。每次关闭后 `models` 均退出路径。程序返回时自动清理临时副本。
 
-[桌面接管已有源码](../Part01/07_functions/7.8_多文件程序与工程引用/02_创建与导入工程.md#%283%29_把已有源码文件夹建成工程)另做一次。按图 7.8-E 至图 7.8-J，用已有两个函数和一份笔记的目录新建 XML 工程。设置指引关闭后检查 `p.Files`，按入口、目录、辅助函数、笔记的次序记录四个布尔值。R2026b 本次为 `0 0 0 0`。按实查结果补入入口与目录（包括内容），两次添加路径均选否，重新读取成员后应为 `1 1 1 0`。在工程副本中分别于登记 `models` 路径前后打开 `Meter.prj`，核对[重开记录](../Part01/07_functions/assets/meter_source78.txt)。入口第二行报错、配置后返回 8、关闭后函数查不到但变量保留，应当分开验证。若工作机有人输入文字，停止操作前台窗口，保留输入，另用隔离副本做批处理。
-
-**7.8　工程路径、启动文件和工程引用。** 以下三项分别以 `tools/projects78` 为当前文件夹，使用全新的 MATLAB 批处理会话。在基础工作区按表中命令运行。工程和日志保留在隔离临时目录，比对后清理。
+**1.6　工程路径、启动文件和工程引用。** 以下三项分别以 `tools/projects16` 为当前文件夹，使用全新的 MATLAB 批处理会话。在基础工作区按表中命令运行。对照[工程路径与启动文件](../Part01/01_desktop/1.6_MATLAB工程/04_工程路径与启动文件.md)、[工程引用与入口调用](../Part01/01_desktop/1.6_MATLAB工程/05_工程引用与入口调用.md)和[启动顺序与同名文件](../Part01/01_desktop/1.6_MATLAB工程/06_启动顺序与同名文件.md)，逐行比较实测与随书日志。工程和日志保留在隔离临时目录，比对后清理。
 
 | 命令 | 对照日志 | 核对要点 |
 | --- | --- | --- |
-| [`project_scope_test`](projects78/project_scope_test.m) | [project_scope_test.txt](../Part01/07_functions/assets/project_scope_test.txt) | 分别检查收录、路径、启动登记、重开和关闭。旧值为 5 和 10，配置启动脚本再重开后为 4 和 8。`NaN` 表示变量不存在。 |
-| [`check_desktop_refs`](projects78/check_desktop_refs.m) | [project_refs.txt](../Part01/07_functions/assets/project_refs.txt) | 本次日志在 `scratch13` 所指目录内。只有引用但缺少库路径时，第 2 行调用失败。补齐后核对两个输入，再分别检查启动标记和函数局部变量。 |
-| [`check_project_shadow`](projects78/check_project_shadow.m) | [project_shadow.txt](../Part01/07_functions/assets/project_shadow.txt) | 当前目录和被引用工程各有一份函数，先返回 20。仅移走当前目录中的版本后，下一次直接调用返回 10。 |
+| [`project_scope_test`](projects16/project_scope_test.m) | [project_scope_test.txt](../Part01/01_desktop/assets/project_scope_test.txt) | 实测日志在 `tempdir` 下。分别检查收录、路径、启动登记、重开和关闭。旧值为 5 和 10，配置启动脚本再重开后为 4 和 8。`NaN` 表示变量不存在。 |
+| [`check_desktop_refs`](projects16/check_desktop_refs.m) | [project_refs.txt](../Part01/01_desktop/assets/project_refs.txt) | 实测日志在 `scratch13` 所指目录内。只有引用但缺少库路径时，第 2 行调用失败。补齐后核对两个输入，再分别检查启动标记和函数局部变量。 |
+| [`check_project_shadow`](projects16/check_project_shadow.m) | [project_shadow.txt](../Part01/01_desktop/assets/project_shadow.txt) | 实测日志在 `tempdir` 下。当前目录和被引用工程各有一份函数，先返回 20。仅移走当前目录中的版本后，下一次直接调用返回 10。 |
 
-另在 `Part01/07_functions/examples/projects13` 用 [build_pair13](../Part01/07_functions/examples/projects13/build_pair13.m) 建立一对独立练习工程。打开 App，调用 `desk13_app(400)` 和 `desk13_app(125)`，分别核对 0.8 V 和 0.25 V。关闭再打开同一工程，复算后关闭。检查完成后清理本次生成的练习副本。
+另在 `Part01/01_desktop/examples/projects13` 用 [build_pair13](../Part01/01_desktop/examples/projects13/build_pair13.m) 建立一对独立练习工程。第一次打开 App 和关闭后重开各算一遍。两轮都应得到 0.8 V 和 0.25 V。每次关闭后入口与辅助函数都应退出搜索路径。检查完成后清理本次生成的练习副本。
 
-**核对四幅工程日志图。** 在 `Part01/07_functions/examples` 运行 [`meter_report78(tempname)`](../Part01/07_functions/examples/meter_report78.m) 和 [`project13_report(tempname)`](../Part01/07_functions/examples/project13_report.m)。两者分别读取书中一份和三份日志，导出目录须尚不存在。逐图检查 1920 × 1080 整窗、首末行、字号及表中各项是否与新实测一致。图窗只回放已保存的结果。
+```matlab
+appRoot = build_pair13();
+for pass = 1:2
+    p = openProject(appRoot);
+    volts = [desk13_app(400) desk13_app(125)]
+    close(p)
+    assert(isequal(volts,[0.8 0.25]))
+    assert(isempty(which('desk13_app')) && isempty(which('desk13_sensor')))
+end
+```
+
+**双工程迁移。** 按[练习 T2](../Part01/01_desktop/1.6_MATLAB工程/06_启动顺序与同名文件.md#%286%29_T2%20分别验证双工程和单工程)关闭工程，复制同级 App 和 Sensor 至含空格的中文新目录。在没有旧路径与 `z13` 的新进程中只打开新 App。实际命中的两份文件必须共享新前缀，输入 400、125 应依次得到 0.8、0.25。关闭时核对两个函数名已不可见、`z13` 仍为 0.25。
+
+**核对六幅工程日志图。** 从本章 `examples` 目录运行 [project_paths16](../Part01/01_desktop/examples/project_paths16.m) 导出首例和迁移记录。它与 `meter_report16` 共用[整窗导出函数](../Part01/01_desktop/examples/save_project_window16.m)。图 1.6-1 的最后两行要能看出两次得到 8 所用的命令不同。图 1.6-5 核对新目录前缀及换算单位。
+
+```matlab
+startDir = tempname
+moveDir = tempname
+project_paths16('meter_first16',startDir);
+project_paths16('project_move16',moveDir);
+```
+
+在 `Part01/01_desktop/examples` 运行 [project13_report](../Part01/01_desktop/examples/project13_report.m) 和 [meter_report16](../Part01/01_desktop/examples/meter_report16.m)。两者分别读取相邻 `assets` 中的三份和一份日志，导出目录须尚不存在。保留两个目录名，便于定位新图。
+
+```matlab
+projectDir = tempname
+archiveDir = tempname
+project13_report(projectDir);
+meter_report16(archiveDir);
+```
+
+`projectDir` 下的 `project13_01.png` 到 `project13_03.png` 对应图 1.6-2 至图 1.6-4。`archiveDir` 下的 `meter_archive16.png` 对应图 1.6-6，左栏标题应显示 `meter_archive16.txt`。逐图检查 1920 × 1080 整窗、首末行、字号及表中各项是否与新实测一致。图窗只回放已保存的结果。
 
 **脚本独立运行正确，函数内读结果却报错。** 在 Windows MATLAB R2026b 中，[report_frames.m](../review/first_edition/arrays/examples/report_frames.m) 单独运行能生成两行三列的 `report`。若在 [editing_check](check_part1.m) 内直接调用脚本、再用 `isequal(report,...)` 检查，解析器可能将只在脚本内赋值的 `report` 当作同名函数，提示 `varargout{1}` 未赋值。先核对单独运行时 `size(report)` 为 `[2 3]`，再对比函数内的报错位置。调用脚本前在检查函数中显式初始化 `report = [];`，并断言脚本覆盖了初值。重跑 `check_part1('write-logs')`，应看到 `P04_OK` 和全部日志写入完成，[练习三日志](../review/first_edition/arrays/assets/run_log.txt) 中报告应为 `[2 3 0;3 3 9]`。
 
