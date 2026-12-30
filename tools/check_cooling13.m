@@ -5,6 +5,11 @@ function output = check_cooling13(folder)
     root = fileparts(fileparts(mfilename('fullpath')));
     source = fullfile(root,'Part01','00_intro','examples','cooling_demo.m');
     script = strrep(fileread(source,'Encoding','UTF-8'),sprintf('\r\n'),newline);
+    % 日志保留表头下的空行。隔离上一份清单的精度和行距设置。
+    previousFormat = format;
+    restoreFormat = onCleanup(@() format(previousFormat)); %#ok<NASGU>
+    format short
+    format loose
     entry = findall(groot,'Type','figure');
     visible = get(groot,'DefaultFigureVisible');
     restore = onCleanup(@() finish(entry,visible)); %#ok<NASGU>

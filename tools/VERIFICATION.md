@@ -57,7 +57,7 @@ Windows R2026b 下用 [load_surface.m](../review/first_edition/graphics/examples
 
 **先核对读者能看到的清单。** 在仓库根目录运行 `python -B -m unittest discover -s tools -p test_lesson_sources.py`。十二项检查核对第 1 章指定的脚本输入、第 2～8 章标注的来源与行号、按 `%% 【编号】` 切出的语句、第 7 章调用前的完整实现，8.1～8.6 与章末清单的图号、日志和回显，以及两幅读图题和双图导出的回显。第 7 章的 `%!` 试错行按去掉标记后读者要输入的内容比较。其余整行注释、空行和行首缩进不参加比较。若失败，按报出的文件和节号核对课文、源码和日志。通过仅表示能找到相符的代码，仍须逐处遮住回显检查初值、工作区、执行范围和报错后保留的旧值。
 
-第一篇从导论至综合实验 M 在隔离环境中以仓库根目录为起点运行 [check_part1.m](check_part1.m)。PowerShell 使用 `matlab.exe -wait -sd "$((git rev-parse --show-toplevel))/tools" -batch "check_part1"`。应看到 `FIRST_READING_OK`、`COOLING_OK`、P01 至 P07、`HANDOFF_OK`、`OBJECTS81_OK sections=10`、`PLOT82_OK sections=20`、`LAYERS83_OK sections=19`、`SAMPLES84_OK sections=18`、`GRIDS85_OK sections=18`、`LABELS86_OK sections=23`、`REVIEW87_OK sections=16`、`DELIVERY8_OK`、`RECORDS91_OK sections=19`、`TABLES92_OK sections=24`、`TIMING94_OK sections=25` 和 `IMPORTS93_OK sections=22` 的成功标志，末尾为 `MATLAB_PART1_OK chapters=9 handoff=1` 且退出码为 0。它检查固定输入、反例、文件往返、图像尺寸和跨章报警结果。真实按钮与窗口另做交互验收。
+第一篇从导论至综合实验 M 在隔离环境中以仓库根目录为起点运行 [check_part1.m](check_part1.m)。PowerShell 使用 `matlab.exe -wait -sd "$((git rev-parse --show-toplevel))/tools" -batch "check_part1"`。应看到 `COOLING13_OK`、`FIRST_READING_OK`、`COOLING_OK`、P01 至 P07、`HANDOFF_OK`、`OBJECTS81_OK sections=10`、`PLOT82_OK sections=20`、`LAYERS83_OK sections=19`、`SAMPLES84_OK sections=18`、`GRIDS85_OK sections=18`、`LABELS86_OK sections=23`、`REVIEW87_OK sections=16`、`DELIVERY8_OK`、`RECORDS91_OK sections=19`、`TABLES92_OK sections=24`、`TIMING94_OK sections=25` 和 `IMPORTS93_OK sections=22` 的成功标志，末尾为 `MATLAB_PART1_OK chapters=9 handoff=1` 且退出码为 0。它检查固定输入、反例、文件往返、图像尺寸和跨章报警结果。真实按钮与窗口另做交互验收。
 
 更新实验时，用同一命令将 `-batch` 后的内容换为 `"check_part1('write-logs')"`。全部断言通过后才写入导论、桌面、复习实验与综合实验的十份 `assets/` 实测摘录和八份 `examples/pNN_lab.txt` 脚本回显。另有[第 2 章逐节与整章对照](../Part01/02_basics/assets/values_log.txt)、[3.1 关系运算符与逻辑值](../Part01/03_logic/assets/relations_log.txt)、[3.2 逻辑运算与真值表](../Part01/03_logic/assets/truth_log.txt)、[3.3 逐元素逻辑与短路求值](../Part01/03_logic/assets/evaluation_log.txt)、[3.4 组合条件与运算优先级](../Part01/03_logic/assets/grouping_log.txt)、[3.5 逐项判断与整组判断](../Part01/03_logic/assets/reduction_log.txt)、[3.6 if 语句](../Part01/03_logic/assets/choice_log.txt)、[3.7 分支顺序与嵌套](../Part01/03_logic/assets/order_log.txt)、[3.8 switch 语句](../Part01/03_logic/assets/switch_log.txt)、[第 3 章章末](../Part01/03_logic/assets/chapter3_log.txt)、[4.1 公式转写](../Part01/04_math/assets/formula_log.txt)、[第 5 章的四节复算](../Part01/P05_数组索引与矩阵运算.md)、逐帧判定、[拼接与重排](../review/first_edition/arrays/assets/layout_log.txt)、[兼容尺寸与矩阵运算](../review/first_edition/arrays/assets/operators_log.txt)、[按维统计](../review/first_edition/arrays/assets/stats_log.txt)、[数组综合复习](../review/first_edition/arrays/assets/chapter4_log.txt)和复习区各一份日志。[数组复习实验](../review/first_edition/arrays/examples/check_layout.m)分别核对原始位置、重排、筛选及跨批余项。[运算复算](../review/first_edition/arrays/examples/check_operators.m)核对尺寸、按通道校正、乘回方向、级联和两类预期报错。[统计复算](../review/first_edition/arrays/examples/check_stats.m)核对单帧默认方向、峰值行列配对、原帧回查、按维判断和空表。[章末复算](../review/first_edition/arrays/examples/check_chapter4.m)逐题核对原帧号、合成读数、全部峰时和复测边界。[第 2 章复算](../Part01/02_basics/examples/check_values.m)依次执行随书的 14 节，检查工作区值、类型、形状、失败路径和章末题，再比较连续运行的回显。[3.1 复算](../Part01/03_logic/examples/check_relations.m)将[关系运算程序](../Part01/03_logic/examples/relations.m)的 8 段分别在独立工作区执行，对照整份运行的回显，核对逻辑类型、行列配对、尺寸错误后的旧值、空数组、非数和容差端点。
 
@@ -1699,6 +1699,22 @@ check_cooling13;
 ```
 
 [复验程序](check_cooling13.m)分别执行随书脚本和只在内存中将末笔改为 27 的版本。看到 `COOLING13_OK` 表示两次表格、图形对象、文字位置和[日志](../Part01/01_desktop/assets/cooling_read.txt)一致。另比较省去四个转置后表的行数。若要重新导图，给程序传入一个尚不存在的输出目录，如 `check_cooling13('.cache/cooling13-export');`，人工核对生成的整图再替换。批量校验不能证明桌面按钮可用，操作图另按第 1 章桌面步骤复核。
+
+若 R2026b 中单独运行通过，接在 `check_part1` 后运行却在日志比对处报错，先比较表头与数据之间的空行。`format compact` 会省略空行，`format longG` 还会改变数字的显示。复验程序暂用 `short` 和 `loose`，返回时恢复原来的格式。以下操作在独立练习会话中进行，第二次检查也应输出 `COOLING13_OK`，两次断言均通过。
+
+```matlab
+before = format;
+format compact
+format longG
+requested = format;
+check_cooling13;
+assert(isequal(format,requested))
+format(before)
+check_cooling13;
+assert(isequal(format,before))
+```
+
+`check_part1` 从 `tools` 目录启动时，会在导论检查切换到 `00_intro/examples` **之前** 复验降温脚本。若调换顺序后提示找不到 `check_cooling13`，先查当前位置，避免为了这一项把整套示例目录加入搜索路径。
 
 ## 求导法则复习复验
 

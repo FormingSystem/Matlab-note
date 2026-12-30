@@ -26,6 +26,8 @@ function check_part1(mode)
         fullfile(labs,'data'),         'run_log.txt',      @data_check,       '复习　数据文件的读写与处理','P07_OK'
         fullfile(labs,'alarm'),        'handoff_log.txt',  @handoff_check,    '综合练习　三份记录的首报','HANDOFF_OK'
     };
+    % 在导论检查切换到示例目录前调用同目录的独立复验程序。
+    check_cooling13;
     firstLog = first_reading_check(root);
     disp('FIRST_READING_OK')
     checkDesktopFiles(root)
