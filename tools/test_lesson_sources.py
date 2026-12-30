@@ -677,9 +677,15 @@ class LessonSourceTests(unittest.TestCase):
                                   r"回查\[3\.3\.([1-6]) .+?\]\(0\1_", start=7, chapter=chapter)
 
     def test_trig_programming_links(self):
-        # 题面先 T1 后 T2，解答先 T2 后 T1，不能按出现次序配对。
+        self.check_programming_links("3.3_*/07_*.md")
+
+    def test_chain_programming_links(self):
+        self.check_programming_links("3.4_*/08_*.md")
+
+    def check_programming_links(self, pattern):
+        # T1、T2 在不同节中重复使用，解答次序也可能与题面相反。
         chapter = PART.parent / "Part02" / "03_derivatives"
-        page = next(chapter.glob("3.3_*/07_*.md"))
+        page = next(chapter.glob(pattern))
         sections = re.split(r"^## ", unquote(page.read_text(encoding="utf-8")), flags=re.M)[1:]
         cases = unquote((PART.parent / "index/CASES.md").read_text(encoding="utf-8"))
         for tag in ("T1", "T2"):
@@ -744,6 +750,80 @@ class LessonSourceTests(unittest.TestCase):
         left, right = rows("trig303b.txt", 28)[1:3]
         self.assertEqual(left, ["-1e-09", "NaN", "1.0606602"])
         self.assertEqual(right, ["1e-09", "NaN", "-1.0606602"])
+
+    def test_chain_navigation(self):
+        self.check_derivative_navigation("3.4_链式法则", 58, "3.3_*/39_*.md")
+
+    def test_chain_examples(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.4_链式法则"
+        routes = (("chain304", "N", 21), ("graph304", "G", 5), ("chain304a", "A", 26),
+                  ("chain304b", "B", 21), ("graph304b", "GB", 7),
+                  ("chain304c", "D", 22), ("graph304c", "GC", 6))
+        self.check_math_routes(chapter, folder.name, 58, routes)
+        self.check_limit_formulas(folder)
+        ends = (6, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64,
+                68, 73, 76, 80, 84, 88, 91, 94, 98, 102)
+        self.check_exercise_links(folder.name, "3.4 链式法则",
+                                  exercise_groups("C", ends, ends), len(ends),
+                                  r"回查\[3\.4\.([1-7]) .+?\]\(0\1_", start=8, chapter=chapter)
+
+    def test_chain_exercise_listings(self):
+        # C01～52 相邻两题共用清单，C98 的两幅图须同时保留。
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.4_链式法则"
+        expected = defaultdict(list)
+        for prefix, items in (("A", range(2, 53, 2)),
+                              ("B", (*range(53, 61), *range(65, 71), *range(74, 81))),
+                              ("GB", (61, 62, 63, 64, 71, 72, 73)),
+                              ("D", range(81, 103)), ("GC", (89, 90, 94, 98, 98, 99))):
+            for number, item in enumerate(items, 1):
+                expected[item].append(f"{prefix}{number:02d}")
+        checked = []
+        for page in sorted(folder.glob("*_解答_*.md")):
+            parts = re.split(r"^## ", page.read_text(encoding="utf-8"), flags=re.M)[1:]
+            headers = [part.splitlines()[0].replace(r"\_", "_") for part in parts]
+            for header, part in zip(headers, parts):
+                item = int(header.split("_C")[1].split()[0])
+                checked.append(item)
+                with self.subTest(item=item):
+                    actual = re.findall(r"^\*\*清单 ([A-Z]+\d+)\s", part, re.M)
+                    self.assertCountEqual(actual, expected[item])
+                    if item <= 52 and item % 2:
+                        tag = f"C{item + 1:02d}"
+                        label, = expected[item + 1]
+                        anchor = next(h for h in headers if f"_{tag} " in h)
+                        self.assertIn(f"[对照 {tag} 中的清单 {label}](#{anchor})", unquote(part))
+        self.assertEqual(checked, list(range(1, 103)))
+
+        # C71～73 据图作答。题面必须能直接看见解答所用的那一幅图。
+        page = next(folder.glob("25_*.md")).read_text(encoding="utf-8")
+        for item in (71, 72, 73):
+            part = next(p for p in re.split(r"^## ", page, flags=re.M)[1:]
+                        if f"_C{item} " in p.splitlines()[0])
+            self.assertRegex(part, rf"!\[.+?\]\(\.\./assets/graph304b_{item - 66:02d}\.png\)")
+
+    def test_chain_results(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+
+        def rows(name, number):
+            text = (assets / name).read_text(encoding="utf-8")
+            block = re.split(r"^【\d+】[^\n]*\n", text, flags=re.M)[number]
+            return [line.split() for line in block.strip().splitlines()]
+
+        # 漏掉角频率在 t = 0 时碰巧通过，换到平衡位置才暴露。再核对数组形状。
+        self.assertEqual(rows("chain304.txt", 2)[2], ["0.52", "-6.000", "-18.000", "-18.000"])
+        shapes = [row[1:] for row in rows("chain304.txt", 5)[:3]]
+        self.assertEqual(shapes, [["1", "x", "3"], ["1", "x", "1"], ["3", "x", "3"]])
+        # 不能除以内层增量，仍可按总增量求差商。
+        row = rows("chain304.txt", 18)[1]
+        self.assertEqual(row[1:3], ["0.0000", "NaN"])
+        self.assertEqual(float(row[3]), 0)
+        self.assertEqual(rows("chain304.txt", 20)[-1], ["0.001", "-1", "1", "-0.001", "0.001"])
+        self.assertEqual([r[-2:] for r in rows("chain304.txt", 21)[1:]],
+                         [["6.00", "6.00"], ["-6.00", "-6.00"]])
+        self.assertEqual(rows("chain304b.txt", 11)[1:], [["chain", "=", "-21"], ["same", "x", "=", "-15"]])
+        self.assertEqual(rows("chain304c.txt", 22)[-1], ["1.0", "-3.366", "1.081", "-2.285", "-2.285"])
 
     def test_ride_examples(self):
         chapter = PART.parent / "Part02" / "03_derivatives"
