@@ -2280,9 +2280,33 @@ class LessonSourceTests(unittest.TestCase):
     def test_desktop_lookup(self):
         chapter = PART / "01_desktop"
         section = chapter / "1.3_打开已有程序"
-        pages = [section / name for name in ("01_打开与运行.md", "02_定位同名文件.md", "03_表格与图窗.md")]
-        self.check_lesson_order("1.3", pages, lesson_count=6, figure_count=19)
-        # 1.3 只操作文件和命令。不要把函数定义、循环和工程配置清单移回桌面入门。
+        pages = [section / name for name in (
+            "01_打开与运行.md", "02_定位同名文件.md", "03_表格与图窗.md",
+            "04_图窗与坐标区.md", "05_运行脚本与核对结果.md")]
+        self.check_lesson_order("1.3", pages, lesson_count=10, figure_count=20)
+        # 用实际原文件逐段回查，避免桌面导读与磁盘脚本演变成两套示例。
+        source = (PART / "00_intro/examples/cooling_demo.m").read_text(encoding="utf-8")
+        lines = source.splitlines()
+        sections = (
+            ((3, 5), (8, 12), (13, 15), (18, 20)),
+            ((23, 24), (25, 26), (27, 31), (32, 36), (37, 40), (42, 53), (54, 55)),
+            ((3, 5), (8, 15), (23, 23)),
+        )
+        for page, spans in zip(pages[2:], sections):
+            text = page.read_text(encoding="utf-8")
+            blocks = LISTING.findall(text)
+            for start, end in spans:
+                with self.subTest(page=page.name, start=start):
+                    self.assertIn("\n".join(lines[start - 1:end]), [s.rstrip() for s in blocks])
+        log = (chapter / "assets/cooling_read.txt").read_text(encoding="utf-8")
+        results = re.findall(r"^【末次读数 [^\n]+】\n(.*?)^去掉", log, re.M | re.S)
+        self.assertEqual(len(results), 2)
+        for page, count in zip((pages[2], pages[4]), (1, 2)):
+            text = page.read_text(encoding="utf-8")
+            for table in results[:count]:
+                self.assertIn("```text\n" + table + "```", text)
+        self.assertIn("30           27           27.5         -0.5", results[1])
+        # 桌面课只读原脚本的标注循环，另写循环、定义函数和工程配置仍属后续专题。
         advanced = re.compile(
             r"(?im)(?:^|[;,])\s*(?:>>\s*)?(?:function|for|parfor)\b"
             r"|\b(?:matlab\.project\.|(?:openProject|createProject|addReference"
@@ -2290,6 +2314,8 @@ class LessonSourceTests(unittest.TestCase):
         )
         for page in pages:
             for block in LISTING.findall(page.read_text(encoding="utf-8")):
+                if page == pages[3] and block.rstrip() == "\n".join(lines[41:53]):
+                    continue
                 self.assertNotRegex("\n".join(statements(block)), advanced, page.name)
         # 其他页中出现的同一段源码不能代替这次操作前的文件说明。
         for page, name, call in (
