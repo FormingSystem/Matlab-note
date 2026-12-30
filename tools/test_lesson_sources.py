@@ -4,6 +4,7 @@
 import re
 import unittest
 from collections import defaultdict
+from fractions import Fraction
 from pathlib import Path
 from urllib.parse import unquote
 from xml.etree import ElementTree
@@ -837,15 +838,18 @@ class LessonSourceTests(unittest.TestCase):
                                   r"回查\[应用专题 [1-3]　.+?\]\(0[1-3]_", start=3, chapter=chapter)
 
     def test_ride_navigation(self):
-        self.check_application_navigation("设计过山车", 5, "3.1_*/45_*.md")
+        self.check_topic_navigation("应用专题", "设计过山车", 5, "3.1_*/45_*.md")
 
     def test_pilot_navigation(self):
-        self.check_application_navigation("飞行员应该从哪里开始下降", 6, "3.4_*/58_*.md")
+        self.check_topic_navigation("应用专题", "飞行员应该从哪里开始下降", 6, "3.4_*/58_*.md")
 
-    def check_application_navigation(self, topic, count, previous_page):
+    def test_family_navigation(self):
+        self.check_topic_navigation("探索专题", "隐式曲线族", 6, "3.5_*/37_*.md")
+
+    def check_topic_navigation(self, kind, topic, count, previous_page):
         chapter = PART.parent / "Part02" / "03_derivatives"
         contents = (chapter.parent / "P03_求导法则.md").read_text(encoding="utf-8")
-        section = contents.split(rf"## 应用专题\_{topic}" + "\n")[1].split("\n## ")[0]
+        section = contents.split(rf"## {kind}\_{topic}" + "\n")[1].split("\n## ")[0]
         lessons = (PART.parent / "index/LESSONS.md").read_text(encoding="utf-8")
         previous = next(chapter.glob(previous_page))
         pages = sorted((chapter / f"专题_{topic}").glob("*.md"))
@@ -855,7 +859,7 @@ class LessonSourceTests(unittest.TestCase):
                 seq, title = page.stem.split("_", 1)
                 self.assertEqual(seq, f"{k:02d}")
                 self.assertEqual(page.read_text(encoding="utf-8").splitlines()[0], f"# {topic} {k}　{title}")
-                label = f"[应用专题 {k}　{title}]"
+                label = f"[{kind} {k}　{title}]"
                 self.assertEqual(section.count(f"{label}({page.relative_to(chapter.parent).as_posix()})"), 1)
                 self.assertEqual(lessons.count(f"{label}(../{page.relative_to(PART.parent).as_posix()})"), 1)
                 for src, label, dst in ((previous, "下一页", page), (page, "上一页", previous)):
@@ -865,27 +869,42 @@ class LessonSourceTests(unittest.TestCase):
             previous = page
 
     def test_pilot_examples(self):
+        self.check_topic_examples(
+            "应用专题", "飞行员应该从哪里开始下降", "按给定量选择算法",
+            (("pilot304", "N", 11), ("pilotgraph304", "G", 3)),
+            lessons=("N01 N02", "N03 N04", "N05 N06 N07", "N08 G01 G02"),
+            answers=((2, "N09"), (3, "N10 G03"), (2, "N11")),
+        )
+
+    def test_family_examples(self):
+        self.check_topic_examples(
+            "探索专题", "隐式曲线族", "从图形猜想到代数检验",
+            (("family305", "N", 12), ("familygraph305", "G", 9)),
+            lessons=("N01 G01 G02", "N02 N03 N04 N05 N06 G03 G04", "N07 N08 G05", "N09 N10 G06"),
+            answers=((2, "N11 G07"), (3, "N12 G08 G09")),
+        )
+
+    def check_topic_examples(self, kind, topic, summary, routes, *, lessons, answers):
         chapter = PART.parent / "Part02" / "03_derivatives"
-        topic = "飞行员应该从哪里开始下降"
         folder = chapter / f"专题_{topic}"
-        self.check_math_routes(chapter, folder.name, 6, (("pilot304", "N", 11), ("pilotgraph304", "G", 3)))
+        self.check_math_routes(chapter, folder.name, len(lessons) + 2, routes)
         self.check_limit_formulas(folder)
         # 题面排在小结之后，解答页从 (1) 开始。按实有小标题核对两个方向。
-        self.check_exercise_links(folder.name, topic, ("T1 T2 T3",) * 2, 1,
-                                  r"回查\[应用专题 ([23])　.+?\]\(0\1_", start=4, chapter=chapter,
-                                  summary_title="按给定量选择算法")
+        tags = " ".join(f"T{k}" for k in range(1, len(answers) + 1))
+        self.check_exercise_links(folder.name, topic, (tags, tags), 1,
+                                  rf"回查\[{kind} (\d+)　.+?\]\(0\1_", start=len(lessons),
+                                  chapter=chapter, summary_title=summary)
         pages = sorted(folder.glob("*.md"))
         text = [p.read_text(encoding="utf-8") for p in pages]
-        expected = ("N01 N02", "N03 N04", "N05 N06 N07", "N08 G01 G02", "")
-        for page, labels in zip(text, expected):
+        for page, labels in zip(text[:-1], (*lessons, ""), strict=True):
             self.assertCountEqual(re.findall(r"^\*\*清单 ([NG]\d+)\s", page, re.M), labels.split())
-        answers = re.split(r"^## ", text[-1], flags=re.M)[1:]
-        for answer, number, labels in zip(answers, (2, 3, 2), ("N09", "N10 G03", "N11")):
+        parts = re.split(r"^## ", text[-1], flags=re.M)[1:]
+        for answer, (number, labels) in zip(parts, answers, strict=True):
             with self.subTest(item=answer.splitlines()[0]):
                 self.assertCountEqual(re.findall(r"^\*\*清单 ([NG]\d+)\s", answer, re.M), labels.split())
                 lesson = pages[number - 1]
                 title = lesson.stem.split("_", 1)[1]
-                self.assertIn(f"回查[应用专题 {number}　{title}]({lesson.name})", answer)
+                self.assertIn(f"回查[{kind} {number}　{title}]({lesson.name})", answer)
 
     def test_pilot_results(self):
         assets = PART.parent / "Part02" / "03_derivatives" / "assets"
@@ -913,6 +932,82 @@ class LessonSourceTests(unittest.TestCase):
         self.assertIn("L = 60 km    peaks = 864, 1200 km/h^2", plots[3])
         self.assertEqual([float(row.split()[-1]) for row in numbers[11][:3]], [-1012.5, 0, 1012.5])
         self.assertEqual(numbers[11][3:], ["inner 1  full 0", "peak = 2025.0"])
+
+    def test_family_intervals(self):
+        # 直接读课文中的十个分点，以有理数验算每一端，避免用浮点扫描代替根数证明。
+        folder = PART.parent / "Part02" / "03_derivatives" / "专题_隐式曲线族"
+        text = next(folder.glob("02_*.md")).read_text(encoding="utf-8")
+        rows = re.findall(r"^\| \$\(([-.\d]+),([-.\d]+)\)\$ \| ([正负]) \| ([正负]) \|$", text, re.M)
+        self.assertEqual(len(rows), 9)
+        previous = None
+        for left, right, a, b in rows:
+            lo, hi = Fraction(left), Fraction(right)
+            if previous is not None:
+                self.assertEqual(previous, lo)
+            self.assertLess(lo, hi)
+            self.assertNotEqual(a, b)
+            for y, sign in [(lo, a), (hi, b)]:
+                g = (y + 1)**2 * (y + 9)
+                value = (y*y - 16*g)**2 - 4*g**3
+                self.assertGreater(value if sign == "正" else -value, 0)
+            previous = hi
+
+    def test_family_directions(self):
+        # 插入绘图清单后，检查读者按正文指引实际选到的脚本节号。
+        folder = PART.parent / "Part02" / "03_derivatives" / "专题_隐式曲线族"
+        for page in folder.glob("*.md"):
+            text = page.read_text(encoding="utf-8")
+            for ref in re.finditer(r"^[^*\n\[][^\n]*【\d\d】[^\n]*", text, re.M):
+                lead = ref.group()
+                following = re.search(r"^\*\*清单 ([NG]\d\d)", text[ref.end():], re.M)
+                self.assertIsNotNone(following, page.name)
+                label = following.group(1)
+                with self.subTest(page=page.name, label=label):
+                    self.assertIn(f"【{label[1:]}】", lead)
+                    if "familygraph305.m" in lead:
+                        self.assertEqual(label[0], "G")
+                    if "family305.m" in lead:
+                        self.assertEqual(label[0], "N")
+
+    def test_family_results(self):
+        log = PART.parent / "Part02" / "03_derivatives" / "assets" / "family305.txt"
+        sections = re.split(r"^【\d+】[^\n]*\n", log.read_text(encoding="utf-8"), flags=re.M)
+        blocks = [s.strip().splitlines() for s in sections]
+        self.assertEqual([int(row.split()[1]) for row in blocks[2][1:]], [5, 7, 9])
+        # N04 给出第 1～4、9 点，N05 补第 5～8 点。按编号还原，再逐行验两列坐标。
+        rows = blocks[4][2:] + blocks[5][:-2]
+        points = sorted((int(k), float(x), float(y)) for k, x, y in map(str.split, rows))
+        self.assertEqual([k for k, _, _ in points], list(range(1, 10)))
+        self.assertEqual([y for _, _, y in points], sorted({y for _, _, y in points}))
+        # 直接从 B = 0 取带符号的平方根，在 y 的六位小数舍入区间用 A 二分，独立于消元多项式。
+        for k, x, y in points:
+            with self.subTest(point=k):
+                def branch(t):
+                    return (1 if x > 0 else -1) * ((t + 1)**2 * (t + 9))**0.5
+
+                def residual(t):
+                    u = branch(t)
+                    return t*t - 2*u*u*(u + 8)
+
+                lo, hi = y - 5e-7, y + 5e-7
+                self.assertLess(residual(lo) * residual(hi), 0)
+                for _ in range(24):
+                    mid = (lo + hi) / 2
+                    if residual(lo) * residual(mid) <= 0:
+                        hi = mid
+                    else:
+                        lo = mid
+                self.assertAlmostEqual(branch((lo + hi) / 2), x, delta=5e-7)
+        self.assertEqual(blocks[6][0], blocks[6][1])
+        self.assertIn("under 1e-8: 1 0", blocks[6])
+        # 两个系数同为零，先查是否在曲线上。T2 在 x = 6 处核对外支上的见证点。
+        self.assertEqual([row.split() for row in blocks[10][-2:]],
+                         [["1", "1", "0", "0", "0"], ["0", "0", "-1", "0", "0"]])
+        rows = [list(map(float, row.split())) for row in blocks[12][1:]]
+        self.assertEqual([c for c, _, _ in rows], [-1/16, -1/4, -1])
+        for c, y, ok in rows:
+            self.assertAlmostEqual(y, ((4 - 36) / (1 + c*36))**0.5, delta=5e-5)
+            self.assertEqual(ok, 1)
 
     def test_implicit_navigation(self):
         self.check_derivative_navigation("3.5_隐函数求导法", 37, "专题_飞行员*/06_*.md")
