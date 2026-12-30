@@ -1037,6 +1037,29 @@ check_graph302b(tempname)
 - G01 逐块核对矩形位置与面积。G03 和 G05 检查线数据中的 `NaN`，即使曲线采样没有取到奇点，也要断笔。G04 对照切点左右数值。B05、B06 在题面显示题图，解答中给出制图程序，换读另一段的斜率检验读图条件。
 - N35 核对撇号，N43、N44、N49、N51、N54 逐列对照表头、末行和负号。只比较去掉空白后的日志不能检出表头错位。保留完整回显与 1920 × 1080 整窗图比对。对照 K46 中未写入的旧变量和 K66 中的负零、主动跳过项。
 
+### 对数与反三角函数的导数复验
+
+在独立的 MATLAB R2026b 会话中，把当前文件夹设为 `Part02/03_derivatives/examples`。按[第二篇 3.6](../Part02/P03_求导法则.md#3.6_对数函数与反三角函数的导数)的次序运行。检查按节和整份的回显，逐项切换清单并连续调用两次运行按钮，另查图线对象、坐标及图例。各组可单独执行。
+
+```matlab
+check_loginv306_lab()
+check_loginv306a_lab()
+check_loginv306b_lab()
+```
+
+| 范围 | 数值与回显 | 图形与回显 |
+| --- | --- | --- |
+| 主讲与 T1、T2 | [N01～29](../Part02/03_derivatives/assets/loginv306.txt) | [G01～08](../Part02/03_derivatives/assets/graph306.txt) |
+| L01～44 | [A01～22](../Part02/03_derivatives/assets/loginv306a.txt) | [GA01～02](../Part02/03_derivatives/assets/graph306a.txt) |
+| L45～88 | [B01～30](../Part02/03_derivatives/assets/loginv306b.txt) | [GB01～03](../Part02/03_derivatives/assets/graph306b.txt) |
+
+1. 验[复合对数](../Part02/03_derivatives/3.6_对数函数与反三角函数的导数/02_复合对数与链式法则.md)时，N04 的第二行漏乘内层导数仍能通过，首尾两行可检出。N06 分列根式端点和域外输入。N09 跳过的是输入 0，函数的两个零点在横坐标正负 1 处。N11 的函数值为零时另用展开式求导。
+2. [负输入的主值](../Part02/03_derivatives/3.6_对数函数与反三角函数的导数/08_六种反三角函数的主值与导数.md)先对照 N18、G06 与 B24、GB03 在 −2 处的角和斜率，再试正数。G07 分开查 `acot` 的左极限、右极限与字面量 0 的返回值，连续取法的曲线不应跟着断开。N17 用度数差商检查弧度数换为度数的比例。
+3. [两道编程练习](../Part02/03_derivatives/3.6_对数函数与反三角函数的导数/09_小结与编程练习.md)按方向和次数复算 T1 的 36 行。两向第 16 行的增量均已改变，第 17 行首次完全丢失。对照 `log1p` 的结果和未格式化的输入。T2 先看中心差商，再用单侧符号、角差和原式共同核对。步长为十的负五次方、指数为 4 时，直接相减丢失了增量。
+4. [L61 与 L62](../Part02/03_derivatives/3.6_对数函数与反三角函数的导数/45_解答_L59～L62.md)的 `one` 列分别应为 `0 0 1 1` 和 `0 0 0 1`。在 [L70](../Part02/03_derivatives/3.6_对数函数与反三角函数的导数/47_解答_L69～L74.md#%282%29_L70%20对反正切的结果取对数) 把 `x` 改为负数，旧 `q` 仍在创建时保存的正数附近取样。重建后再比较末行，`old` 与 `new` 应分别为 `4.916516` 和 `-4.916516`。
+5. 按 `LOGINV306_LAB_OK`、`LOGINV306A_LAB_OK`、`LOGINV306B_LAB_OK` 核对 29、22、30 段，另按三条 `GRAPH` 检查结果核对 8、2、3 幅。重导某一组可给对应的图窗检查和绘图检查各传一个尚不存在的导出目录。例如 `check_loginv306_lab(tempname)` 与 `check_graph306(tempname)`。逐张检查 1920 × 1080 整窗和缩至正文宽度时的首尾、负号、列标题、箭头与图例。
+6. B26、B30 先按原精度核对倒数和求和，再对照舍入后的各列。不要用单独舍入过的数相加要求逐位吻合。检查 L01～88 的题解跳转时同时核对节号，排除误跳到第 2 章的同号题面。
+
 ### 隐式曲线族复验
 
 在 MATLAB R2026b 独立会话中，把当前文件夹设为 `Part02/03_derivatives/examples`。运行 [check_family305_lab](../Part02/03_derivatives/examples/check_family305_lab.m)，核对[数值回显](../Part02/03_derivatives/assets/family305.txt)、[图形回显](../Part02/03_derivatives/assets/familygraph305.txt)和按钮回调。应看到 `FAMILY305_OK sections=12`、`FAMILYGRAPH305_OK sections=9` 及 `FAMILY305_LAB_OK sections=12`。版本号属于日志首部。

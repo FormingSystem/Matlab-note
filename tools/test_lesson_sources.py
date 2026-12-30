@@ -1,6 +1,7 @@
 """检查随书脚本的可执行行在本章课文中是否完整出现。"""
 # SPDX-License-Identifier: Apache-2.0
 
+import math
 import re
 import unittest
 from collections import defaultdict
@@ -1027,11 +1028,16 @@ class LessonSourceTests(unittest.TestCase):
                                   r"回查\[3\.5\.([1-6]) .+?\]\(0\1_", start=7, chapter=chapter)
 
     def test_implicit_exercise_listings(self):
-        # I01～36 每两题共用一份数值清单，另按题号核对十五份绘图清单。
-        folder = PART.parent / "Part02" / "03_derivatives" / "3.5_隐函数求导法"
+        self.check_derivative_listings(
+            "3.5_隐函数求导法", "I", 67, range(2, 37, 2), range(37, 68), range(33, 37),
+            (37, 38, 45, 46, 53, 54, 55, 56, 60, 62, 67),
+        )
+
+    def check_derivative_listings(self, unit, key, count, early, late, early_plots, late_plots):
+        # 每组数值清单落在该组末题。共用时，上一题须能直达同页的对应题和清单。
+        folder = PART.parent / "Part02" / "03_derivatives" / unit
         expected = defaultdict(list)
-        for prefix, items in (("A", range(2, 37, 2)), ("GA", range(33, 37)),
-                              ("B", range(37, 68)), ("GB", (37, 38, 45, 46, 53, 54, 55, 56, 60, 62, 67))):
+        for prefix, items in (("A", early), ("B", late), ("GA", early_plots), ("GB", late_plots)):
             for number, item in enumerate(items, 1):
                 expected[item].append(f"{prefix}{number:02d}")
         checked = []
@@ -1039,17 +1045,17 @@ class LessonSourceTests(unittest.TestCase):
             parts = re.split(r"^## ", page.read_text(encoding="utf-8"), flags=re.M)[1:]
             headers = [part.splitlines()[0].replace(r"\_", "_") for part in parts]
             for header, part in zip(headers, parts):
-                item = int(header.split("_I")[1].split()[0])
+                item = int(header.split("_" + key)[1].split()[0])
                 checked.append(item)
                 with self.subTest(item=item):
                     actual = re.findall(r"^\*\*清单 ([A-Z]+\d+)\s", part, re.M)
                     self.assertCountEqual(actual, expected[item])
-                    if item < 36 and item % 2:
-                        tag = f"I{item + 1:02d}"
-                        label = f"A{(item + 1) // 2:02d}"
+                    if item not in early and item not in late:
+                        tag = f"{key}{item + 1:02d}"
+                        label, = (name for name in expected[item + 1] if name.startswith(("A", "B")))
                         anchor = next(h for h in headers if f"_{tag} " in h)
                         self.assertIn(f"[对照 {tag} 中的清单 {label}](#{anchor})", unquote(part))
-        self.assertEqual(checked, list(range(1, 68)))
+        self.assertEqual(checked, list(range(1, count + 1)))
 
     def test_implicit_programming_results(self):
         log = PART.parent / "Part02" / "03_derivatives" / "assets" / "implicit305.txt"
@@ -1067,6 +1073,133 @@ class LessonSourceTests(unittest.TestCase):
         for h, mixed, upper in rows:
             self.assertEqual(mixed, -2 / h**2)
             self.assertAlmostEqual(upper, 2 / ((1 + h**2)**0.5 + 1), places=6)
+
+    def test_loginverse_navigation(self):
+        self.check_derivative_navigation("3.6_对数函数与反三角函数的导数", 51, "专题_隐式曲线族/06_*.md")
+        self.check_programming_links("3.6_*/09_*.md")
+
+    def test_loginverse_examples(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.6_对数函数与反三角函数的导数"
+        routes = (("loginv306", "N", 29), ("graph306", "G", 8),
+                  ("loginv306a", "A", 22), ("graph306a", "GA", 2),
+                  ("loginv306b", "B", 30), ("graph306b", "GB", 3))
+        self.check_math_routes(chapter, folder.name, 51, routes)
+        self.check_limit_formulas(folder)
+        # 只在 3.6 的索引内核对两向链接，防止误入 2.2 的同号极限题。
+        ends = (6, 12, 18, 22, 26, 28, 32, 36, 40, 44, 48, 52, 56, 58, 62, 68, 74, 78, 82, 86, 88)
+        self.check_exercise_links(folder.name, "3.6 对数函数与反三角函数的导数",
+                                  exercise_groups("L", ends, ends), len(ends),
+                                  r"回查\[3\.6\.([1-8]) .+?\]\(0\1_", start=9, chapter=chapter)
+
+    def test_loginverse_exercise_listings(self):
+        late = (*range(46, 57, 2), *range(57, 63), *range(64, 79, 2), *range(79, 89))
+        self.check_derivative_listings(
+            "3.6_对数函数与反三角函数的导数", "L", 88, range(2, 45, 2), late, (41, 42), (79, 80, 82),
+        )
+
+    def test_loginverse_changed_inputs(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        text = (chapter / "assets" / "loginv306b.txt").read_text(encoding="utf-8")
+        blocks = re.split(r"^【\d+】[^\n]*\n", text, flags=re.M)
+        # 标志针对计算中存下的真数或底数，不能从打印结果反推。
+        for number, steps in ((11, (-1e-3, 1e-3, -1e-17, 1e-17)), (12, (10, 1000, 1e6, 1e18))):
+            rows = blocks[number].strip().splitlines()[1:5]
+            for row, step in zip(rows, steps, strict=True):
+                x, one, direct, stable = map(float, row.split())
+                self.assertEqual(x, step)
+                delta = 3*x if number == 11 else -2/x
+                self.assertEqual(one, int(1 + delta == 1))
+                if number == 11:
+                    expected = math.log(1 + delta)/x, math.log1p(delta)/x
+                else:
+                    expected = (1 + delta)**x, math.exp(x*math.log1p(delta))
+                self.assertAlmostEqual(direct, expected[0], places=6)
+                self.assertAlmostEqual(stable, expected[1], places=6)
+
+        # L70 的两个取样点函数值相同，须用斜率验证是否重建了句柄。
+        words = blocks[16].strip().splitlines()[-1].split()
+        self.assertEqual(words[::2], ["old", "new"])
+        for actual, x in zip(words[1::2], (0.4, -0.4), strict=True):
+            self.assertAlmostEqual(float(actual), 2*x/((1+x**4)*math.atan(x*x)), places=6)
+
+        # 这四题依据反函数的对应点和原斜率，不能误链到六种主值表。
+        lesson = chapter / "3.6_对数函数与反三角函数的导数"
+        answers = (lesson / "50_解答_L83～L86.md").read_text(encoding="utf-8")
+        for n in range(83, 87):
+            line = next(s for s in answers.splitlines() if s.startswith(f"[回到 L{n}]"))
+            self.assertIn("(01_对数的底与导数.md#%283%29_", line)
+
+    def test_loginverse_branches(self):
+        # 同一正割值的两种反解在负半轴给出相反的斜率，MATLAB 取第二种。
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+        text = (assets / "loginv306b.txt").read_text(encoding="utf-8")
+        rows = re.split(r"^【\d+】[^\n]*\n", text, flags=re.M)[24].strip().splitlines()
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[3], "both pass: 1")
+        for row, x in zip(rows[1:3], (-2, 2)):
+            angle = math.acos(1 / x) / math.pi
+            slope = 1 / (abs(x) * math.sqrt(x*x - 1))
+            expected = [x, 2 - angle if x < 0 else angle, angle, math.copysign(slope, x), slope]
+            for shown, reference in zip(row.split(), expected, strict=True):
+                self.assertAlmostEqual(float(shown), reference, places=3)
+
+        text = (assets / "loginv306.txt").read_text(encoding="utf-8")
+        parts = re.split(r"^【\d+】[^\n]*\n", text, flags=re.M)
+        # 端点有函数值、无有限导数，越出实数范围时三列均为空缺标记。
+        rows = parts[16].strip().splitlines()[1:]
+        for row, value in zip(rows, (-1, 0, 0.5, 1, 1.1), strict=True):
+            x, angle, slope, degrees = map(float, row.split())
+            self.assertEqual(x, value)
+            if abs(x) > 1:
+                self.assertTrue(all(map(math.isnan, (angle, slope, degrees))))
+                continue
+            self.assertAlmostEqual(angle, math.asin(x), places=4)
+            self.assertAlmostEqual(degrees, math.degrees(math.asin(x)), places=1)
+            if abs(x) == 1:
+                self.assertTrue(math.isnan(slope))
+            else:
+                self.assertAlmostEqual(slope, 1 / math.sqrt(1 - x*x), places=4)
+        for row, value in zip(parts[18].strip().splitlines()[-2:], (-2, 2), strict=True):
+            x, secant, cosecant = map(float, row.split())
+            self.assertEqual(x, value)
+            self.assertAlmostEqual(secant, 1 / (abs(x) * math.sqrt(x*x - 1)), places=5)
+            self.assertEqual(cosecant, -secant)
+        for row, value in zip(parts[19].strip().splitlines()[1:], (-1, -1e-4, 0, 1e-4, 1), strict=True):
+            x, principal, other = map(float, row.split())
+            self.assertEqual(x, value)
+            self.assertAlmostEqual(other, math.atan2(1, x), places=5)
+            self.assertAlmostEqual(principal, math.atan2(1, x) - (math.pi if x < 0 else 0), places=5)
+
+    def test_loginverse_programming_results(self):
+        log = PART.parent / "Part02" / "03_derivatives" / "assets" / "loginv306.txt"
+        blocks = re.split(r"^【\d+】[^\n]*\n", log.read_text(encoding="utf-8"), flags=re.M)
+        # T1 分开检查正负 18 行。近零处两种算法的打印值可能相同，另验加一后丢失的增量。
+        for sign, start in ((1, 22), (-1, 25)):
+            rows = [row.split() for block in blocks[start:start + 3] for row in block.strip().splitlines()[1:]]
+            self.assertEqual([int(row[0]) for row in rows], list(range(1, 19)))
+            for k, naive, stable, flag in rows:
+                with self.subTest(sign=sign, k=k):
+                    h = sign * 10.0**-int(k)
+                    z = 1 + 3*h
+                    self.assertEqual(int(flag), 2 if z == 1 else int(z - 1 != 3*h))
+                    self.assertAlmostEqual(float(naive), math.log(z) / (h * math.log(0.5)), places=5)
+                    self.assertAlmostEqual(float(stable), math.log1p(3*h) / (h * math.log(0.5)), places=5)
+
+        # T2 中心差商相同。以角差的正弦、余弦独立复算，避免重复使用半角公式。
+        direct = [list(map(float, row.split())) for row in blocks[28].strip().splitlines()[1:]]
+        stable = [list(map(float, row.split())) for row in blocks[29].strip().splitlines()[1:]]
+        for rows, steps in ((direct, (0.1, 0.01, 1e-5)), (stable, (0.01, 1e-5, 1e-8))):
+            self.assertEqual([(n, h) for n, h, *_ in rows], [(n, h) for n in (2, 4) for h in steps])
+        for n, h, left, right, mid in direct:
+            self.assertEqual(mid, 0)
+            self.assertEqual(left, -right)
+            self.assertAlmostEqual(left, math.acos(1 - h**n) / h, places=4)
+        for n, h, slope, lost in stable:
+            v = h**n
+            expected = math.atan2(math.sqrt(v*(2 - v)), 1 - v) / h
+            self.assertTrue(math.isclose(slope, expected, rel_tol=5e-4))
+            self.assertEqual(lost, 1 - v == 1)
 
     def test_chapter_two_review_exercises(self):
         folder = LIMITS / "复习_极限与导数"
