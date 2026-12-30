@@ -1452,6 +1452,71 @@ class LessonSourceTests(unittest.TestCase):
         for row, t in zip(rows, (0, 1, 2), strict=True):
             self.assertEqual(list(map(int, row.split())), [t, 9 - (t - 1)**2, -2 - t, 4 - t, 2 - 2*t])
 
+    def test_hyperbolic_navigation(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        unit = "3.11_双曲函数"
+        self.check_derivative_navigation(unit, 36, "专题_多项式近似/08_*.md")
+        ends = (10, 16, 23, 27, 34, 40, 46, 51, 55, 57, 61, 64, 67)
+        self.check_exercise_links(unit, "3.11 双曲函数",
+                                  exercise_groups("H", ends, ends), len(ends),
+                                  r"回查\[3\.11\.([1-8]) .+?\]\(0\1_", start=10, chapter=chapter)
+        questions = next((chapter / unit).glob("09_*.md"))
+        answers = next((chapter / unit).glob("10_*.md"))
+        index = unquote((chapter.parents[1] / "index/CASES.md").read_text(encoding="utf-8"))
+        for tag, name in (("T1", "位移传感器校正"), ("T2", "限幅器算法升级")):
+            for dst, src, label, kind in ((answers, questions, f"查看 {tag} 解答", "解答"),
+                                           (questions, answers, f"回到 {tag}", "题面")):
+                heading, = [s[3:].replace(r"\_", "_") for s in dst.read_text(encoding="utf-8").splitlines()
+                            if s.startswith("## ") and s.endswith(f"_{tag} {name}")]
+                ref = f"{dst.name}#{heading}"
+                self.assertIn(f"[{label}]({ref})", unquote(src.read_text(encoding="utf-8")))
+                self.assertIn(f"[{tag} {kind}](../Part02/{chapter.name}/{unit}/{ref})", index)
+
+    def test_hyperbolic_sources(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        unit = "3.11_双曲函数"
+        routes = (("hyp311", "N", 18), ("hyp311a", "A", 14), ("hyp311b", "B", 8),
+                  ("hyp311c", "C", 8), ("graph311", "G", 6), ("graph311a", "GA", 2),
+                  ("graph311c", "GC", 4))
+        self.check_math_routes(chapter, unit, 36, routes)
+        self.check_limit_formulas(chapter / unit)
+
+    def test_hyperbolic_values(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+        log = (assets / "hyp311.txt").read_text(encoding="utf-8")
+        sections = re.split(r"^【\d+】.*\n", log, flags=re.M)
+
+        def rows(k, skip=1):
+            return [list(map(float, row.split())) for row in sections[k].strip().splitlines()[skip:]]
+
+        # 反查时保留三笔原始顺序，比较左右两个分支及零处的重合标志。
+        sensors = rows(17, 0)
+        self.assertEqual([r[0] for r in sensors], [1.98, 2, 2.5, 2, 2.02, 2.52])
+        for voltage, left, right, same in sensors:
+            self.assertEqual(same, voltage == 2)
+            if voltage < 2:
+                self.assertTrue(math.isnan(left) and math.isnan(right))
+            else:
+                self.assertEqual(left, -right)
+                self.assertAlmostEqual(right, 5*math.acosh(voltage/2), delta=5.01e-5)
+        samples = rows(16)
+        self.assertEqual([r[1:3] for r in samples], [[0, 1], [0, 0], [1, 0], [0, 1]])
+        self.assertTrue(all(math.isnan(r[3]) for r in samples[1:3]))
+        self.assertLess(samples[1][0], 0)
+        self.assertAlmostEqual(samples[0][-1], 2/math.sin(.2), places=4)
+        self.assertEqual(samples[3][-1], -samples[0][-1])
+        # 两个有限输出相同，不能推断两种求斜率的方法同样可靠。
+        voltage, slope = sections[18].strip().split("\nd: ")
+        readings = [list(map(float, r.split())) for r in voltage.splitlines()[1:]]
+        self.assertEqual([r[0] for r in readings], [-800, -20, 0, 20, 800])
+        for u, old, new, bad_old, bad_new in readings:
+            self.assertEqual([bad_old, bad_new], [abs(u) == 800, 0])
+            self.assertEqual(new, 5*math.tanh(u))
+            self.assertTrue(math.isnan(old) if bad_old else old == new)
+        first, second = map(float, slope.split())
+        self.assertEqual(first, 0)
+        self.assertAlmostEqual(second, 20*math.exp(-40), delta=5.1e-20)
+
     def test_linear_approximation_navigation(self):
         chapter = PART.parent / "Part02" / "03_derivatives"
         unit = "3.10_线性近似与微分"
