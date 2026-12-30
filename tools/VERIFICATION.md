@@ -1037,6 +1037,43 @@ check_graph302b(tempname)
 - G01 逐块核对矩形位置与面积。G03 和 G05 检查线数据中的 `NaN`，即使曲线采样没有取到奇点，也要断笔。G04 对照切点左右数值。B05、B06 在题面显示题图，解答中给出制图程序，换读另一段的斜率检验读图条件。
 - N35 核对撇号，N43、N44、N49、N51、N54 逐列对照表头、末行和负号。只比较去掉空白后的日志不能检出表头错位。保留完整回显与 1920 × 1080 整窗图比对。对照 K46 中未写入的旧变量和 K66 中的负零、主动跳过项。
 
+### 线性近似与微分复验
+
+进入 `Part02/03_derivatives/examples`，在独立的 MATLAB R2026b 会话运行。先检查 70 个数值清单的独立结果、整份执行结果、实测日志和教学图窗切换，再核对 13 幅函数图。数值图窗测试调用按钮回调，桌面点击须单独验收。
+
+```matlab
+cwd0 = pwd;
+path0 = path;
+v0 = get(groot,'DefaultFigureVisible');
+check_linear310_lab()
+check_bounds310_lab()
+check_linear310a_lab()
+check_linear310b_lab()
+check_linear310c_lab()
+g = check_plot310();
+ga = check_plot310a();
+check_plot310b()
+gc = check_plot310c();
+logs = {g,ga,gc};
+names = {'plot310','plot310a','plot310c'};
+for k = 1:3
+    file = fullfile('..','assets',[names{k} '.txt']);
+    saved = fileread(file,'Encoding','UTF-8');
+    assert(strcmp(strrep(saved,sprintf('\r\n'),newline),logs{k}))
+end
+assert(strcmp(cwd0,pwd) && strcmp(path0,path))
+assert(isequal(v0,get(groot,'DefaultFigureVisible')))
+assert(isempty(findall(groot,'Type','figure')))
+disp('LINEAR310_ALL_OK')
+```
+
+要导出新图，分别把未使用的目录名作为唯一参数传给上面九个 `check_` 入口，每个入口用不同的目录。复算[主课和编程题](../Part02/03_derivatives/assets/linear310.txt)、[三个对照实验](../Part02/03_derivatives/assets/bounds310.txt)、[U01～18](../Part02/03_derivatives/assets/linear310a.txt)、[U19～40](../Part02/03_derivatives/assets/linear310b.txt)和[U41～52](../Part02/03_derivatives/assets/linear310c.txt)时，另换以下输入。
+
+1. N05 的两档误差限都分别求左右根。另把限值改为 2，此时左端点已合格，原来的左区间不再异号。先查 $x=-5$ 再判断要调用几次 `fzero`。G03 的横轴偏移量加回 4 才对应打印的输入值。N06 四个整数位置与两处等号分别核对。
+2. N09 取负步长，N10 检验舍入使输入重合的情形。将 N14 的误差限改成 0.04 V，比较 0.016 W 的估计和 0.01616 W 的实际正端偏差。N15 验证两根的内侧、外侧及代数解。
+3. A03 同时检验 `isreal` 和 `imag`，用 `complex(1,0)` 作对照。A08 保留极点左侧的另一段解，A09 区分基点和函数值为零的位置。A18 另试 400，区分次正规数与舍入成零。
+4. [有向线段图](../Part02/03_derivatives/examples/plot310b.m)从同一高度读出实际增量和微分。U24 检查途中是否反向，U25 改为 −0.6，U40 改变比较位置。U50 以非零正弦的绝对值作分母，U51 分开检查全段斜率递减和仅给三个斜率值的情况。
+
 ### 相关变化率复验
 
 在独立 MATLAB R2026b 会话中进入 `Part02/03_derivatives/examples`，按下面顺序检查 [3.9 相关变化率](../Part02/P03_求导法则.md#3.9_相关变化率)。分别复算整份与分节程序、实测日志、重复运行按钮回调和示意图对象。

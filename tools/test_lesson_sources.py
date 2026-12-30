@@ -1379,6 +1379,71 @@ class LessonSourceTests(unittest.TestCase):
         for row, t in zip(rows, (0, 1, 2), strict=True):
             self.assertEqual(list(map(int, row.split())), [t, 9 - (t - 1)**2, -2 - t, 4 - t, 2 - 2*t])
 
+    def test_linear_approximation_navigation(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        unit = "3.10_线性近似与微分"
+        self.check_derivative_navigation(unit, 37, "3.9_相关变化率/35_*.md")
+        self.check_programming_links("3.10_*/07_*.md")
+        ends = (4, 6, 10, 14, 18, 22, 26, 30, 36, 40, 43, 46, 48, 50, 52)
+        self.check_exercise_links(unit, "3.10 线性近似与微分",
+                                  exercise_groups("U", ends, ends), len(ends),
+                                  r"回查\[3\.10\.([1-6]) .+?\]\(0\1_", start=7, chapter=chapter)
+
+    def test_linear_approximation_sources(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.10_线性近似与微分"
+        routes = (("linear310", "N", 15), ("bounds310", "X", 3),
+                  ("linear310a", "A", 18), ("linear310b", "B", 22), ("linear310c", "C", 12),
+                  ("plot310", "G", 4), ("plot310a", "GA", 2), ("plot310c", "GC", 2))
+        self.check_math_routes(chapter, folder.name, 37, routes)
+        self.check_limit_formulas(folder)
+        # 每题一段数值程序。绘图程序另编号，不占用数值题号。
+        ids = []
+        for page in sorted(folder.glob("*_解答_*.md")):
+            for part in re.split(r"^## ", page.read_text(encoding="utf-8"), flags=re.M)[1:]:
+                n = int(part.split("_U", 1)[1][:2])
+                ids.append(n)
+                prefix, offset = ("A", 0) if n <= 18 else ("B", 18) if n <= 40 else ("C", 40)
+                self.assertEqual(re.findall(r"^\*\*清单 ([ABC]\d+)　(U\d+)　", part, re.M),
+                                 [(f"{prefix}{n-offset:02d}", f"U{n:02d}")])
+        self.assertEqual(ids, list(range(1, 53)))
+
+    def test_linear_approximation_diagrams(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.10_线性近似与微分"
+        illustrations = {}
+        for page in sorted(folder.glob("*_解答_*.md")):
+            text = page.read_text(encoding="utf-8")
+            for n, body in re.findall(r"^## .+?_U(\d+) (.*?)(?=^## |\Z)", text, re.M | re.S):
+                for num in re.findall(r"!\[.*?\]\(\.\./assets/plot310b_(\d+)\.png\)", body):
+                    self.assertNotIn(int(num), illustrations)
+                    illustrations[int(num)] = int(n)
+                    self.assertIn(f"plot310b({int(num)})", body)
+                    image = (chapter / "assets" / f"plot310b_{num}.png").read_bytes()
+                    self.assertEqual(int.from_bytes(image[16:20], "big"), 1920)
+                    self.assertEqual(int.from_bytes(image[20:24], "big"), 1080)
+        self.assertEqual(illustrations, dict(enumerate((23, 24, 25, 26, 40), 1)))
+
+    def test_linear_approximation_values(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+        log = (assets / "linear310.txt").read_text(encoding="utf-8")
+        rows = re.split(r"^【\d+】[^\n]*\n", log, flags=re.M)
+        for line in rows[5].strip().splitlines()[1:]:
+            b, left, right = map(float, line.split())
+            self.assertLess(left, 4)
+            self.assertGreater(right, 4)
+            for x in (left, right):
+                self.assertAlmostEqual((x+14)/6-math.sqrt(x+5), b)
+        self.assertEqual([line.split()[-2:] for line in rows[6].strip().splitlines()[1:]],
+                         [list(pair) for pair in ("00", "11", "11", "00", "01", "01")])
+        self.assertIn("ends  -0.00796 +0.00804 W", rows[14])
+        roots = [float(r.split()[0]) for r in rows[15].strip().splitlines()[1:]]
+        self.assertEqual(len(roots), 2)
+        self.assertLess(roots[0], 6)
+        self.assertGreater(roots[1], 6)
+        for r in roots:
+            self.assertAlmostEqual(12/r-(2-(r-6)/3), .02, places=7)
+
     def test_related_rates_navigation(self):
         chapter = PART.parent / "Part02" / "03_derivatives"
         unit = "3.9_相关变化率"
