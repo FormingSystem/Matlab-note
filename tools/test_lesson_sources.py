@@ -1452,6 +1452,20 @@ class LessonSourceTests(unittest.TestCase):
         for row, t in zip(rows, (0, 1, 2), strict=True):
             self.assertEqual(list(map(int, row.split())), [t, 9 - (t - 1)**2, -2 - t, 4 - t, 2 - 2*t])
 
+    def test_applications_intro_routes(self):
+        chapter = PART.parent / "Part02" / "04_applications"
+        unit = "章首_导数的应用"
+        self.check_math_routes(chapter, unit, 7, (
+            ("intro4", "N", 12), ("graph4start", "G", 4)))
+        self.check_limit_formulas(chapter / unit)
+        pages = sorted((chapter / unit).glob("*.md"))
+        # 不能只查链接存在。两题都在第 5 页，但要落在不同标题并返回各自的解答。
+        for i, name in enumerate(("振动信号记录", "时钟分频档位"), start=1):
+            anchor = f"{pages[4].name}#%28{i + 1}%29_T{i}%20{name}"
+            answer = pages[4 + i]
+            self.assertIn(f"[T{i} 题面]({anchor})", answer.read_text(encoding="utf-8"))
+            self.assertIn(f"[查看 T{i} 解答]({answer.name})", pages[4].read_text(encoding="utf-8"))
+
     def test_derivative_extra_routes(self):
         chapter = PART.parent / "Part02" / "03_derivatives"
         unit = "附加题_求导法则"

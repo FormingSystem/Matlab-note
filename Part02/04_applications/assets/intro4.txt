@@ -1,0 +1,82 @@
+第二篇 第 4 章导入
+MATLAB R2026b，intro4.m 分节实测
+
+【01】 N01 最大值、下标和时刻
+ t_s  q_KiB
+   0     64
+   1     72
+   2     72
+   3     64
+peak=72  k=2  t=1 s
+
+【02】 N02 保留所有并列位置
+hit: 0 1 1 0
+k=2  t=1 s  q=72 KiB
+k=3  t=2 s  q=72 KiB
+
+【03】 N03 窗口内的下标与原始位置
+pos: 3 4
+j=1  k=3  q=72 KiB
+t(j)=0 s  t(k)=2 s
+
+【04】 N04 同一模型的两种采样间隔
+dt=1.0  n=4  k=2
+t=1.0 s  peak=72 KiB
+dt=0.5  n=7  k=4
+t=1.5 s  peak=73 KiB
+
+【05】 N05 等步长序列和右端点
+t: 0.0 0.4 0.8 s
+sample 71.04 KiB
+model 72.00 KiB at 1 s
+gap 0.96 KiB
+
+【06】 N06 从一个角度核对面积公式
+sin=0.866025  cos=0.500000
+base=120  scale=6
+S=128.535898 mm^2
+
+【07】 N07 四档角度的面积和首个最小项
+ deg   S_mm2     shown
+  60 128.535898   128.5
+  40 129.017035   129.0
+  50 128.531593   128.5
+  70 128.875438   128.9
+k=3  deg=50  S=128.531593
+gap=0.004306 mm^2
+
+【08】 N08 先舍入和增加候选
+rounded first: 60 deg
+ties: 60 50 deg
+new: 55 deg  128.485416 mm^2
+saved 0.046176 mm^2
+
+【09】 N09 T1 两个时段内的全部峰值
+max=14 mV  first=17 ms
+k=2  t=17 ms
+k=4  t=31 ms
+k=6  t=58 ms
+max=14 mV  first=31 ms
+k=4  t=31 ms
+k=6  t=58 ms
+
+【10】 N10 T2 分频数和目标频率
+d    MHz     error   1dp
+17  2.8235  0.0965   0.1
+14  3.4286  0.5086   0.5
+19  2.5263  0.3937   0.4
+16  3.0000  0.0800   0.1
+raw 16  rounded 17
+
+【11】 N11 T2 加入频率上限
+k=1  d=17
+f=2.823529 MHz
+error=0.096471 MHz
+
+【12】 N12 T2 恰好达标与全部超限
+target=3 MHz
+j=3 k=4 d=16
+f=3 MHz
+error=0 MHz
+target=2.5 MHz
+min 2.526316 MHz > limit

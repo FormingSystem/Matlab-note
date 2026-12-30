@@ -450,6 +450,25 @@ class repository_test(unittest.TestCase):
         self.page("Part02/P01_函数与模型.md", "[篇](大纲.md) · [下一章](../Part01/P02_变量.md)", r"第1章\_函数与模型")
         self.check("缺少直达下一章 Part02/P02_极限与导数.md")
 
+    def test_calculus_chapter_intro_precedes_section_one(self):
+        self.page("README.md", f"🔴 [数组]({NOTE}) · [第二篇](Part02/大纲.md)")
+        self.page("Part02/大纲.md", "🔴 [第 3 章](P03_求导法则.md) · 🔴 [第 4 章](P04_导数的应用.md)")
+        previous = "Part02/P03_求导法则.md"
+        self.page(previous, "[篇](大纲.md) · [下一章](P04_导数的应用.md)", r"第3章\_求导法则")
+        intro = "04_applications/章首_导数的应用/01_端点.md"
+        links = ("[篇](大纲.md) · [上一章](P03_求导法则.md)"
+                 f"\n\n## 章首导入\n\n[读数]({intro}#%281%29_采样)")
+        self.page("Part02/P04_导数的应用.md", links, r"第4章\_导数的应用")
+        self.page("Part02/" + intro, "[章](../../P04_导数的应用.md#章首导入)\n\n**本页目录**\n\n"
+                  "- [(1) 采样](#%281%29_采样)\n- [(2) 端点](#%282%29_端点)\n\n"
+                  "## (1)\\_采样\n\n## (2)\\_端点", "第4章导入 1　端点")
+        self.check()
+        # 章首可以独立阅读，但不占用正课 4.1 的节号。
+        lesson = "04_applications/4.2_中值定理/01_割线.md"
+        self.page("Part02/" + lesson, "[章](../../P04_导数的应用.md)", r"4.2.1\_割线")
+        self.page("Part02/P04_导数的应用.md", links + f" · [割线]({lesson})", r"第4章\_导数的应用")
+        self.check("04_applications — 缺少 4.1 分节目录")
+
     def test_math_section_folders_are_unique_and_unpadded(self):
         self.math_book()
         for folder, error in (

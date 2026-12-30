@@ -25,7 +25,7 @@ BOOK_FOLDERS = {
     },
     "Part02/大纲.md": {
         "P01": "Part02/01_models", "P02": "Part02/02_limits",
-        "P03": "Part02/03_derivatives",
+        "P03": "Part02/03_derivatives", "P04": "Part02/04_applications",
     },
     "Part03/大纲.md": {
         "P01": "Part03/01_systems",

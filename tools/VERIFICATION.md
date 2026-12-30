@@ -1775,3 +1775,21 @@ assert(strcmp(strrep(saved,sprintf('\r\n'),newline),logText))
 2. X26 先在基础 MATLAB 下核对第三个根，符号段另在无旧假设的 Symbolic Math Toolbox 会话执行。X27 把 `kc` 换成显示值 4.039 再验中点，残差变负。
 3. T1 对比连续时刻和整秒采样，单列刚好达到 73 的情况。T2 对照 98、99、100 和 101，检查哪些位置应留下有效数值。另验直接在 `uint8` 中平方导致的饱和。
 4. 从[题目索引](../index/CASES.md#第二篇-第3章附加题)逐题核对题面、解答和主讲页。复习与附加题各自有 T1、T2，检查同号题不会互串。
+
+## 导数的应用章首复验
+
+在基础 MATLAB R2026b 的独立练习会话里，将当前文件夹设为 `Part02/04_applications/examples`。保留仓库的相对目录，封装函数用 [applications4_path.m](../Part02/04_applications/examples/applications4_path.m) 临时接入已有的图形和清单工具。
+
+```matlab
+check_intro4_lab
+logText = check_graph4start();
+saved = fileread('../assets/graph4start.txt','Encoding','UTF-8');
+assert(strcmp(strrep(saved,sprintf('\r\n'),newline),logText))
+```
+
+[数值复验](../Part02/04_applications/examples/check_intro4.m)按清单和整份脚本分别核对输出。[教学图窗复验](../Part02/04_applications/examples/check_intro4_lab.m)另核对随书日志、清单选择和运行回调。确认出现 `INTRO4_OK sections=12` 和 `INTRO4_LAB_OK sections=12`。[绘图复验](../Part02/04_applications/examples/check_graph4start.m)须显示 `GRAPH4START_OK sections=4`，回显与日志相同。向图窗和绘图复验函数分别传入两个尚不存在的导出目录，可重查 16 张 1920 × 1080 整窗图。打开图像检查俯视图的字母、截面的横纵比例、刻度与图例，缩到半宽再读一次。
+
+- 在 N03 中更换区间开闭，检查位置表、首个局部下标和原时刻。把 N09 的下界改为严格大于 23 ms，核对原下标 4、6。G01 的四个方框是整秒记录，1.5 秒处是模型顶点。
+- G02 的 OA 是俯视投影，长度为 2 mm。G03 从竖直向下量角，60° 时高差约为 1.154701 mm。N07 将 `./` 改成 `/`，先检查面积变成标量，再检查拼接时的 `MATLAB:catenate:dimensionMismatch`。N08 删去 50°，仍应完整打印一个并列项和单位。
+- 把 16 调到 N10 的表头，核对原值和舍入值选中相同的分频数，但并列个数不同。N11、N12 核对等号和全超限，2.5 MHz 时不再取旧的 `k`。从[题目索引](../index/CASES.md#第二篇-第4章导入)逐题往返，检查两题落在不同的小标题。
+- 若 `verifyCase` 中循环下标 `j` 读成虚数单位，先核对清单已在同一函数内执行，再检查调用 `evalc` 的函数是否预先声明了全部要读取的名字，包括循环变量和多输出变量。先用 `deal([])` 在该函数内初始化，重新执行上述命令。另在独立工作区无预设变量运行原清单，避免把缺少初始化的错误掩盖过去。
