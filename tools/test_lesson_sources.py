@@ -837,21 +837,82 @@ class LessonSourceTests(unittest.TestCase):
                                   r"回查\[应用专题 [1-3]　.+?\]\(0[1-3]_", start=3, chapter=chapter)
 
     def test_ride_navigation(self):
+        self.check_application_navigation("设计过山车", 5, "3.1_*/45_*.md")
+
+    def test_pilot_navigation(self):
+        self.check_application_navigation("飞行员应该从哪里开始下降", 6, "3.4_*/58_*.md")
+
+    def check_application_navigation(self, topic, count, previous_page):
         chapter = PART.parent / "Part02" / "03_derivatives"
         contents = (chapter.parent / "P03_求导法则.md").read_text(encoding="utf-8")
-        section = contents.split(r"## 应用专题\_设计过山车" + "\n")[1].split("\n## ")[0]
-        previous = next(chapter.glob("3.1_*/45_*.md"))
-        for k, page in enumerate(sorted((chapter / "专题_设计过山车").glob("*.md")), 1):
+        section = contents.split(rf"## 应用专题\_{topic}" + "\n")[1].split("\n## ")[0]
+        lessons = (PART.parent / "index/LESSONS.md").read_text(encoding="utf-8")
+        previous = next(chapter.glob(previous_page))
+        pages = sorted((chapter / f"专题_{topic}").glob("*.md"))
+        self.assertEqual(len(pages), count)
+        for k, page in enumerate(pages, 1):
             with self.subTest(page=page.name):
                 seq, title = page.stem.split("_", 1)
                 self.assertEqual(seq, f"{k:02d}")
-                self.assertEqual(page.read_text(encoding="utf-8").splitlines()[0], f"# 设计过山车 {k}　{title}")
-                self.assertIn(f"[应用专题 {k}　{title}]({page.relative_to(chapter.parent).as_posix()})", section)
+                self.assertEqual(page.read_text(encoding="utf-8").splitlines()[0], f"# {topic} {k}　{title}")
+                label = f"[应用专题 {k}　{title}]"
+                self.assertEqual(section.count(f"{label}({page.relative_to(chapter.parent).as_posix()})"), 1)
+                self.assertEqual(lessons.count(f"{label}(../{page.relative_to(PART.parent).as_posix()})"), 1)
                 for src, label, dst in ((previous, "下一页", page), (page, "上一页", previous)):
                     link = dst.name if k > 1 else f"../{dst.parent.name}/{dst.name}"
                     links = re.findall(rf"{label}\s*\[.+?\]\(([^)]+)\)", src.read_text(encoding="utf-8"))
                     self.assertEqual(links, [link, link])
             previous = page
+
+    def test_pilot_examples(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        topic = "飞行员应该从哪里开始下降"
+        folder = chapter / f"专题_{topic}"
+        self.check_math_routes(chapter, folder.name, 6, (("pilot304", "N", 11), ("pilotgraph304", "G", 3)))
+        self.check_limit_formulas(folder)
+        # 题面排在小结之后，解答页从 (1) 开始。按实有小标题核对两个方向。
+        self.check_exercise_links(folder.name, topic, ("T1 T2 T3",) * 2, 1,
+                                  r"回查\[应用专题 ([23])　.+?\]\(0\1_", start=4, chapter=chapter,
+                                  summary_title="按给定量选择算法")
+        pages = sorted(folder.glob("*.md"))
+        text = [p.read_text(encoding="utf-8") for p in pages]
+        expected = ("N01 N02", "N03 N04", "N05 N06 N07", "N08 G01 G02", "")
+        for page, labels in zip(text, expected):
+            self.assertCountEqual(re.findall(r"^\*\*清单 ([NG]\d+)\s", page, re.M), labels.split())
+        answers = re.split(r"^## ", text[-1], flags=re.M)[1:]
+        for answer, number, labels in zip(answers, (2, 3, 2), ("N09", "N10 G03", "N11")):
+            with self.subTest(item=answer.splitlines()[0]):
+                self.assertCountEqual(re.findall(r"^\*\*清单 ([NG]\d+)\s", answer, re.M), labels.split())
+                lesson = pages[number - 1]
+                title = lesson.stem.split("_", 1)[1]
+                self.assertIn(f"回查[应用专题 {number}　{title}]({lesson.name})", answer)
+
+    def test_pilot_results(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+
+        def blocks(name):
+            text = (assets / name).read_text(encoding="utf-8")
+            return [block.strip().splitlines() for block in re.split(r"^【\d+】[^\n]*\n", text, flags=re.M)]
+
+        numbers = blocks("pilot304.txt")
+        plots = blocks("pilotgraph304.txt")
+        # 按时间读表，剩余距离从大到小，竖直速度向下，两个端点的加速度异号。
+        rows = [list(map(float, row.split())) for row in numbers[3][1:]]
+        self.assertEqual(rows[::2], [[0, 60, 0, -1296], [5, 30, -54, 0], [10, 0, 0, 1296]])
+        self.assertEqual([float(row.split()[-1]) for row in plots[2][1:]], [-1385, 0, 1385])
+        # 两套单位的连续下界一致。保留两位小数会低于下界，须用候选距离回算。
+        limit = float(numbers[5][0].split()[2])
+        self.assertAlmostEqual(limit, 480 * (6 * 11 / 1385) ** 0.5, places=8)
+        self.assertAlmostEqual(float(numbers[6][-1].split()[2]), limit, places=6)
+        candidates = [list(map(float, line.split())) for line in numbers[5][2:]]
+        self.assertEqual(candidates, [[104, 1405.917, 0], [104.78, 1385.063, 0], [105, 1379.265, 1]])
+        # T1 的两次通过，T2 的临界等号，T3 的内点漏判。
+        self.assertEqual([float(row.split()[-1]) for row in numbers[9][1:]], [0, 36])
+        self.assertEqual([row.split() for row in numbers[10] if row.split()[-1] == "1"],
+                         [["60:", "864", "1200", "1", "1", "1", "1"]])
+        self.assertIn("L = 60 km    peaks = 864, 1200 km/h^2", plots[3])
+        self.assertEqual([float(row.split()[-1]) for row in numbers[11][:3]], [-1012.5, 0, 1012.5])
+        self.assertEqual(numbers[11][3:], ["inner 1  full 0", "peak = 2025.0"])
 
     def test_chapter_two_review_exercises(self):
         folder = LIMITS / "复习_极限与导数"
