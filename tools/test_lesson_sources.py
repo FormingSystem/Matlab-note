@@ -586,6 +586,70 @@ class LessonSourceTests(unittest.TestCase):
                                   exercise_groups("R", questions, answers), len(questions),
                                   r"回查\[3\.1\.[1-7] .+?\]\(0[1-7]_", start=8, chapter=chapter)
 
+    def test_product_and_quotient_examples(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.2_函数积与商的求导法则"
+        routes = (("product302", "N", 54), ("graph302", "G", 5), ("graph302b", "B", 6))
+        self.check_math_routes(chapter, folder.name, 32, routes)
+        self.check_limit_formulas(folder)
+        ends = (7, 16, 22, 30, 34, 38, 42, 46, 50, 54, 58, 62, 66)
+        self.check_exercise_links(folder.name, "3.2 函数积与商的求导法则",
+                                  exercise_groups("K", ends, ends), len(ends),
+                                  r"回查\[3\.2\.[1-5] .+?\]\(0[1-5]_", start=6, chapter=chapter)
+
+    def test_product_shared_examples(self):
+        # 题解合用一个清单时，跳转既要指对题号，又要确实能读到对应清单。
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        ends = (2, 4, 7, 10, 12, 14, 16, 19, 22, 26, 28, 30, 32, 34)
+        checked = []
+        for page in sorted(chapter.glob("3.2_*/2[0-4]_*.md")):
+            parts = re.split(r"^## ", page.read_text(encoding="utf-8"), flags=re.M)[1:]
+            headers = [p.splitlines()[0].replace(r"\_", "_") for p in parts]
+            for header, body in zip(headers, parts):
+                n = int(header.split("_K")[1][:2])
+                checked.append(n)
+                i = next(i for i, end in enumerate(ends) if end >= n)
+                label = f"N{i + 15:02d}"
+                if n == ends[i]:
+                    self.assertIn(f"**清单 {label}　", body)
+                else:
+                    tag = f"K{ends[i]:02d}"
+                    anchor = next(h for h in headers if f"_{tag} " in h)
+                    self.assertIn(f"[对照 {tag} 中的清单 {label}](#{anchor})", unquote(body))
+        self.assertEqual(checked, list(range(1, 35)))
+
+    def test_product_result_columns(self):
+        # 回显的空白是数据的一部分。不同宽度的数值和负号不能挤偏下一列。
+        log = PART.parent / "Part02" / "03_derivatives" / "assets" / "product302.txt"
+        blocks = re.split(r"^【\d+】[^\n]*\n", log.read_text(encoding="utf-8"), flags=re.M)
+        for number in (43, 44, 49, 51, 54):
+            with self.subTest(number=number):
+                lines = blocks[number].rstrip().splitlines()
+                stops = [[m.end() for m in re.finditer(r"\S+", line)] for line in lines]
+                self.assertGreater(len(stops), 2)
+                for row in stops[1:]:
+                    self.assertEqual(row, stops[0])
+        self.assertIn("K03 x=0 y=8 dy=-4\nK03 x=2 y=0 dy=8", blocks[16])
+        self.assertIn("(f/g)' = -10.000000", blocks[35])
+        self.assertIn("deltaP (linear I) = -0.00306 W", blocks[48])
+
+    def test_product_and_quotient_navigation(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        section = (chapter.parent / "P03_求导法则.md").read_text(encoding="utf-8")
+        section = section.split(r"## 3.2\_函数积与商的求导法则" + "\n")[1].split("\n## ")[0]
+        previous = next(chapter.glob("专题_设计过山车/05_*.md"))
+        for i, page in enumerate(sorted(chapter.glob("3.2_*/*.md")), 1):
+            with self.subTest(page=page.name):
+                title = page.stem.split("_", 1)[1].replace("_", "　")
+                self.assertTrue(page.name.startswith(f"{i:02d}_"))
+                self.assertEqual(page.read_text(encoding="utf-8").splitlines()[0], rf"# 3.2.{i}\_{title}")
+                self.assertIn(f"[3.2.{i} {title}]({page.relative_to(chapter.parent).as_posix()})", section)
+                for src, label, dst in ((previous, "下一页", page), (page, "上一页", previous)):
+                    link = dst.name if i > 1 else f"../{dst.parent.name}/{dst.name}"
+                    links = re.findall(rf"{label}\s*\[.+?\]\(([^)]+)\)", src.read_text(encoding="utf-8"))
+                    self.assertEqual(links, [link, link])
+            previous = page
+
     def test_ride_examples(self):
         chapter = PART.parent / "Part02" / "03_derivatives"
         folder = chapter / "专题_设计过山车"
