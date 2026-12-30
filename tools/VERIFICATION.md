@@ -1746,3 +1746,32 @@ assert(strcmp(strrep(logText,sprintf('\r\n'),newline),out))
 2. B09 单独试 `x = 200;`，实数范围符合而中间量平方溢出。按题解改写，斜率从错误的 0 恢复到约 2。G08 另用 `0:0.3:3` 复查路程，漏掉折返时刻少算 0.062 mm。
 3. C15 检查 10 s 对应 2.5 个半衰期。D06 对照 1 ms 与 5 ms 的电压和两侧斜率。D07 用 3299 mV 作允许的真值，检查其阻值远超中心估计，并单独论证上界。
 4. 检查 G09 的速度标注与斜线间距、G11 的零刻度。按题号逐项从[问题索引](../index/CASES.md#第二篇-第3章复习)回到本章题面、解答和原课，留意题号、清单号和导出图号各自独立。
+
+## 求导法则附加题复验
+
+在独立 MATLAB 会话中将当前文件夹设为 `Part02/03_derivatives/examples`。逐组检查分节、整份执行、教学窗口的编号与回显。比较实测文本时只统一换行格式。
+
+```matlab
+check_extra3_lab
+check_extra3a_lab
+check_extra3b_lab
+check_extra3c_lab
+check_extra3t_lab
+logText = check_graph3extra();
+saved = fileread('../assets/graph3extra.txt','Encoding','UTF-8');
+assert(strcmp(strrep(saved,sprintf('\r\n'),newline),logText))
+```
+
+| 组别 | 独立清单与回显 | 图窗复验 |
+| --- | --- | --- |
+| 两例 | [check_extra3.m](../Part02/03_derivatives/examples/check_extra3.m) | [check_extra3_lab.m](../Part02/03_derivatives/examples/check_extra3_lab.m) |
+| X01～X11 | [check_extra3a.m](../Part02/03_derivatives/examples/check_extra3a.m) | [check_extra3a_lab.m](../Part02/03_derivatives/examples/check_extra3a_lab.m) |
+| X12～X22 | [check_extra3b.m](../Part02/03_derivatives/examples/check_extra3b.m) | [check_extra3b_lab.m](../Part02/03_derivatives/examples/check_extra3b_lab.m) |
+| X23～X35 | [check_extra3c.m](../Part02/03_derivatives/examples/check_extra3c.m) | [check_extra3c_lab.m](../Part02/03_derivatives/examples/check_extra3c_lab.m) |
+| T1 与 T2 | [check_extra3t.m](../Part02/03_derivatives/examples/check_extra3t.m) | [check_extra3t_lab.m](../Part02/03_derivatives/examples/check_extra3t_lab.m) |
+| 计算图 | [check_graph3extra.m](../Part02/03_derivatives/examples/check_graph3extra.m) | 同时核对 14 张图的坐标、对象与图例 |
+
+1. 比较斜率相同而截距差 3.75 的候选和两条公切线，用两处高度复查。检查 G03、G06～G12 中的等比例坐标和 G05 的方向。检查 X13 的水平切线只有一个接触点，X23 的近轴交点在图上重叠时按实测值判别。
+2. X26 先在基础 MATLAB 下核对第三个根，符号段另在无旧假设的 Symbolic Math Toolbox 会话执行。X27 把 `kc` 换成显示值 4.039 再验中点，残差变负。
+3. T1 对比连续时刻和整秒采样，单列刚好达到 73 的情况。T2 对照 98、99、100 和 101，检查哪些位置应留下有效数值。另验直接在 `uint8` 中平方导致的饱和。
+4. 从[题目索引](../index/CASES.md#第二篇-第3章附加题)逐题核对题面、解答和主讲页。复习与附加题各自有 T1、T2，检查同号题不会互串。
