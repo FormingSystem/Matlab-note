@@ -1037,6 +1037,31 @@ check_graph302b(tempname)
 - G01 逐块核对矩形位置与面积。G03 和 G05 检查线数据中的 `NaN`，即使曲线采样没有取到奇点，也要断笔。G04 对照切点左右数值。B05、B06 在题面显示题图，解答中给出制图程序，换读另一段的斜率检验读图条件。
 - N35 核对撇号，N43、N44、N49、N51、N54 逐列对照表头、末行和负号。只比较去掉空白后的日志不能检出表头错位。保留完整回显与 1920 × 1080 整窗图比对。对照 K46 中未写入的旧变量和 K66 中的负零、主动跳过项。
 
+### 相关变化率复验
+
+在独立 MATLAB R2026b 会话中进入 `Part02/03_derivatives/examples`，按下面顺序检查 [3.9 相关变化率](../Part02/P03_求导法则.md#3.9_相关变化率)。分别复算整份与分节程序、实测日志、重复运行按钮回调和示意图对象。
+
+```matlab
+cwd0 = pwd;
+path0 = path;
+v0 = get(groot,'DefaultFigureVisible');
+check_rates309_lab()
+check_rates309a_lab()
+check_rates309b_lab()
+check_rates309c_lab()
+check_sketch309()
+assert(strcmp(cwd0,pwd) && strcmp(path0,path))
+assert(isequal(v0,get(groot,'DefaultFigureVisible')))
+assert(isempty(findall(groot,'Type','figure')))
+disp('RATE309_ALL_OK')
+```
+
+五个入口均可传入单独的全新输出目录。依次核对[主课与 T 题 14 段](../Part02/03_derivatives/assets/rates309.txt)、[R01～16](../Part02/03_derivatives/assets/rates309a.txt)、[R17～32](../Part02/03_derivatives/assets/rates309b.txt)、[R33～53](../Part02/03_derivatives/assets/rates309c.txt)和[十幅示意图](../Part02/03_derivatives/examples/sketch309.m)。导出共 77 张 1920 × 1080 整图。按原图及约 970 像素栏宽看读数、箭头和标注。仓库根执行 `python -B -m unittest tools.test_lesson_sources -k related_rates`，检查清单、跳转、原图与读数。
+
+1. N01 的 `area` 与 MATLAB 绘图函数同名。在校验函数中通过 `evalc` 赋值后直接引用，可能仍调用绘图函数并报告输入不足。按 [check_rates309.m](../Part02/03_derivatives/examples/check_rates309.m) 先声明接收变量，再运行首段和整份。检查图窗可见性的返回值若为枚举量，用 `isequal` 比较同类型的前后值，勿直接对两个枚举量做字符串比较。
+2. N06 只交换两帧速度，回代仍取原记录。N10 比较两种零距离轨迹。N13 复查第二、三帧的几何标志。N14 在两个根附近分别用高度函数取差商，检查一升一降。
+3. R30 把 `h = 1;` 换成 `h = 0.5;`。原来写死在 `fprintf` 中的水深标签不会随计算结果改变。改用变量后复查第三行应为 `h=0.5 m: 0.033333 m/min`，另一分段的读数保持不变。R39 只交换两路阻值变化率，等效阻值仍为 75 Ω，变化率应从 0.475 变到 0.275 Ω/s。
+
 ### 手术中控制红细胞流失复验
 
 在干净的 MATLAB R2026b 会话中进入 `Part02/03_derivatives/examples`，复算[第 3 章应用专题](../Part02/P03_求导法则.md#应用专题_手术中控制红细胞流失)。只检验书中的理想混合模型。

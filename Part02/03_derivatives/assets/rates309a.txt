@@ -1,0 +1,87 @@
+第二篇 3.9　相关变化率　练习 R01～R16
+MATLAB R2026b，rates309a.m 分节实测
+
+【01】 R01　立方体的棱长和体积
+dV/dt = 180.000 mm^3/s
+gain = 191.016 mm^3
+
+【02】 R02　圆形光斑的面积增长率
+r_mm   dA_mm^2/s
+   6     18.8496
+  12     37.6991
+ratio = 2.0
+
+【03】 R03　从正方形面积反查边长
+x = 9.0 mm
+back = 81.0 mm^2
+dA/dt = 4.50 mm^2/s
+wrong = 40.50
+
+【04】 R04　由直径读数求球体积变化率
+via r = 904.7787 mm^3/s
+via D = 904.7787 mm^3/s
+wrong = 3619.1147
+
+【05】 R05　球面面积怎样随半径改变
+dS/dt = 30.1593 cm^2/min
+area = 0.066667 /min
+radius = 0.033333 /min
+
+【06】 R06　矩形两个方向同时伸长
+length = 9.60 mm^2/s
+width  = 7.50 mm^2/s
+total  = 17.10 mm^2/s
+
+【07】 R07　圆柱水箱的流量与液位
+rise = 0.047746 m/min
+rise = 47.746 mm/min
+back = 24.00 L/min
+
+【08】 R08　三角形两边与夹角同时变化
+angle = 0.600000 cm^2/min
+   rods      total
+0.000000  0.600000
+0.346410  0.946410
+1.385641  1.985641
+
+【09】 R09　在椭圆两侧反求坐标速度
+curve = 72 72
+dx1 = -1.50 cm/s
+dy2 = +2.00 cm/s
+
+【10】 R10　球面上缺失的速度分量
+dz = -2.333333 mm/s
+signed = 0.00 mm^2/s
+using abs = 28.00 mm^2/s
+
+【11】 R11　随高度改变的引力
+W = 640.00 N
+dW = -0.355556 N/s
+alt = -0.355556 N/s
+
+【12】 R12　双曲线上的横向速度
+xy = 18.0 cm^2
+dx = +1.00 cm/s
+alt = +1.00 cm/s
+
+【13】 R13　雷达站测得的斜距
+x = 4.0 km
+after  = +360.0 km/h
+before = -360.0 km/h
+
+【14】 R14　从表面积减少反求直径
+dD = -0.250 mm/min
+speed = 0.250 mm/min
+dr = -0.125 mm/min
+
+【15】 R15　影长与影尖位置
+tip = 8.00 m
+shadow = 2.00 m
+tip rate = 1.20 m/s
+growth = 0.30 m/s
+
+【16】 R16　把两船位置换到同一时刻
+x y s = 24 32 40 km
+east  = -10.8 km/h
+north = +12.8 km/h
+total = +2.0 km/h

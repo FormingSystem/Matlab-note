@@ -1379,6 +1379,80 @@ class LessonSourceTests(unittest.TestCase):
         for row, t in zip(rows, (0, 1, 2), strict=True):
             self.assertEqual(list(map(int, row.split())), [t, 9 - (t - 1)**2, -2 - t, 4 - t, 2 - 2*t])
 
+    def test_related_rates_navigation(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        unit = "3.9_相关变化率"
+        self.check_derivative_navigation(unit, 35, "专题_手术中控制红细胞流失/06_*.md")
+        self.check_programming_links("3.9_*/07_*.md")
+        ends = (4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 47, 50, 53)
+        self.check_exercise_links(unit, "3.9 相关变化率",
+                                  exercise_groups("R", ends, ends), len(ends),
+                                  r"回查\[3\.9\.([1-6]) .+?\]\(0\1_", start=7, chapter=chapter)
+
+    def test_related_rates_sources(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.9_相关变化率"
+        routes = (("rates309", "N", 14), ("rates309a", "A", 16),
+                  ("rates309b", "B", 16), ("rates309c", "C", 21))
+        self.check_math_routes(chapter, folder.name, 35, routes)
+        self.check_limit_formulas(folder)
+        # 每个练习解答有一段独立程序，脚本节号在第 17、33 题重新从 01 开始。
+        ids = []
+        for page in sorted(folder.glob("*_解答_*.md")):
+            for part in re.split(r"^## ", page.read_text(encoding="utf-8"), flags=re.M)[1:]:
+                n = int(part.split("_R", 1)[1][:2])
+                ids.append(n)
+                prefix, offset = ("A", 0) if n <= 16 else ("B", 16) if n <= 32 else ("C", 32)
+                self.assertEqual(re.findall(r"^\*\*清单 ([ABC]\d+)　(R\d+)　", part, re.M),
+                                 [(f"{prefix}{n-offset:02d}", f"R{n:02d}")])
+        self.assertEqual(ids, list(range(1, 54)))
+
+    def test_related_rates_sketches(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        pages = sorted((chapter / "3.9_相关变化率").glob("*.md"))
+        actual = {}
+        for i, page in enumerate(pages, 1):
+            src = page.read_text(encoding="utf-8")
+            for n in re.findall(r"!\[.*?\]\(\.\./assets/sketch309_(\d+)\.png\)", src):
+                self.assertNotIn(int(n), actual)
+                actual[int(n)] = i
+                self.assertIn(f"[`sketch309({int(n)})`](../examples/sketch309.m)", src)
+                data = (chapter / "assets" / f"sketch309_{n}.png").read_bytes()
+                self.assertEqual(int.from_bytes(data[16:20], "big"), 1920)
+                self.assertEqual(int.from_bytes(data[20:24], "big"), 1080)
+        self.assertEqual(actual, dict(enumerate((2, 4, 5, 6, 25, 25, 25, 25, 15, 18), 1)))
+
+    def test_related_rates_values(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+
+        def results(name, n):
+            s = (assets / name).read_text(encoding="utf-8")
+            return re.split(r"^【\d+】[^\n]*\n", s, flags=re.M)[n].strip().splitlines()[1:]
+
+        # 两帧都是 NaN。一帧几何无效，另一帧在垂足，必须保留不同的标记。
+        rows = [line.split() for line in results("rates309.txt", 13)]
+        self.assertEqual([list(map(int, row[:3])) for row in rows],
+                         [[1, 1, 1], [2, 1, 0], [3, 0, 0], [4, 1, 1]])
+        self.assertTrue(all(math.isnan(float(row[3])) for row in rows[1:3]))
+        self.assertEqual([float(rows[i][3]) for i in (0, 3)], [-1, 1])
+        # 直接对高度函数取差商，独立于体积求导式。
+        def height(t):
+            return (20 + 4*t)/(2 + 0.1*t)**2
+
+        roots = [list(map(float, row.split())) for row in results("rates309.txt", 14)]
+        self.assertEqual(len(roots), 2)
+        self.assertTrue(0 < roots[0][0] < 10 < roots[1][0] < 20)
+        for t, h, rate in roots:
+            self.assertEqual(h, 6.5)
+            self.assertAlmostEqual(height(t), h, delta=1e-6)
+            self.assertAlmostEqual((height(t+.001)-height(t-.001))/.002, rate, delta=1e-6)
+        # 两组支路温漂之和相同，交换两路之后的等效电阻变化率不同。
+        rows = results("rates309c.txt", 7)[1:]
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            a, b, rate = map(float, row.split())
+            self.assertAlmostEqual(rate, (0.75**2)*a + (0.25**2)*b)
+
     def test_growth_navigation(self):
         self.check_derivative_navigation("3.8_指数级增长与衰减", 20, "3.7_*/38_*.md")
         self.check_programming_links("3.8_*/06_*.md")
