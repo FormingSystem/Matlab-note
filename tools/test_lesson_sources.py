@@ -847,6 +847,9 @@ class LessonSourceTests(unittest.TestCase):
     def test_family_navigation(self):
         self.check_topic_navigation("探索专题", "隐式曲线族", 6, "3.5_*/37_*.md")
 
+    def test_mix_navigation(self):
+        self.check_topic_navigation("应用专题", "手术中控制红细胞流失", 6, "3.8_*/20_*.md")
+
     def check_topic_navigation(self, kind, topic, count, previous_page):
         chapter = PART.parent / "Part02" / "03_derivatives"
         contents = (chapter.parent / "P03_求导法则.md").read_text(encoding="utf-8")
@@ -885,6 +888,14 @@ class LessonSourceTests(unittest.TestCase):
             answers=((2, "N11 G07"), (3, "N12 G08 G09")),
         )
 
+    def test_mix_examples(self):
+        self.check_topic_examples(
+            "应用专题", "手术中控制红细胞流失", "按已知量选择算法",
+            (("mix308", "N", 13), ("mixgraph308", "G", 3)),
+            lessons=("N01 N02", "N03 N04 G01 N05", "N06 N07 N08 G02", "N09 N10 G03"),
+            answers=((2, "N11"), (3, "N12"), (4, "N13")),
+        )
+
     def check_topic_examples(self, kind, topic, summary, routes, *, lessons, answers):
         chapter = PART.parent / "Part02" / "03_derivatives"
         folder = chapter / f"专题_{topic}"
@@ -906,6 +917,69 @@ class LessonSourceTests(unittest.TestCase):
                 lesson = pages[number - 1]
                 title = lesson.stem.split("_", 1)[1]
                 self.assertIn(f"回查[{kind} {number}　{title}]({lesson.name})", answer)
+
+    def test_mix_results(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+
+        def blocks(name):
+            text = (assets / name).read_text(encoding="utf-8")
+            return [block.strip().splitlines() for block in re.split(r"^【\d+】[^\n]*\n", text, flags=re.M)]
+
+        numbers = blocks("mix308.txt")
+        plots = blocks("mixgraph308.txt")
+        # 先快后慢与匀速的列序在图、表中相反。中途有别，终点一致。
+        end = 2.25 * math.exp(-0.5)
+        self.assertAlmostEqual(float(numbers[3][2].split()[2]), end, places=8)
+        for row, line in zip(numbers[4][2:], plots[1], strict=True):
+            hour, volume, fast, even = map(float, row.split())
+            self.assertEqual(line.split()[0], str(int(hour)))
+            self.assertAlmostEqual(fast, 2.25 * math.exp(-volume / 5), places=5)
+            self.assertAlmostEqual(even, 2.25 * math.exp(-hour / 8), places=5)
+            self.assertAlmostEqual(float(line.split()[2]), even, delta=5e-6)
+            self.assertAlmostEqual(float(line.split()[4]), fast, delta=5e-6)
+        # 由终点 1.25 L 反推起点。显示为 0.250 的两行跨过了界限。
+        held = 2.25 - 1.25 * math.exp(0.5)
+        for line in (numbers[6][1], plots[2][0]):
+            self.assertAlmostEqual(float(line.split()[2]), held / 0.45, places=9)
+        rows = [r.split() for r in numbers[8][1:]]
+        self.assertEqual([(r[1], r[3]) for r in rows], [("0.250", "1"), ("0.250", "0")])
+        for x, _, h, ok in rows:
+            self.assertEqual(float(x) <= held / 0.45, bool(int(ok)))
+            self.assertAlmostEqual(float(h), end / 5 * (1 - float(x) / 5), places=8)
+        # 预留部分仍在总量内，独立累计的误差随分段加密而减小。
+        saving = held + 1.25 - end
+        self.assertAlmostEqual(float(numbers[9][3].split()[2]), saving, places=8)
+        self.assertAlmostEqual(float(plots[3][1].split()[2]), saving, places=6)
+        self.assertEqual(list(map(float, plots[3][0].split()[2:5])),
+                         [round(end, 6), round(held + 1.25, 6), 1.25])
+        errors = [abs(float(row.split()[1]) + held + 1.25 - 2.25) for row in numbers[10][1:]]
+        self.assertGreater(errors[0], errors[1])
+        self.assertGreater(errors[1], errors[2])
+        self.assertLess(errors[2], 3e-8)
+
+        # T1 每行同时检查时间、累计量及两列余量。T2 区分最大值为零和无解。
+        for row, expected in zip(numbers[11][1:], [(0, 0, 0), (1, 0.5, 1), (2, 2, 2)], strict=True):
+            hour, a, b, first, second = map(float, row.split())
+            self.assertEqual((hour, a, b), expected)
+            self.assertAlmostEqual(first, 5 * math.exp(-a / 10), places=4)
+            self.assertAlmostEqual(second, 5 * math.exp(-b / 10), places=4)
+        limits = (0.35, 0.5 * math.exp(-0.2), 0.42)
+        for row, low in zip(numbers[12][1:], limits, strict=True):
+            shown, ok, cap, back = map(float, row.split())
+            self.assertAlmostEqual(shown, low, places=5)
+            self.assertEqual(ok, low <= limits[1])
+            if ok:
+                self.assertAlmostEqual(cap, 10 * (1 - low / limits[1]), places=5)
+                self.assertAlmostEqual(back, low, places=5)
+            else:
+                self.assertTrue(math.isnan(cap) and math.isnan(back))
+        # T3 分两批各排掉当时余量的十分之一，不能按连续流出计算。
+        for row, reserve in zip(numbers[13][3:], (0, 2), strict=True):
+            x, held, left, lost, error = map(float, row.split())
+            self.assertEqual((x, held), (reserve, reserve / 2))
+            self.assertAlmostEqual(left, (5 - held) * 0.9**2)
+            self.assertAlmostEqual(lost, 5 - held - left)
+            self.assertAlmostEqual(error, 0)
 
     def test_pilot_results(self):
         assets = PART.parent / "Part02" / "03_derivatives" / "assets"

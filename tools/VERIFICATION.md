@@ -1037,6 +1037,26 @@ check_graph302b(tempname)
 - G01 逐块核对矩形位置与面积。G03 和 G05 检查线数据中的 `NaN`，即使曲线采样没有取到奇点，也要断笔。G04 对照切点左右数值。B05、B06 在题面显示题图，解答中给出制图程序，换读另一段的斜率检验读图条件。
 - N35 核对撇号，N43、N44、N49、N51、N54 逐列对照表头、末行和负号。只比较去掉空白后的日志不能检出表头错位。保留完整回显与 1920 × 1080 整窗图比对。对照 K46 中未写入的旧变量和 K66 中的负零、主动跳过项。
 
+### 手术中控制红细胞流失复验
+
+在干净的 MATLAB R2026b 会话中进入 `Part02/03_derivatives/examples`，复算[第 3 章应用专题](../Part02/P03_求导法则.md#应用专题_手术中控制红细胞流失)。只检验书中的理想混合模型。
+
+```matlab
+cwd0 = pwd;
+path0 = path;
+check_mix308_lab()
+assert(strcmp(cwd0,pwd) && strcmp(path0,path))
+assert(isempty(findall(groot,'Type','figure')))
+disp('MIX_ALL_OK')
+```
+
+[图窗检查](../Part02/03_derivatives/examples/check_mix308_lab.m)调用[数值检查](../Part02/03_derivatives/examples/check_mix308.m)和[图形检查](../Part02/03_derivatives/examples/check_mixgraph308.m)，将逐节运行的结果与[数值日志 N01～N13](../Part02/03_derivatives/assets/mix308.txt)、[图形日志 G01～G03](../Part02/03_derivatives/assets/mixgraph308.txt)比对。它还会复查整份程序及教学图窗的重复运行。要重出图，在两个不同的全新目录分别调用 `check_mix308_lab(folderN)` 和 `check_mixgraph308(folderG)`，核对 13 张教学图窗和 3 张曲线图的原图与正文宽度。每张须为 1920 × 1080，保留标题、轴名、刻度、图例或回显底栏。
+
+- N01～N05 和 G01 先核对单位，再检验相同总量、不同逐时流量的两种安排。只看终点发现不了中途的差异。做分批试验时，每批按排出前的比例计算。复验函数中用 `spanH` 表示时长，避免 `evalc` 动态赋值后，后续表达式把 `hours` 解析为同名函数。
+- N06～N08 和 G02 用未舍入值回代，分别检验存在正上界、仅零可行、无解。检查同样显示 0.250 的两行，确认一行通过、一行未通过。横轴读混合液体积，纵轴读体积分数。
+- N09～N10 和 G03 分开记录预留、余下及流失的成分体积。另用流出速率随时间的曲线独立求积，检查加密后误差是否缩小。
+- N11～N13 用染料槽复算 T1～T3。改用毫升后比例应不变。用排出前的两次读数分批累计，核对两种情况下各自的守恒残差。可在仓库根运行 `python -B -m unittest tools.test_lesson_sources -k mix` 对照正文、源码与回显。
+
 ### 指数级增长与衰减复验
 
 在独立 MATLAB R2026b 会话中将 **当前文件夹** 设为 `Part02/03_derivatives/examples`。先复算[第二篇 3.8](../Part02/P03_求导法则.md#3.8_指数级增长与衰减)的程序、日志、图形对象与教学图窗。清单中若用 `j` 表示下标，复验函数应显式声明该变量，或使用不与虚数单位冲突的名字。否则 `evalc` 动态写入之后，函数内的 `t(j)` 仍可能把 `j` 当成虚数，报数组索引必须为正整数或逻辑值。
