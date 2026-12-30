@@ -1037,6 +1037,33 @@ check_graph302b(tempname)
 - G01 逐块核对矩形位置与面积。G03 和 G05 检查线数据中的 `NaN`，即使曲线采样没有取到奇点，也要断笔。G04 对照切点左右数值。B05、B06 在题面显示题图，解答中给出制图程序，换读另一段的斜率检验读图条件。
 - N35 核对撇号，N43、N44、N49、N51、N54 逐列对照表头、末行和负号。只比较去掉空白后的日志不能检出表头错位。保留完整回显与 1920 × 1080 整窗图比对。对照 K46 中未写入的旧变量和 K66 中的负零、主动跳过项。
 
+### 多项式近似复验
+
+在隔离的 MATLAB R2026b 会话中，把当前文件夹设为 `Part02/03_derivatives/examples`。下面一段先检查 16 份教学清单、整份脚本、日志及图窗选段和重跑，再逐节和整份运行四幅函数图。
+
+```matlab
+cwd0 = pwd;
+path0 = path;
+v0 = get(groot,'DefaultFigureVisible');
+fig0 = findall(groot,'Type','figure');
+check_approx310_lab()
+g = check_approxgraph310();
+file = fullfile('..','assets','approxgraph310.txt');
+saved = fileread(file,'Encoding','UTF-8');
+assert(strcmp(strrep(saved,sprintf('\r\n'),newline),g))
+assert(strcmp(cwd0,pwd) && strcmp(path0,path))
+assert(isequal(v0,get(groot,'DefaultFigureVisible')))
+assert(isequal(fig0,findall(groot,'Type','figure')))
+disp('APPROX310_ALL_OK')
+```
+
+应读到 `APPROX310_LAB_OK sections=16`、`APPROXGRAPH310_OK sections=4`、`APPROX310_ALL_OK`。需要导出时分别把未使用的新目录名传给两个检查函数。核对 20 张 1920 × 1080 图及正文宽度下的字号。教学图窗回调与桌面鼠标验收分开记录。
+
+- N01～04 用整段导数验系数，比较图 G01 右端三点。用两个未舍入的数值根各向内、外移 $10^{-6}$ rad，检验 G02 菱形所标边界。先确认第一笔是零，再核对第 127、128 笔。控制端点的数学条件不能从浮点残差的符号读出。
+- N05～08 同时验局部坐标、原坐标展开式和无符号先减的结果。令中心为 `uint8(6)`，只转换读数 5 仍得到 0。再查混合拼表后第二行第一列为 0，原偏移量仍为 −1。图 G03 核对根式在左端点的原值与右侧三个读数。N09～10 对比升幂、降幂与遗漏零的三份系数，用输入 2 揭开输入 1 处碰巧相等的结果。
+- N11～13 在 $x=5$ 读取 G04 视窗外的全部估值。分别检查 21 个样点的列最大值与 9 个样点的首个超限位置。N14～16 变更 99 码和首个命中条件，分别核对电压、样本下标、无命中标记和角度。
+- 浏览器预览列宽为 970 像素时，长的前后页链接可能折成两行。若自动点击后标题未变，先看是否点在两行文字之间。单击实际文字，或选中链接按 Enter，随后核对页名及目标题号。另在 Typora 检查公式和跳转。
+
 ### 线性近似与微分复验
 
 进入 `Part02/03_derivatives/examples`，在独立的 MATLAB R2026b 会话运行。先检查 70 个数值清单的独立结果、整份执行结果、实测日志和教学图窗切换，再核对 13 幅函数图。数值图窗测试调用按钮回调，桌面点击须单独验收。

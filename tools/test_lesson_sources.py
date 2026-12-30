@@ -918,6 +918,79 @@ class LessonSourceTests(unittest.TestCase):
                 title = lesson.stem.split("_", 1)[1]
                 self.assertIn(f"回查[{kind} {number}　{title}]({lesson.name})", answer)
 
+    def test_approximation_navigation(self):
+        self.check_topic_navigation("探索专题", "多项式近似", 8, "3.10_*/37_*.md")
+
+    def test_approximation_examples(self):
+        self.check_topic_examples(
+            "探索专题", "多项式近似", "从手里的数据选择写法",
+            (("approx310", "N", 16), ("approxgraph310", "G", 4)),
+            lessons=("N01 N02 G01", "G02 N03 N04", "N05 N06", "N07 N08 G03",
+                     "N09 N10", "N11 G04 N12 N13"),
+            answers=((3, "N14 N15"), (6, "N16")),
+        )
+
+    def test_approximation_results(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+        log = (assets / "approx310.txt").read_text(encoding="utf-8")
+        sections = re.split(r"^【\d+】[^\n]*\n", log, flags=re.M)
+
+        def rows(k):
+            return [list(map(float, s.split())) for s in sections[k].strip().splitlines()[1:]]
+
+        def error(x):
+            return math.cos(x) - 1 + x*x/2
+
+        # 按原式检查两侧边界。真根的末位可能已经舍入，改在两边各取一点。
+        roots = [x for x, residual in rows(3)]
+        self.assertLess(roots[0], 0)
+        self.assertGreater(roots[1], 0)
+        for r in roots:
+            self.assertAlmostEqual(error(r), .1, delta=2e-10)
+            self.assertLess(error(abs(r)-1e-6), .1)
+            self.assertGreater(error(abs(r)+1e-6), .1)
+        self.assertEqual([row[0] for row in rows(4)], [127, 128])
+        for i, x, e in rows(4):
+            self.assertAlmostEqual(x, (i-1)*.01)
+            self.assertAlmostEqual(e, error(x), delta=5.1e-8)
+        self.assertLess(rows(4)[0][1], roots[1])
+        self.assertGreater(rows(4)[1][1], roots[1])
+
+        # 先转后减与先减后转仅在负偏移处不同。
+        mixed = sections[6].strip().splitlines()
+        self.assertEqual(list(map(int, mixed[1].split())), [-1, 0, -3, -27, 3])
+        self.assertEqual(mixed[-2:], ["raw cast only: 0", "mixed offset: 0"])
+        for code, z, u, late in rows(15):
+            self.assertEqual(z, code-100)
+            self.assertAlmostEqual(u, 1.5+.02*z-.001*z*z)
+            self.assertAlmostEqual(late, 1.5 if z < 0 else u)
+        self.assertEqual(len(set(rows(10)[1][1:])), 1)
+        self.assertEqual(len(set(rows(10)[2][1:])), 3)
+
+        # 直接按数学求和，分别核对两种采样范围和没有超限时的标记。
+        for section, limit, stop, target, orders in (
+            (12, None, 20, math.cos, [2, 4, 6, 8]),
+            (13, .01, 8, math.cos, [2, 4, 6, 8]),
+            (16, .001, 4, math.sin, [3, 5]),
+        ):
+            for n, row in zip(orders, rows(section), strict=True):
+                self.assertEqual(row[0], n)
+                samples = [j/4 for j in range(stop+1)]
+                errors = []
+                for x in samples:
+                    y = sum((-1)**(k//2)*x**k/math.factorial(k) for k in range(n % 2, n+1, 2))
+                    errors.append(abs(y-target(x)))
+                if section != 13:
+                    self.assertAlmostEqual(row[1], max(errors), places=8 if section == 16 else 6)
+                if limit is None:
+                    self.assertEqual(row[-1], samples[errors.index(max(errors))])
+                else:
+                    hits = [x for x, e in zip(samples, errors) if e > limit]
+                    if hits:
+                        self.assertEqual(row[-1], hits[0])
+                    else:
+                        self.assertTrue(math.isnan(row[-1]))
+
     def test_mix_results(self):
         assets = PART.parent / "Part02" / "03_derivatives" / "assets"
 
