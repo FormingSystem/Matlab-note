@@ -1452,6 +1452,55 @@ class LessonSourceTests(unittest.TestCase):
         for row, t in zip(rows, (0, 1, 2), strict=True):
             self.assertEqual(list(map(int, row.split())), [t, 9 - (t - 1)**2, -2 - t, 4 - t, 2 - 2*t])
 
+    def test_derivative_review_routes(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        unit = "复习_求导法则"
+        self.check_math_routes(chapter, unit, 59, (
+            ("review3", "N", 7), ("review3a", "A", 19), ("review3b", "B", 18),
+            ("review3c", "C", 21), ("review3d", "D", 7), ("graph3rev", "G", 11)))
+        self.check_limit_formulas(chapter / unit)
+
+    def test_derivative_review_navigation(self):
+        root = PART.parent
+        chapter = root / "Part02" / "03_derivatives"
+        pages = sorted((chapter / "复习_求导法则").glob("*.md"))
+        index = unquote((root / "index/CASES.md").read_text(encoding="utf-8"))
+        index = index.split("## 第二篇 第3章复习\n")[1].split("\n## ")[0]
+        lessons = (root / "index/LESSONS.md").read_text(encoding="utf-8")
+        chapter_text = (chapter.parent / "P03_求导法则.md").read_text(encoding="utf-8")
+        previous = next(chapter.glob("3.11_*/36_*.md"))
+        seen = []
+        self.assertEqual(len(pages), 59)
+        for n, page in enumerate(pages, 1):
+            with self.subTest(page=page.name):
+                text = unquote(page.read_text(encoding="utf-8"))
+                self.assertTrue(text.startswith(f"# 第3章复习 {n}　"))
+                self.assertIn(f"]({page.relative_to(chapter.parent).as_posix()})", chapter_text)
+                self.assertIn(f"](../{page.relative_to(root).as_posix()})", lessons)
+                for src, dst, label in ((previous, page, "下一页"), (page, previous, "上一页")):
+                    link = dst.name if n > 1 else f"../{dst.parent.name}/{dst.name}"
+                    links = re.findall(rf"{label}\s*\[.+?\]\(([^)]+)\)", src.read_text(encoding="utf-8"))
+                    self.assertEqual(links, [link, link])
+                previous = page
+                if not 2 <= n <= 30:
+                    continue
+                answer = pages[n + 28]
+                solution = unquote(answer.read_text(encoding="utf-8"))
+                headings = re.findall(r"^## (\(\d+\)\\_([CJET]\d+) .+)$", text, re.M)
+                self.assertTrue(headings)
+                for heading, tag in headings:
+                    seen.append(tag)
+                    self.assertIn("## " + heading + "\n", solution)
+                    for src, dst, label, role in ((text, answer, f"查看 {tag} 解答", "解答"),
+                                                  (solution, page, f"回到 {tag}", "题面")):
+                        suffix = "#" + heading.replace(r"\_", "_")
+                        self.assertIn(f"[{label}]({dst.name}{suffix})", src)
+                        url = dst.relative_to(root).as_posix() + suffix
+                        self.assertIn(f"[{tag} {role}](../{url})", index)
+        expected = [f"{prefix}{i:02d}" for prefix, end in (("C", 7), ("J", 15), ("E", 116))
+                    for i in range(1, end + 1)]
+        self.assertEqual(seen, expected + ["T1", "T2"])
+
     def test_hyperbolic_navigation(self):
         chapter = PART.parent / "Part02" / "03_derivatives"
         unit = "3.11_双曲函数"

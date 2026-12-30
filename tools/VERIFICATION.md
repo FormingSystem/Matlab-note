@@ -1699,3 +1699,34 @@ check_cooling13;
 ```
 
 [复验程序](check_cooling13.m)分别执行随书脚本和只在内存中将末笔改为 27 的版本。看到 `COOLING13_OK` 表示两次表格、图形对象、文字位置和[日志](../Part01/01_desktop/assets/cooling_read.txt)一致。另比较省去四个转置后表的行数。若要重新导图，给程序传入一个尚不存在的输出目录，如 `check_cooling13('.cache/cooling13-export');`，人工核对生成的整图再替换。批量校验不能证明桌面按钮可用，操作图另按第 1 章桌面步骤复核。
+
+## 求导法则复习复验
+
+| 范围 | 整份与单段复算 | 教学图窗与日志 |
+| --- | --- | --- |
+| 开篇、概念与判断 | [check_review3](../Part02/03_derivatives/examples/check_review3.m) | [check_review3_lab](../Part02/03_derivatives/examples/check_review3_lab.m) |
+| E01～E36 | [check_review3a](../Part02/03_derivatives/examples/check_review3a.m) | [check_review3a_lab](../Part02/03_derivatives/examples/check_review3a_lab.m) |
+| E37～E72 | [check_review3b](../Part02/03_derivatives/examples/check_review3b.m) | [check_review3b_lab](../Part02/03_derivatives/examples/check_review3b_lab.m) |
+| E73～E105 | [check_review3c](../Part02/03_derivatives/examples/check_review3c.m) | [check_review3c_lab](../Part02/03_derivatives/examples/check_review3c_lab.m) |
+| E106～E116、T1 和 T2 | [check_review3d](../Part02/03_derivatives/examples/check_review3d.m) | [check_review3d_lab](../Part02/03_derivatives/examples/check_review3d_lab.m) |
+| 绘图 | [check_graph3rev](../Part02/03_derivatives/examples/check_graph3rev.m) | [十一幅图的回显](../Part02/03_derivatives/assets/graph3rev.txt) |
+
+在独立 MATLAB 会话进入 `Part02/03_derivatives/examples`，执行下列命令。每个数值检查都核对分节、整份程序和教学图窗的回显，最后一项核对绘图与日志。
+
+```matlab
+check_review3_lab
+check_review3a_lab
+check_review3b_lab
+check_review3c_lab
+check_review3d_lab
+out = check_graph3rev();
+logText = fileread('../assets/graph3rev.txt','Encoding','UTF-8');
+assert(strcmp(strrep(logText,sprintf('\r\n'),newline),out))
+```
+
+应见五组 `LAB_OK`，段数依次为 7、19、18、21、7，另见 `GRAPH3REV_OK sections=11`，末行没有断言错误。清单脚本中的变量应在检查函数里有明确含义。R2026b 下仅在 `evalc` 中赋值的 `gap` 可能与同名函数冲突，检查函数先声明要读取的变量。D07 给回显补 Ω 时，若窗口检查报源码超过 52 个等宽字符，把单位与表头分两行打印，重跑 `check_review3d_lab`，不可只缩小字号。
+
+1. A05 将两个有效位置改成 1.1 和 1.75。回显的位置应为 3 和 4，对应的斜率约为 8.427124 和 −2.978891。只有一项时看不出按列打印错位。
+2. B09 单独试 `x = 200;`，实数范围符合而中间量平方溢出。按题解改写，斜率从错误的 0 恢复到约 2。G08 另用 `0:0.3:3` 复查路程，漏掉折返时刻少算 0.062 mm。
+3. C15 检查 10 s 对应 2.5 个半衰期。D06 对照 1 ms 与 5 ms 的电压和两侧斜率。D07 用 3299 mV 作允许的真值，检查其阻值远超中心估计，并单独论证上界。
+4. 检查 G09 的速度标注与斜线间距、G11 的零刻度。按题号逐项从[问题索引](../index/CASES.md#第二篇-第3章复习)回到本章题面、解答和原课，留意题号、清单号和导出图号各自独立。
