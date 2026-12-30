@@ -914,6 +914,65 @@ class LessonSourceTests(unittest.TestCase):
         self.assertEqual([float(row.split()[-1]) for row in numbers[11][:3]], [-1012.5, 0, 1012.5])
         self.assertEqual(numbers[11][3:], ["inner 1  full 0", "peak = 2025.0"])
 
+    def test_implicit_navigation(self):
+        self.check_derivative_navigation("3.5_隐函数求导法", 37, "专题_飞行员*/06_*.md")
+        self.check_programming_links("3.5_*/07_*.md")
+
+    def test_implicit_examples(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.5_隐函数求导法"
+        routes = (("implicit305", "N", 17), ("graph305", "G", 7),
+                  ("implicit305a", "A", 18), ("graph305a", "GA", 4),
+                  ("implicit305b", "B", 31), ("graph305b", "GB", 11))
+        self.check_math_routes(chapter, folder.name, 37, routes)
+        self.check_limit_formulas(folder)
+        ends = (4, 10, 16, 22, 26, 32, 36, 38, 44, 47, 52, 56, 60, 64, 67)
+        self.check_exercise_links(folder.name, "3.5 隐函数求导法",
+                                  exercise_groups("I", ends, ends), len(ends),
+                                  r"回查\[3\.5\.([1-6]) .+?\]\(0\1_", start=7, chapter=chapter)
+
+    def test_implicit_exercise_listings(self):
+        # I01～36 每两题共用一份数值清单，另按题号核对十五份绘图清单。
+        folder = PART.parent / "Part02" / "03_derivatives" / "3.5_隐函数求导法"
+        expected = defaultdict(list)
+        for prefix, items in (("A", range(2, 37, 2)), ("GA", range(33, 37)),
+                              ("B", range(37, 68)), ("GB", (37, 38, 45, 46, 53, 54, 55, 56, 60, 62, 67))):
+            for number, item in enumerate(items, 1):
+                expected[item].append(f"{prefix}{number:02d}")
+        checked = []
+        for page in sorted(folder.glob("*_解答_*.md")):
+            parts = re.split(r"^## ", page.read_text(encoding="utf-8"), flags=re.M)[1:]
+            headers = [part.splitlines()[0].replace(r"\_", "_") for part in parts]
+            for header, part in zip(headers, parts):
+                item = int(header.split("_I")[1].split()[0])
+                checked.append(item)
+                with self.subTest(item=item):
+                    actual = re.findall(r"^\*\*清单 ([A-Z]+\d+)\s", part, re.M)
+                    self.assertCountEqual(actual, expected[item])
+                    if item < 36 and item % 2:
+                        tag = f"I{item + 1:02d}"
+                        label = f"A{(item + 1) // 2:02d}"
+                        anchor = next(h for h in headers if f"_{tag} " in h)
+                        self.assertIn(f"[对照 {tag} 中的清单 {label}](#{anchor})", unquote(part))
+        self.assertEqual(checked, list(range(1, 68)))
+
+    def test_implicit_programming_results(self):
+        log = PART.parent / "Part02" / "03_derivatives" / "assets" / "implicit305.txt"
+        blocks = re.split(r"^【\d+】[^\n]*\n", log.read_text(encoding="utf-8"), flags=re.M)
+        # T1 先保留全部组合的残差矩阵，再逐点检查斜率，防止只检查两个对角元。
+        table = [row.split() for row in blocks[16].splitlines() if row.strip()]
+        self.assertEqual(table[:2], [["0", "7"], ["-7", "0"]])
+        self.assertEqual([list(map(float, row)) for row in table[3:]],
+                         [[3, 4, 0, -0.75], [4, -3, 0, 1.33333]])
+        # T2 跨支的差分为 -2/h²。同支的差分用有理化后的表达式独立检查。
+        data = blocks[17].strip().splitlines()
+        self.assertEqual(data[-1].split(), ["factor", "4", "4"])
+        rows = [list(map(float, row.split())) for row in data[1:-1]]
+        self.assertEqual([row[0] for row in rows], [0.5, 0.25, 0.125])
+        for h, mixed, upper in rows:
+            self.assertEqual(mixed, -2 / h**2)
+            self.assertAlmostEqual(upper, 2 / ((1 + h**2)**0.5 + 1), places=6)
+
     def test_chapter_two_review_exercises(self):
         folder = LIMITS / "复习_极限与导数"
         self.check_math_routes(LIMITS, "复习", 48, (("review2", "N", 33), ("graph2rev", "G", 31)))

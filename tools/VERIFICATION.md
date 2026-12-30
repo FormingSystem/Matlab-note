@@ -1037,6 +1037,38 @@ check_graph302b(tempname)
 - G01 逐块核对矩形位置与面积。G03 和 G05 检查线数据中的 `NaN`，即使曲线采样没有取到奇点，也要断笔。G04 对照切点左右数值。B05、B06 在题面显示题图，解答中给出制图程序，换读另一段的斜率检验读图条件。
 - N35 核对撇号，N43、N44、N49、N51、N54 逐列对照表头、末行和负号。只比较去掉空白后的日志不能检出表头错位。保留完整回显与 1920 × 1080 整窗图比对。对照 K46 中未写入的旧变量和 K66 中的负零、主动跳过项。
 
+### 隐函数求导法复验
+
+[第二篇 3.5](../Part02/P03_求导法则.md#3.5_隐函数求导法) 使用基础 MATLAB。打开独立练习会话，保留仓库的相对目录。把 **当前文件夹** 设为 `Part02/03_derivatives/examples`，在命令窗口执行下列检查。
+
+```matlab
+check_implicit305_lab()
+check_implicit305a_lab()
+check_implicit305b_lab()
+```
+
+| 核对范围 | 数值清单 | 绘图清单 |
+| --- | --- | --- |
+| 正课与 T1、T2 | [N01～17](../Part02/03_derivatives/examples/implicit305.m) | [G01～07](../Part02/03_derivatives/examples/graph305.m) |
+| I01～I36，前后两题共一段数值程序 | [A01～18](../Part02/03_derivatives/examples/implicit305a.m) | [GA01～04](../Part02/03_derivatives/examples/graph305a.m) |
+| I37～I67，每题一段 | [B01～31](../Part02/03_derivatives/examples/implicit305b.m) | [GB01～11](../Part02/03_derivatives/examples/graph305b.m) |
+
+各入口核对原清单分节执行、全文件执行、随书日志及图窗选择与运行回调。需要把图版另存到新目录时，用下面的调用代替上面三行。正课几何图由单独入口导出，两组习题的几何图各在 `plots` 子目录。逐一核对 66 张数值整窗和 22 张曲线图的尺寸、可读性、标题及图例。
+
+```matlab
+out = tempname;
+mkdir(out)
+check_implicit305_lab(fullfile(out,'main'))
+check_graph305(fullfile(out,'curves'))
+check_implicit305a_lab(fullfile(out,'first'))
+check_implicit305b_lab(fullfile(out,'last'))
+```
+
+1. 核对 N01～06 的两个同横坐标点、竖直切点及不在圆上的点。T1 先验证错配矩阵的非对角元素，再查修正后形状和两笔斜率。只比较对角元素检不出原错。
+2. N07～09 的叶形线用 $y=tx$ 代回独立核对。水平点先由代数条件确定，浮点回代允许有舍入偏差。N10～11 选两个点，原点的漏项恰好为零。G03、G04 还须检查图上交叉点、水平点及两条直线的方向。
+3. N12～13 取非方网格，复算指定格的坐标，再查切线与法线点积。G06 比较粗网格四个角与格内小圆。GB09 的零层为空则另由配方证明无实点。检查正交性时用同一交点，并试一条竖直切线。
+4. N14～15 和 T2 另验同支、混支、过小步长三种情况。GB11 的切点须在线段上。B16 指明零除零来自斜率公式。B30 中 `x = 0` 对应函数值 1，勿写成函数的零点。改清单或图窗说明后要重跑对应入口，核对正文、图、行号和索引。
+
 ### 飞行员专题复验
 
 在独立 MATLAB 会话中把 **当前文件夹** 设为 `Part02/03_derivatives/examples`，保留相对目录。[下降路径专题](../Part02/P03_求导法则.md#应用专题_飞行员应该从哪里开始下降)只用基础 MATLAB。运行[复验入口](../Part02/03_derivatives/examples/check_pilot304_lab.m)，检查 11 段数值清单、3 段绘图清单、两份日志与数值图窗回调。
