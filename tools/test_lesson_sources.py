@@ -634,21 +634,116 @@ class LessonSourceTests(unittest.TestCase):
         self.assertIn("deltaP (linear I) = -0.00306 W", blocks[48])
 
     def test_product_and_quotient_navigation(self):
+        self.check_derivative_navigation("3.2_函数积与商的求导法则", 32, "专题_设计过山车/05_*.md")
+
+    def test_trig_navigation(self):
+        self.check_derivative_navigation("3.3_三角函数的导数", 39, "3.2_*/32_*.md")
+
+    def check_derivative_navigation(self, unit, count, previous_page):
         chapter = PART.parent / "Part02" / "03_derivatives"
+        number, topic = unit.split("_", 1)
         section = (chapter.parent / "P03_求导法则.md").read_text(encoding="utf-8")
-        section = section.split(r"## 3.2\_函数积与商的求导法则" + "\n")[1].split("\n## ")[0]
-        previous = next(chapter.glob("专题_设计过山车/05_*.md"))
-        for i, page in enumerate(sorted(chapter.glob("3.2_*/*.md")), 1):
+        section = section.split(rf"## {number}\_{topic}" + "\n")[1].split("\n## ")[0]
+        lessons = (PART.parent / "index/LESSONS.md").read_text(encoding="utf-8")
+        previous = next(chapter.glob(previous_page))
+        pages = sorted((chapter / unit).glob("*.md"))
+        self.assertEqual(len(pages), count)
+        for i, page in enumerate(pages, 1):
             with self.subTest(page=page.name):
                 title = page.stem.split("_", 1)[1].replace("_", "　")
                 self.assertTrue(page.name.startswith(f"{i:02d}_"))
-                self.assertEqual(page.read_text(encoding="utf-8").splitlines()[0], rf"# 3.2.{i}\_{title}")
-                self.assertIn(f"[3.2.{i} {title}]({page.relative_to(chapter.parent).as_posix()})", section)
+                self.assertEqual(page.read_text(encoding="utf-8").splitlines()[0], rf"# {number}.{i}\_{title}")
+                label = f"[{number}.{i} {title}]"
+                self.assertEqual(section.count(f"{label}({page.relative_to(chapter.parent).as_posix()})"), 1)
+                self.assertEqual(lessons.count(f"{label}(../{page.relative_to(PART.parent).as_posix()})"), 1)
                 for src, label, dst in ((previous, "下一页", page), (page, "上一页", previous)):
                     link = dst.name if i > 1 else f"../{dst.parent.name}/{dst.name}"
                     links = re.findall(rf"{label}\s*\[.+?\]\(([^)]+)\)", src.read_text(encoding="utf-8"))
                     self.assertEqual(links, [link, link])
             previous = page
+
+    def test_trig_examples(self):
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        folder = chapter / "3.3_三角函数的导数"
+        routes = (("trig303", "N", 18), ("trig303a", "A", 21), ("trig303b", "B", 28),
+                  ("graph303", "G", 6), ("graph303a", "GA", 4), ("graph303b", "GB", 7))
+        # GB01、GB05、GB06 是读题用图，先于解答中其余四图出现。
+        self.check_math_routes(chapter, folder.name, 39, routes,
+                               page_order={"graph303b": (1, 5, 6, 2, 3, 4, 7)})
+        self.check_limit_formulas(folder)
+        ends = (4, 12, 18, 22, 26, 30, 34, 38, 40, 44, 48, 52, 56, 60, 64, 68)
+        self.check_exercise_links(folder.name, "3.3 三角函数的导数",
+                                  exercise_groups("S", ends, ends), len(ends),
+                                  r"回查\[3\.3\.([1-6]) .+?\]\(0\1_", start=7, chapter=chapter)
+
+    def test_trig_programming_links(self):
+        # 题面先 T1 后 T2，解答先 T2 后 T1，不能按出现次序配对。
+        chapter = PART.parent / "Part02" / "03_derivatives"
+        page = next(chapter.glob("3.3_*/07_*.md"))
+        sections = re.split(r"^## ", unquote(page.read_text(encoding="utf-8")), flags=re.M)[1:]
+        cases = unquote((PART.parent / "index/CASES.md").read_text(encoding="utf-8"))
+        for tag in ("T1", "T2"):
+            question = next(s for s in sections if f"_{tag} 编程练习" in s.splitlines()[0])
+            answer = next(s for s in sections if f"_{tag} 解答" in s.splitlines()[0])
+            for body, dest, label, item in ((question, answer, f"查看 {tag} 解答", "解答"),
+                                            (answer, question, f"返回 {tag} 题面", "题面")):
+                title = dest.splitlines()[0].replace(r"\_", "_")
+                self.assertIn(f"[{label}](#{title})", body)
+                path = page.relative_to(PART.parent).as_posix()
+                self.assertIn(f"[{tag} {item}](../{path}#{title})", cases)
+
+    def test_trig_exercise_listings(self):
+        # A 的若干清单供相邻多题共用。GB 的示意图有些要在题面看到，有些在解答中核验。
+        folder = PART.parent / "Part02" / "03_derivatives" / "3.3_三角函数的导数"
+        a_ends = (2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 26, 28, 30, 35, 36, 37, 38, 39, 40)
+        expected = defaultdict(list)
+        for prefix, items in (("A", a_ends), ("GA", range(31, 35)), ("B", range(41, 69)),
+                              ("GB", (41, 42, 44, 64, 66, 67, 68))):
+            for number, item in enumerate(items, 1):
+                kind = "练习" if prefix == "GB" and item in (41, 66, 67) else "解答"
+                expected[kind, item].append(f"{prefix}{number:02d}")
+        for kind in ("练习", "解答"):
+            checked = []
+            for page in sorted(folder.glob(f"*_{kind}_*.md")):
+                parts = re.split(r"^## ", page.read_text(encoding="utf-8"), flags=re.M)[1:]
+                headers = [part.splitlines()[0].replace(r"\_", "_") for part in parts]
+                for header, part in zip(headers, parts):
+                    item = int(header.split("_S")[1][:2])
+                    checked.append(item)
+                    with self.subTest(kind=kind, item=item):
+                        actual = re.findall(r"^\*\*清单 ([A-Z]+\d+)\s", part, re.M)
+                        self.assertCountEqual(actual, expected[kind, item])
+                        if kind == "解答" and item <= 30 and item not in a_ends:
+                            owner = next(end for end in a_ends if end >= item)
+                            tag = f"S{owner:02d}"
+                            label, = expected[kind, owner]
+                            anchor = next(h for h in headers if f"_{tag} " in h)
+                            self.assertIn(f"[对照 {tag} 中的清单 {label}](#{anchor})", unquote(part))
+            self.assertEqual(checked, list(range(1, 69)))
+
+    def test_trig_results(self):
+        assets = PART.parent / "Part02" / "03_derivatives" / "assets"
+
+        def rows(name, number):
+            text = (assets / name).read_text(encoding="utf-8")
+            block = re.split(r"^【\d+】[^\n]*\n", text, flags=re.M)[number]
+            return [line.split() for line in block.strip().splitlines()[1:]]
+
+        # 同一转角，先按度数再按弧度求斜率。禁点不能用极大的有限值代替。
+        self.assertEqual(rows("trig303.txt", 2)[2], ["0.01", "0.0151150", "0.8660254"])
+        self.assertEqual(rows("trig303.txt", 6)[2], ["0.50", "0", "NaN"])
+        self.assertEqual([row[1] for row in rows("trig303.txt", 7)], ["0", "1", "1", "0", "0"])
+        self.assertEqual(rows("trig303.txt", 10)[-1], ["2027", "3", "4", "0.500"])
+        # 直接相减会丢失余弦差。根式商的两侧保留不同符号。
+        self.assertEqual(rows("trig303.txt", 12)[-1], ["1e-12", "0.00e+00", "-5.00e-13"])
+        self.assertEqual(rows("trig303.txt", 16)[-1], ["minus", "0.5:", "0.00e+00", "1.11e-16"])
+        # t=1 时，余弦值的平方与输入平方的余弦可以直接区分。
+        self.assertEqual(rows("trig303a.txt", 6)[-1], ["values", "0.58385", "1.08060"])
+        # 原式、先提公因子和半角式在同一个非零输入上读数不同。
+        self.assertEqual(rows("trig303b.txt", 9)[2], ["1e-08", "3.31e-08", "4.44e-08", "4e-08"])
+        left, right = rows("trig303b.txt", 28)[1:3]
+        self.assertEqual(left, ["-1e-09", "NaN", "1.0606602"])
+        self.assertEqual(right, ["1e-09", "NaN", "-1.0606602"])
 
     def test_ride_examples(self):
         chapter = PART.parent / "Part02" / "03_derivatives"
@@ -815,13 +910,14 @@ class LessonSourceTests(unittest.TestCase):
         self.check_math_concept_links(
             "章末_极限、连续性与离散变化率", "07", targets, chapter=LIMITS)
 
-    def check_math_routes(self, chapter, unit, page_count, routes):
+    def check_math_routes(self, chapter, unit, page_count, routes, *, page_order=None):
         prefixes = {}
         for name, route, count in routes:
             prefixes[name] = route
             with self.subTest(route=name):
                 self.check_data_examples(unit, name, name, count, page_count, chapter=chapter)
-                self.check_data_line_numbers(unit, name + ".m", count, chapter=chapter)
+                order = (page_order or {}).get(name)
+                self.check_data_line_numbers(unit, name + ".m", count, chapter=chapter, order=order)
         # 每份脚本都从 01 开始。按同页的脚本顺序核对前缀，防止同号清单互换。
         for page in unit_pages(chapter, unit):
             with self.subTest(page=page.name):
@@ -829,8 +925,8 @@ class LessonSourceTests(unittest.TestCase):
                 links = re.findall(r"\]\(\.\./examples/(\w+)\.m\)【(\d+)】", text)
                 sources = [(name, num) for name, num in links if name in prefixes]
                 labels = [prefixes[name] + num for name, num in sources]
-                self.assertEqual(re.findall(r"^\*\*清单 ([A-Z]\d+)\s", text, re.M), labels)
-                captions = re.findall(r"^\[图 ([A-Z]\d+)\b(.*)$", text, re.M)
+                self.assertEqual(re.findall(r"^\*\*清单 ([A-Z]+\d+)\s", text, re.M), labels)
+                captions = re.findall(r"^\[图 ([A-Z]+\d+)\b(.*)$", text, re.M)
                 self.assertEqual([label for label, _ in captions], labels)
                 for (_, caption), (name, num) in zip(captions, sources):
                     self.assertIn(f"](../assets/{name}_{num}.png)", caption)
@@ -964,7 +1060,7 @@ class LessonSourceTests(unittest.TestCase):
         self.assertIn("(../assets/alarm_23.png)", text)
         self.assertIn("(../assets/mark_first.txt)", text)
 
-    def check_data_line_numbers(self, unit, script, count, *, chapter=PART / "09_data"):
+    def check_data_line_numbers(self, unit, script, count, *, chapter=PART / "09_data", order=None):
         lines = (chapter / "examples" / script).read_text(encoding="utf-8").splitlines()
         links = re.compile(rf"\[{re.escape(script)} 第 (\d+)～(\d+) 行\]\(\.\./examples/{re.escape(script)}\)【(\d+)】")
         numbers = []
@@ -979,7 +1075,9 @@ class LessonSourceTests(unittest.TestCase):
                     self.assertTrue(lines[start - 2].startswith(f"%% 【{number}】"))
                     shown = LISTING.search(text, match.end())[1].rstrip("\n")
                     self.assertEqual(shown, "\n".join(lines[start - 1:end]))
-        self.assertEqual(numbers, list(range(1, count + 1)))
+        if order is not None:
+            self.assertCountEqual(order, range(1, count + 1))
+        self.assertEqual(numbers, list(order if order is not None else range(1, count + 1)))
 
     def test_import_inputs(self):
         chapter = PART / "09_data"
