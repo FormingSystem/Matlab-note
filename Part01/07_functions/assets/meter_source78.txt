@@ -1,0 +1,36 @@
+MATLAB R2026b
+桌面创建的 Meter 工程副本，省去 MeterLab 之前的路径，分段标题为编者所加。
+membership 依次检查 app_main.m、models、models\scale_temp.m、note.txt。
+
+【1】只收录源码，未配置 models 路径
+membership =
+
+  1×4 logical 数组
+
+   1   1   1   0
+
+
+ans =
+
+    'MeterLab\source'
+
+MeterLab\source\app_main.m
+未找到 'scale_temp'。
+MATLAB:UndefinedFunction
+
+【2】将 models 加入工程路径后关闭，再打开 Meter.prj
+
+ans =
+
+    'MeterLab\source'
+
+MeterLab\source\app_main.m
+MeterLab\source\models\scale_temp.m
+
+answer =
+
+     8
+
+【3】关闭工程后查找辅助函数，读取 answer
+未找到 'scale_temp'。
+     8

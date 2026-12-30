@@ -1,0 +1,11 @@
+MATLAB R2026b
+Created  main=0 models=0 helper=0
+Registered  main=1 models=1 helper=1 onPath=0
+source  both local, note=1, app_main(4)=8
+Closed  models on path=0
+Meter.mlproj exists=1
+copy  both local, note=1, app_main(7)=14
+Closed  models on path=0
+extract  both local, note=0, app_main(9)=18
+Closed  models on path=0
+values = [8 14 18]

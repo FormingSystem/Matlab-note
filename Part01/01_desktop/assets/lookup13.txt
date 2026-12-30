@@ -1,0 +1,47 @@
+MATLAB R2026b  命令行等价复算，去掉公共路径前缀和行尾空格。缺少 n 时捕获错误，继续下一组。
+当前目录 Part01/01_desktop/examples，two 和 three 未加入搜索路径。
+
+【1】clear n y，which read_pairs，read_pairs
+read_pairs.m
+MATLAB:UndefinedFunction
+函数或变量 'n' 无法识别。
+
+【2】n = 5; read_pairs; y，n = 7; y，read_pairs; y
+
+y =
+
+    10
+
+
+y =
+
+    10
+
+
+y =
+
+    14
+
+【3】dir('count_slots.m')，dir('**/count_slots.m')，which count_slots
+未找到 'count_slots.m'。请检查路径或文件权限。
+在以下位置找到文件: three
+
+count_slots.m
+
+在以下位置找到文件: two
+
+count_slots.m
+
+未找到 'count_slots'。
+
+【4】run('three/count_slots.m')，run('two/count_slots.m')，which count_slots
+y =
+
+    12
+
+
+y =
+
+     8
+
+未找到 'count_slots'。

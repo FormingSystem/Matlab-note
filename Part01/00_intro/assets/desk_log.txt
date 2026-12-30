@@ -1,0 +1,26 @@
+Windows · MATLAB R2026b 中文桌面
+以下为界面观察摘录。最后一段是练习仓库的 Git 原始差异。
+
+0-A  输入 temp = 50; room = 20; delta = temp - room
+     命令行 delta = 30，工作区 delta 30 / room 20 / temp 50。
+0-B、0-C  主页 → 设置 → 外观 → 字体，代码字号 19 磅，应用。
+
+当前文件夹 measure
+sample_temp.m        temp = 50;
+samples/room_temp.m  room = 20;
+show_delta.m         delta = temp - room
+
+0-D  转至文件 temp → sample_temp.m、samples/room_temp.m
+0-E  转至文件 rmtp → 无结果
+0-F、0-G  查找文件，仅查内容，当前文件夹及子文件夹，*.m
+     room → samples/room_temp.m 第 1 行、show_delta.m 第 1 行。两份文件，共两处。
+0-H 至 0-J  源代码管理 → main → 修改的文件 (1) → 查看更改
+     sample_temp.m 第 1 行，差异 1 处。
+
+diff --git a/sample_temp.m b/sample_temp.m
+index d950f48..00a7729 100644
+--- a/sample_temp.m
++++ b/sample_temp.m
+@@ -1 +1 @@
+-temp = 80;
++temp = 50;

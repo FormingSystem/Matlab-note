@@ -1,0 +1,10 @@
+MATLAB R2026b
+pwd = App
+which read_count -all
+  App/read_count.m
+  Sensor/lib/read_count.m
+read_count() = 20
+Moved App/read_count.m outside both projects.
+immediate read_count() = 10
+which read_count -all
+  Sensor/lib/read_count.m

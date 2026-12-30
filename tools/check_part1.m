@@ -28,6 +28,8 @@ function check_part1(mode)
     };
     firstLog = first_reading_check(root);
     disp('FIRST_READING_OK')
+    checkDesktopFiles(root)
+    checkProjects78(root)
     logs = cell(size(cases,1),1);
     for k = 1:numel(logs)
         runCase = cases{k,3};
@@ -7417,4 +7419,50 @@ function write_utf8_log(filename,body)
     cleanup = onCleanup(@() fclose(file)); %#ok<NASGU>
     fprintf(file,'%s',body);
     assert(isempty(ferror(file)),'日志写入失败')
+end
+
+function checkDesktopFiles(root)
+    % 1.3 复算单文件命令。真实基础工作区操作另见复验手册。
+    home = pwd;
+    back = onCleanup(@() cd(home)); %#ok<NASGU>
+    here = fullfile(root,'01_desktop','examples');
+    cd(here)
+    assert(strcmpi(which('read_pairs'),fullfile(here,'read_pairs.m')))
+    n = 5;
+    read_pairs
+    assert(n == 5 && y == 10)
+    n = 7;
+    assert(y == 10)
+    read_pairs
+    assert(n == 7 && y == 14)
+
+    hits = dir('**/count_slots.m');
+    hits = hits(~[hits.isdir]);
+    scripts = fullfile({hits.folder},{hits.name});
+    three = fullfile(here,'three','count_slots.m');
+    two = fullfile(here,'two','count_slots.m');
+    assert(numel(hits) == 2 && all(ismember({three,two},scripts)))
+    assert(isempty(which('count_slots')))
+    run(three)
+    assert(n == 4 && y == 12 && strcmpi(pwd,here))
+    assert(isempty(which('count_slots')))
+    run(two)
+    assert(n == 4 && y == 8 && strcmpi(pwd,here))
+    assert(isempty(which('count_slots')))
+end
+
+function checkProjects78(root)
+    % 7.8 只检查多文件程序。创建、导入和引用工程各用隔离会话。
+    home = pwd;
+    back = onCleanup(@() cd(home)); %#ok<NASGU>
+    chapter = fullfile(root,'07_functions');
+    cd(fullfile(chapter,'examples'))
+    old = path;
+    restore = onCleanup(@() path(old)); %#ok<NASGU>
+    [blocks,~,logText] = check_projects78();
+    expected = fileread(fullfile(chapter,'assets','projects78.txt'),'Encoding','UTF-8');
+    assert(numel(blocks) == 6 && strcmp(logText,strrep(expected,sprintf('\r\n'),newline)))
+    assert(strcmp(old,path))
+    assert(count_records13(4) == 8 && strcmp(old,path))
+    assert(isempty(which('slot_total')))
 end

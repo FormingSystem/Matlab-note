@@ -1,0 +1,46 @@
+第一篇 7.8　多文件程序与 MATLAB 工程
+MATLAB R2026b，projects78.m 分节实测
+
+【01】同一脚本，两个工作区
+outside: 5 10
+return: 18
+outside: 5 10
+before: 7 10
+after: 7 14
+
+【02】多文件程序只运行入口
+   1
+
+src\metrics\slot_total.m
+n = 5, y = 10
+   1
+
+【03】私有函数可以从哪里调用
+   1
+
+    10
+
+0 2 4 6 8 10
+3
+MATLAB:UndefinedFunction
+
+【04】一个函数入口调用整个组件
+0 -> 0
+5 -> 10
+1.5 -> MATLAB:expectedInteger
+6 -> MATLAB:notLessEqual
+3 -> 6
+   1
+
+【05】入口找到了，里面的函数找不到
+   1
+
+MATLAB:UndefinedFunction
+n = 5, y = 8
+
+【06】按指定次序运行两个脚本
+y =
+     8
+y =
+    12
+two=8 three=12

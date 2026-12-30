@@ -1,0 +1,28 @@
+MATLAB R2026b batch, base workspace. Isolated prefs and temp verified.
+
+Q1 clearLast=0
+n=5      -> n=5, a exists=0
+a=f(9)   -> base n=5, a=10
+bump     -> base n=6, a=10
+
+Q1 clearLast=1
+n=5      -> n=5, a exists=0
+a=f(9)   -> base n=5, a=10
+clear n  -> n exists=0, a=10
+bump     -> bump line 1: MATLAB:UndefinedFunction
+after error: n exists=0, a=10
+
+Q2 sub on path=1, sub first=1
+recursive -> pick.m
+recursive -> sub\pick.m
+pick.m
+run sub/pick.m -> v=2, pwd restored=1
+pick           -> v=1
+
+Q2 sub on path=0, sub first=0
+recursive -> pick.m
+recursive -> sub\pick.m
+pick.m
+run sub/pick.m -> v=2, pwd restored=1
+pick           -> v=1
+PATH RESTORED. BOTH QUIZZES OK

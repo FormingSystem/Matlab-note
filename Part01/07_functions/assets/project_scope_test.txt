@@ -1,0 +1,15 @@
+MATLAB R2026b
+stage                which  path  n? y?   n   y
+file.only.open           0     0   0  0 NaN NaN
+before                   0     0   0  0 NaN NaN
+plain.open               1     1   0  0 NaN NaN
+plain.run                1     1   1  1   4   8
+plain.close              0     0   1  1   4   8
+plain.old                0     0   1  1   5  10
+plain.reopen             1     1   1  1   5  10
+startup.configured       1     1   0  0 NaN NaN
+startup.before           0     0   0  0 NaN NaN
+startup.open             1     1   1  1   4   8
+startup.close            0     0   1  1   4   8
+startup.old              0     0   1  1   5  10
+startup.reopen           1     1   1  1   4   8

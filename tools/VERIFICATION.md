@@ -111,9 +111,75 @@ Windows R2026b 下用 [load_surface.m](../review/first_edition/graphics/examples
 
 **验证编辑器保存和分节运行。** 在 Windows 中文 R2026b 上，空文件夹仍能看到旧变量，保存后查询末行也可能仍是旧值。先核对当前文件夹、活动文件及工作区，按[保存与重开实验](../Part01/01_desktop/1.4_编写、保存和运行脚本/03_保存与运行节.md#1.4.3_文件改了，工作区会自己变吗)在独立练习副本中改 7 为 9，单独保存、关闭标签、重开后查询 `last`，应先看到 `[5 7]`，整份运行后才是 `[5 9]`。不要用一次 F5 同时验证保存与运行。按[分节实验](../Part01/01_desktop/1.4_编写、保存和运行脚本/04_分节重算.md#1.4.5_改了末码，为什么最后一行仍是旧值)核对当前节边界。若末行没变，先查 `c(end)` 和 `D(end,:)`，再依次点第二节、第三节的 **运行节**。批处理 `check_part1` 能复算赋值和中间结果，按钮、保存状态和光标所在的节要在桌面另验。
 
-**验证脚本名与变量同名的示例。** 在 Windows R2026b 中，若桌面能运行 `two/count_slots.m`，而检查函数在第一次按名运行时已报“变量 'count_slots' 无法识别”，先核对 `pwd` 和 `which count_slots -all`。若位置和文件都正确，检查函数后面是否直接写了 `count_slots = 99;`。函数解析时会把前面的同名引用也当作局部变量。按 [desktop_names](check_part1.m) 的做法，仅在模拟冲突的步骤动态创建这个临时变量，按原顺序逐条查找和执行。不得以添加全局搜索路径代替排查。重跑 `check_part1` 应看到 `P01_OK` 和 `LAB_OK p01_lab`。对照[实测日志](../Part01/01_desktop/assets/run_log.txt)，先得到 8，遇到同名变量时回显 99，移除该变量后又得到 8。另在[桌面实测](../Part01/01_desktop/1.3_打开已有程序/02_定位同名文件.md#1.3.3_怎样查出一个名字指向哪里)中核对退到父目录后出现的定位提示，批处理仅记录错误标识。
+### 脚本作用域和工程引用的复验
+
+**导论工具手册。** 在独立目录复现[三份文件](../Part01/00_intro/0.1_桌面工具手册/02_查找文件与内容.md)与[比较基线](../Part01/00_intro/0.1_桌面工具手册/03_Git与文件更改.md)。对照[桌面记录](../Part01/00_intro/assets/desk_log.txt)查两次文件名检索和一次正文检索。右击文件行时，在文件名右侧的空白处打开菜单，保留完整名称。图 1.3-9 先用 `two/count_slots.m` 恢复 4 和 8，再确认两条 `dir` 和 `which` 没有改写变量。
+
+**1.3　单文件的查找与运行。** [总检查](check_part1.m)中的 `checkDesktopFiles` 从 `Part01/01_desktop/examples` 开始。另在独立练习会话的命令窗口逐句复验[脚本读写变量](../Part01/01_desktop/1.3_打开已有程序/01_打开与运行.md)和[递归查找](../Part01/01_desktop/1.3_打开已有程序/02_定位同名文件.md)。保持两个子目录都在搜索路径之外。
+
+```matlab
+n = 5;
+read_pairs
+y
+n = 7;
+y
+read_pairs
+y
+run('two/count_slots.m')
+assert(n == 4 && y == 8)
+dir('count_slots.m')
+dir('**/count_slots.m')
+assert(n == 4 && y == 8)
+which count_slots
+run('three/count_slots.m')
+pwd
+which count_slots
+run('two/count_slots.m')
+```
+
+[read_pairs.m](../Part01/01_desktop/examples/read_pairs.m) 只执行 `y = 2*n;`。三次读取 `y` 分别得到 10、10、14。`dir` 应列出两份同名脚本，两次 `which` 都查不到。按相对路径运行 [three](../Part01/01_desktop/examples/three/count_slots.m) 和 [two](../Part01/01_desktop/examples/two/count_slots.m) 依次得到 12 和 8，运行后当前文件夹仍为 `examples`。
+
+**验证脚本名与变量同名的示例。** 在 Windows R2026b 中，若桌面能运行 `two/count_slots.m`，而检查函数在第一次按名运行时已报“变量 'count_slots' 无法识别”，先核对 `pwd` 和 `which count_slots -all`。若位置和文件都正确，检查函数后面是否直接写了 `count_slots = 99;`。函数解析时会把前面的同名引用也当作局部变量。按 [desktop_names](check_part1.m) 的做法，仅在模拟冲突的步骤动态创建这个临时变量，按原顺序逐条查找和执行。不得以添加全局搜索路径代替排查。重跑 `check_part1` 应看到 `P01_OK` 和 `LAB_OK p01_lab`。对照[实测日志](../Part01/01_desktop/assets/run_log.txt)，先得到 8，遇到同名变量时回显 99，移除该变量后又得到 8。另在[桌面实测](../Part01/01_desktop/1.3_打开已有程序/02_定位同名文件.md#1.3.3_文件搜索路径与递归查找)中核对退到父目录后出现的定位提示，批处理仅记录错误标识。
 
 同一规则也适用于 [函数调用实验](../Part01/02_basics/2.4_函数调用与返回值/01_输入和输出.md)。Windows R2026b 的命令行逐条执行 `size = 9;`、`size(1)`、`clear size`、`size(1)`，先得 9，最后得 `[1 1]`。如果整段写进同一个检查函数，清除后的字面调用仍可能按已清除的局部变量解析，报 `MATLAB:refClearedVar`。核对 [shadowed_size_check](check_part1.m)，在独立局部工作区逐次解析固定的实验语句，禁止向 `eval` 传入外来文本。重跑 `check_part1('write-logs')` 应见 `P02_OK`，并在[日志](../review/first_edition/variables/assets/run_log.txt)的 2.3.4 核对 9、越界提示、清除后 `[1 1]` 与 `[1 3]`。
+
+**7.8　多文件程序与批量运行。** [7.8 的清单检查](../Part01/07_functions/examples/check_projects78.m)由 `check_part1` 中的 `checkProjects78` 调用，核对[六段回显](../Part01/07_functions/assets/projects78.txt)和搜索路径恢复。另在隔离副本的 `Part01/07_functions/examples` 运行 [projects78.m](../Part01/07_functions/examples/projects78.m)，观察真实基础工作区。用[临时路径设置](../Part01/07_functions/examples/projects78_path.m)调用第 9 章的[图窗检查器](../Part01/09_data/examples/check_data_lab.m)，复验[清单图窗](../Part01/07_functions/examples/projects78_lab.m)。
+
+```matlab
+projects78
+assert(a == 18 && z == 6 && isequal(totals,[8 12]))
+restore78 = projects78_path();
+check_data_lab(@check_projects78,@projects78_lab,'projects78',tempname)
+clear restore78
+```
+
+核对 `PROJECTS78_OK sections=6`、`PROJECTS78_LAB_OK sections=6`。六段先独跑再整跑，图窗每段连续执行两次。检查六幅 1920 × 1080 完整窗口的首末行与字号。回调在独立函数工作区执行。第 1 段函数返回 18，外部仍为 5 和 10。第 5 段报错后 `n` 已变成 5，`y` 保留旧值 8。第 6 段按指定次序保存 8、12。
+
+再从只含一份同名 `slot_total.m` 的临时目录调用添加到路径的 [count_records13](../Part01/07_functions/examples/count_records13.m)。让同名函数原样返回输入。调用 `count_records13(4)` 时，入口核对文件应报 `MATLAB:assertion:failed`，退出前后 `path` 应相同。非法参数在加路径前就已报错，不能代替这个反例。
+
+**7.8　创建、复制与导入工程。** 工程实验独立于 `check_part1`。将 `TEMP`、`TMP` 和 `MATLAB_PREFDIR` 指向本次运行目录下已建的临时目录与偏好目录，核实 `tempdir`、`prefdir`。从 `Part01/07_functions/examples` 启动未打开工程的新会话，运行[归档实验](../Part01/07_functions/examples/meter_archive78.m)。
+
+```matlab
+values = meter_archive78;
+assert(isequal(values,[8 14 18]))
+assert(isempty(matlab.project.currentProject))
+```
+
+逐行对照 [meter_archive78.txt](../Part01/07_functions/assets/meter_archive78.txt)。收录 `models` 后 `onPath=0`，还需配置工程路径。原工程、目录副本和归档解包目录分别输入 4、7、9。未收录的 `note.txt` 只在前两处存在。每次关闭后 `models` 均退出路径。实验清理临时副本。
+
+[桌面接管已有源码](../Part01/07_functions/7.8_多文件程序与工程引用/02_创建与导入工程.md#%283%29_把已有源码文件夹建成工程)另做一次。按图 7.8-E 至图 7.8-J，用已有两个函数和一份笔记的目录新建 XML 工程。设置指引关闭后检查 `p.Files`，按入口、目录、辅助函数、笔记的次序记录四个布尔值。R2026b 本次为 `0 0 0 0`。按实查结果补入入口与目录（包括内容），两次添加路径均选否，重新读取成员后应为 `1 1 1 0`。在工程副本中分别于登记 `models` 路径前后打开 `Meter.prj`，核对[重开记录](../Part01/07_functions/assets/meter_source78.txt)。入口第二行报错、配置后返回 8、关闭后函数查不到但变量保留，应当分开验证。若工作机有人输入文字，停止操作前台窗口，保留输入，另用隔离副本做批处理。
+
+**7.8　工程路径、启动文件和工程引用。** 以下三项分别以 `tools/projects78` 为当前文件夹，使用全新的 MATLAB 批处理会话。在基础工作区按表中命令运行。工程和日志保留在隔离临时目录，比对后清理。
+
+| 命令 | 对照日志 | 核对要点 |
+| --- | --- | --- |
+| [`project_scope_test`](projects78/project_scope_test.m) | [project_scope_test.txt](../Part01/07_functions/assets/project_scope_test.txt) | 分别检查收录、路径、启动登记、重开和关闭。旧值为 5 和 10，配置启动脚本再重开后为 4 和 8。`NaN` 表示变量不存在。 |
+| [`check_desktop_refs`](projects78/check_desktop_refs.m) | [project_refs.txt](../Part01/07_functions/assets/project_refs.txt) | 本次日志在 `scratch13` 所指目录内。只有引用但缺少库路径时，第 2 行调用失败。补齐后核对两个输入，再分别检查启动标记和函数局部变量。 |
+| [`check_project_shadow`](projects78/check_project_shadow.m) | [project_shadow.txt](../Part01/07_functions/assets/project_shadow.txt) | 当前目录和被引用工程各有一份函数，先返回 20。仅移走当前目录中的版本后，下一次直接调用返回 10。 |
+
+另在 `Part01/07_functions/examples/projects13` 用 [build_pair13](../Part01/07_functions/examples/projects13/build_pair13.m) 建立一对独立练习工程。打开 App，调用 `desk13_app(400)` 和 `desk13_app(125)`，分别核对 0.8 V 和 0.25 V。关闭再打开同一工程，复算后关闭。检查完成后清理本次生成的练习副本。
+
+**核对四幅工程日志图。** 在 `Part01/07_functions/examples` 运行 [`meter_report78(tempname)`](../Part01/07_functions/examples/meter_report78.m) 和 [`project13_report(tempname)`](../Part01/07_functions/examples/project13_report.m)。两者分别读取书中一份和三份日志，导出目录须尚不存在。逐图检查 1920 × 1080 整窗、首末行、字号及表中各项是否与新实测一致。图窗只回放已保存的结果。
 
 **脚本独立运行正确，函数内读结果却报错。** 在 Windows MATLAB R2026b 中，[report_frames.m](../review/first_edition/arrays/examples/report_frames.m) 单独运行能生成两行三列的 `report`。若在 [editing_check](check_part1.m) 内直接调用脚本、再用 `isequal(report,...)` 检查，解析器可能将只在脚本内赋值的 `report` 当作同名函数，提示 `varargout{1}` 未赋值。先核对单独运行时 `size(report)` 为 `[2 3]`，再对比函数内的报错位置。调用脚本前在检查函数中显式初始化 `report = [];`，并断言脚本覆盖了初值。重跑 `check_part1('write-logs')`，应看到 `P04_OK` 和全部日志写入完成，[练习三日志](../review/first_edition/arrays/assets/run_log.txt) 中报告应为 `[2 3 0;3 3 9]`。
 

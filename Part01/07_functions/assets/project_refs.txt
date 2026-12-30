@@ -1,0 +1,16 @@
+MATLAB R2026b
+stage                 App Sensor  z13  locals sensorReady13 appReady13
+app.only                1      0    -       0             0          0
+  desk13_app(400) -> MATLAB:UndefinedFunction in desk13_app, line 2
+ref.without.lib.path    1      0    -       0             0          0
+  desk13_app(400) -> MATLAB:UndefinedFunction in desk13_app, line 2
+closed                  0      0    -       0             0          0
+app.open                1      1    -       0             0          0
+app.call.400            1      1  0.8       0             0          0
+app.close               0      0  0.8       0             0          0
+app.reopen              1      1  0.8       0             0          0
+app.call.125            1      1 0.25       0             0          0
+sensor.startup          1      1    -       0             1          0
+startup.before          0      0    -       0             0          0
+both.startup            1      1    -       0             1          1
+both.close              0      0    -       0             1          1

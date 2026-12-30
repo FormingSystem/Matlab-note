@@ -72,6 +72,9 @@ class LessonSourceTests(unittest.TestCase):
         chapter = PART / "07_functions"
         found = lesson_listings(chapter)
         for script in (chapter / "examples").glob("*.m"):
+            if script.name == "projects78.m":
+                self.check_project_sources(script, found)
+                continue
             parts = SECTION.split(script.read_text(encoding="utf-8"))
             for number, body in zip(parts[1::2], parts[2::2]):
                 source = re.search(r"^% 文件 (\S+\.m)", body, re.M)
@@ -1020,6 +1023,206 @@ class LessonSourceTests(unittest.TestCase):
                     self.assertIsNotNone(echo)
                     self.assertEqual(echo[1], expected[number] + "\n")
         self.assertEqual(set(expected), used)
+
+    def check_lesson_order(self, section, pages, lesson_count, figure_count):
+        # 数字图号跨页连续。补充图如 7.8-A 不占正文的号。
+        label = rf"图 {re.escape(section)}-(\d+)"
+        captions = {}
+        lessons = []
+        for page in pages:
+            text = page.read_text(encoding="utf-8")
+            lessons.extend(re.findall(rf"^#{{1,2}} {re.escape(section)}\.(\d+)\\_", text, re.M))
+            for num, image in re.findall(rf"^!\[{label}[^\n]*?\]\(([^)]+)\)", text, re.M):
+                self.assertNotIn(num, captions, f"{section} 的图号 {num} 重复")
+                with self.subTest(page=page.name, figure=num):
+                    self.assertTrue((page.parent / unquote(image)).is_file(), image)
+                captions[num] = page
+        self.assertEqual(lessons, [str(i) for i in range(1, lesson_count + 1)], f"{section} 的小节次序")
+        self.assertEqual(list(captions), [str(i) for i in range(1, figure_count + 1)])
+        for page in pages:
+            text = page.read_text(encoding="utf-8")
+            for num, dest in re.findall(rf"\[{label}\]\(([^)#]+)", text):
+                self.assertIn(num, captions)
+                self.assertEqual(captions[num].resolve(), (page.parent / unquote(dest)).resolve())
+
+    def test_desktop_guide_sources_and_navigation(self):
+        chapter = PART / "00_intro"
+        guide = chapter / "0.1_桌面工具手册"
+        intro = (PART / "P00_认识MATLAB与第一次计算.md").read_text(encoding="utf-8")
+        lessons = sorted(guide.glob("*.md"))
+        self.assertEqual(len(lessons), 3)
+        pictures = []
+        for index, lesson in enumerate(lessons, 6):
+            page = lesson.read_text(encoding="utf-8")
+            self.assertTrue(page.startswith(f"# 0.1.{index}\\_"), lesson)
+            self.assertIn(f"({lesson.relative_to(PART).as_posix()})", intro)
+            pictures.extend(re.findall(r"!\[.*?\]\(\.\./assets/(desk_\d+\.png)\)", page))
+        self.assertEqual(pictures, [f"desk_{i:02d}.png" for i in range(1, 11)])
+        folder = chapter / "examples/measure"
+        rows = lessons[1].read_text(encoding="utf-8").splitlines()
+        by_name, by_content = set(), set()
+        for source in folder.rglob("*.m"):
+            name = source.relative_to(folder).as_posix()
+            line = source.read_text(encoding="utf-8").strip()
+            self.assertTrue(any(f"(../examples/measure/{name})" in row and f"`{line}`" in row
+                                for row in rows), name)
+            if "temp" in source.name:
+                by_name.add(name)
+            if "room" in line:
+                by_content.add(name)
+        self.assertEqual(by_name, {"sample_temp.m", "samples/room_temp.m"})
+        self.assertEqual(by_content, {"show_delta.m", "samples/room_temp.m"})
+        self.assertIn("-temp = 80;\n+temp = 50;", (chapter / "assets/desk_log.txt").read_text(encoding="utf-8"))
+
+    def test_desktop_lookup(self):
+        chapter = PART / "01_desktop"
+        section = chapter / "1.3_打开已有程序"
+        pages = [section / name for name in ("01_打开与运行.md", "02_定位同名文件.md", "03_表格与图窗.md")]
+        self.check_lesson_order("1.3", pages, lesson_count=6, figure_count=19)
+        # 1.3 只操作文件和命令。不要把函数定义、循环和工程配置清单移回桌面入门。
+        advanced = re.compile(
+            r"(?im)(?:^|[;,])\s*(?:>>\s*)?(?:function|for|parfor)\b"
+            r"|\b(?:matlab\.project\.|(?:openProject|createProject|addReference"
+            r"|addStartupFile|addShutdownFile|addFile|addPath)\s*\()"
+        )
+        for page in pages:
+            for block in LISTING.findall(page.read_text(encoding="utf-8")):
+                self.assertNotRegex("\n".join(statements(block)), advanced, page.name)
+        # 其他页中出现的同一段源码不能代替这次操作前的文件说明。
+        for page, name, call in (
+            (pages[0], "two/count_slots.m", "count_slots"),
+            (pages[0], "read_pairs.m", "read_pairs"),
+            (pages[1], "two/count_slots.m", "run('two/count_slots.m')"),
+            (pages[1], "three/count_slots.m", "run('three/count_slots.m')"),
+        ):
+            blocks = [statements(b) for b in LISTING.findall(page.read_text(encoding="utf-8"))]
+            source = (chapter / "examples" / name).read_text(encoding="utf-8")
+            first_call = next((i for i, block in enumerate(blocks) if call in block), None)
+            self.assertIsNotNone(first_call, f"{page.name} 缺少 {call}")
+            self.assertIn(statements(source), blocks[:first_call], f"{call} 前缺少 {name}")
+        # 对照四次实测的输入、输出和所在页。查找与按指定路径运行是两次操作。
+        log = (chapter / "assets/lookup13.txt").read_text(encoding="utf-8")
+        runs = re.split(r"^【(\d+)】(.+)\n", log, flags=re.M)
+        self.assertEqual(runs[1::3], ["1", "2", "3", "4"])
+        cases = [
+            (pages[0], "read_missing", r"MATLAB:UndefinedFunction"),
+            (pages[0], "read_again", r"y =\s+10\s+y =\s+10\s+y =\s+14"),
+            (pages[1], "lookup_tree", r"three\s+count_slots\.m.+two\s+count_slots\.m"),
+            (pages[1], "lookup_run", r"y =\s+12\s+y =\s+8"),
+        ]
+        for (page, picture, result), commands, output in zip(cases, runs[2::3], runs[3::3]):
+            with self.subTest(lesson=page.name, picture=picture):
+                text = page.read_text(encoding="utf-8")
+                # 实测记录将分行输入写成一行，用中文逗号或分号隔开。
+                inputs = [[line.removesuffix(";") for line in statements(b)] for b in LISTING.findall(text)]
+                self.assertIn(re.split(r"[，;]\s*", commands), inputs)
+                self.assertRegex(output, "(?s)" + result)
+                self.assertIn(f"](../assets/{picture}.png)", text)
+                self.assertIn("](../assets/lookup13.txt)", text)
+
+    def check_project_sources(self, script, found):
+        # 7.8 一段可调用多个文件，按入口逐文件核对，不能只检查一行“文件”标记。
+        metrics = "slot_project/src/metrics/"
+        helpers = [metrics + "slot_total.m", metrics + "private/slots_from_rows.m"]
+        entry = ["slot_project/start_slots.m", *helpers]
+        sources = {
+            "01": ["read_pairs.m", "pair_trial.m"],
+            "02": entry,
+            "03": helpers,
+            "04": ["count_records13.m", *helpers],
+            "05": entry,
+            "06": ["batches/two/count_slots.m", "batches/three/count_slots.m"],
+        }
+        chapter = script.parent.parent
+        lesson = next(chapter.glob("7.8_*/01_*.md"))
+        shared = {"01": next(chapter.glob("7.3_*/01_*.md")), "03": next(chapter.glob("7.3_*/02_*.md"))}
+        parts = SECTION.split(script.read_text(encoding="utf-8"))
+        self.assertEqual(parts[1::2], list(sources))
+        for number, body in zip(parts[1::2], parts[2::2]):
+            for page in ([lesson, shared[number]] if number in shared else [lesson]):
+                with self.subTest(page=page.name, listing=number):
+                    calls = [pos for p, pos in found[statements(body)] if p == page]
+                    self.assertTrue(calls, "本页缺少完整调用清单")
+                    for name in sources[number]:
+                        key = statements((script.parent / name).read_text(encoding="utf-8"))
+                        self.assertTrue(any(p == page and pos < min(calls) for p, pos in found[key]),
+                                        f"调用之前缺少 {name} 的实现")
+
+    def test_project_results(self):
+        chapter = PART / "07_functions"
+        examples, assets = chapter / "examples", chapter / "assets"
+        pages = sorted(chapter.glob("7.8_*/*.md"))
+        self.check_lesson_order("7.8", pages, lesson_count=5, figure_count=9)
+        lesson, archive, projects = [p.read_text(encoding="utf-8") for p in pages]
+        script = (examples / "projects78.m").read_text(encoding="utf-8")
+        log = (assets / "projects78.txt").read_text(encoding="utf-8")
+        records = re.split(r"^(【\d+】[^\n]+)\n", log, flags=re.M)
+        self.assertEqual(records[1::2], re.findall(r"^%% (【\d+】.+)$", script, re.M))
+        self.assertEqual(len(records[2::2]), 6)
+        scope = next(chapter.glob("7.3_*/01_*.md")).read_text(encoding="utf-8")
+        self.assertIn("```text\n" + records[2].rstrip("\n") + "\n```", scope)
+        self.assertIn("](../assets/projects78_01.png)", scope)
+        sections = re.split(r"\[projects78\.m 【(\d+)】\]\(\.\./examples/projects78\.m\)", lesson)
+        self.assertEqual(sections[1::2], [f"{i:02d}" for i in range(1, 7)])
+        for num, body, code, echo in zip(sections[1::2], sections[2::2],
+                                         SECTION.split(script)[2::2], records[2::2]):
+            with self.subTest(listing=num):
+                source = LISTING.search(body)
+                self.assertIsNotNone(source)
+                self.assertEqual(statements(source[1]), statements(code))
+                shown = re.search(r"^```text\n(.*?)^```$", body[source.end():], re.M | re.S)
+                self.assertIsNotNone(shown)
+                self.assertEqual(shown[1].rstrip("\n"), echo.rstrip("\n"))
+                self.assertIn("](../assets/projects78.txt)", body)
+                self.assertIn(f"](../assets/projects78_{num}.png)", body)
+                self.assertTrue((assets / f"projects78_{num}.png").is_file())
+
+        # 创建与归档页按行号摘录，另两份工程的完整函数和启动脚本按源文件核对。
+        lines = (examples / "meter_archive78.m").read_text(encoding="utf-8").splitlines()
+        excerpts = re.findall(r"^\*\*第 (\d+)～(\d+) 行[^\n]+\n+```matlab\n(.*?)^```$", archive, re.M | re.S)
+        self.assertEqual(len(excerpts), 4)
+        for first, last, code in excerpts:
+            self.assertEqual(code.splitlines(), lines[int(first) - 1:int(last)])
+        listed = [statements(b) for b in LISTING.findall(projects)]
+        for name in ("build_pair13.m", "templates/desk13_app.m", "templates/desk13_sensor.m",
+                     "templates/desk13_app_init.m", "templates/desk13_sensor_init.m"):
+            source = examples / "projects13" / name
+            self.assertIn(statements(source.read_text(encoding="utf-8")), listed, name)
+        # 目录内能看见文件、收录到工程、按名找到，分别有对应的操作与证据。
+        panels = re.findall(r"!\[图 7\.8-([A-Z])[^]]*\]\(\.\./assets/(meter_desktop_\d+\.png)\)", archive)
+        self.assertEqual([letter for letter, _ in panels], list("ABCDEFGHIJKLMN"))
+        self.assertEqual(len(set(path for _, path in panels)), len(panels))
+        for _, picture in panels:
+            self.assertTrue((assets / picture).is_file(), picture)
+        receipt = (assets / "meter_source78.txt").read_text(encoding="utf-8")
+        self.assertIn("](../assets/meter_source78.txt)", archive)
+        self.assertIn("](../../../tools/projects78/check_desktop_refs.m)", projects)
+        self.assertIn(("check_desktop_refs",), listed)
+        # 桌面手工输入的两个函数必须与批处理生成的两个文件一致。
+        programs = [statements(block) for block in LISTING.findall(archive)]
+        generated = [line for line in lines if line.strip().startswith("writelines([")]
+        self.assertEqual(len(generated), 2)
+        for command in generated:
+            self.assertIn(tuple(re.findall(r'"([^"]+)"', command)), programs)
+        self.assertRegex(receipt, r"(?m)^\s*1\s+1\s+1\s+0\s*$")
+        self.assertRegex(receipt, r"(?s)MATLAB:UndefinedFunction.*models\\scale_temp\.m.*answer =\s*8.*未找到 'scale_temp'。\s*8")
+        checks = [statements(b) for b in LISTING.findall(archive) if "ismember(fullfile(p.RootFolder,names),files)" in b]
+        self.assertEqual(len(checks), 2)
+        for block in checks:
+            self.assertLess(block.index("files = string({p.Files.Path});"),
+                            block.index("ismember(fullfile(p.RootFolder,names),files)"))
+
+        for text, log_name, picture in (
+            (archive, "meter_archive78", "meter_archive78"),
+            (projects, "project_scope_test", "project13_01"),
+            (projects, "project_refs", "project13_02"),
+            (projects, "project_shadow", "project13_03"),
+        ):
+            with self.subTest(log=log_name):
+                raw = (assets / f"{log_name}.txt").read_text(encoding="utf-8").rstrip("\n")
+                self.assertIn(f"```text\n{raw}\n```", text)
+                self.assertIn(f"](../assets/{log_name}.txt)", text)
+                self.assertIn(f"](../assets/{picture}.png)", text)
 
     def test_desktop_inputs(self):
         chapter = PART / "01_desktop"
